@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Graph</title>
+  <link rel="stylesheet" href="/static/element-ui/lib/theme-chalk/index.css">
+  <style>
+    body {
+      margin: 0;
+    }
+
+    #graph {
+      height: calc(100vh - 116px);
+    }
+
+    select {
+      width: 150px;
+    }
+
+    [v-cloak] {
+      display: none;
+    }
+
+    .el-row {
+      margin-bottom: 10px;
+    }
+
+    #app {
+      width: calc(100% - 40px);
+      height: 100%;
+    }
+
+    .container{
+      width: 100%;
+      height: 600px;
+      display: flex;
+      gap: 20px;
+    }
+
+    .container-left{
+      flex: 1;
+      min-width: 0; /* 防止内容溢出 */
+      border: 1px solid #ddd8d8;
+    }
+    .container-right{
+      flex: 1;
+      min-width: 0; /* 防止内容溢出 */
+      border: 1px solid #ddd8d8;
+    }
+
+    .info-title {
+      font-size: 16px; /* 标题字号 */
+      width: 100%; /* 宽度自适应容器 */
+      height: 30px;
+      line-height: 30px;
+      box-sizing: border-box; /* 内边距不撑大宽度 */
+      margin-bottom: 10px;
+    }
+
+
+    /* 左右面板样式 */
+    .candidate-panel, .selected-panel {
+      padding: 0 16px 10px;
+      border-radius: 4px;
+      border: 1px solid #ddd8d8;
+    }
+
+    /* 标签样式 */
+    .tag-list {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      height: 470px;
+      overflow-y: auto;
+    }
+    .tag-item {
+      height: 30px;
+      line-height: 30px;
+      border: 1px solid #797979;
+      padding: 0 20px;
+      border-radius: 15px;
+      cursor: pointer;
+    }
+    .tag-item.active-tag {
+      background-color: #52c41a;
+      border-color: #52c41a;
+      color: #fff;
+    }
+
+    /* 已选项目样式 */
+    .selected-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 5px;
+      margin-bottom: 8px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+<div id="app" v-cloak>
+  <div style="margin-bottom: 10px">
+    <div>
+      <v-dialog :show-dialog="showDialog" :node="clickNode" :alter-class="dialogClass"
+                :tree="tree"
+                @close="showDialog=false;csvLock=false">
+      </v-dialog>
+
+      <v-dialog-keywords :show-keywords-dialog="showKeywordsDialog" @close="showKeywordsDialog = false"></v-dialog-keywords>
+    </div>
+    <el-row>
+      <el-input v-if="isShow" style="width: 300px;margin-right: 10px;" v-model="createParent" placeholder="输入创建新的技术">
+        <el-button type="primary" slot="append" @click="createButtonClick">创建</el-button>
+      </el-input>
+      <el-button type="primary" @click="downloadCsv()">csv文件下载</el-button>
+      <el-button v-if="isShow" type="primary" @click="exportData()">数据导出</el-button>
+      <el-upload v-if="isShow" class="upload-demo"
+                 style="width: 100px;display: inline-block;margin:0 10px;"
+                 :action="window.parent.API_PYTHON_URL +'/graph/import/data'"
+                 :show-file-list="false"
+                 :on-success="importSuccess">
+        <el-button type="primary">数据导入</el-button>
+      </el-upload>
+      <el-button v-if="isShow" type="primary" @click="showKeywordsDialog=true">领域技术词候选集</el-button>
+    </el-row>
+    <el-row gutter="5">
+      <el-col :span="3">
+        <el-select v-model="localParent" @change="changeParent">
+          <el-option v-for="value in parents" :label="value" :value="value"></el-option>
+        </el-select>
+      </el-col>
+      <el-col :span="3">
+        <el-select v-model="localClass" v-show="nodeClass.length !== 0" @change="changeClass">
+          <el-option v-for="value in nodeClass" :label="value" :value="value"></el-option>
+        </el-select>
+      </el-col>
+      <el-col :span="3">
+        <el-select v-model="localNodeMethod" v-show="nodeClassLabel.length !== 0" @change="changeLabel">
+          <el-option v-for="value in nodeClassLabel" :label="value" :value="value"></el-option>
+        </el-select>
+      </el-col>
+    </el-row>
+    <div v-show="isCreating">
+      <el-row>
+        <el-col :span="4" offset="20"><strong>{{ creatingWord }}</strong></el-col>
+      </el-row>
+    </div>
+  </div>
+  <div id="graph"></div>
+</div>
+<script type="text/javascript" src="../rely/Chart.js"></script>
+<script type="text/javascript" src="../rely/network.js"></script>
+<script type="text/javascript" src="../rely/vue.js"></script>
+<script type="text/javascript" src="/static/element-ui/lib/index.js"></script>
+<script type="text/javascript" src="../js/components.js"></script>
+<script type="text/javascript" src="../js/graph.js"></script>
+<script type="text/javascript" src="/config/index.js"></script>
+</body>
+</html>

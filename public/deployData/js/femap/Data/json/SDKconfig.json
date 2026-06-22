@@ -1,0 +1,19 @@
+﻿{
+
+	"layerNodes":[
+
+		{
+			"url": "http://www.freexgis.com:80/server/htc/service/wmts",
+			"name": "World-30m-Local-6dm",
+			"text": "hgt",
+			"format": "image/jpeg",
+			"visible": true,
+			"parentId": "layer_1",
+			"type": "WMTS"
+		}
+	],
+	"dataSources": [
+
+	
+	]
+}

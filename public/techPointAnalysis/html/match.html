@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>知识点匹配</title>
+    <link rel="stylesheet" href="te/static/rely/element-ui/lib/theme-chalk/index.css">
+    <style>
+        [v-cloak]{
+            display: none;
+        }
+          .el-row {
+            margin-bottom: 5px;
+            &:last-child {
+              margin-bottom: 0;
+            }
+          }
+    </style>
+</head>
+<body>
+    <div id="app" v-cloak>
+        <el-dialog title="技术点修改"
+                   width="80%"
+                   :visible.sync="dialogShow"
+                   :before-close="handleClose"
+                   center>
+            <div style="text-align: center;font-size: 18px">
+                 <el-row  v-for="array in dialogArray">
+                    <el-col v-for="(drop, index) in array" :span="12">
+                        <el-row>
+                            <el-col :span="12">&nbsp;{{drop}}&nbsp;</el-col>
+                            <el-col :span="12">
+                                <el-select @change="selectChange"
+                                           @focus="selectFocus(drop)"
+                                           v-model="vModelSelect[drop]">
+                                    <el-option v-for="item in option"
+                                               :key="item"
+                                               :label="item"
+                                               :value="item">
+                                    </el-option>
+                                </el-select>
+                            </el-col>
+                        </el-row>
+                    </el-col>
+                </el-row>
+                <el-divider></el-divider>
+                <el-row :gutter="50">
+                    <el-col :sapn="24" offset="8" v-show="!addTechnical">
+                        <button @click="addTechnical=true" style="width: 200px;height: 50px;background-color: white;border-color: #C0C4CC">添加技术点</button>
+                    </el-col>
+                    <el-col :span="12" v-show="addTechnical">
+                        <el-input v-model="newTechnical.inputValue"></el-input>
+                    </el-col>
+                    <el-col :span="6" v-show="addTechnical">
+                        <el-select v-model="newTechnical.select" placeholder="请选择">
+                            <el-option v-for="item in newTechnical.selectValue"
+                                       :key="item" :label="item" :value="item">
+                            </el-option>
+                        </el-select>
+                    </el-col>
+                    <el-col :span="6" v-show="addTechnical">
+                        <button @click="technicalAddClick" style="width: 180px;height: 40px;background-color: white;border-color: #C0C4CC">提交</button>
+                    </el-col>
+                </el-row>
+            </div>
+        </el-dialog>
+        <div style="margin: auto;">
+            <el-row>
+                <el-col :span="4">
+                    <div style="margin-top: 20px">
+                        <el-table height="800"
+                                  border
+                                  :data="tableData"
+                                  ref="table"
+                                  @current-change="tableColumnClicked" style="width: 100%"  highlight-current-row>
+                            <el-table-column type="index" width="60">
+                            </el-table-column>
+                            <el-table-column property="row" label="测试文本" width="200">
+                            </el-table-column>
+                        </el-table>
+                    </div>
+                </el-col>
+                <el-col :span="20">
+                    <el-row type="flex" justify="space-around">
+                        <el-col :span="11">
+                            <div>
+                                <p><strong>输入内容:</strong></p>
+                                <el-input type="textarea" :rows="35.5" v-model="textarea">
+                                </el-input>
+                            </div>
+                        </el-col>
+                        <el-col :span="11">
+                            <div style="height: 700px">
+                                <p v-if="Object.values(strongNumCounter).length !== 0"><strong>本次匹配结果统计: {{Object.values(strongNumCounter).reduce((prev, curr) => {return prev+curr})}} &nbsp;&nbsp;&nbsp;&nbsp; 技术点: {{strongNumCounter['Te']}} &nbsp;&nbsp;&nbsp;&nbsp;  人: {{strongNumCounter['Nh']}}  &nbsp;&nbsp;&nbsp;&nbsp; 机构: {{strongNumCounter['Ni']}} </strong></p>
+                                <p v-else><strong>处理结果:</strong></p>
+                                <div @click="clickEvent">
+                                    <el-card :body-style="{height:'700px'}">
+                                        <div v-html="matchText">{{matchText}}</div>
+                                    </el-card>
+                                </div>
+                            </div>
+                        </el-col>
+                    </el-row>
+                    <el-row type="flex" justify="space-around">
+                        <el-col :span="2">
+                            <el-button type="primary" @click="match">技术点识别</el-button>
+                        </el-col>
+                        <el-col :span="2">
+                            <el-button type="primary" @click="translate">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;翻译&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</el-button>
+                        </el-col>
+                    </el-row>
+                </el-col>
+            </el-row>
+        </div>
+    </div>
+
+    <script type="text/javascript" src="te/static/rely/vue.js"></script>
+    <script type="text/javascript" src="te/static/rely/element-ui/lib/index.js"></script>
+    <script>
+        function POST(url, data, back){
+            let xhr = new XMLHttpRequest();
+            xhr.open("POST", url, true);
+            xhr.send(JSON.stringify(data));
+            xhr.onreadystatechange = function () {
+                if (xhr.readyState === 4 && xhr.status === 200){
+                    let response = xhr.responseText
+                    let r = typeof response === "string"?JSON.parse(response):response
+                    back(r);
+                }
+            }
+        }
+        const Identify = {Ni: "机构", Nh: "人", Te: "技术点", Default: "默认",　'De': "删除"}
+        function matchStrongTag(text){
+            return typeof text === "string" ? text.match(/<strong.*?<\/strong>/g): [];
+        }
+        function tagGet(tag, value) {
+            if (tag === "人"){
+                return '<strong style="color: #fbc4c4"><i>'+ value + '</i></strong>';
+            }else if (tag === "机构"){
+                return '<strong style="color: #cf9236"><i>'+ value + '</i></strong>';
+            }else if (tag === "技术点"){
+                return  '<strong><i>'+value+'</i></strong>';
+            }else {
+                return value;
+            }
+        }
+        let app = new Vue({
+            el: "#app",
+            data: {
+                textarea: "",
+                matchText: "",
+                strongSourceTag: {},
+                dialogArray: [],  //弹出框数据,
+                dialogShow: false,
+                lineLength: 2,  // 弹出框显示长度
+                vModelSelect: {},
+                option: Object.values(Identify),
+                localSelectPos: "",
+                strongNumCounter: {}, // 技术点, 人, 机构统计.
+                tableData: [],
+                addTechnical: false,
+                newTechnical: {inputValue: "", select: "", selectValue: ['人', "机构", "技术点"]}
+            },
+            methods:{
+                match (){
+                    /**
+                     * 匹配技术点
+                     */
+                    let data = {text: this.textarea};
+                    let _this = this;
+                    this.strongSourceTag = {};
+                    this.vModelSelect = {};
+                    this.dialogArray = [];
+                    if (this.textarea === ""){
+                        this.matchText = "";
+                        return;
+                    }
+                    POST("text/match", data, function (data) {
+                        if (data["status"] === 1){
+                            _this.matchText = data.text;
+                            _this.strongNumCounter = data.counter;
+                            let array = matchStrongTag(data.text);
+                            let temp = [];
+                            for (let i = 0; i < Math.ceil(array.length / _this.lineLength); i++) {
+                                temp.push([]);
+                            }
+                            let tempChar = "";
+                            for (let i = 0; i < array.length; i++) {
+                                tempChar = array[i].match(/i>(.*?)</)[1];
+                                console.log(tempChar);
+                                if (tempChar.length < 5) continue;
+                                temp[Math.floor(i / _this.lineLength)].push(tempChar);
+                                _this.strongSourceTag[tempChar] = array[i];
+                                if (/cf9236/.test(array[i])){
+                                    _this.vModelSelect[tempChar] = "机构"
+                                }else if (/fbc4c4/.test(array[i])){
+                                    _this.vModelSelect[tempChar] = "人"
+                                }else{
+                                    _this.vModelSelect[tempChar] = "技术点"
+                                }
+                            }
+                            _this.dialogArray = temp;
+                        }
+                    })
+                },
+                translate (){
+                    /**
+                     * 翻译
+                     */
+                    let data = {text: this.textarea};
+                    let _this = this;
+                    POST("text/translate", data, function (res) {
+                        if (res.status === 1){
+                            _this.matchText = res.text;
+                        }
+                    })
+                },
+                clickEvent () {
+                    /**
+                     * 点击触发技术点修改
+                     */
+                    this.dialogShow = true;
+                },
+                handleClose (done) {
+                    /**
+                     * dialog关闭
+                     */
+                    done();
+                },
+                selectChange (value) {
+                    /**
+                     * select框改变值
+                     */
+                    let newTag = tagGet(value, this.localSelectPos);
+                    this.matchText = this.matchText.replace(RegExp(this.strongSourceTag[this.localSelectPos], 'g'), newTag);
+                    this.strongSourceTag[this.localSelectPos] = newTag;
+                    this.dialogShow = false;
+                    if (value === "删除"){
+                        this.delete_click();
+                    }
+                },
+                delete_click () {
+                    /**
+                     * select框选择删除
+                     */
+                     let localSelect = this.localSelectPos;
+                     delete this.strongSourceTag[localSelect];
+                     delete this.vModelSelect[localSelect];
+                     let new_array = [];
+                     let temp_save = [];
+                     this.dialogArray.map(function (array) {
+                         array.map(function (value) {
+                              if(value !== localSelect){
+                                  temp_save.push(value);
+                              }
+                          })
+                     })
+                     for (let i = 0; i < Math.ceil(temp_save.length / this.lineLength); i++) {
+                         new_array.push([]);
+                     }
+                     for (let i = 0; i < temp_save.length; i++) {
+                         new_array[Math.floor(i / this.lineLength)].push(temp_save[i]);
+                     }
+                     this.dialogArray = new_array;
+                },
+                selectFocus (event){
+                    /**
+                     * select焦点
+                     */
+                    this.localSelectPos = event;
+                },
+                tableColumnClicked (event) {
+                    let _this = this;
+                    POST('text/test/file', {index: event.index}, function (data) {
+                        _this.textarea = data.text;
+                    })
+                },
+                technicalAddClick () {
+                    /**用户点击新增技术点**/
+                    if (this.newTechnical.inputValue === "" || this.newTechnical.select==="") {
+                        this.$message.error("输入为空.");
+                    }
+                    else if (this.checkInText(this.newTechnical.inputValue)){
+                        let tag = tagGet(this.newTechnical.select, this.newTechnical.inputValue);
+                        this.replaceText(this.newTechnical.inputValue, tag);
+                        this.vModelSelect[this.newTechnical.inputValue] = this.newTechnical.select;
+                        this.strongSourceTag[this.newTechnical.inputValue] = tag;
+                        let lastArray = this.dialogArray[this.dialogArray.length - 1];
+                        if (lastArray.length === this.lineLength){
+                            this.dialogArray.push([this.newTechnical.inputValue]);
+                        }else {
+                            lastArray.push(this.newTechnical.inputValue);
+                        }
+                        this.$message({
+                            message: "添加成功.",
+                            type: 'success'
+                        });
+                    }else {
+                        this.$message.error("没有发现该词.");
+                    }
+                    this.newTechnical.inputValue = '';
+                    this.newTechnical.select = '';
+                    this.addTechnical = false;
+                },
+                checkInText (word) {
+                    //检查输入词是否在输入文本中, 区分大小写
+                    return RegExp(word).test(this.textarea);
+                },
+                replaceText(oldWd, newWd){
+                    //替换输入html文本中的词
+                    this.matchText = this.matchText.replaceAll(oldWd, newWd);
+                }
+            },
+            mounted: function () {
+                let _this = this;
+                POST('text/test/simple', {}, function (data) {
+                    data.text.map(function (text, index) {
+                        _this.tableData.push({index: index+1, row: text})
+                    })
+                })
+            }
+        })
+    </script>
+</body>
+</html>

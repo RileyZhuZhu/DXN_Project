@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>测试页面</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+            transition: background-color 0.5s ease;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+        .highlight {
+            background-color: #ffff99;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+        .color-buttons {
+            margin: 20px 0;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .color-btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            color: white;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .color-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        .color-btn:active {
+            transform: translateY(0);
+            box-shadow: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>测试HTML页面</h1>
+        <p>这是一个<span class="highlight">测试页面</span>，用于验证iframe加载本地HTML文件的功能。</p>
+        <p>如果您能看到这个页面，说明加载成功！</p>
+        
+        <div class="color-buttons">
+            <button class="color-btn" style="background-color: #f5f5f5;" data-color="#f5f5f5">默认灰色</button>
+            <button class="color-btn" style="background-color: #e3f2fd;" data-color="#e3f2fd">浅蓝色</button>
+            <button class="color-btn" style="background-color: #e8f5e9;" data-color="#e8f5e9">浅绿色</button>
+            <button class="color-btn" style="background-color: #fff3e0;" data-color="#fff3e0">浅橙色</button>
+            <button class="color-btn" style="background-color: #fce4ec;" data-color="#fce4ec">浅粉色</button>
+            <button class="color-btn" style="background-color: #f3e5f5;" data-color="#f3e5f5">浅紫色</button>
+            <button class="color-btn" style="background-color: #e0f2f1;" data-color="#e0f2f1">青绿色</button>
+            <button class="color-btn" style="background-color: #263238;" data-color="#263238">深灰色</button>
+        </div>
+        
+        <ul>
+            <li>列表项 1</li>
+            <li>列表项 2</li>
+            <li>列表项 3</li>
+        </ul>
+        <p>页面创建时间: <span id="time"></span></p>
+    </div>
+
+    <script>
+        document.getElementById('time').textContent = new Date().toLocaleString();
+        
+        // 为所有颜色按钮添加点击事件
+        document.querySelectorAll('.color-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const color = this.getAttribute('data-color');
+                document.body.style.backgroundColor = color;
+                
+                // 保存用户选择到本地存储
+                localStorage.setItem('bgColor', color);
+            });
+        });
+        
+        // 页面加载时恢复用户选择的背景色
+        window.addEventListener('load', function() {
+            const savedColor = localStorage.getItem('bgColor');
+            if (savedColor) {
+                document.body.style.backgroundColor = savedColor;
+            }
+        });
+    </script>
+</body>
+</html>

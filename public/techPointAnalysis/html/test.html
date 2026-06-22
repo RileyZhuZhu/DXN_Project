@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>测试</title>
+    <link rel="stylesheet" href="../rely/element-ui/lib/theme-chalk/index.css">
+    <style>
+        .block{
+            height: 70px;
+            text-align: center;
+            margin-top: 6px;
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <div style="text-align: center">
+            <el-row>
+                <el-col :span="2">
+                    <el-button :type="buttonHotsPot?'primary':''" @click="buttonHotsPot=!buttonHotsPot">
+                        技术点测试
+                    </el-button>
+                </el-col>
+                <el-col :span="2">
+                    <el-button :type="!buttonHotsPot?'primary':''" @click="buttonHotsPot=!buttonHotsPot">
+                        人, 机构测试
+                    </el-button>
+                </el-col>
+                <el-col :span="20">
+                    <div style="text-align: center">
+                        <h3>总识别率: {{totalCount[label]}}</h3>
+                        10行识别结果统计: {{tenNumCounter.sum}}
+                        &nbsp;&nbsp;&nbsp;
+                        10行识别正确统计: {{tenNumCounter.sum - tenNumCounter.falseNum}}
+                        &nbsp;&nbsp;&nbsp;
+                        10行识别错误统计: {{tenNumCounter.falseNum}}
+                        &nbsp;&nbsp;&nbsp;
+                        <strong>10行识别率: {{parseInt((tenNumCounter.sum - tenNumCounter.falseNum) / tenNumCounter.sum * 100) + '%'}}</strong>
+                    </div>
+                </el-col>
+            </el-row>
+        </div>
+        <el-divider></el-divider>
+        <el-row>
+            <el-col :span="6">
+                <el-row v-for="i in [1, 2, 3, 4, 5]">
+                    <div style="margin-top: 20px">
+                        <el-button type="primary" @click="click(i)">
+                            {{i * 10 - 9}}~{{i*10}}
+                        </el-button>
+                    </div>
+                </el-row>
+            </el-col>
+            <el-col :span="18">
+                <el-row v-for="i in [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]">
+                    <el-col :span="24">
+                        <div>
+                            <div v-html="array[i]"></div>
+                            <div style="box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1); text-align: center;margin-top: 10px">
+                                识别结果统计: {{counter[i].sum}} 　
+                                识别正确统计: {{counter[i].sum - counter[i].falseNum}}　
+                                识别错误统计: {{counter[i].falseNum}}　
+                                正确率: {{parseInt((counter[i].sum - counter[i].falseNum) / counter[i].sum * 100) + '%'}}
+                            </div>
+                            <el-divider></el-divider>
+                        </div>
+                    </el-col>
+                </el-row>
+            </el-col>
+        </el-row>
+    </div>
+    <script type="text/javascript" src="../rely/vue.js"></script>
+    <script type="text/javascript" src="../rely/element-ui/lib/index.js"></script>
+    <script type="text/javascript">
+        function POST(url, data, back){
+            let xhr = new XMLHttpRequest();
+            xhr.open("POST", url, true);
+            xhr.send(JSON.stringify(data));
+            xhr.onreadystatechange = function () {
+                if (xhr.readyState === 4 && xhr.status === 200){
+                    let response = xhr.responseText
+                    let r = typeof response === "string"?JSON.parse(response):response
+                    back(r);
+                }
+            }
+        }
+        let app = new Vue({
+            el: '#app',
+            data: {
+                array: [],
+                counter: [],
+                tenNumCounter: {sum: 0, falseNum: 0},
+                buttonHotsPot: false,
+                label: 'NiNh',
+                totalCount: {NiNh: "94%", Te: '87%'}
+            },
+            methods: {
+                click (num) {
+                    let _this = this;
+                    let post_args = {
+                        start: num  * 10 - 10,
+                        end: num * 10,
+                        type: 'html',
+                        label: this.label
+                    }
+                    POST('text/test/result', post_args, function (data) {
+                        console.log(data);
+                        _this.array = data.array;
+                    })
+                    post_args.type = 'counter';
+                    POST('text/test/result', post_args, function (data) {
+                        console.log(data);
+                         let temp = [];
+                         data.array.map(value => temp.push({sum: Object.values(value.counter).reduce((total, num) => total + num), falseNum: value.falseNum }))
+                         _this.counter = temp;
+                         _this.total();
+                    })
+                },
+                total () {
+                    let _this = this;
+                    _this.tenNumCounter = {sum: 0, falseNum: 0};
+                    this.counter.map(function (value) {
+                        _this.tenNumCounter.sum += value.sum;
+                        _this.tenNumCounter.falseNum += value.falseNum;
+                    })
+                }
+
+            },
+            mounted () {
+                let _this = this;
+                POST('text/test/result', {start: 0, end: 10, type: 'html', label: 'NiNh'}, function (data) {
+                    _this.array = data.array;
+                });
+                POST('text/test/result', {start: 0, end: 10, type: 'counter', label: 'NiNh'}, function (data) {
+                    let temp = [];
+                    data.array.map(value => temp.push({sum: Object.values(value.counter).reduce((total, num) => total + num), falseNum: value.falseNum }))
+                    _this.counter = temp;
+                    _this.total();
+                })
+            },
+            watch: {
+                buttonHotsPot () {
+                    if(this.buttonHotsPot){
+                        this.label = 'Te';
+                    }else {
+                        this.label = 'NiNh';
+                    }
+                    this.click(1);
+                }
+            }
+        })
+    </script>
+</body>
+</html>
