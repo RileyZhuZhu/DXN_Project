@@ -32,3 +32,6 @@ report.*.json
 
 # Vue CLI cache
 node_modules/.cache
+
+# Cesium bundled library (contains secrets)
+public/deployData/js/femap/lib/Cesium/Cesium.js
