@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hsfw.dbmodule.dao.base.linetable.satellite.DatasatellitesignaturesMapper">
+  <resultMap id="BaseResultMap" type="com.hsfw.dbmodule.entity.base.linetable.satellite.Datasatellitesignatures" >
+    <result column="ID" property="id" jdbcType="INTEGER" />
+    <result column="GUID" property="guid" jdbcType="VARCHAR" />
+    <result column="Type" property="type" jdbcType="INTEGER" />
+    <result column="Front" property="front" jdbcType="DOUBLE" />
+    <result column="Side" property="side" jdbcType="DOUBLE" />
+    <result column="Rear" property="rear" jdbcType="DOUBLE" />
+    <result column="Top" property="top" jdbcType="DOUBLE" />
+  </resultMap>
+
+    <sql id="Base_Column_List" >
+        <choose>
+            <when test="_databaseId == 'dm'">
+                ID,GUID,"TYPE" "Type",FRONT "Front",SIDE "Side",REAR "Rear","TOP" "Top"
+            </when>
+            <otherwise >
+                ID,GUID,Type,Front,Side,Rear,Top
+            </otherwise>
+        </choose>
+    </sql>
+
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="string" >
+    select 
+    <include refid="Base_Column_List" />
+    from DATASATELLITESIGNATURES
+    where GUID = #{guid,jdbcType=VARCHAR}
+  </select>
+
+    <select id="selectByGuid" resultType="map" parameterType="string">
+        <if test="_databaseId == 'dm'">
+            select ID "id",GUID "guid","TYPE" "type",FRONT "front",SIDE "side",REAR "rear","TOP" "top","CREATE_USER" "createUser" from DATASATELLITESIGNATURES where GUID = #{guid,jdbcType=VARCHAR}
+        </if>
+        <if test="_databaseId == 'mysql'">
+            select ID id,GUID guid,type,front,side,rear,top,create_User createUser from datasatellitesignatures where GUID = #{guid,jdbcType=VARCHAR}
+        </if>
+   </select>
+</mapper>

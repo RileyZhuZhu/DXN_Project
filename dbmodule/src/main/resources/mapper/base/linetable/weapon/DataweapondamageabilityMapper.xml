@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hsfw.dbmodule.dao.base.linetable.weapon.DataweapondamageabilityMapper">
+  <resultMap id="BaseResultMap" type="com.hsfw.dbmodule.entity.base.linetable.weapon.Dataweapondamageability" >
+    <result column="ID" property="id" jdbcType="INTEGER" />
+    <result column="GUID" property="guid" jdbcType="VARCHAR" />
+    <result column="RCS" property="rcs" jdbcType="INTEGER" />
+    <result column="Speed" property="speed" jdbcType="INTEGER" />
+    <result column="Height" property="height" jdbcType="INTEGER" />
+    <result column="MaxRange" property="maxrange" jdbcType="DOUBLE" />
+    <result column="MinRange" property="minrange" jdbcType="DOUBLE" />
+    <result column="MaxHeight" property="maxheight" jdbcType="DOUBLE" />
+    <result column="MinHeight" property="minheight" jdbcType="DOUBLE" />
+    <result column="MaxApproachPoint" property="maxapproachpoint" jdbcType="DOUBLE" />
+    <result column="MaxFilghtPathAngle" property="maxfilghtpathangle" jdbcType="DOUBLE" />
+    <result column="MaxHighLowAngle" property="maxhighlowangle" jdbcType="DOUBLE" />
+    <result column="AverageSpeed" property="averagespeed" jdbcType="DOUBLE" />
+    <result column="AmmunitionNum" property="ammunitionnum" jdbcType="INTEGER" />
+  </resultMap>
+
+  <sql id="Base_Column_List" >
+	ID, GUID, RCS,SPEED "Speed",HEIGHT "Height",MAXRANGE*1.852 as "MaxRange",MINRANGE*1.852 as "MinRange",MAXHEIGHT "MaxHeight",MINHEIGHT "MinHeight",
+	MAXAPPROACHPOINT*1.852 as "MaxApproachPoint",MAXFILGHTPATHANGLE "MaxFilghtPathAngle",MAXHIGHLOWANGLE "MaxHighLowAngle",AVERAGESPEED "AverageSpeed",
+	AMMUNITIONNUM "AmmunitionNum"
+  </sql>
+
+    <select id="selectRawByPrimaryKey" resultMap="BaseResultMap" parameterType="string" >
+        <if test="_databaseId == 'dm'">
+            select
+            ID, GUID, RCS,"SPEED" "Speed",HEIGHT "Height",MAXRANGE as "MaxRange",MINRANGE as "MinRange",MAXHEIGHT "MaxHeight",MINHEIGHT "MinHeight",
+            MAXAPPROACHPOINT as "MaxApproachPoint",MAXFILGHTPATHANGLE "MaxFilghtPathAngle",MAXHIGHLOWANGLE "MaxHighLowAngle",AVERAGESPEED "AverageSpeed",AMMUNITIONNUM "AmmunitionNum"
+            from DATAWEAPONDAMAGEABILITY
+            where GUID = #{guid,jdbcType=VARCHAR}
+        </if>
+        <if test="_databaseId == 'mysql'">
+            select
+            ID, GUID, RCS,SPEED Speed,HEIGHT Height,MAXRANGE as MaxRange,MINRANGE as MinRange,MAXHEIGHT MaxHeight,MINHEIGHT MinHeight,
+            MAXAPPROACHPOINT as MaxApproachPoint,MAXFILGHTPATHANGLE MaxFilghtPathAngle,MAXHIGHLOWANGLE MaxHighLowAngle,AVERAGESPEED AverageSpeed,AMMUNITIONNUM AmmunitionNum
+            from DATAWEAPONDAMAGEABILITY
+            where GUID = #{guid,jdbcType=VARCHAR}
+        </if>
+
+    </select>
+
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="string" >
+      <if test="_databaseId == 'dm'">
+          select
+          ID, GUID, RCS,"SPEED" "Speed",HEIGHT "Height",MAXRANGE*1.852 as "MaxRange",MINRANGE*1.852 as "MinRange",MAXHEIGHT "MaxHeight",MINHEIGHT "MinHeight",
+          MAXAPPROACHPOINT*1.852 as "MaxApproachPoint",MAXFILGHTPATHANGLE "MaxFilghtPathAngle",MAXHIGHLOWANGLE "MaxHighLowAngle",AVERAGESPEED "AverageSpeed",AMMUNITIONNUM "AmmunitionNum"
+          from DATAWEAPONDAMAGEABILITY
+          where GUID = #{guid,jdbcType=VARCHAR}
+      </if>
+      <if test="_databaseId == 'mysql'">
+          select
+          ID, GUID, RCS,SPEED Speed,HEIGHT Height,MAXRANGE*1.852 as MaxRange,MINRANGE*1.852 as MinRange,MAXHEIGHT MaxHeight,MINHEIGHT MinHeight,
+          MAXAPPROACHPOINT*1.852 as MaxApproachPoint,MAXFILGHTPATHANGLE MaxFilghtPathAngle,MAXHIGHLOWANGLE MaxHighLowAngle,AVERAGESPEED AverageSpeed,AMMUNITIONNUM AmmunitionNum
+          from dataweapondamageability
+          where GUID = #{guid,jdbcType=VARCHAR}
+      </if>
+  </select>
+  <select id="selectDataweapondamageabilityList" resultType="map" parameterType="string" >
+      <if test="_databaseId == 'dm'">
+          select ID "id",GUID "guid",RCS "rcs","SPEED" "speed",HEIGHT "height",MAXRANGE "maxrange",MINRANGE "minrange",MAXHEIGHT "maxheight",MINHEIGHT "minheight",
+          MAXAPPROACHPOINT "maxapproachpoint",MAXFILGHTPATHANGLE "maxfilghtpathangle",MAXHIGHLOWANGLE "maxhighlowangle",
+          AVERAGESPEED "averagespeed",AMMUNITIONNUM "ammunitionnum",CREATE_USER "createUser",CREATE_DATE "create_date"
+          from DATAWEAPONDAMAGEABILITY  where GUID = #{guid,jdbcType=VARCHAR}
+      </if>
+      <if test="_databaseId == 'mysql'">
+          select ID id,GUID guid,RCS rcs,SPEED speed,HEIGHT height,MAXRANGE maxrange,MINRANGE minrange,MAXHEIGHT maxheight,MINHEIGHT minheight,
+          MAXAPPROACHPOINT maxapproachpoint,MAXFILGHTPATHANGLE maxfilghtpathangle,MAXHIGHLOWANGLE maxhighlowangle,
+          AVERAGESPEED averagespeed,AMMUNITIONNUM ammunitionnum,CREATE_USER createUser,CREATE_DATE create_date
+          from DATAWEAPONDAMAGEABILITY where GUID = #{guid,jdbcType=VARCHAR}
+      </if>
+
+  </select>
+</mapper>

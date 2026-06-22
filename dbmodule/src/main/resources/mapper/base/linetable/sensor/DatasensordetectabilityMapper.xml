@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hsfw.dbmodule.dao.base.linetable.sensor.DatasensordetectabilityMapper">
+    <resultMap id="BaseResultMap" type="com.hsfw.dbmodule.entity.base.linetable.sensor.Datasensordetectability" >
+        <result column="ID" property="id" jdbcType="INTEGER" />
+        <result column="GUID" property="guid" jdbcType="VARCHAR" />
+        <result column="RCS" property="rcs" jdbcType="INTEGER" />
+        <result column="Speed" property="speed" jdbcType="INTEGER" />
+        <result column="Height" property="height" jdbcType="INTEGER" />
+        <result column="MaxRange" property="maxrange" jdbcType="DOUBLE" />
+        <result column="MinRange" property="minrange" jdbcType="DOUBLE" />
+        <result column="MaxHeight" property="maxheight" jdbcType="DOUBLE" />
+        <result column="MinHeight" property="minheight" jdbcType="DOUBLE" />
+        <result column="MaxHeightAngle" property="maxheightangle" jdbcType="DOUBLE" />
+        <result column="MinHeightAngle" property="minheightangle" jdbcType="DOUBLE" />
+        <result column="MaxHeadingAngle" property="maxheadingangle" jdbcType="DOUBLE" />
+        <result column="MinHeadingAngle" property="minheadingangle" jdbcType="DOUBLE" />
+        <result column="FrameHeight" property="frameheight" jdbcType="DOUBLE" />
+        <result column="Accuracy" property="accuracy" jdbcType="DOUBLE" />
+    </resultMap>
+    <sql id="Base_Column_List" >
+        ID,GUID,RCS,SPEED "Speed",HEIGHT "Height",MAXRANGE*1.852 as "MaxRange",MINRANGE*1.852 as "MinRange",
+        MAXHEIGHT "MaxHeight",MINHEIGHT "MinHeight",MAXHEIGHTANGLE "MaxHeightAngle",
+        MINHEIGHTANGLE "MinHeightAngle",MAXHEADINGANGLE "MaxHeadingAngle",MINHEADINGANGLE "MinHeadingAngle",FRAMEHEIGHT "FrameHeight",ACCURACY "Accuracy"
+    </sql>
+
+    <select id="selectRawByPrimaryKey" resultMap="BaseResultMap" parameterType="string" >
+        <if test="_databaseId == 'dm'">
+            select
+            ID,GUID,RCS,
+            "SPEED" "speed",
+            HEIGHT "height",
+            MAXRANGE "maxrange",
+            MINRANGE "minrange",
+            MAXHEIGHT "maxheight",
+            MINHEIGHT "minheight",
+            MAXHEIGHTANGLE "maxheightangle",
+            MINHEIGHTANGLE "minheightangle",
+            MAXHEADINGANGLE "maxheadingangle",
+            MINHEADINGANGLE "minheadingangle",
+            FRAMEHEIGHT "frameheight",
+            ACCURACY "accuracy"
+            from DATASENSORDETECTABILITY
+            where GUID = #{guid,jdbcType=VARCHAR}
+        </if>
+        <if test="_databaseId == 'mysql'">
+            select
+            ID,GUID,RCS,
+            SPEED speed,
+            HEIGHT height,
+            MAXRANGE maxrange,
+            MINRANGE minrange,
+            MAXHEIGHT maxheight,
+            MINHEIGHT minheight,
+            MAXHEIGHTANGLE maxheightangle,
+            MINHEIGHTANGLE minheightangle,
+            MAXHEADINGANGLE maxheadingangle,
+            MINHEADINGANGLE minheadingangle,
+            FRAMEHEIGHT frameheight,
+            ACCURACY accuracy
+            from DATASENSORDETECTABILITY
+            where GUID = #{guid,jdbcType=VARCHAR}
+        </if>
+    </select>
+
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="string" >
+        <if test="_databaseId == 'dm'">
+            select
+            ID,GUID,RCS,"SPEED" "Speed",HEIGHT "Height",MAXRANGE*1.852 as "MaxRange",MINRANGE*1.852 as "MinRange",
+            MAXHEIGHT "MaxHeight",MINHEIGHT "MinHeight",MAXHEIGHTANGLE "MaxHeightAngle",
+            MINHEIGHTANGLE "MinHeightAngle",MAXHEADINGANGLE "MaxHeadingAngle",MINHEADINGANGLE "MinHeadingAngle",FRAMEHEIGHT "FrameHeight",ACCURACY "Accuracy"
+            from DATASENSORDETECTABILITY
+            where GUID = #{guid,jdbcType=VARCHAR}
+        </if>
+        <if test="_databaseId == 'mysql'">
+            select
+            ID,GUID,RCS,SPEED Speed,HEIGHT Height,MAXRANGE*1.852 as MaxRange,MINRANGE*1.852 as MinRange,
+            MAXHEIGHT MaxHeight,MINHEIGHT MinHeight,MAXHEIGHTANGLE MaxHeightAngle,
+            MINHEIGHTANGLE MinHeightAngle,MAXHEADINGANGLE MaxHeadingAngle,MINHEADINGANGLE MinHeadingAngle,FRAMEHEIGHT FrameHeight,ACCURACY Accuracy
+            from DATASENSORDETECTABILITY
+            where GUID = #{guid,jdbcType=VARCHAR}
+        </if>
+    </select>
+    <select id="selectByGuid" resultType="map" parameterType="string">
+        <if test="_databaseId == 'dm'">
+            SELECT
+            ID id,
+            GUID guid,
+            RCS rcs,
+            "SPEED" "speed",
+            HEIGHT "height",
+            MAXRANGE "maxrange",
+            MINRANGE "minrange",
+            MAXHEIGHT "maxheight",
+            MINHEIGHT "minheight",
+            MAXHEIGHTANGLE "maxheightangle",
+            MINHEIGHTANGLE "minheightangle",
+            MAXHEADINGANGLE "maxheadingangle",
+            MINHEADINGANGLE "minheadingangle",
+            FRAMEHEIGHT "frameheight",
+            ACCURACY "accuracy",
+            CREATE_USER "createUser",
+            CREATE_DATE "create_date"
+            FROM DATASENSORDETECTABILITY WHERE GUID = #{guid,jdbcType=VARCHAR}
+        </if>
+        <if test="_databaseId == 'mysql'">
+            SELECT
+            ID id,
+            GUID guid,
+            RCS rcs,
+            SPEED speed,
+            HEIGHT height,
+            MAXRANGE maxrange,
+            MINRANGE minrange,
+            MAXHEIGHT maxheight,
+            MINHEIGHT minheight,
+            MAXHEIGHTANGLE maxheightangle,
+            MINHEIGHTANGLE minheightangle,
+            MAXHEADINGANGLE maxheadingangle,
+            MINHEADINGANGLE minheadingangle,
+            FRAMEHEIGHT frameheight,
+            ACCURACY accuracy,
+            CREATE_USER createUser,
+            CREATE_DATE create_date
+            FROM DATASENSORDETECTABILITY WHERE GUID = #{guid,jdbcType=VARCHAR}
+        </if>
+
+    </select>
+    <select id="selectDatasensordetectabilityInfo" resultType="map" parameterType="string">
+        <if test="_databaseId == 'dm'">
+            SELECT
+            ID "id",
+            GUID "guid",
+            RCS "rcs",
+            "SPEED" "speed",
+            HEIGHT "height",
+            MAXRANGE "maxrange",
+            MINRANGE "minrange",
+            MAXHEIGHT "maxheight",
+            MINHEIGHT "minheight",
+            MAXHEIGHTANGLE "maxheightangle",
+            MINHEIGHTANGLE "minheightangle",
+            MAXHEADINGANGLE "maxheadingangle",
+            MINHEADINGANGLE "minheadingangle",
+            FRAMEHEIGHT "frameheight",
+            ACCURACY "accuracy",
+            CREATE_USER "createUser",
+            CREATE_DATE "create_date"
+            FROM DATASENSORDETECTABILITY where GUID = #{guid,jdbcType=VARCHAR}
+            <if test="rcs !=null">
+                and RCS = #{rcs}
+            </if>
+            <if test="speed != null">
+                and SPEED = #{speed}
+            </if>
+            <if test="height !=null">
+                and HEIGHT = #{height}
+            </if>
+        </if>
+        <if test="_databaseId == 'mysql'">
+            SELECT
+            ID id,
+            GUID guid,
+            RCS rcs,
+            SPEED speed,
+            HEIGHT height,
+            MAXRANGE maxrange,
+            MINRANGE minrange,
+            MAXHEIGHT maxheight,
+            MINHEIGHT minheight,
+            MAXHEIGHTANGLE maxheightangle,
+            MINHEIGHTANGLE minheightangle,
+            MAXHEADINGANGLE maxheadingangle,
+            MINHEADINGANGLE minheadingangle,
+            FRAMEHEIGHT frameheight,
+            ACCURACY accuracy,
+            CREATE_USER createUser,
+            CREATE_DATE create_date
+            FROM DATASENSORDETECTABILITY where GUID = #{guid,jdbcType=VARCHAR}
+            <if test="rcs !=null">
+                and RCS = #{rcs}
+            </if>
+            <if test="speed != null">
+                and SPEED = #{speed}
+            </if>
+            <if test="height !=null">
+                and HEIGHT = #{height}
+            </if>
+        </if>
+    </select>
+</mapper>

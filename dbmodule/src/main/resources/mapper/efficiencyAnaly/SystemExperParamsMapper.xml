@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.hsfw.dbmodule.dao.efficiencyAnaly.SystemExperParamsDao">
+    <resultMap id="experParamMap" type="com.hsfw.dbmodule.entityext.efficiencyAnaly.SystemParamExt">
+        <result property="paramType" column="param_type"/>
+        <collection property="paramNames" ofType="com.hsfw.dbmodule.entityext.efficiencyAnaly.SystemParamName" javaType="java.util.List">
+            <result property="paramName" column="param_name"/>
+            <collection property="paramValues" ofType="com.hsfw.dbmodule.entityext.efficiencyAnaly.SystemParamValue" javaType="java.util.List">
+                <result property="paramId" column="param_id"/>
+                <result property="paramValue" column="param_value"/>
+            </collection>
+        </collection>
+    </resultMap>
+    <insert id="addSystemExperParams" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemExperParams">
+        <if test="_databaseId =='dm'">
+            INSERT INTO SYSTEM_EXPER_PARAMS (
+            <if test="experId != null">
+                EXPER_ID,
+            </if>
+            <if test="paramType != null">
+                PARAM_TYPE,
+            </if>
+            <if test="paramName != null">
+                PARAM_NAME,
+            </if>
+            <if test="paramValue != null">
+                PARAM_VALUE,
+            </if>
+            <if test="paramId != null">
+                PARAM_ID,
+            </if>
+            <if test="createUser != null">
+                CREATE_USER,
+            </if>
+                CREATE_DATE
+            )VALUES(
+            <if test="experId != null">
+                #{experId},
+            </if>
+            <if test="paramType != null ">
+                #{paramType},
+            </if>
+            <if test="paramName != null ">
+                #{paramName},
+            </if>
+            <if test="paramValue != null ">
+                #{paramValue},
+            </if>
+            <if test="paramId != null ">
+                #{paramId},
+            </if>
+            <if test="createUser != null">
+                #{createUser},
+            </if>
+            now()
+            )
+        </if>
+        <if test="_databaseId =='mysql'">
+            INSERT INTO system_exper_params (
+            <if test="experId != null">
+                exper_id,
+            </if>
+            <if test="paramType != null">
+                param_type,
+            </if>
+            <if test="paramName != null">
+                param_name,
+            </if>
+            <if test="paramValue != null">
+                param_value,
+            </if>
+            <if test="paramId != null">
+                param_id,
+            </if>
+            <if test="createUser != null">
+                create_user,
+            </if>
+            create_date
+            )VALUES(
+            <if test="experId != null">
+                #{experId},
+            </if>
+            <if test="paramType != null ">
+                #{paramType},
+            </if>
+            <if test="paramName != null ">
+                #{paramName},
+            </if>
+            <if test="paramValue != null ">
+                #{paramValue},
+            </if>
+            <if test="paramId != null ">
+                #{paramId},
+            </if>
+            <if test="createUser != null">
+                #{createUser},
+            </if>
+            now()
+            )
+        </if>
+    </insert>
+    <insert id="addPlanParam" parameterType="java.lang.String">
+       INSERT INTO SYSTEM_EXPER_RESULT_PARAM (
+            EXPER_ID,
+            PLAN_ID,
+            PARAM_ID,
+            CREATE_USER,
+            CREATE_DATE
+        )
+        VALUES
+        ( #{experId},#{planId},#{paramId},#{createUser},now())
+    </insert>
+    <select id="getExperParam" resultMap="experParamMap">
+        SELECT
+            PARAM_TYPE "param_type",
+            PARAM_NAME "param_name",
+            PARAM_ID "param_id",
+            PARAM_VALUE "param_value"
+        FROM
+            SYSTEM_EXPER_PARAMS
+        WHERE
+            EXPER_ID = #{experId}
+    </select>
+
+    <delete id="deleteExperParamByexperId">
+        delete from SYSTEM_EXPER_PARAMS where EXPER_ID=#{experId}
+    </delete>
+
+    <select id="getExperParamByParamName" parameterType="String" resultType="map">
+       SELECT
+            PARAM_TYPE "param_type",
+            PARAM_NAME "param_name",
+            PARAM_ID "param_id",
+            PARAM_VALUE "param_value"
+        FROM
+            SYSTEM_EXPER_PARAMS
+        WHERE
+            EXPER_ID = #{experId}
+            and PARAM_NAME= #{paramName}
+    </select>
+
+    <select id="getExperParamList" resultType="map">
+        SELECT
+            PARAM_NAME "paramName"
+        FROM
+            SYSTEM_EXPER_PARAMS
+        WHERE
+            EXPER_ID = #{experId}
+            and PARAM_TYPE !='当前推演方'
+            GROUP BY PARAM_NAME
+    </select>
+
+</mapper>

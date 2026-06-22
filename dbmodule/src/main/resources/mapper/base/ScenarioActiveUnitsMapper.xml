@@ -1,0 +1,857 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.hsfw.dbmodule.dao.ScenarioActiveUnitsDao">
+    <resultMap id="Result" type="com.hsfw.dbmodule.entity.base.ScenarioActiveUnits" >
+        <result column="ID" property="id" jdbcType="INTEGER" />
+        <result column="scenario_id" property="scenarioId" jdbcType="VARCHAR" />
+        <result column="side" property="side" jdbcType="VARCHAR" />
+        <result column="orbat_name" property="orbatName" jdbcType="VARCHAR" />
+        <result column="active_units_name" property="activeUnitsName" jdbcType="VARCHAR" />
+        <result column="guid" property="guid" jdbcType="VARCHAR" />
+        <result column="pointLon" property="pointLon" jdbcType="VARCHAR" />
+        <result column="pointLat" property="pointLat" jdbcType="VARCHAR" />
+        <result column="pointCA" property="pointCA" jdbcType="VARCHAR" />
+        <result column="unit_id" property="unitId" jdbcType="VARCHAR" />
+        <result column="unit_entity_compoennts" property="unitEntityCompoennts" jdbcType="VARCHAR" />
+        <result column="unit_entity_other" property="unitEntityOther" jdbcType="VARCHAR" />
+        <result column="type" property="type" jdbcType="VARCHAR" />
+        <result column="parent_id" property="parentId" jdbcType="VARCHAR" />
+    </resultMap>
+
+    <resultMap id="NodeResult" type="com.hsfw.dbmodule.entity.efficiencyAnaly.Node" >
+        <result column="id" property="pid" jdbcType="INTEGER" />
+        <result column="unit_id" property="id" jdbcType="VARCHAR" />
+        <result column="active_units_name" property="name" jdbcType="VARCHAR" />
+        <result column="parent_id" property="parentId" jdbcType="VARCHAR" />
+    </resultMap>
+
+    <insert id="insert" parameterType="com.hsfw.dbmodule.entity.base.ScenarioActiveUnits">
+        <selectKey keyProperty="id" order="AFTER" resultType="int" databaseId="dm">
+            select @@IDENTITY
+        </selectKey>
+        <selectKey keyProperty="id" order="AFTER" resultType="int" databaseId="mysql">
+            select LAST_INSERT_ID()
+        </selectKey>
+        <if test="_databaseId =='dm'">
+            INSERT INTO SCENARIO_ACTIVE_UNITS
+            <trim prefix="(" suffix=")" suffixOverrides="," >
+                <if test="scenarioId != null" >
+                    SCENARIO_ID,
+                </if>
+                <if test="side != null" >
+                    SIDE,
+                </if>
+                <if test="orbatName != null" >
+                    ORBAT_NAME,
+                </if>
+                <if test="activeUnitsName != null" >
+                    ACTIVE_UNITS_NAME,
+                </if>
+                <if test="guid != null" >
+                    GUID,
+                </if>
+                <if test="unitId != null" >
+                    UNIT_ID,
+                </if>
+                <if test="pointLon != null" >
+                    POINTLON,
+                </if>
+                <if test="pointLat != null" >
+                    POINTLAT,
+                </if>
+                <if test="pointCA != null" >
+                    POINTCA,
+                </if>
+                <if test="unitEntityCompoennts != null" >
+                    UNIT_ENTITY_COMPOENNTS,
+                </if>
+                <if test="unitEntityOther != null" >
+                    UNIT_ENTITY_OTHER,
+                </if>
+                <if test="type != null" >
+                    "TYPE",
+                </if>
+                <if test="parentId != null" >
+                    PARENT_ID,
+                </if>
+                <if test="createUser != null" >
+                    CREATE_USER,
+                </if>
+                    CREATE_DATE,
+                <if test="updateUser != null" >
+                    UPDATE_USER,
+                </if>
+                    UPDATE_DATE
+            </trim>
+            <trim prefix="values (" suffix=")" suffixOverrides="," >
+                <if test="scenarioId != null" >
+                    #{scenarioId},
+                </if>
+                <if test="side != null" >
+                    #{side},
+                </if>
+                <if test="orbatName != null" >
+                    #{orbatName},
+                </if>
+                <if test="activeUnitsName != null" >
+                    #{activeUnitsName},
+                </if>
+                <if test="guid != null" >
+                    #{guid},
+                </if>
+                <if test="unitId != null" >
+                    #{unitId},
+                </if>
+                <if test="pointLon != null" >
+                    #{pointLon},
+                </if>
+                <if test="pointLat != null" >
+                    #{pointLat},
+                </if>
+                <if test="pointCA != null" >
+                    #{pointCA},
+                </if>
+                <if test="unitEntityCompoennts != null" >
+                    #{unitEntityCompoennts},
+                </if>
+                <if test="unitEntityOther != null" >
+                    #{unitEntityOther},
+                </if>
+                <if test="type != null" >
+                    #{type},
+                </if>
+                <if test="parentId != null" >
+                    #{parentId},
+                </if>
+                <if test="createUser != null" >
+                    #{createUser},
+                </if>
+                now(),
+                <if test="updateUser != null" >
+                    #{updateUser},
+                </if>
+                now()
+            </trim>
+        </if>
+        <if test="_databaseId =='mysql'">
+            INSERT INTO scenario_active_units
+            <trim prefix="(" suffix=")" suffixOverrides="," >
+                <if test="scenarioId != null" >
+                    scenario_id,
+                </if>
+                <if test="side != null" >
+                    side,
+                </if>
+                <if test="orbatName != null" >
+                    orbat_name,
+                </if>
+                <if test="activeUnitsName != null" >
+                    active_units_name,
+                </if>
+                <if test="guid != null" >
+                    guid,
+                </if>
+                <if test="unitId != null" >
+                    unit_id,
+                </if>
+                <if test="pointLon != null" >
+                    pointLon,
+                </if>
+                <if test="pointLat != null" >
+                    pointLat,
+                </if>
+                <if test="pointCA != null" >
+                    pointCA,
+                </if>
+                <if test="unitEntityCompoennts != null" >
+                    unit_entity_compoennts,
+                </if>
+                <if test="unitEntityOther != null" >
+                    unit_entity_other,
+                </if>
+                <if test="type != null" >
+                    type,
+                </if>
+                <if test="parentId != null" >
+                    parent_id,
+                </if>
+                <if test="createUser != null" >
+                    create_user,
+                </if>
+                create_date,
+                <if test="updateUser != null" >
+                    update_user,
+                </if>
+                update_date
+            </trim>
+            <trim prefix="values (" suffix=")" suffixOverrides="," >
+                <if test="scenarioId != null" >
+                    #{scenarioId},
+                </if>
+                <if test="side != null" >
+                    #{side},
+                </if>
+                <if test="orbatName != null" >
+                    #{orbatName},
+                </if>
+                <if test="activeUnitsName != null" >
+                    #{activeUnitsName},
+                </if>
+                <if test="guid != null" >
+                    #{guid},
+                </if>
+                <if test="unitId != null" >
+                    #{unitId},
+                </if>
+                <if test="pointLon != null" >
+                    #{pointLon},
+                </if>
+                <if test="pointLat != null" >
+                    #{pointLat},
+                </if>
+                <if test="pointCA != null" >
+                    #{pointCA},
+                </if>
+                <if test="unitEntityCompoennts != null" >
+                    #{unitEntityCompoennts},
+                </if>
+                <if test="unitEntityOther != null" >
+                    #{unitEntityOther},
+                </if>
+                <if test="type != null" >
+                    #{type},
+                </if>
+                <if test="parentId != null" >
+                    #{parentId},
+                </if>
+                <if test="createUser != null" >
+                    #{createUser},
+                </if>
+                now(),
+                <if test="updateUser != null" >
+                    #{updateUser},
+                </if>
+                now()
+            </trim>
+        </if>
+    </insert>
+    <select id="selectByKey" parameterType="com.hsfw.dbmodule.entity.base.ScenarioActiveUnits" resultMap="Result">
+        <if test="_databaseId =='dm'">
+            select ID "id",
+            SCENARIO_ID "scenario_id",
+            SIDE "side",
+            ORBAT_NAME "orbat_name",
+            ACTIVE_UNITS_NAME "active_units_name",
+            GUID "guid",
+            UNIT_ID "unit_id",
+            POINTLON "pointLon",
+            POINTLAT "pointLat",
+            POINTCA "pointCA",
+            UNIT_ENTITY_COMPOENNTS "unit_entity_compoennts",
+            UNIT_ENTITY_OTHER "unit_entity_other",
+            "TYPE" "type"
+            from SCENARIO_ACTIVE_UNITS
+            where SCENARIO_ID = #{scenarioId}
+            <if test="side !=null and side !=''">
+                and SIDE = #{side}
+            </if>
+            <if test="activeUnitsName !=null and activeUnitsName !=''">
+                and ACTIVE_UNITS_NAME like concat('%',#{activeUnitsName},'%')
+            </if>
+        </if>
+        <if test="_databaseId =='mysql'">
+            select id,
+            scenario_id,
+            side,
+            orbat_name,
+            active_units_name,
+            guid,
+            unit_id,
+            pointLon,
+            pointLat,
+            pointCA,
+            unit_entity_compoennts,
+            unit_entity_other,
+            type
+            from scenario_active_units
+            where scenario_id = #{scenarioId}
+            <if test="side !=null and side !=''">
+                and side = #{side}
+            </if>
+            <if test="activeUnitsName !=null and activeUnitsName !=''">
+                and active_units_name like concat('%',#{activeUnitsName},'%')
+            </if>
+        </if>
+    </select>
+    <select id="selectCount" parameterType="com.hsfw.dbmodule.entity.base.ScenarioActiveUnits" resultType="Integer">
+        <if test="_databaseId =='dm'">
+            select count(1)
+            from SCENARIO_ACTIVE_UNITS
+            where SCENARIO_ID = #{scenarioId}
+            <if test="side !=null and side !=''">
+                and SIDE = #{side}
+            </if>
+            <if test="unitId !=null">
+                and UNIT_ID  = #{unitId}
+            </if>
+        </if>
+        <if test="_databaseId =='mysql'">
+            select count(1)
+            from scenario_active_units
+            where scenario_id = #{scenarioId}
+            <if test="side !=null and side !=''">
+                and side = #{side}
+            </if>
+            <if test="unitId !=null">
+                and unit_id  = #{unitId}
+            </if>
+        </if>
+    </select>
+
+    <select id="selectActiveUnitsInfo" parameterType="com.hsfw.dbmodule.entity.base.ScenarioActiveUnits" resultMap="Result">
+        <if test="_databaseId =='dm'">
+            select ID "id",
+            SCENARIO_ID "scenario_id",
+            SIDE "side",
+            ORBAT_NAME "orbat_name",
+            ACTIVE_UNITS_NAME "active_units_name",
+            GUID "guid",
+            UNIT_ID "unit_id",
+            POINTLON "pointLon",
+            POINTLAT "pointLat",
+            POINTCA "pointCA",
+            UNIT_ENTITY_COMPOENNTS "unit_entity_compoennts",
+            UNIT_ENTITY_OTHER "unit_entity_other",
+            "TYPE" "type"
+            from SCENARIO_ACTIVE_UNITS
+            where SCENARIO_ID = #{scenarioId}
+            <if test="side !=null and side !=''">
+                and SIDE = #{side}
+            </if>
+            <if test="activeUnitsName !=null and activeUnitsName !=''">
+                and ACTIVE_UNITS_NAME like concat('%',#{activeUnitsName},'%')
+            </if>
+            <if test="modelType == 7">
+                GROUP BY GUID
+            </if>
+        </if>
+        <if test="_databaseId =='mysql'">
+            select id,
+            scenario_id,
+            side,
+            orbat_name,
+            active_units_name,
+            guid,
+            unit_id,
+            pointLon,
+            pointLat,
+            pointCA,
+            unit_entity_compoennts,
+            unit_entity_other,
+            type
+            from scenario_active_units
+            where scenario_id = #{scenarioId}
+            <if test="side !=null and side !=''">
+                and side = #{side}
+            </if>
+            <if test="activeUnitsName !=null and activeUnitsName !=''">
+                and active_units_name like concat('%',#{activeUnitsName},'%')
+            </if>
+            <if test="guid !=null and guid !=''">
+                and guid = #{guid}
+            </if>
+            <if test="unitId !=null and unitId !=''">
+                and unit_id = #{unitId}
+            </if>
+            <if test="modelType == 7">
+                GROUP BY guid
+            </if>
+        </if>
+    </select>
+    <select id="selectActiveUnitsByKey" parameterType="com.hsfw.dbmodule.entity.base.ScenarioActiveUnits" resultMap="Result">
+        <if test="_databaseId =='dm'">
+            select ID "id",
+            SCENARIO_ID "scenario_id",
+            SIDE "side",
+            ORBAT_NAME "orbat_name",
+            ACTIVE_UNITS_NAME "active_units_name",
+            GUID "guid",
+            UNIT_ID "unit_id",
+            POINTLON "pointLon",
+            POINTLAT "pointLat",
+            POINTCA "pointCA",
+            UNIT_ENTITY_COMPOENNTS "unit_entity_compoennts",
+            UNIT_ENTITY_OTHER "unit_entity_other",
+            "TYPE" "type"
+            from SCENARIO_ACTIVE_UNITS
+            where SCENARIO_ID = #{scenarioId}
+            <if test="side !=null and side !=''">
+                and SIDE = #{side}
+            </if>
+            <if test="activeUnitsName !=null and activeUnitsName !=''">
+                and ACTIVE_UNITS_NAME like concat('%',#{activeUnitsName},'%')
+            </if>
+            GROUP BY GUID
+        </if>
+        <if test="_databaseId =='mysql'">
+            select id,
+            scenario_id,
+            side,
+            orbat_name,
+            active_units_name,
+            guid,
+            unit_id,
+            pointLon,
+            pointLat,
+            pointCA,
+            unit_entity_compoennts,
+            unit_entity_other,
+            type
+            from scenario_active_units
+            where scenario_id = #{scenarioId}
+            <if test="side !=null and side !=''">
+                and side = #{side}
+            </if>
+            <if test="activeUnitsName !=null and activeUnitsName !=''">
+                and active_units_name like concat('%',#{activeUnitsName},'%')
+            </if>
+            GROUP BY guid
+        </if>
+    </select>
+    <select id="selectActiveUnitsLlist" parameterType="com.hsfw.dbmodule.entity.base.ScenarioActiveUnits" resultMap="NodeResult">
+        <if test="_databaseId =='dm'">
+            select
+            ID "id",
+            ORBAT_NAME "orbat_name",
+            UNIT_ID "unit_id",
+            PARENT_ID "parent_id"
+            from SCENARIO_ACTIVE_UNITS
+            where SCENARIO_ID = #{scenarioId}
+            <if test="side !=null and side !=''">
+                and SIDE = #{side}
+            </if>
+        </if>
+        <if test="_databaseId =='mysql'">
+            select
+            id,
+            orbat_name,
+            active_units_name,
+            unit_id,
+            parent_id
+            from scenario_active_units
+            where scenario_id = #{scenarioId}
+            <if test="side !=null and side !=''">
+                and side = #{side}
+            </if>
+        </if>
+    </select>
+
+    <select id="selectActiveUnitInfoList" parameterType="com.hsfw.dbmodule.entity.base.ScenarioTaskDistribute" resultType="Map">
+        <if test="_databaseId =='dm'">
+            select
+            ID "id",
+            NAME "name",
+            UNIT_ID "unitId",
+            PARENT_ID "parentId",
+            PARENT_GROUP_GUID "parentGroupGuid",
+            "TYPE" "type",
+            "GUID" "guid",
+            "FLAG" "flag",
+            "SIDE" side,
+            DISTRIBUTE "distribute",
+            ASSIGNED_MISSION_ID "assignedMissionId"
+            from SCENARIO_TASK_DISTRIBUTE
+            where SCENARIO_ID = #{scenarioId}
+            <if test="side !=null and side !=''">
+                and SIDE = #{side}
+            </if>
+            <if test="unitId !=null and unitId !=''">
+                and UNIT_ID = #{unitId}
+            </if>
+            <if test="parentId !=null and parentId !=''">
+                and PARENT_ID = #{parentId}
+            </if>
+            <if test="distribute !=null ">
+                and DISTRIBUTE = #{distribute}
+            </if>
+            <if test="assignedMissionId !=null and assignedMissionId !=''">
+                and ASSIGNED_MISSION_ID = #{assignedMissionId}
+            </if>
+        </if>
+        <if test="_databaseId =='mysql'">
+            select
+            id,
+            name name,
+            unit_id unitId,
+            parent_id parentId,
+            parent_group_guid parentGroupGuid,
+            type,
+            guid,
+            flag,
+            distribute,
+            side,
+            assigned_mission_id assignedMissionId
+            from scenario_task_distribute
+            where scenario_id = #{scenarioId}
+            <if test="side !=null and side !=''">
+                and side = #{side}
+            </if>
+            <if test="unitId !=null and unitId !=''">
+                and unit_id = #{unitId}
+            </if>
+            <if test="parentId !=null and parentId !=''">
+                and PARENT_ID = #{parentId}
+            </if>
+            <if test="distribute !=null ">
+                and distribute = #{distribute}
+            </if>
+            <if test="assignedMissionId !=null and assignedMissionId !=''">
+                and assigned_mission_id = #{assignedMissionId}
+            </if>
+            <if test="type !=null and type !=''">
+                and type != #{type}
+            </if>
+            <if test="guid !=null and guid !=''">
+                and guid = #{guid}
+            </if>
+
+        </if>
+    </select>
+
+    <delete id="delete" parameterType="com.hsfw.dbmodule.entity.base.ScenarioActiveUnits">
+        delete from SCENARIO_ACTIVE_UNITS where SCENARIO_ID = #{scenarioId}
+        <if test="side !=null and side !=''">
+            and SIDE = #{side}
+        </if>
+    </delete>
+    <delete id="deleteScenarioTaskDistribute" parameterType="com.hsfw.dbmodule.entity.base.ScenarioTaskDistribute">
+        delete from SCENARIO_TASK_DISTRIBUTE where SCENARIO_ID = #{scenarioId}
+        <if test="side !=null and side !=''">
+            and SIDE = #{side}
+        </if>
+    </delete>
+    <update id="updateActiveUnitsById">
+        <if test="_databaseId =='dm'">
+            update SCENARIO_ACTIVE_UNITS
+            <trim prefix="set" suffixOverrides=",">
+                <if test="scenarioActiveUnits.orbatName != null and scenarioActiveUnits.orbatName != ''">
+                    ORBAT_NAME = #{scenarioActiveUnits.orbatName},
+                </if>
+                <if test="scenarioActiveUnits.activeUnitsName != null and scenarioActiveUnits.activeUnitsName != ''">
+                    ACTIVE_UNITS_NAME = #{scenarioActiveUnits.activeUnitsName},
+                </if>
+                <if test="scenarioActiveUnits.guid != null and scenarioActiveUnits.guid != ''">
+                    GUID = #{scenarioActiveUnits.guid},
+                </if>
+                <if test="scenarioActiveUnits.unitId != null and scenarioActiveUnits.unitId != ''">
+                    UNIT_ID = #{scenarioActiveUnits.unitId},
+                </if>
+                <if test="scenarioActiveUnits.pointLon != null and scenarioActiveUnits.pointLon != ''">
+                    pointlon = #{scenarioActiveUnits.pointLon},
+                </if>
+                <if test="scenarioActiveUnits.pointLat != null and scenarioActiveUnits.pointLat != ''">
+                    POINTLAT = #{scenarioActiveUnits.pointLat},
+                </if>
+                <if test="scenarioActiveUnits.pointCA != null and scenarioActiveUnits.pointCA != ''">
+                    POINTCA = #{scenarioActiveUnits.pointCA},
+                </if>
+                <if test="scenarioActiveUnits.unitEntityCompoennts != null and scenarioActiveUnits.unitEntityCompoennts != ''">
+                    UNIT_ENTITY_COMPOENNTS = #{scenarioActiveUnits.unitEntityCompoennts},
+                </if>
+                <if test="scenarioActiveUnits.unitEntityOther != null and scenarioActiveUnits.unitEntityOther != ''">
+                    UNIT_ENTITY_OTHER = #{scenarioActiveUnits.unitEntityOther},
+                </if>
+                <if test="scenarioActiveUnits.type !=null and scenarioActiveUnits.type != ''">
+                    "TYPE" = #{scenarioActiveUnits.type},
+                </if>
+                <if test="scenarioActiveUnits.parentId !=null and scenarioActiveUnits.parentId != ''">
+                    PARENT_ID = #{scenarioActiveUnits.parentId},
+                </if>
+                <if test="scenarioActiveUnits.updateUser !=null and scenarioActiveUnits.updateUser != ''">
+                    UPDATE_USER = #{scenarioActiveUnits.updateUser},
+                </if>
+                    UPDATE_DATE = now()
+            </trim>
+            where SCENARIO_ID = #{scenarioActiveUnits.scenarioId}
+            <if test="scenarioActiveUnits.side !=null and scenarioActiveUnits.side !=''">
+                and SIDE = #{scenarioActiveUnits.side}
+            </if>
+            <if test="scenarioActiveUnits.unitId !=null and scenarioActiveUnits.unitId !=''">
+                and UNIT_ID  = #{scenarioActiveUnits.unitId}
+            </if>
+        </if>
+        <if test="_databaseId =='mysql'">
+            update scenario_active_units
+            <trim prefix="set" suffixOverrides=",">
+                <if test="scenarioActiveUnits.orbatName != null and scenarioActiveUnits.orbatName != ''">
+                    orbat_name = #{scenarioActiveUnits.orbatName},
+                </if>
+                <if test="scenarioActiveUnits.activeUnitsName != null and scenarioActiveUnits.activeUnitsName != ''">
+                    active_units_name = #{scenarioActiveUnits.activeUnitsName},
+                </if>
+                <if test="scenarioActiveUnits.guid != null and scenarioActiveUnits.guid != ''">
+                    guid = #{scenarioActiveUnits.guid},
+                </if>
+                <if test="scenarioActiveUnits.unitId != null and scenarioActiveUnits.unitId != ''">
+                    unit_id = #{scenarioActiveUnits.unitId},
+                </if>
+                <if test="scenarioActiveUnits.pointLon != null and scenarioActiveUnits.pointLon != ''">
+                    pointLon = #{scenarioActiveUnits.pointLon},
+                </if>
+                <if test="scenarioActiveUnits.pointLat != null and scenarioActiveUnits.pointLat != ''">
+                    pointLat = #{scenarioActiveUnits.pointLat},
+                </if>
+                <if test="scenarioActiveUnits.pointCA != null and scenarioActiveUnits.pointCA != ''">
+                    pointCA = #{scenarioActiveUnits.pointCA},
+                </if>
+                <if test="scenarioActiveUnits.unitEntityCompoennts != null and scenarioActiveUnits.unitEntityCompoennts != ''">
+                    unit_entity_compoennts = #{scenarioActiveUnits.unitEntityCompoennts},
+                </if>
+                <if test="scenarioActiveUnits.unitEntityOther != null and scenarioActiveUnits.unitEntityOther != ''">
+                    unit_entity_other = #{scenarioActiveUnits.unitEntityOther},
+                </if>
+                <if test="scenarioActiveUnits.type !=null and scenarioActiveUnits.type != ''">
+                    type = #{scenarioActiveUnits.type},
+                </if>
+                <if test="scenarioActiveUnits.parentId !=null and scenarioActiveUnits.parentId != ''">
+                    parent_id = #{scenarioActiveUnits.parentId},
+                </if>
+                <if test="scenarioActiveUnits.updateUser !=null and scenarioActiveUnits.updateUser != ''">
+                    update_user = #{scenarioActiveUnits.updateUser},
+                </if>
+                update_date = now()
+            </trim>
+            where scenario_id = #{scenarioActiveUnits.scenarioId}
+            <if test="scenarioActiveUnits.side !=null and scenarioActiveUnits.side !=''">
+                and side = #{scenarioActiveUnits.side}
+            </if>
+            <if test="scenarioActiveUnits.unitId !=null and scenarioActiveUnits.unitId !=''">
+                and unit_id  = #{scenarioActiveUnits.unitId}
+            </if>
+        </if>
+    </update>
+    <select id="selectUnitsList"  resultType="map">
+        <if test="_databaseId =='dm'">
+            select id,active_units_name,pointLon,pointLat,unit_id unitId,guid from scenario_active_units
+            <where>
+                <if test="scenarioId != null">
+                    and SCENARIO_ID = #{scenarioId}
+                </if>
+                <if test="unitIds !=null ">
+                    and unit_id in <foreach
+                        item="item"
+                        index="index"
+                        collection="unitIds"
+                        open="("
+                        separator=","
+                        close=")">
+                    #{item}
+                </foreach>
+                </if>
+            </where>
+        </if>
+        <if test="_databaseId =='mysql'">
+            select id,orbat_name orbatName,pointLon,pointLat,unit_id unitId,guid from scenario_active_units
+            <where>
+                <if test="scenarioId != null">
+                    and SCENARIO_ID = #{scenarioId}
+                </if>
+                <if test="unitIds != null ">
+                    and unit_id in <foreach
+                        item="item"
+                        index="index"
+                        collection="unitIds"
+                        open="("
+                        separator=","
+                        close=")">
+                    #{item}
+                </foreach>
+                </if>
+            </where>
+        </if>
+    </select>
+
+    <insert id="insertScenarioTaskDistribute" parameterType="com.hsfw.dbmodule.entity.base.ScenarioTaskDistribute">
+        <selectKey keyProperty="id" order="AFTER" resultType="int" databaseId="dm">
+            select @@IDENTITY
+        </selectKey>
+        <selectKey keyProperty="id" order="AFTER" resultType="int" databaseId="mysql">
+            select LAST_INSERT_ID()
+        </selectKey>
+        <if test="_databaseId =='dm'">
+            INSERT INTO SCENARIO_TASK_DISTRIBUTE
+            <trim prefix="(" suffix=")" suffixOverrides="," >
+                <if test="scenarioId != null" >
+                    SCENARIO_ID,
+                </if>
+                <if test="side != null" >
+                    SIDE,
+                </if>
+                <if test="name != null" >
+                    NAME,
+                </if>
+                <if test="guid != null" >
+                    GUID,
+                </if>
+                <if test="unitId != null" >
+                    UNIT_ID,
+                </if>
+                <if test="type != null" >
+                    "TYPE",
+                </if>
+                <if test="parentId != null" >
+                    PARENT_ID,
+                </if>
+                <if test="flag != null" >
+                    "FLAG",
+                </if>
+                <if test="distribute != null" >
+                    DISTRIBUTE,
+                </if>
+                <if test="parentGroupGuid != null" >
+                    PARENT_GROUP_GUID,
+                </if>
+            </trim>
+            <trim prefix="values (" suffix=")" suffixOverrides="," >
+                <if test="scenarioId != null" >
+                    #{scenarioId},
+                </if>
+                <if test="side != null" >
+                    #{side},
+                </if>
+                <if test="name != null" >
+                    #{name},
+                </if>
+                <if test="guid != null" >
+                    #{guid},
+                </if>
+                <if test="unitId != null" >
+                    #{unitId},
+                </if>
+                <if test="type != null" >
+                    #{type},
+                </if>
+                <if test="parentId != null" >
+                    #{parentId},
+                </if>
+                <if test="flag != null" >
+                    #{flag},
+                </if>
+                <if test="distribute != null" >
+                    #{distribute},
+                </if>
+                <if test="parentGroupGuid != null" >
+                    #{parentGroupGuid},
+                </if>
+            </trim>
+        </if>
+        <if test="_databaseId =='mysql'">
+            INSERT INTO scenario_task_distribute
+            <trim prefix="(" suffix=")" suffixOverrides="," >
+                <if test="scenarioId != null" >
+                    SCENARIO_ID,
+                </if>
+                <if test="side != null" >
+                    SIDE,
+                </if>
+                <if test="name != null" >
+                    NAME,
+                </if>
+                <if test="guid != null" >
+                    GUID,
+                </if>
+                <if test="unitId != null" >
+                    UNIT_ID,
+                </if>
+                <if test="type != null" >
+                    TYPE,
+                </if>
+                <if test="parentId != null" >
+                    PARENT_ID,
+                </if>
+                <if test="flag != null" >
+                    FLAG,
+                </if>
+                <if test="distribute != null" >
+                    DISTRIBUTE,
+                </if>
+                <if test="parentGroupGuid != null" >
+                    PARENT_GROUP_GUID,
+                </if>
+                <if test="assignedMissionId != null" >
+                    ASSIGNED_MISSION_ID,
+                </if>
+            </trim>
+            <trim prefix="values (" suffix=")" suffixOverrides="," >
+                <if test="scenarioId != null" >
+                    #{scenarioId},
+                </if>
+                <if test="side != null" >
+                    #{side},
+                </if>
+                <if test="name != null" >
+                    #{name},
+                </if>
+                <if test="guid != null" >
+                    #{guid},
+                </if>
+                <if test="unitId != null" >
+                    #{unitId},
+                </if>
+                <if test="type != null" >
+                    #{type},
+                </if>
+                <if test="parentId != null" >
+                    #{parentId},
+                </if>
+                <if test="flag != null" >
+                    #{flag},
+                </if>
+                <if test="distribute != null" >
+                    #{distribute},
+                </if>
+                <if test="parentGroupGuid != null" >
+                    #{parentGroupGuid},
+                </if>
+                <if test="assignedMissionId != null" >
+                    #{assignedMissionId},
+                </if>
+            </trim>
+        </if>
+    </insert>
+
+    <update id="updateTaskDistributesById" >
+        <if test="_databaseId =='dm'">
+            update SCENARIO_TASK_DISTRIBUTE
+            <trim prefix="set" suffixOverrides=",">
+                DISTRIBUTE = #{scenarioTaskDistribute.distribute},
+                ASSIGNED_MISSION_ID = #{scenarioTaskDistribute.assignedMissionId},
+            </trim>
+            where ID in <foreach
+                item="item"
+                index="index"
+                collection="ids"
+                open="("
+                separator=","
+                close=")">
+            #{item}
+        </foreach>
+        </if>
+        <if test="_databaseId =='mysql'">
+            update scenario_active_units
+            <trim prefix="set" suffixOverrides=",">
+                DISTRIBUTE = #{scenarioTaskDistribute.distribute},
+                ASSIGNED_MISSION_ID = #{scenarioTaskDistribute.assignedMissionId},
+            </trim>
+            where ID in <foreach
+                item="item"
+                index="index"
+                collection="ids"
+                open="("
+                separator=","
+                close=")">
+            #{item}
+        </foreach>
+        </if>
+    </update>
+</mapper>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hsfw.dbmodule.dao.base.EnumDao">
+    <select id="selectSignatureData" resultType="string">
+        select DESCRIPTION "Description" from ENUMSIGNATURETYPE where ID = #{id}
+    </select>
+    <select id="selectEnumaircraftcode" resultType="string">
+        select DESCRIPTION "Description" from ENUMAIRCRAFTCODE where ID = #{id}
+    </select>
+    <select id="selectFueltype" resultType="string">
+        select b.DESCRIPTION "Description" from DATAFUEL a,ENUMFUELTYPE b where a.TYPE=b.ID and a.GUID = #{id}
+    </select>
+    <select id="selectEnumaircraftfacilitytype" resultType="string">
+        select b.DESCRIPTION "Description" from DATAAIRCRAFTFACILITY a,ENUMAIRCRAFTFACILITYTYPE b where a.TYPE=b.ID and a.GUID = #{id}
+    </select>
+    <select id="selectEnumweapontarget" resultType="string">
+        select DESCRIPTION "Description" from ENUMWEAPONTARGET where ID = #{id}
+    </select>
+    <select id="selectEnumdockingfacilitytype" resultType="string">
+        select b.DESCRIPTION "Description" from DATADOCKINGFACILITY a,ENUMDOCKINGFACILITYTYPE b where a.TYPE=b.ID and a.GUID = #{id}
+    </select>
+    <select id="selectEnumsubmarinecode" resultType="string">
+        select DESCRIPTION "Description" from ENUMSUBMARINECODE where ID = #{id}
+    </select>
+    <select id="selectEnumweaponwra" resultType="string">
+        select DESCRIPTION "Description" from ENUMWEAPONWRA where ID = #{id}
+    </select>
+    <select id="selectEnumrcs" resultType="string">
+        select RCS "rcs" from ENUMRCS where ID = #{id}
+    </select>
+    <select id="selectEnumweaponcode" resultType="string">
+        select DESCRIPTION "Description" from ENUMWEAPONCODE where ID = #{id}
+    </select>
+    <select id="selectEnumshipcode" resultType="string">
+        select DESCRIPTION "Description" from ENUMSHIPCODE where ID = #{id}
+    </select>
+    <select id="selectEnumweaponwraList" resultType="map">
+        select ID "id",DESCRIPTION "description" from ENUMWEAPONWRA where ID BETWEEN #{id} and #{endId}
+    </select>
+    <select id="selectEnumWeaponWraWeaponQtyList" resultType="map">
+        select ID "id",DESCRIPTION "description" from ENUMWEAPONWRAWEAPONQTY
+    </select>
+    <select id="selectEnumWeaponWraShooterQtyList" resultType="map">
+        select ID "id",DESCRIPTION "description" from ENUMWEAPONWRASHOOTERQTY
+    </select>
+    <select id="selectEnumWeaponWraSelfDefenceRangeList" resultType="map">
+        select ID "id",DESCRIPTION "description" from ENUMWEAPONWRASELFDEFENCERANGE
+    </select>
+</mapper>

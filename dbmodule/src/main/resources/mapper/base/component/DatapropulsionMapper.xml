@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hsfw.dbmodule.dao.base.component.DatapropulsionMapper">
+  <resultMap id="BaseResultMap" type="com.hsfw.dbmodule.entity.base.component.Datapropulsion" >
+    <result column="ID" property="id" jdbcType="INTEGER" />
+    <result column="GUID" property="guid" jdbcType="VARCHAR" />
+    <result column="Name" property="name" jdbcType="VARCHAR" />
+    <result column="Type" property="type" jdbcType="INTEGER" />
+    <result column="Comments" property="comments" jdbcType="VARCHAR" />
+    <result column="Hypothetical" property="hypothetical" jdbcType="INTEGER" />
+    <result column="NumberOfEngines" property="numberofengines" jdbcType="DOUBLE" />
+    <result column="ThrustPerEngineMilitary" property="thrustperenginemilitary" jdbcType="DOUBLE" />
+    <result column="ThrustPerEngineAfterburner" property="thrustperengineafterburner" jdbcType="DOUBLE" />
+    <result column="SFCMilitary" property="sfcmilitary" jdbcType="DOUBLE" />
+    <result column="SFCAfterburner" property="sfcafterburner" jdbcType="DOUBLE" />
+    <result column="ParentDirId" property="parentdirid" jdbcType="INTEGER" />
+  </resultMap>
+
+  <sql id="Base_Column_List" >
+      ID,GUID,NAME "Name",
+      <choose>
+          <when test="_databaseId == 'dm'">
+              "TYPE" "Type",
+          </when>
+          <otherwise >
+              Type,
+          </otherwise>
+      </choose>
+      COMMENTS "Comments",HYPOTHETICAL "Hypothetical",NUMBEROFENGINES "NumberOfEngines",THRUSTPERENGINEMILITARY "ThrustPerEngineMilitary",
+      THRUSTPERENGINEAFTERBURNER "ThrustPerEngineAfterburner",SFCMILITARY "SFCMilitary",SFCAFTERBURNER "SFCAfterburner",PARENTDIRID "ParentDirId"
+  </sql>
+
+
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="string" >
+    select 
+    <include refid="Base_Column_List" />
+    from DATAPROPULSION
+    where GUID = #{guid,jdbcType=VARCHAR}
+  </select>
+    <delete id="deleteByListId" parameterType="java.lang.String" >
+        delete from   DATAPROPULSION where GUID IN
+        <foreach collection="ids" item="idString" open="(" close=")" separator="," >
+            #{idString}
+        </foreach>
+        ;
+        delete from   DATAPROPULSIONPERFORMANCE where GUID IN
+        <foreach collection="ids" item="idString" open="(" close=")" separator="," >
+            #{idString}
+        </foreach>
+        ;
+    </delete>
+    <select id="selectByGuid" resultType="map" parameterType="string">
+        <if test="_databaseId =='dm'">
+            SELECT
+            ID "id",
+            GUID "guid",
+            NAME "name",
+            "TYPE" "type",
+            COMMENTS "comments",
+            HYPOTHETICAL "hypothetical",
+            NUMBEROFENGINES "numberofengines",
+            THRUSTPERENGINEMILITARY "thrustperenginemilitary",
+            THRUSTPERENGINEAFTERBURNER "thrustperengineafterburner",
+            SFCMILITARY "sfcmilitary",
+            sfcafterburner "sfcafterburner",
+            PARENTDIRID "parentdirid",
+            DEPRECATED "deprecated",
+            CREATE_USER "create_user",
+            CREATE_DATE "create_date",
+            REMARK "remark"
+            FROM DATAPROPULSION where GUID = #{guid,jdbcType=VARCHAR}
+        </if>
+        <if test="_databaseId =='mysql'">
+            SELECT
+            ID id,
+            GUID guid,
+            NAME name,
+            TYPE type,
+            COMMENTS comments,
+            HYPOTHETICAL hypothetical,
+            NUMBEROFENGINES numberofengines,
+            THRUSTPERENGINEMILITARY thrustperenginemilitary,
+            THRUSTPERENGINEAFTERBURNER thrustperengineafterburner,
+            SFCMILITARY sfcmilitary,
+            sfcafterburner sfcafterburner,
+            PARENTDIRID parentdirid,
+            DEPRECATED deprecated,
+            CREATE_USER create_user,
+            CREATE_DATE create_date,
+            REMARK remark
+            FROM DATAPROPULSION where GUID = #{guid,jdbcType=VARCHAR}
+        </if>
+
+    </select>
+   </mapper>

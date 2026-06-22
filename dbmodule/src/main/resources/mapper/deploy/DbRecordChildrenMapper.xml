@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hsfw.dbmodule.dao.deploy.DbRecordChildrenMapper">
+  <resultMap id="BaseResultMap" type="com.hsfw.dbmodule.entity.deploy.DbRecordChildren" >
+    <result column="id" property="id" jdbcType="INTEGER" />
+    <result column="recordsname" property="recordsname" jdbcType="VARCHAR" />
+    <result column="AC_DBID" property="ac_dbid" jdbcType="VARCHAR" />
+      <result column="AC_GUID" property="ac_guid" jdbcType="VARCHAR" />
+    <result column="Loadout_ID" property="loadout_id" jdbcType="VARCHAR" />
+      <result column="Loadout_GUID" property="loadout_guid" jdbcType="VARCHAR" />
+    <result column="ReadyTime_Mins" property="readytimeMins" jdbcType="VARCHAR" />
+    <result column="parentRecordId" property="parentrecordid" jdbcType="INTEGER" />
+  </resultMap>
+  <sql id="Example_Where_Clause" >
+    <where >
+      <foreach collection="oredCriteria" item="criteria" separator="or" >
+        <if test="criteria.valid" >
+          <trim prefix="(" suffix=")" prefixOverrides="and" >
+            <foreach collection="criteria.criteria" item="criterion" >
+              <choose >
+                <when test="criterion.noValue" >
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue" >
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue" >
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue" >
+                  and ${criterion.condition}
+                  <foreach collection="criterion.value" item="listItem" open="(" close=")" separator="," >
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Update_By_Example_Where_Clause" >
+    <where >
+      <foreach collection="example.oredCriteria" item="criteria" separator="or" >
+        <if test="criteria.valid" >
+          <trim prefix="(" suffix=")" prefixOverrides="and" >
+            <foreach collection="criteria.criteria" item="criterion" >
+              <choose >
+                <when test="criterion.noValue" >
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue" >
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue" >
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue" >
+                  and ${criterion.condition}
+                  <foreach collection="criterion.value" item="listItem" open="(" close=")" separator="," >
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+<sql id="Base_Column_List" >
+	id,recordsname,AC_DBID,AC_GUID,Loadout_ID,Loadout_GUID,ReadyTime_Mins,parentRecordId
+</sql>
+
+  <select id="getUnitUnderFileById" parameterType="string" resultType="hashmap">
+      SELECT ID "id",RECORDSNAME "recordsname",AC_DBID,AC_GUID,LOADOUT_ID "Loadout_ID",LOADOUT_GUID "Loadout_GUID",READYTIME_MINS "ReadyTime_Mins",PARENTRECORDID "parentRecordId"  FROM DB_RECORD_CHILDREN WHERE PARENTRECORDGUID = #{guid, jdbcType=VARCHAR}
+    </select>
+
+  <delete id="deleteByExample" parameterType="com.hsfw.dbmodule.entity.deploy.DbRecordChildrenExample" >
+    delete from DB_RECORD_CHILDREN
+    <if test="_parameter != null" >
+      <include refid="Example_Where_Clause" />
+    </if>
+  </delete>
+
+</mapper>

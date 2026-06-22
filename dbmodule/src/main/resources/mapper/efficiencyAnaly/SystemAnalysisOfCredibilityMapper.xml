@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.hsfw.dbmodule.dao.efficiencyAnaly.SystemAnalysisOfCredibilityDao">
+    <resultMap id="BaseResultMap" type="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemAnalysisOfCredibility">
+        <id column="id" jdbcType="INTEGER" property="id"/>
+        <result column="exper_id" jdbcType="INTEGER" property="experId"/>
+        <result column="indicator_id" jdbcType="INTEGER" property="indicatorId"/>
+        <result column="run_seq_no" jdbcType="VARCHAR" property="runSeqNo"/>
+        <result column="confidence_level" jdbcType="DOUBLE" property="confidenceLevel"/>
+        <result column="confidence_redius" jdbcType="DOUBLE" property="confidenceRedius"/>
+        <result column="run_num" jdbcType="INTEGER" property="runNum"/>
+        <result column="result" jdbcType="VARCHAR" property="result"/>
+        <result column="evaluate_experiment_num" jdbcType="INTEGER" property="evaluateExperimentNum"/>
+        <result column="need_to_experiment_num" jdbcType="INTEGER" property="needToTxperimentNum"/>
+        <result column="estimate_system_id" jdbcType="INTEGER" property="estimateSystemId"/>
+        <result column="nodeKey" jdbcType="VARCHAR" property="nodeKey"/>
+    </resultMap>
+    <insert id="insert" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemAnalysisOfCredibility">
+        <selectKey keyProperty="id" order="AFTER" resultType="int" databaseId="dm">
+            select @@IDENTITY
+        </selectKey>
+        <selectKey keyProperty="id" order="AFTER" resultType="int" databaseId="mysql">
+            select LAST_INSERT_ID()
+        </selectKey>
+        <if test="_databaseId =='dm'">
+            insert into SYSTEM_ANALYSIS_OF_CREDIBILITY (
+                EXPER_ID,
+                INDICATOR_ID,
+                CONFIDENCE_LEVEL,
+                CONFIDENCE_REDIUS,
+                RUN_NUM,
+                RESULT,
+                EVALUATE_EXPERIMENT_NUM,
+                NEED_TO_EXPERIMENT_NUM,
+                ESTIMATE_SYSTEM_ID,
+                NODEKEY
+            )values(
+                #{experId},
+                #{indicatorId},
+                #{confidenceLevel},
+                #{confidenceRedius},
+                #{runNum},
+                #{result},
+                #{evaluateExperimentNum},
+                #{needToTxperimentNum},
+                #{estimateSystemId},
+                #{nodeKey}
+            )
+        </if>
+        <if test="_databaseId =='mysql'">
+            insert into system_analysis_of_credibility (
+                exper_id,
+                indicator_id,
+                confidence_level,
+                confidence_redius,
+                run_num,
+                result,
+                evaluate_experiment_num,
+                need_to_experiment_num,
+                estimate_system_id,
+                nodeKey
+            )values(
+                #{experId},
+                #{indicatorId},
+                #{confidenceLevel},
+                #{confidenceRedius},
+                #{runNum},
+                #{result},
+                #{evaluateExperimentNum},
+                #{needToTxperimentNum},
+                #{estimateSystemId},
+                #{nodeKey}
+            )
+        </if>
+    </insert>
+    <select id="selectByPrimaryKey" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemAnalysisOfCredibility" resultMap="BaseResultMap">
+        <if test="_databaseId =='dm'">
+            select ID "id",
+            EXPER_ID "exper_id",
+            INDICATOR_ID "indicator_id",
+            CONFIDENCE_LEVEL "confidence_level",
+            CONFIDENCE_REDIUS "confidence_redius",
+            RUN_NUM "run_num",
+            RESULT "result",
+            EVALUATE_EXPERIMENT_NUM "evaluate_experiment_num",
+            NEED_TO_EXPERIMENT_NUM "need_to_experiment_num",
+            ESTIMATE_SYSTEM_ID "estimate_system_id",
+            NODEKEY "nodeKey"
+            from SYSTEM_ANALYSIS_OF_CREDIBILITY
+            where EXPER_ID = #{experId}
+            and INDICATOR_ID =  #{indicatorId}
+            and NODEKEY = #{nodeKey}
+        </if>
+        <if test="_databaseId =='mysql'">
+            select id,
+            exper_id,
+            indicator_id,
+            confidence_level,
+            confidence_redius,
+            run_num,
+            result,
+            evaluate_experiment_num,
+            need_to_experiment_num,
+            estimate_system_id,
+            nodeKey
+            from system_analysis_of_credibility
+            where exper_id = #{experId}
+            and indicator_id =  #{indicatorId}
+            and nodeKey = #{nodeKey}
+        </if>
+    </select>
+    <update id="updateByPrimaryKey" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemAnalysisOfCredibility">
+        <if test="_databaseId =='dm'">
+            update SYSTEM_ANALYSIS_OF_CREDIBILITY
+            <set>
+                <if test="experId != null ">
+                    EXPER_ID = #{experId},
+                </if>
+                <if test="indicatorId != null">
+                    INDICATOR_ID = #{indicatorId},
+                </if>
+                <if test="estimateSystemId != null">
+                    ESTIMATE_SYSTEM_ID = #{estimateSystemId},
+                </if>
+                <if test="confidenceLevel != null">
+                    CONFIDENCE_LEVEL = #{confidenceLevel},
+                </if>
+                <if test="confidenceRedius != null">
+                    CONFIDENCE_REDIUS = #{confidenceRedius},
+                </if>
+                <if test="runNum != null">
+                    RUN_NUM = #{runNum},
+                </if>
+                <if test="result != null and result !=''">
+                    RESULT = #{result},
+                </if>
+                <if test="evaluateExperimentNum != null">
+                    EVALUATE_EXPERIMENT_NUM = #{evaluateExperimentNum},
+                </if>
+                <if test="needToTxperimentNum != null">
+                    NEED_TO_EXPERIMENT_NUM = #{needToTxperimentNum},
+                </if>
+                <if test="nodeKey != null and nodeKey != ''">
+                    NODEKEY = #{nodeKey},
+                </if>
+            </set>
+            where ID = #{id}
+        </if>
+        <if test="_databaseId =='mysql'">
+            update system_analysis_of_credibility
+            <set>
+                <if test="experId != null ">
+                    exper_id = #{experId},
+                </if>
+                <if test="indicatorId != null">
+                    indicator_id = #{indicatorId},
+                </if>
+                <if test="estimateSystemId != null">
+                    estimate_system_id = #{estimateSystemId},
+                </if>
+                <if test="confidenceLevel != null">
+                    confidence_level = #{confidenceLevel},
+                </if>
+                <if test="confidenceRedius != null">
+                    confidence_redius = #{confidenceRedius},
+                </if>
+                <if test="runNum != null">
+                    run_num = #{runNum},
+                </if>
+                <if test="result != null and result !=''">
+                    result = #{result},
+                </if>
+                <if test="evaluateExperimentNum != null">
+                    evaluate_experiment_num = #{evaluateExperimentNum},
+                </if>
+                <if test="needToTxperimentNum != null">
+                    need_to_experiment_num = #{needToTxperimentNum},
+                </if>
+                <if test="nodeKey != null and nodeKey != ''">
+                    nodeKey = #{nodeKey},
+                </if>
+            </set>
+            where id = #{id}
+        </if>
+    </update>
+
+    <select id="selectByEstimateSystemId" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemAnalysisOfCredibility" resultMap="BaseResultMap">
+        <if test="_databaseId =='dm'">
+            select ID "id",
+            EXPER_ID "exper_id",
+            INDICATOR_ID "indicator_id",
+            CONFIDENCE_LEVEL "confidence_level",
+            CONFIDENCE_REDIUS "confidence_redius",
+            RUN_NUM "run_num",
+            RESULT "result",
+            EVALUATE_EXPERIMENT_NUM "evaluate_experiment_num",
+            NEED_TO_EXPERIMENT_NUM "need_to_experiment_num",
+            ESTIMATE_SYSTEM_ID "estimate_system_id",
+            NODEKEY "nodeKey"
+            from SYSTEM_ANALYSIS_OF_CREDIBILITY
+            where EXPER_ID = #{experId}
+            and INDICATOR_ID =  #{indicatorId}
+            and ESTIMATE_SYSTEM_ID = #{estimateSystemId}
+            and NODEKEY = #{nodeKey}
+        </if>
+        <if test="_databaseId =='mysql'">
+            select id,
+            exper_id,
+            indicator_id,
+            confidence_level,
+            confidence_redius,
+            run_num,
+            result,
+            evaluate_experiment_num,
+            need_to_experiment_num,
+            estimate_system_id,
+            nodeKey
+            from system_analysis_of_credibility
+            where exper_id = #{experId}
+            and indicator_id =  #{indicatorId}
+            and estimate_system_id = #{estimateSystemId}
+            and nodeKey = #{nodeKey}
+        </if>
+    </select>
+</mapper>

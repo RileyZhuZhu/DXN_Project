@@ -1,0 +1,387 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.hsfw.dbmodule.dao.efficiencyAnaly.WeaponFiredDao">
+    <select id="selectLaunchingWeapons" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.csvAnaly.WeaponFired" resultType="String">
+        <if test="_databaseId =='dm'">
+            select WEAPONID "WeaponID" from WEAPONFIRED_${experId} where 1=1
+            <if test="FiringUnitSide != null and FiringUnitSide != ''">
+                and FIRINGUNITSIDE in
+                <foreach item="item" index="index" collection="firingUnitSide.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="firingUnitID != null and firingUnitID != ''">
+                and FIRINGUNITID in
+                <foreach item="item" index="index" collection="firingUnitID.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="weaponClass != null and weaponClass != ''">
+                and
+                <foreach item="item" index="index" collection="weaponClass.split(',')" separator="or">
+                    WEAPONCLASS like concat('%',#{item},'%')
+                </foreach>
+            </if>
+            <if test="targetContactActualUnitID != null and targetContactActualUnitID != ''">
+                and TARGETCONTACTACTUALUNITID in
+                <foreach item="item" index="index" collection="targetContactActualUnitID.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="TargetContactActualUnitSide != null and TargetContactActualUnitSide != ''">
+                and TARGETCONTACTACTUALUNITSIDE in
+                <foreach item="item" index="index" collection="TargetContactActualUnitSide.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="experId != null ">
+                and EXPERID = #{experId}
+            </if>
+            <if test="planId != null">
+                and PLANID = #{planId}
+            </if>
+            <if test="runSeqNo != null">
+                and RUNSEQNO = #{runSeqNo}
+            </if>
+        </if>
+        <if test="_databaseId =='mysql'">
+            select WeaponID from WeaponFired_${experId} where 1=1
+            <if test="FiringUnitSide != null and FiringUnitSide != ''">
+                and FiringUnitSide in
+                <foreach item="item" index="index" collection="firingUnitSide.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="firingUnitID != null and firingUnitID != ''">
+                and FiringUnitID in
+                <foreach item="item" index="index" collection="firingUnitID.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="weaponClass != null and weaponClass != ''">
+                and
+                <foreach item="item" index="index" collection="weaponClass.split(',')" separator="or">
+                    WeaponClass like concat('%',#{item},'%')
+                </foreach>
+            </if>
+            <if test="targetContactActualUnitID != null and targetContactActualUnitID != ''">
+                and TargetContactActualUnitID in
+                <foreach item="item" index="index" collection="targetContactActualUnitID.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="TargetContactActualUnitSide != null and TargetContactActualUnitSide != ''">
+                and TargetContactActualUnitSide in
+                <foreach item="item" index="index" collection="TargetContactActualUnitSide.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="experId != null ">
+                and ExperId = #{experId}
+            </if>
+            <if test="planId != null">
+                and planId = #{planId}
+            </if>
+            <if test="runSeqNo != null">
+                and runSeqNo = #{runSeqNo}
+            </if>
+        </if>
+    </select>
+
+    <select id="selectMaxStrikeRangeOfTheTarget" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.csvAnaly.WeaponFired" resultType="String">
+        <if test="_databaseId =='dm'">
+            select MAX(TARGETCONTACTRANGESLANT_NM) "TargetContactRangeSlantNm" from WEAPONFIRED_${experId} where 1=1
+            <if test="FiringUnitSide != null and FiringUnitSide != ''">
+                and FIRINGUNITSIDE in
+                <foreach item="item" index="index" collection="firingUnitSide.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="firingUnitID != null and firingUnitID != ''">
+                and FIRINGUNITID in
+                <foreach item="item" index="index" collection="firingUnitID.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="weaponClass != null and weaponClass != ''">
+                and
+                <foreach item="item" index="index" collection="weaponClass.split(',')" separator="or">
+                    WEAPONCLASS like concat('%',#{item},'%')
+                </foreach>
+            </if>
+            <if test="targetContactActualUnitID != null and targetContactActualUnitID != ''">
+                and TARGETCONTACTACTUALUNITID in
+                <foreach item="item" index="index" collection="targetContactActualUnitID.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="TargetContactActualUnitID != null and TargetContactActualUnitID != ''">
+                and TARGETCONTACTACTUALUNITID in
+                <foreach item="item" index="index" collection="TargetContactActualUnitID.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="experId != null ">
+                and EXPERID = #{experId}
+            </if>
+            <if test="planId != null">
+                and PLANID = #{planId}
+            </if>
+            <if test="runSeqNo != null">
+                and RUNSEQNO = #{runSeqNo}
+            </if>
+        </if>
+        <if test="_databaseId =='mysql'">
+            select MAX(TargetContactRangeSlant_nm) TargetContactRangeSlantNm from WeaponFired_${experId} where 1=1
+            <if test="FiringUnitSide != null and FiringUnitSide != ''">
+                and FiringUnitSide in
+                <foreach item="item" index="index" collection="firingUnitSide.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="firingUnitID != null and firingUnitID != ''">
+                and FiringUnitID in
+                <foreach item="item" index="index" collection="firingUnitID.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="weaponClass != null and weaponClass != ''">
+                and
+                <foreach item="item" index="index" collection="weaponClass.split(',')" separator="or">
+                    WeaponClass like concat('%',#{item},'%')
+                </foreach>
+            </if>
+            <if test="targetContactActualUnitID != null and targetContactActualUnitID != ''">
+                and TargetContactActualUnitID in
+                <foreach item="item" index="index" collection="targetContactActualUnitID.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="TargetContactActualUnitID != null and TargetContactActualUnitID != ''">
+                and TargetContactActualUnitID in
+                <foreach item="item" index="index" collection="TargetContactActualUnitID.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="experId != null ">
+                and ExperId = #{experId}
+            </if>
+            <if test="planId != null">
+                and planId = #{planId}
+            </if>
+            <if test="runSeqNo != null">
+                and runSeqNo = #{runSeqNo}
+            </if>
+        </if>
+    </select>
+    <select id="selectMinStrikeRangeOfTheTarget" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.csvAnaly.WeaponFired" resultType="String">
+        <if test="_databaseId =='dm'">
+            select min(TARGETCONTACTRANGESLANT_NM) "TargetContactRangeSlantNm" from WEAPONFIRED_${experId} where 1=1
+            <if test="FiringUnitSide != null and FiringUnitSide != ''">
+                and FIRINGUNITSIDE in
+                <foreach item="item" index="index" collection="firingUnitSide.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="firingUnitID != null and firingUnitID != ''">
+                and FIRINGUNITID in
+                <foreach item="item" index="index" collection="firingUnitID.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="weaponClass != null and weaponClass != ''">
+                and
+                <foreach item="item" index="index" collection="weaponClass.split(',')" separator="or">
+                    WEAPONCLASS like concat('%',#{item},'%')
+                </foreach>
+            </if>
+            <if test="targetContactActualUnitID != null and targetContactActualUnitID != ''">
+                and TARGETCONTACTACTUALUNITID in
+                <foreach item="item" index="index" collection="targetContactActualUnitID.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="TargetContactActualUnitSide != null and TargetContactActualUnitSide != ''">
+                and TARGETCONTACTACTUALUNITSIDE in
+                <foreach item="item" index="index" collection="TargetContactActualUnitSide.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="experId != null ">
+                and EXPERID = #{experId}
+            </if>
+            <if test="planId != null">
+                and PLANID = #{planId}
+            </if>
+            <if test="runSeqNo != null">
+                and RUNSEQNO = #{runSeqNo}
+            </if>
+        </if>
+        <if test="_databaseId =='mysql'">
+            select min(TargetContactRangeSlant_nm) TargetContactRangeSlantNm from WeaponFired_${experId} where 1=1
+            <if test="FiringUnitSide != null and FiringUnitSide != ''">
+                and FiringUnitSide in
+                <foreach item="item" index="index" collection="firingUnitSide.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="firingUnitID != null and firingUnitID != ''">
+                and FiringUnitID in
+                <foreach item="item" index="index" collection="firingUnitID.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="weaponClass != null and weaponClass != ''">
+                and
+                <foreach item="item" index="index" collection="weaponClass.split(',')" separator="or">
+                    WeaponClass like concat('%',#{item},'%')
+                </foreach>
+            </if>
+            <if test="targetContactActualUnitID != null and targetContactActualUnitID != ''">
+                and TargetContactActualUnitID in
+                <foreach item="item" index="index" collection="targetContactActualUnitID.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="TargetContactActualUnitSide != null and TargetContactActualUnitSide != ''">
+                and TargetContactActualUnitSide in
+                <foreach item="item" index="index" collection="TargetContactActualUnitSide.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="experId != null ">
+                and ExperId = #{experId}
+            </if>
+            <if test="planId != null">
+                and planId = #{planId}
+            </if>
+            <if test="runSeqNo != null">
+                and runSeqNo = #{runSeqNo}
+            </if>
+        </if>
+    </select>
+    <select id="selectFiringTime" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.csvAnaly.WeaponFired" resultType="String">
+        <if test="_databaseId =='dm'">
+            select MAX(TIME) "time" from WEAPONFIRED_${experId} where 1=1
+            <if test="FiringUnitSide != null and FiringUnitSide != ''">
+                and FIRINGUNITSIDE in
+                <foreach item="item" index="index" collection="firingUnitSide.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="firingUnitID != null and firingUnitID != ''">
+                and FIRINGUNITID in
+                <foreach item="item" index="index" collection="firingUnitID.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="weaponClass != null and weaponClass != ''">
+                and
+                <foreach item="item" index="index" collection="weaponClass.split(',')" separator="or">
+                    WEAPONCLASS like concat('%',#{item},'%')
+                </foreach>
+            </if>
+            <if test="targetContactActualUnitID != null and targetContactActualUnitID != ''">
+                and TARGETCONTACTACTUALUNITID in
+                <foreach item="item" index="index" collection="targetContactActualUnitID.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="TargetContactActualUnitSide != null and TargetContactActualUnitSide != ''">
+                and TARGETCONTACTACTUALUNITSIDE in
+                <foreach item="item" index="index" collection="TargetContactActualUnitSide.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="experId != null ">
+                and EXPERID = #{experId}
+            </if>
+            <if test="planId != null">
+                and PLANID = #{planId}
+            </if>
+            <if test="runSeqNo != null">
+                and RUNSEQNO = #{runSeqNo}
+            </if>
+        </if>
+        <if test="_databaseId =='mysql'">
+            select MAX(time) time from WeaponFired_${experId} where 1=1
+            <if test="FiringUnitSide != null and FiringUnitSide != ''">
+                and FiringUnitSide in
+                <foreach item="item" index="index" collection="firingUnitSide.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="firingUnitID != null and firingUnitID != ''">
+                and FiringUnitID in
+                <foreach item="item" index="index" collection="firingUnitID.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="weaponClass != null and weaponClass != ''">
+                and
+                <foreach item="item" index="index" collection="weaponClass.split(',')" separator="or">
+                    WeaponClass like concat('%',#{item},'%')
+                </foreach>
+            </if>
+            <if test="targetContactActualUnitID != null and targetContactActualUnitID != ''">
+                and TargetContactActualUnitID in
+                <foreach item="item" index="index" collection="targetContactActualUnitID.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="TargetContactActualUnitSide != null and TargetContactActualUnitSide != ''">
+                and TargetContactActualUnitSide in
+                <foreach item="item" index="index" collection="TargetContactActualUnitSide.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="experId != null ">
+                and ExperId = #{experId}
+            </if>
+            <if test="planId != null">
+                and planId = #{planId}
+            </if>
+            <if test="runSeqNo != null">
+                and runSeqNo = #{runSeqNo}
+            </if>
+        </if>
+    </select>
+
+    <select id="selectWeaponsConsumption" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.csvAnaly.WeaponFired" resultType="String">
+        <if test="_databaseId =='dm'">
+            SELECT
+            sum( WEAPONVALUE ) "weaponValue"
+            FROM
+            WEAPONFIRED_${experId}
+            WHERE
+            FIRINGUNITID IN ( SELECT UNITID FROM FINISHORDERBATTLE_${experId} WHERE UNITSIDE = #{firingUnitSide} AND UNITCURRENTDP > 0 )
+            <if test="experId != null ">
+                and EXPERID = #{experId}
+            </if>
+            <if test="planId != null">
+                and PLANID = #{planId}
+            </if>
+            <if test="runSeqNo != null">
+                and RUNSEQNO = #{runSeqNo}
+            </if>
+        </if>
+        <if test="_databaseId =='mysql'">
+            SELECT
+            sum( WeaponValue ) weaponValue
+            FROM
+            WeaponFired_${experId}
+            WHERE
+            FiringUnitID IN ( SELECT UnitID FROM FinishOrderBattle_${experId} WHERE unitSide = #{firingUnitSide} AND UnitCurrentDP > 0 )
+            <if test="experId != null ">
+                and ExperId = #{experId}
+            </if>
+            <if test="planId != null">
+                and planId = #{planId}
+            </if>
+            <if test="runSeqNo != null">
+                and runSeqNo = #{runSeqNo}
+            </if>
+        </if>
+    </select>
+
+</mapper>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hsfw.dbmodule.dao.base.linetable.weapon.DataweaponsignaturesMapper">
+  <resultMap id="BaseResultMap" type="com.hsfw.dbmodule.entity.base.linetable.weapon.Dataweaponsignatures" >
+    <result column="ID" property="id" jdbcType="INTEGER" />
+    <result column="GUID" property="guid" jdbcType="VARCHAR" />
+    <result column="Type" property="type" jdbcType="INTEGER" />
+    <result column="Front" property="front" jdbcType="DOUBLE" />
+    <result column="Side" property="side" jdbcType="DOUBLE" />
+    <result column="Rear" property="rear" jdbcType="DOUBLE" />
+  </resultMap>
+
+  <sql id="Base_Column_List" >
+      <choose>
+          <when test="_databaseId == 'dm'">
+              ID,GUID,"TYPE" "Type",FRONT "Front",SIDE "Side",REAR "Rear"
+          </when>
+          <otherwise >
+              ID,GUID,Type,Front,Side,Rear
+          </otherwise>
+      </choose>
+  </sql>
+
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="string" >
+    select 
+    <include refid="Base_Column_List" />
+    from DATAWEAPONSIGNATURES
+    where GUID = #{guid,jdbcType=VARCHAR}
+  </select>
+  <select id="selectDataweaponsignaturesList" resultType="map" parameterType="string" >
+      <if test="_databaseId == 'dm'">
+          select ID "id",GUID "guid", "TYPE" "type", FRONT "front",SIDE "side",REAR "rear",CREATE_USER "createUser" from DATAWEAPONSIGNATURES where GUID = #{guid,jdbcType=VARCHAR}
+      </if>
+      <if test="_databaseId == 'mysql'">
+          select ID id,GUID guid, type, FRONT front,SIDE side,REAR rear,CREATE_USER createUser from DATAWEAPONSIGNATURES where GUID = #{guid,jdbcType=VARCHAR}
+      </if>
+  </select>
+</mapper>

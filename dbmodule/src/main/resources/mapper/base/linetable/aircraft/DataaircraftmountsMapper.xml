@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hsfw.dbmodule.dao.base.linetable.aircraft.DataaircraftmountsMapper">
+  <resultMap id="BaseResultMap" type="com.hsfw.dbmodule.entity.base.linetable.aircraft.Dataaircraftmounts" >
+    <result column="ID" property="id" jdbcType="INTEGER" />
+    <result column="GUID" property="guid" jdbcType="VARCHAR" />
+    <result column="ComponentNumber" property="componentnumber" jdbcType="INTEGER" />
+    <result column="ComponentID" property="componentid" jdbcType="INTEGER" />
+    <result column="ComponentGUID" property="componentguid" jdbcType="VARCHAR" />
+    <result column="SB1" property="sb1" jdbcType="INTEGER" />
+    <result column="SB2" property="sb2" jdbcType="INTEGER" />
+    <result column="SMF1" property="smf1" jdbcType="INTEGER" />
+    <result column="SMF2" property="smf2" jdbcType="INTEGER" />
+    <result column="SMA1" property="sma1" jdbcType="INTEGER" />
+    <result column="SMA2" property="sma2" jdbcType="INTEGER" />
+    <result column="SS1" property="ss1" jdbcType="INTEGER" />
+    <result column="SS2" property="ss2" jdbcType="INTEGER" />
+    <result column="PB1" property="pb1" jdbcType="INTEGER" />
+    <result column="PB2" property="pb2" jdbcType="INTEGER" />
+    <result column="PMF1" property="pmf1" jdbcType="INTEGER" />
+    <result column="PMF2" property="pmf2" jdbcType="INTEGER" />
+    <result column="PMA1" property="pma1" jdbcType="INTEGER" />
+    <result column="PMA2" property="pma2" jdbcType="INTEGER" />
+    <result column="PS1" property="ps1" jdbcType="INTEGER" />
+    <result column="PS2" property="ps2" jdbcType="INTEGER" />
+  </resultMap>
+
+  <sql id="Base_Column_List" >
+      ID,GUID,COMPONENTNUMBER "ComponentNumber",COMPONENTID "ComponentID",COMPONENTGUID "ComponentGUID",SB1,SB2,SMF1,SMF2,SMA1,SMA2,SS1,SS2,PB1,PB2,PMF1,PMF2,PMA1,PMA2,PS1,PS2
+  </sql>
+
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="string" >
+    select 
+    <include refid="Base_Column_List" />
+    from DATAAIRCRAFTMOUNTS
+    where GUID = #{guid,jdbcType=VARCHAR}
+  </select>
+
+</mapper>

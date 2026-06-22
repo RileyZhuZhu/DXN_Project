@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hsfw.dbmodule.dao.base.linetable.aircraft.DatahostairaircraftfacilitiesMapper">
+  <resultMap id="BaseResultMap" type="com.hsfw.dbmodule.entity.base.linetable.aircraft.Datahostairaircraftfacilities" >
+    <result column="ID" property="id" jdbcType="INTEGER" />
+    <result column="GUID" property="guid" jdbcType="VARCHAR" />
+    <result column="ComponentNumber" property="componentnumber" jdbcType="INTEGER" />
+    <result column="ComponentID" property="componentid" jdbcType="INTEGER" />
+    <result column="ComponentGUID" property="componentguid" jdbcType="VARCHAR" />
+  </resultMap>
+
+  <sql id="Base_Column_List" >
+      ID,GUID,COMPONENTNUMBER "ComponentNumber",COMPONENTID "ComponentID",COMPONENTGUID "ComponentGUID"
+  </sql>
+
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="string" >
+    select 
+    <include refid="Base_Column_List" />
+    from DATAHOSTAIRAIRCRAFTFACILITIES
+    where GUID = #{guid,jdbcType=VARCHAR}
+  </select>
+
+</mapper>

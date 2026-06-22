@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hsfw.dbmodule.dao.base.entity.DatafacilityMapper">
+  <resultMap id="BaseResultMap" type="com.hsfw.dbmodule.entity.base.entitymodel.Datafacility" >
+    <result column="ID" property="id" jdbcType="INTEGER" />
+    <result column="GUID" property="guid" jdbcType="VARCHAR" />
+    <result column="Name" property="name" jdbcType="VARCHAR" />
+    <result column="Comments" property="comments" jdbcType="VARCHAR" />
+    <result column="Category" property="category" jdbcType="INTEGER" />
+    <result column="MobileCategory" property="mobilecategory" jdbcType="VARCHAR"></result>
+    <result column="OperatorCountry" property="operatorcountry" jdbcType="INTEGER" />
+    <result column="OperatorService" property="operatorservice" jdbcType="INTEGER" />
+    <result column="YearCommissioned" property="yearcommissioned" jdbcType="INTEGER" />
+    <result column="YearDecommissioned" property="yeardecommissioned" jdbcType="INTEGER" />
+    <result column="Area" property="area" jdbcType="INTEGER" />
+    <result column="Length" property="length" jdbcType="INTEGER" />
+    <result column="Width" property="width" jdbcType="INTEGER" />
+    <result column="Crew" property="crew" jdbcType="INTEGER" />
+    <result column="ArmorGeneral" property="armorgeneral" jdbcType="INTEGER" />
+    <result column="DamagePoints" property="damagepoints" jdbcType="INTEGER" />
+    <result column="MastHeight" property="mastheight" jdbcType="INTEGER" />
+    <result column="MissileDefense" property="missiledefense" jdbcType="INTEGER" />
+    <result column="OODADetectionCycle" property="oodadetectioncycle" jdbcType="INTEGER" />
+    <result column="OODATargetingCycle" property="oodatargetingcycle" jdbcType="INTEGER" />
+    <result column="OODAEvasiveCycle" property="oodaevasivecycle" jdbcType="INTEGER" />
+    <result column="MountsAreAimpoints" property="mountsareaimpoints" jdbcType="INTEGER" />
+    <result column="Radius" property="radius" jdbcType="INTEGER" />
+    <result column="Hypothetical" property="hypothetical" jdbcType="INTEGER" />
+    <result column="Cost" property="cost" jdbcType="DOUBLE" />
+    <result column="Model3D" property="model3d" jdbcType="VARCHAR" />
+    <result column="Description" property="description" jdbcType="VARCHAR" />
+    <result column="IconType" property="icontype" jdbcType="VARCHAR" />
+    <result column="Type" property="type" jdbcType="INTEGER" />
+    <result column="ParentDirId" property="parentdirid" jdbcType="INTEGER" />
+    <result column="CommonIconType" property="commonicontype" jdbcType="VARCHAR" />
+    <result column="Deprecated" property="deprecated" jdbcType="VARCHAR" />
+    <result column="tacviewname" property="tacviewname" jdbcType="VARCHAR" />
+    <result column="fueloffloadrate" property="fueloffloadrate" jdbcType="DOUBLE" />
+    <result column="sensorthermaldefenseprobability" property="sensorthermaldefenseprobability" jdbcType="DOUBLE" />
+    <result column="thermalprotectionthreshold" property="thermalprotectionthreshold" jdbcType="INTEGER" />
+    <result column="thermaleffectoutflowrate" property="thermaleffectoutflowrate" jdbcType="DOUBLE" />
+    <result column="laserintermittentlaunchwaitingtime" property="laserintermittentlaunchwaitingtime" jdbcType="INTEGER" />
+    <result column="laseronceexposureduration" property="laseronceexposureduration" jdbcType="INTEGER" />
+    <result column="quiltirradiationinterruptionmaxtime" property="quiltirradiationinterruptionmaxtime" jdbcType="INTEGER" />
+    <result column="electromagneticaccumulationpercentage" property="electromagneticaccumulationpercentage" jdbcType="DOUBLE" />
+    <result column="retentiontimeofelectromagneticeffect" property="retentiontimeofelectromagneticeffect" jdbcType="INTEGER" />
+    <result column="lossrateofelectromagneticeffect" property="lossrateofelectromagneticeffect" jdbcType="DOUBLE" />
+    <result column="microwaveweaponmaxdurationofrecovery" property="microwaveweaponmaxdurationofrecovery" jdbcType="INTEGER" />
+    <result column="microwaveweapononceexposureduration" property="microwaveweapononceexposureduration" jdbcType="INTEGER" />
+    <result column="microwaveweaponirradiationinterruption" property="microwaveweaponirradiationinterruption" jdbcType="INTEGER" />
+    <result column="pulseemissionrate" property="pulseemissionrate" jdbcType="DOUBLE" />
+    <result column="decodingsuccessprobability" property="decodingsuccessprobability" jdbcType="DOUBLE" />
+  </resultMap>
+
+    <sql id="Base_Column_List" >
+      ID,GUID,NAME "Name",COMMENTS "Comments",CATEGORY "Category",MOBILECATEGORY "MobileCategory",OPERATORCOUNTRY "OperatorCountry",OPERATORSERVICE "OperatorService",YEARCOMMISSIONED "YearCommissioned",YEARDECOMMISSIONED "YearDecommissioned",
+      AREA "Area",LENGTH "Length",WIDTH "Width",CREW "Crew",ARMORGENERAL "ArmorGeneral",DAMAGEPOINTS "DamagePoints",MASTHEIGHT "MastHeight",MISSILEDEFENSE "MissileDefense",OODADETECTIONCYCLE "OODADetectionCycle",OODATARGETINGCYCLE "OODATargetingCycle",
+      OODAEVASIVECYCLE "OODAEvasiveCycle",MOUNTSAREAIMPOINTS "MountsAreAimpoints",RADIUS "Radius",HYPOTHETICAL "Hypothetical",COST "Cost",MODEL3D "Model3D",DESCRIPTION "Description",ICONTYPE "IconType",
+      <choose>
+        <when test="_databaseId == 'dm'">
+          "TYPE" "Type",
+        </when>
+        <otherwise >
+          Type,
+        </otherwise>
+      </choose>
+      PARENTDIRID "ParentDirId",
+      COMMONICONTYPE "CommonIconType",DEPRECATED "Deprecated",TACVIEWNAME "tacviewname",FUELOFFLOADRATE "fueloffloadrate",SENSORTHERMALDEFENSEPROBABILITY "sensorthermaldefenseprobability",THERMALPROTECTIONTHRESHOLD "thermalprotectionthreshold",
+      THERMALEFFECTOUTFLOWRATE "thermaleffectoutflowrate",LASERINTERMITTENTLAUNCHWAITINGTIME "laserintermittentlaunchwaitingtime",LASERONCEEXPOSUREDURATION "laseronceexposureduration",QUILTIRRADIATIONINTERRUPTIONMAXTIME "quiltirradiationinterruptionmaxtime",
+      ELECTROMAGNETICACCUMULATIONPERCENTAGE "electromagneticaccumulationpercentage",RETENTIONTIMEOFELECTROMAGNETICEFFECT "retentiontimeofelectromagneticeffect",LOSSRATEOFELECTROMAGNETICEFFECT "lossrateofelectromagneticeffect",
+      MICROWAVEWEAPONMAXDURATIONOFRECOVERY "microwaveweaponmaxdurationofrecovery",MICROWAVEWEAPONONCEEXPOSUREDURATION "microwaveweapononceexposureduration",MICROWAVEWEAPONIRRADIATIONINTERRUPTION "microwaveweaponirradiationinterruption",
+      PULSEEMISSIONRATE "pulseemissionrate",DECODINGSUCCESSPROBABILITY "decodingsuccessprobability"
+    </sql>
+
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="string" >
+    select 
+    <include refid="Base_Column_List" />
+    from DATAFACILITY
+    where GUID = #{guid,jdbcType=VARCHAR}
+  </select>
+
+  <select id="selectDataFacilityInfo" resultType="map" parameterType="string" >
+    <if test="_databaseId =='dm'">
+      select b.DESCRIPTION "category",c.DESCRIPTION "type" from DATAFACILITY a
+      LEFT JOIN ENUMFACILITYCATEGORY b on a.CATEGORY= b.ID
+      LEFT JOIN ENUMFACILITYTYPE c on a.TYPE= c.ID
+      where a.GUID = #{guid,jdbcType=VARCHAR}
+    </if>
+    <if test="_databaseId =='mysql'">
+      select b.DESCRIPTION category,c.DESCRIPTION type from DATAFACILITY a
+      LEFT JOIN ENUMFACILITYCATEGORY b on a.CATEGORY= b.ID
+      LEFT JOIN ENUMFACILITYTYPE c on a.TYPE= c.ID
+      where a.GUID = #{guid,jdbcType=VARCHAR}
+    </if>
+
+    </select>
+</mapper>

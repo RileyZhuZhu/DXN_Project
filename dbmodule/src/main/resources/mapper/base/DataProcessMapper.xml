@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.hsfw.dbmodule.dao.DataProcessDao">
+    <insert id="saveProcessData" parameterType="map">
+        INSERT INTO dataprocess (
+            <if test="guid != null and guid != '' ">
+                GUID,
+            </if>
+            <if test="status != null and status != '' ">
+                STATUS,
+            </if>
+            <if test="lastStatus != null and lastStatus != '' ">
+                LAST_STATUS,
+            </if>
+            <if test="nextStatus != null and nextStatus != '' ">
+                NEXT_STATUS,
+            </if>
+            <if test="type != null and type != '' ">
+                TYPE,
+            </if>
+            <if test="componentId != null and componentId != '' ">
+                 COMPONENT_ID,
+            </if>
+            <if test="userName != null and userName != '' ">
+                CREATE_USER,
+            </if>
+                CREATE_DATE
+        )
+        VALUES (
+            <if test="guid != null and guid != '' ">
+                #{guid},
+            </if>
+            <if test="status != null and status != '' ">
+                #{status},
+            </if>
+            <if test="lastStatus != null and lastStatus != '' ">
+                #{lastStatus},
+            </if>
+            <if test="nextStatus != null and nextStatus != '' ">
+                #{nextStatus},
+            </if>
+            <if test="type != null and type != '' ">
+                #{type},
+            </if>
+            <if test="componentId != null and componentId != '' ">
+                #{componentId},
+            </if>
+            <if test="userName != null and userName != '' ">
+                #{userName},
+            </if>
+            now()
+        )
+    </insert>
+
+    <update id="updateProcessData" parameterType="map">
+        UPDATE DATAPROCESS SET
+        <if test="status != null and status != '' ">
+            STATUS = #{status},
+        </if>
+        <if test="nextStatus != null and nextStatus != '' ">
+            NEXT_STATUS = #{nextStatus},
+        </if>
+        <if test="lastStatus != null and lastStatus != '' ">
+            LAST_STATUS = #{lastStatus},
+        </if>
+        UPDATE_USER=#{userName},
+        UPDATE_DATE = now()
+        where GUID = #{guid}
+        <if test="componentId != null and componentId != '' ">
+           and component_id = #{componentId}
+        </if>
+    </update>
+    <select id="getDataDrocessInfo" parameterType="map" resultType="map">
+        select ID "id",STATUS "status",LAST_STATUS as "lastStatus" from DATAPROCESS where GUID = #{guid}
+        <if test="componentId != null and componentId != '' ">
+            and COMPONENT_ID = #{componentId}
+        </if>
+    </select>
+</mapper>

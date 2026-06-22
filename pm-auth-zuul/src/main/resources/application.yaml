@@ -1,0 +1,67 @@
+# 工具的版本号
+toolVersion: 16.0.0-0920
+# 数据库版本号
+dbVersion: 1700
+
+server:
+  port: 8280
+  # post传数据的大小设置
+  tomcat:
+    max-http-form-post-size: -1
+spring:
+  profiles:
+    include: dbmodule
+  application:
+    name: pm-zuul
+JWT:
+  #token信息在header中key值
+  header: Authorization
+  #token加密密钥
+  secret: glodonSoftware
+  #token有效期一天
+  expiration: 86400
+  #token文件开始标识符
+  tokenHead: "hsfw "
+logging:
+  level:
+    com:
+      hsfw:
+        dbmodule:
+          dao: debug
+#          cypher: debug
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://localhost:8260/eureka
+mybatis :
+  mapperLocations : classpath*:mapper/*.xml
+  type-aliases-package : com.hsfw.dbmodule.dao
+zuul:
+  #客户端请求带“Authorization”请求头,经过zuul转发后丢失了(网关默认过滤 "Cookie", "Set-Cookie", "Authorization")这里设置不丢失
+  sensitive-headers:
+  routes:
+    pm-basic-data: /home/**
+    pm-efficiency-analy: /analy/**
+
+  #  host:
+ #   connect-timeout-millis: 150000 #HTTP连接超时大于Hystrix的超时时间
+  #  socket-timeout-millis: 600000   #socket超时
+  # 单位 毫秒
+ribbon:
+  ReadTimeout: 300000
+  ConnectTimeout: 300000
+hystrix:
+  command:
+    default:
+      execution:
+        isolation:
+          thread:
+            timeoutInMilliseconds: 1300000
+#上传文件限制大小，这里单位为KB
+upload:
+  max: 10485760000
+effective: 9r4bk618ZMgSeOLeke7u9JNA3jL/zCyg
+failure: QMPN92xRKibHXGGq8N3YLMUESl+Zc8H6
+machineCode: VDvqn3cRvSFT4GDhHcISm2o+XaR3WWQ8qMoz4Ee3XinvRXHdy8DFcW45N7qPnhNt

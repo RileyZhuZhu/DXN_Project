@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.hsfw.dbmodule.dao.efficiencyAnaly.SystemCombatPlatformDao">
+    <resultMap id="BaseResultMap" type="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemCombatPlatform">
+        <id column="id" jdbcType="INTEGER" property="id"/>
+        <result column="exper_id" jdbcType="INTEGER" property="experId"/>
+        <result column="indicator_id" jdbcType="INTEGER" property="indicatorId"/>
+        <result column="side_id" jdbcType="INTEGER" property="sideId"/>
+        <result column="side_name" jdbcType="VARCHAR" property="sideName"/>
+        <result column="weapon_id" jdbcType="VARCHAR" property="weaponId"/>
+        <result column="weapon_name" jdbcType="VARCHAR" property="weaponName"/>
+        <result column="platform_id" jdbcType="VARCHAR" property="platformId"/>
+        <result column="platform_name" jdbcType="VARCHAR" property="platformName"/>
+        <result column="sensor_id" jdbcType="VARCHAR" property="sensorId"/>
+        <result column="sensor_name" jdbcType="VARCHAR" property="sensorName"/>
+        <result column="type" jdbcType="INTEGER" property="type"/>
+        <result column="nodeKey" jdbcType="VARCHAR" property="nodeKey"/>
+        <result column="create_user" jdbcType="VARCHAR" property="createUser"/>
+        <result column="create_date" jdbcType="TIMESTAMP" property="createDate"/>
+        <result column="update_user" jdbcType="VARCHAR" property="updateUser"/>
+        <result column="update_date" jdbcType="TIMESTAMP" property="updateDate"/>
+    </resultMap>
+    <delete id="deleteSystemCombatPlatformById"  parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemCombatPlatform">
+        delete from SYSTEM_COMBAT_PLATFORM where ID = #{id} and TYPE = #{type} and EXPER_ID = #{experId} and NODEKEY = #{nodeKey}
+    </delete>
+
+    <insert id="insert" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemCombatPlatform">
+        <if test="_databaseId =='dm'">
+            insert into SYSTEM_COMBAT_PLATFORM (
+            EXPER_ID,
+            INDICATOR_ID,
+            SIDE_NAME,
+            WEAPON_ID,
+            WEAPON_NAME,
+            PLATFORM_ID,
+            PLATFORM_NAME,
+            SENSOR_ID,
+            SENSOR_NAME,
+            "TYPE",
+            NODEKEY
+            )values(
+            #{experId},
+            #{indicatorId},
+            #{sideName},
+            #{weaponId},
+            #{weaponName},
+            #{platformId},
+            #{platformName},
+            #{sensorId},
+            #{sensorName},
+            #{type},
+            #{nodeKey}
+            )
+        </if>
+        <if test="_databaseId =='mysql'">
+            insert into system_combat_platform (
+            exper_id,
+            indicator_id,
+            side_name,
+            weapon_id,
+            weapon_name,
+            platform_id,
+            platform_name,
+            sensor_id,
+            sensor_name,
+            type,
+            nodekey
+            )values(
+            #{experId},
+            #{indicatorId},
+            #{sideName},
+            #{weaponId},
+            #{weaponName},
+            #{platformId},
+            #{platformName},
+            #{sensorId},
+            #{sensorName},
+            #{type},
+            #{nodeKey}
+            )
+        </if>
+    </insert>
+    <select id="selectByPrimaryKey" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemCombatPlatform" resultMap="BaseResultMap">
+        <if test="_databaseId =='dm'">
+            select ID "id",
+            EXPER_ID "exper_id",
+            INDICATOR_ID "indicator_id",
+            SIDE_NAME "side_name",
+            WEAPON_ID "weapon_id",
+            WEAPON_NAME "weapon_name",
+            PLATFORM_ID "platform_id",
+            PLATFORM_NAME "platform_name",
+            SENSOR_ID "sensor_id",
+            SENSOR_NAME "sensor_name",
+            "TYPE" "type",
+            CREATE_USER "create_user",
+            CREATE_DATE "create_date",
+            UPDATE_USER "update_user",
+            UPDATE_DATE "update_date",
+            NODEKEY "nodeKey"
+            from SYSTEM_COMBAT_PLATFORM
+            where "TYPE" = #{type}
+            and EXPER_ID = #{experId}
+            and INDICATOR_ID =  #{indicatorId}
+            and NODEKEY = #{nodeKey}
+        </if>
+        <if test="_databaseId =='mysql'">
+            select  id,
+            exper_id,
+            indicator_id,
+            side_name,
+            weapon_id,
+            weapon_name,
+            platform_id,
+            platform_name,
+            sensor_id,
+            sensor_name,
+            type,
+            create_user,
+            create_date,
+            update_user,
+            update_date,
+            nodeKey
+            from system_combat_platform
+            where type = #{type}
+            and exper_id = #{experId}
+            and indicator_id =  #{indicatorId}
+            and nodeKey = #{nodeKey}
+        </if>
+    </select>
+    <update id="updateByPrimaryKey" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemCombatPlatform">
+        <if test="_databaseId =='dm'">
+            update SYSTEM_COMBAT_PLATFORM
+            <set>
+                <if test="sideName != null and sideName != ''">
+                    SIDE_NAME = #{sideName},
+                </if>
+                <if test="weaponId != null and weaponId != ''">
+                    WEAPON_ID = #{weaponId},
+                </if>
+                <if test="weaponName != null and weaponName != ''">
+                    WEAPON_NAME = #{weaponName},
+                </if>
+                <if test="platformId != null and platformId != ''">
+                    PLATFORM_ID = #{platformId},
+                </if>
+                <if test="platformName != null and platformName != ''">
+                    PLATFORM_NAME = #{platformName},
+                </if>
+                <if test="sensorId != null and sensorId != ''">
+                    SENSOR_ID = #{sensorId},
+                </if>
+                <if test="sensorName != null and sensorName != ''">
+                    SENSOR_NAME = #{sensorName},
+                </if>
+            </set>
+            where
+            "TYPE" = #{type}
+            and EXPER_ID = #{experId}
+            and INDICATOR_ID =  #{indicatorId}
+            and ID = #{id}
+            and NODEKEY = #{nodeKey}
+        </if>
+        <if test="_databaseId =='mysql'">
+            update system_combat_platform
+            <set>
+                <if test="sideName != null and sideName != ''">
+                    side_name = #{sideName},
+                </if>
+                <if test="weaponId != null and weaponId != ''">
+                    weapon_id = #{weaponId},
+                </if>
+                <if test="weaponName != null and weaponName != ''">
+                    weapon_name = #{weaponName},
+                </if>
+                <if test="platformId != null and platformId != ''">
+                    platform_id = #{platformId},
+                </if>
+                <if test="platformName != null and platformName != ''">
+                    platform_name = #{platformName},
+                </if>
+                <if test="sensorId != null and sensorId != ''">
+                    sensor_id = #{sensorId},
+                </if>
+                <if test="sensorName != null and sensorName != ''">
+                    sensor_name = #{sensorName},
+                </if>
+            </set>
+            where
+            type = #{type}
+            and exper_id = #{experId}
+            and indicator_id =  #{indicatorId}
+            and id = #{id}
+            and nodeKey = #{nodeKey}
+        </if>
+    </update>
+
+    <select id="selectSystemCombatPlatformByNodeKey" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemCombatPlatform" resultMap="BaseResultMap">
+        <if test="_databaseId =='dm'">
+            SELECT
+            WM_CONCAT( DISTINCT SIDE_NAME ) "side_name",
+            WM_CONCAT( DISTINCT WEAPON_ID ) "weapon_id",
+            WM_CONCAT( DISTINCT WEAPON_NAME ) "weapon_name",
+            WM_CONCAT( DISTINCT PLATFORM_ID ) "platform_id",
+            WM_CONCAT( DISTINCT PLATFORM_NAME ) "platform_name",
+            WM_CONCAT( DISTINCT SENSOR_ID ) "sensor_id",
+            WM_CONCAT( DISTINCT SENSOR_NAME ) "sensor_name",
+            "TYPE" "type"
+            FROM
+            SYSTEM_COMBAT_PLATFORM
+            WHERE EXPER_ID = #{experId}
+            and INDICATOR_ID =  #{indicatorId}
+            and NODEKEY = #{nodeKey}
+            GROUP BY "TYPE"
+        </if>
+        <if test="_databaseId =='mysql'">
+            SELECT
+            GROUP_CONCAT( DISTINCT side_name ) side_name,
+            GROUP_CONCAT( DISTINCT weapon_id ) weapon_id,
+            GROUP_CONCAT( DISTINCT weapon_name ) weapon_name,
+            GROUP_CONCAT( DISTINCT platform_id ) platform_id,
+            GROUP_CONCAT( DISTINCT platform_name ) platform_name,
+            GROUP_CONCAT( DISTINCT sensor_id ) sensor_id,
+            GROUP_CONCAT( DISTINCT sensor_name ) sensor_name,
+            type
+            FROM
+            system_combat_platform
+            WHERE exper_id = #{experId}
+            and indicator_id =  #{indicatorId}
+            and nodeKey = #{nodeKey}
+            GROUP BY type
+        </if>
+    </select>
+
+    <select id="selectSystemCombatPlatformCount" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemCombatPlatform" resultType="int">
+        select count(1)
+        from SYSTEM_COMBAT_PLATFORM
+        where EXPER_ID = #{experId}
+        and INDICATOR_ID =  #{indicatorId}
+        and NODEKEY = #{nodeKey}
+    </select>
+</mapper>

@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.hsfw.dbmodule.dao.DeployDataDao">
+    <resultMap id="Iconsetinfo" type="com.hsfw.dbmodule.entity.base.IconsetinfoDO" >
+        <result column="iconimage" property="image" typeHandler="org.apache.ibatis.type.BlobTypeHandler" />
+    </resultMap>
+    <select id="getDeployTreeOfDFMenuByNodeId" parameterType="java.lang.String" resultType="java.util.HashMap">
+        <if test="_databaseId =='dm'">
+            SELECT
+            GUID "guid",DEPLOYFILENAME "label",PARENTDIRGUID "parentid"
+            FROM DB_DEPLOYFILE
+            WHERE PARENTDIRGUID = #{nodeId}
+        </if>
+        <if test="_databaseId =='mysql'">
+            SELECT
+            GUID guid,deployfilename label,ParentDirGUID parentid
+            FROM db_deployfile
+            WHERE ParentDirGUID = #{nodeId}
+        </if>
+    </select>
+    <select id="getDeployTreeOfHRMenuByNodeId" parameterType="java.lang.String" resultType="java.util.HashMap">
+        <if test="_databaseId =='dm'">
+            SELECT
+            GUID "guid",MEMBERNAME "label",PARENTGUID "parentid",LATITUDE "latitude",LONGITUDE "longitude",MEMBERTYPE "membertype",MEMBER_DBGUID "memberDBGUID"
+            FROM DB_HOSTEDRECORDS
+            WHERE PARENTGUID = #{nodeId}
+        </if>
+        <if test="_databaseId =='mysql'">
+            SELECT
+            GUID guid,MemberName label,ParentGUID parentid,Latitude latitude,Longitude longitude,MemberType membertype,Member_DBGUID memberDBGUID
+            FROM db_hostedrecords
+            WHERE ParentGUID = #{nodeId}
+        </if>
+    </select>
+    <select id="getDirDataByNodeId" parameterType="java.lang.String" resultType="java.util.HashMap">
+        <if test="_databaseId =='dm'">
+            SELECT
+            GUID "guid",DEPLOYFILENAME "label",PARENTDIRGUID "parentid"
+            FROM DB_DEPLOYFILE
+            WHERE GUID = #{nodeId}
+        </if>
+        <if test="_databaseId =='mysql'">
+            SELECT
+            GUID guid,deployfilename label,ParentDirGUID parentid
+            FROM db_deployfile
+            WHERE GUID = #{nodeId}
+        </if>
+
+    </select>
+    <select id="getFileDataByNodeId" parameterType="java.lang.String" resultType="java.util.HashMap">
+        <if test="_databaseId =='dm'">
+            SELECT
+            GUID "guid",MEMBERNAME "label",PARENTGUID "parentid",MEMBER_DBGUID "member_dbguid",
+            MEMBERTYPE "membertype", LONGITUDE "longitude", LATITUDE "latitude"
+            FROM DB_HOSTEDRECORDS
+            WHERE GUID = #{nodeId}
+        </if>
+        <if test="_databaseId =='mysql'">
+            SELECT
+            GUID guid,MemberName label,ParentGUID parentid,Member_DBGUID member_dbguid,
+            MemberType membertype, Longitude longitude, Latitude latitude
+            FROM db_hostedrecords
+            WHERE GUID = #{nodeId}
+        </if>
+
+    </select>
+    <select id="getChildDirIdListByParentIdList" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT GUID "guid"
+        FROM DB_DEPLOYFILE
+        WHERE PARENTDIRGUID IN (${parentGuidStr})
+    </select>
+    <select id="getFileDataByParentId" parameterType="java.lang.String"  resultType="java.util.HashMap">
+        <if test="_databaseId =='dm'">
+            SELECT
+            GUID "guid",MEMBERNAME "label",PARENTGUID "parentid",MEMBER_DBGUID "member_dbguid",
+            MEMBERTYPE "membertype", LONGITUDE "longitude", LATITUDE "latitude"
+            FROM DB_HOSTEDRECORDS
+            WHERE PARENTGUID IN (${parentGuidStr})
+            ORDER BY ID
+            LIMIT ${startNum}, ${pageNum}
+        </if>
+        <if test="_databaseId =='mysql'">
+            SELECT
+            GUID guid,MemberName label,ParentGUID parentid,Member_DBGUID member_dbguid,
+            MemberType membertype, Longitude longitude, Latitude latitude
+            FROM db_hostedrecords
+            WHERE parentGUID IN (${parentGuidStr})
+            ORDER BY id
+            LIMIT ${startNum}, ${pageNum}
+        </if>
+    </select>
+    <select id="getFileCount" parameterType="java.lang.String"  resultType="java.lang.String">
+        SELECT COUNT(GUID) FROM DB_HOSTEDRECORDS WHERE PARENTGUID IN (${parentGuidStr})
+    </select>
+    <select id="getIconImage" resultMap="Iconsetinfo">
+        <if test="_databaseId =='dm'">
+            SELECT b.ICONIMAGE "iconimage"  FROM ${tableName} a, ICONSETINFO b
+            WHERE a.ICONTYPE = b.ICONTYPE and a.GUID = #{guid}
+        </if>
+        <if test="_databaseId =='mysql'">
+            SELECT IconImage iconimage FROM ${tableName} a, iconsetinfo b
+            WHERE a.IconType = b.IconType and a.GUID = #{guid}
+        </if>
+    </select>
+    <select id="getIconImage1" resultType="int">
+        <if test="_databaseId =='dm'">
+            SELECT cast(b.ICONTYPE AS int) "iconType"  FROM ${tableName} a, ICONSETINFO b
+            WHERE a.ICONTYPE = b.ICONTYPE and a.GUID = #{guid}
+        </if>
+        <if test="_databaseId =='mysql'">
+            SELECT  b.IconType iconType FROM ${tableName} a, iconsetinfo b
+            WHERE a.IconType = b.IconType and a.GUID = #{guid}
+        </if>
+    </select>
+</mapper>

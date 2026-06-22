@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.hsfw.dbmodule.dao.wqzf.EnergyTechnologicalMetricDao">
+    
+    <!-- 结果映射 -->
+    <resultMap id="BaseResultMap" type="com.hsfw.dbmodule.entity.wqzf.EnergyTechnologicalMetric">
+        <id column="id" jdbcType="INTEGER" property="id" />
+        <result column="name" jdbcType="VARCHAR" property="name" />
+        <result column="parent" jdbcType="INTEGER" property="parent" />
+        <result column="weight" jdbcType="DOUBLE" property="weight" />
+        <result column="sort" jdbcType="INTEGER" property="sort" />
+        <result column="remark" jdbcType="VARCHAR" property="remark" />
+    </resultMap>
+    
+    <!-- 列名列表 -->
+    <sql id="Base_Column_List">
+        <if test="_databaseId == 'dm'">
+            ID "id", PARENT "parent", NAME "name", WEIGHT "weight", SORT "sort", REMARK "remark"
+        </if>
+        <if test="_databaseId == 'mysql'">
+            id "id", parent "parent", name "name", weight "weight", sort "sort", remark "remark"
+        </if>
+    </sql>
+    
+    <!-- 查询所有技术点指标数据 -->
+    <select id="queryAll" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List" />
+        FROM
+        <if test="_databaseId == 'dm'">
+            ENERGY_TECHNOLOGICAL_METRIC
+        </if>
+        <if test="_databaseId == 'mysql'">
+            energy_technological_metric
+        </if>
+        ORDER BY
+        SORT ASC
+    </select>
+    
+    <!-- 根据父级ID查询技术点指标数据 -->
+    <select id="queryByParentId" resultMap="BaseResultMap" parameterType="java.lang.Integer">
+        SELECT
+        <include refid="Base_Column_List" />
+        FROM
+        <if test="_databaseId == 'dm'">
+            ENERGY_TECHNOLOGICAL_METRIC
+        </if>
+        <if test="_databaseId == 'mysql'">
+            energy_technological_metric
+        </if>
+        WHERE
+        parentid = #{parentId}
+        ORDER BY
+        SORT ASC
+    </select>
+    
+    <!-- 根据ID列表批量查询技术点指标数据 -->
+    <select id="queryByIds" resultMap="BaseResultMap" parameterType="java.util.List">
+        SELECT
+        <include refid="Base_Column_List" />
+        FROM
+        <if test="_databaseId == 'dm'">
+            ENERGY_TECHNOLOGICAL_METRIC
+        </if>
+        <if test="_databaseId == 'mysql'">
+            energy_technological_metric
+        </if>
+        WHERE
+        id IN
+        <foreach item="item" index="index" collection="list" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+        ORDER BY
+        SORT ASC
+    </select>
+</mapper>

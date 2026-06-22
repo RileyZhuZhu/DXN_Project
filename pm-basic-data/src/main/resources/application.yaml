@@ -1,0 +1,44 @@
+# 设置数据分区；客户用，设置为true(表中id从200万开始自增)；否则，设置为false;
+setDataGap: true
+
+server:
+  port: 8281
+  tomcat:
+    max-http-form-post-size: -1
+spring:
+  profiles:
+    include: dbmodule
+  application:
+    name: pm-basic-data
+  servlet:
+    multipart:
+      max-file-size: 4096MB
+      max-request-size: 4096MB
+DES:
+  charaSet: gbk
+  ivCode: hsfwdbmy
+  keyCode: hsfwdbmy
+logging:
+  level:
+    com:
+      hsfw:
+        dbmodule:
+          dao: debug
+#          cypher: debug
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://localhost:8260/eureka
+ribbon:
+  ReadTimeout: 300000
+  ConnectTimeout: 300000
+hystrix:
+  command:
+    default:
+      execution:
+        isolation:
+          thread:
+            timeoutInMilliseconds: 1300000
+fileServer: D:/Files

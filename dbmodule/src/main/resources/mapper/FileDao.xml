@@ -1,0 +1,613 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hsfw.dbmodule.dao.FileDao">
+    <select id="selectSourceDataByCategory" resultType="hashmap">
+        <if test="_databaseId =='dm'">
+            select distinct a.ID "id", a.TYPECODE "value", a.TYPENAME "label", a.ORDERNUM "ordernum"
+            from FILE_SOURCE a
+            <if test="typeCode != null and typeCode != ''">
+                left join FILE_INFO b on b.SOURCE = a.TYPECODE
+                where
+                b.CATEGORY = #{typeCode}
+            </if>
+            order by a.ORDERNUM
+        </if>
+        <if test="_databaseId =='mysql'">
+            select distinct a.id id, a.typeCode value, a.typeName label, a.orderNum ordernum
+            from file_source a
+            <if test="typeCode != null and typeCode != ''">
+                left join file_info b on b.source = a.typeCode
+                where
+                b.category = #{typeCode}
+            </if>
+            order by a.orderNum
+        </if>
+    </select>
+    <select id="selectFormatDataByCategory" resultType="hashmap">
+        <if test="_databaseId =='dm'">
+            select distinct a.ID "id", a.TYPECODE "value", a.TYPENAME "label", a.ORDERNUM "ordernum"
+            from FILE_FORMAT a
+            <if test="typeCode != null and typeCode != ''">
+                left join FILE_INFO b on b.FORMAT = a.TYPECODE
+                where
+                b.CATEGORY = #{typeCode}
+            </if>
+            order by a.ORDERNUM
+        </if>
+        <if test="_databaseId =='mysql'">
+            select distinct a.id id, a.typeCode value, a.typeName label, a.orderNum ordernum
+            from file_format a
+            <if test="typeCode != null and typeCode != ''">
+                left join file_info b on b.format = a.typeCode
+                where
+                b.category = #{typeCode}
+            </if>
+            order by a.orderNum
+        </if>
+    </select>
+    <select id="selectCategoryData" resultType="hashmap">
+        <if test="_databaseId =='dm'">
+            select ID "value", TYPECODE "typecode", TYPENAME "label", ORDERNUM "ordernum"
+            from FILE_CATEGORY where 1=1
+            <if test="userId !='admin'">
+                and (CREATE_USER ='admin' or CREATE_USER =#{userId})
+            </if>
+            order by ORDERNUM
+        </if>
+        <if test="_databaseId =='mysql'">
+            select id value, typeCode typecode, typeName label, orderNum ordernum
+            from file_category where 1=1
+            <if test="userId !='admin'">
+                and (create_user ='admin' or create_user =#{userId})
+            </if>
+            order by orderNum
+        </if>
+    </select>
+    <select id="selectFileDataCount" resultType="integer" parameterType="com.hsfw.dbmodule.entity.FileInfoQuery">
+        <if test="_databaseId =='dm'">
+            select count(a.ID)
+            from FILE_INFO a
+            left join FILE_CATEGORY b on a.CATEGORY = b.ID
+            left join FILE_SOURCE c on a.SOURCE = c.TYPECODE
+            left join FILE_FORMAT d on a.FORMAT = d.TYPECODE
+            <where>
+                <if test="id != null">
+                    and a.ID = #{id}
+                </if>
+                <if test="name != null and name != ''">
+                    and a.NAME like concat('%',#{name},'%')
+                </if>
+                <if test="format != null and format != ''">
+                    and a.FORMAT = #{format,jdbcType=VARCHAR}
+                </if>
+                <if test="category != null and category != ''">
+                    and b.TYPECODE = #{category,jdbcType=VARCHAR}
+                </if>
+                <if test="source != null and source != ''">
+                    and a.SOURCE = #{source,jdbcType=VARCHAR}
+                </if>
+                <if test="minsize != null">
+                    and a.SIZE &gt;= #{minsize}
+                </if>
+                <if test="maxsize != null">
+                    and a.SIZE &lt;= #{maxsize}
+                </if>
+                <if test="uploadid != null">
+                    and a.UPLOAD_ID = #{uploadid,jdbcType=INTEGER}
+                </if>
+                <if test="uploadmintime != null and uploadmaxtime != null">
+                    and a.UPLOAD_TIME between #{uploadmintime} and #{uploadmaxtime}
+                </if>
+                <if test="modifyid != null">
+                    and a.MODIFY_ID = #{modifyid,jdbcType=INTEGER}
+                </if>
+                <if test="modifymintime != null and modifymaxtime != null">
+                    and a.MODIFY_TIME between #{modifymintime} and #{modifymaxtime}
+                </if>
+                <if test="createUser !='admin'">
+                    and (a.CREATE_USER ='admin' or a.CREATE_USER =#{createUser})
+                </if>
+            </where>
+        </if>
+        <if test="_databaseId =='mysql'">
+            select count(a.id)
+            from file_info a
+            left join file_category b on a.category = b.id
+            left join file_source c on a.source = c.typeCode
+            left join file_format d on a.format = d.typeCode
+            where 1=1
+            <if test="id != null">
+                and a.id = #{id}
+            </if>
+            <if test="name != null and name != ''">
+                and a.name like concat('%',#{name},'%')
+            </if>
+            <if test="format != null and format != ''">
+                and a.format = #{format,jdbcType=VARCHAR}
+            </if>
+            <if test="category != null and category != ''">
+                and b.typeCode = #{category,jdbcType=VARCHAR}
+            </if>
+            <if test="source != null and source != ''">
+                and a.source = #{source,jdbcType=VARCHAR}
+            </if>
+            <if test="minsize != null">
+                and a.size &gt;= #{minsize}
+            </if>
+            <if test="maxsize != null">
+                and a.size &lt;= #{maxsize}
+            </if>
+            <if test="uploadid != null">
+                and a.upload_id = #{uploadid,jdbcType=INTEGER}
+            </if>
+            <if test="uploadmintime != null and uploadmaxtime != null">
+                and a.upload_time between #{uploadmintime} and #{uploadmaxtime}
+            </if>
+            <if test="modifyid != null">
+                and a.modify_id = #{modifyid,jdbcType=INTEGER}
+            </if>
+            <if test="modifymintime != null and modifymaxtime != null">
+                and a.modify_time between #{modifymintime} and #{modifymaxtime}
+            </if>
+            <if test="createUser !='admin'">
+                and (a.create_user ='admin' or a.create_user =#{createUser})
+            </if>
+        </if>
+
+    </select>
+    <select id="selectFileData" resultType="hashmap" parameterType="com.hsfw.dbmodule.entity.FileInfoQuery">
+        <if test="_databaseId =='dm'">
+            select a.ID "id", NAME "name", d.TYPENAME "format", b.TYPENAME "category", c.TYPENAME "source", "SIZE" "size", GRIDFSID "gridfsid",
+            (select USERNAME UserName from "USER" where ID = a.UPLOAD_ID) "uploadname", UPLOAD_TIME "uploadtime",
+            (select USERNAME UserName from "USER" where ID = a.MODIFY_ID) "modifyname", MODIFY_TIME "modifytime"
+            from FILE_INFO a
+            left join FILE_CATEGORY b on a.CATEGORY = b.ID
+            left join FILE_SOURCE c on a.SOURCE = c.TYPECODE
+            left join FILE_FORMAT d on a.FORMAT = d.TYPECODE
+            <where>
+                <if test="id != null">
+                    and a.ID = #{id}
+                </if>
+                <if test="name != null and name != ''">
+                    and a.NAME like concat('%',#{name},'%')
+                </if>
+                <if test="format != null and format != ''">
+                    and a.FORMAT = #{format,jdbcType=VARCHAR}
+                </if>
+                <if test="category != null and category != ''">
+                    and b.TYPECODE = #{category,jdbcType=VARCHAR}
+                </if>
+                <if test="source != null and source != ''">
+                    and a.SOURCE = #{source,jdbcType=VARCHAR}
+                </if>
+                <if test="minsize != null">
+                    and a.SIZE &gt;= #{minsize}
+                </if>
+                <if test="maxsize != null">
+                    and a.SIZE &lt;= #{maxsize}
+                </if>
+                <if test="uploadid != null">
+                    and a.UPLOAD_ID = #{uploadid,jdbcType=INTEGER}
+                </if>
+                <if test="uploadmintime != null and uploadmaxtime != null">
+                    and a.UPLOAD_TIME between #{uploadmintime} and #{uploadmaxtime}
+                </if>
+                <if test="modifyid != null">
+                    and a.MODIFY_ID = #{modifyid,jdbcType=INTEGER}
+                </if>
+                <if test="modifymintime != null and modifymaxtime != null">
+                    and a.MODIFY_TIME between #{modifymintime} and #{modifymaxtime}
+                </if>
+                <if test="createUser !='admin'">
+                    and (a.CREATE_USER ='admin' or a.CREATE_USER =#{createUser})
+                </if>
+            </where>
+            ORDER BY a.ID
+            LIMIT ${(startpage-1)*pagesize}, ${pagesize}
+        </if>
+        <if test="_databaseId =='mysql'">
+            select a.id id, `name` name, d.typeName format, b.typeName category, c.typeName source, `size` size, gridfsid gridfsid,
+            (select UserName from user where ID = a.upload_id) uploadname, upload_time uploadtime,
+            (select UserName from user where ID = a.modify_id) modifyname, modify_time modifytime,
+            a.create_user createUser,a.create_date createDate,a.update_user updateUser,a.update_date updateDate
+            from file_info a
+            left join file_category b on a.category = b.id
+            left join file_source c on a.source = c.typeCode
+            left join file_format d on a.format = d.typeCode
+            where 1=1
+            <if test="id != null">
+                and a.id = #{id}
+            </if>
+            <if test="name != null and name != ''">
+                and a.name like concat('%',#{name},'%')
+            </if>
+            <if test="format != null and format != ''">
+                and a.format = #{format,jdbcType=VARCHAR}
+            </if>
+            <if test="category != null and category != ''">
+                and b.typeCode = #{category,jdbcType=VARCHAR}
+            </if>
+            <if test="source != null and source != ''">
+                and a.source = #{source,jdbcType=VARCHAR}
+            </if>
+            <if test="minsize != null">
+                and a.size &gt;= #{minsize}
+            </if>
+            <if test="maxsize != null">
+                and a.size &lt;= #{maxsize}
+            </if>
+            <if test="uploadid != null">
+                and a.upload_id = #{uploadid,jdbcType=INTEGER}
+            </if>
+            <if test="uploadmintime != null and uploadmaxtime != null">
+                and a.upload_time between #{uploadmintime} and #{uploadmaxtime}
+            </if>
+            <if test="modifyid != null">
+                and a.modify_id = #{modifyid,jdbcType=INTEGER}
+            </if>
+            <if test="modifymintime != null and modifymaxtime != null">
+                and a.modify_time between #{modifymintime} and #{modifymaxtime}
+            </if>
+            <if test="createUser !='admin'">
+                and (a.create_user ='admin' or a.create_user =#{createUser})
+            </if>
+            order by a.id
+            limit ${(startpage-1)*pagesize}, ${pagesize}
+        </if>
+
+    </select>
+    <select id="selectFilesByIds" resultType="com.hsfw.dbmodule.entity.FileInfoDO">
+        <if test="_databaseId =='dm'">
+            select distinct a.ID "id", NAME "name", d.TYPENAME "format", b.TYPENAME "category", c.TYPENAME "source","SIZE" "size",
+            a.GRIDFSID "gridfsid", a.CONTENT_TYPE "contentType",a.FILE_PATH "filePath"
+            from FILE_INFO a
+            left join FILE_CATEGORY b on a.CATEGORY = b.TYPECODE
+            left join FILE_SOURCE c on a.SOURCE = c.TYPECODE
+            left join FILE_FORMAT d on a.FORMAT = d.TYPECODE
+            where
+            a.ID IN
+            <foreach
+                    item="item"
+                    index="index"
+                    collection="ids"
+                    open="("
+                    separator=","
+                    close=")">
+                #{item}
+            </foreach>
+            <if test="userId !='admin'">
+                and (a.CREATE_USER ='admin' or a.CREATE_USER =#{userId})
+            </if>
+        </if>
+        <if test="_databaseId =='mysql'">
+            select distinct a.id id, `name` name, d.typeName format, b.typeName category, c.typeName source, `size` size,
+            a.gridfsid gridfsid, a.content_type contentType,a.file_path filePath
+            from file_info a
+            left join file_category b on a.category = b.typeCode
+            left join file_source c on a.source = c.typeCode
+            left join file_format d on a.format = d.typeCode
+            where
+            a.id IN
+            <foreach
+                    item="item"
+                    index="index"
+                    collection="ids"
+                    open="("
+                    separator=","
+                    close=")">
+                #{item}
+            </foreach>
+            <if test="userId !='admin'">
+                and (a.create_user ='admin' or a.create_user =#{userId})
+            </if>
+        </if>
+    </select>
+    <select id="getGridfsidByIds" resultType="string">
+        select GRIDFSID "gridfsid" from FILE_INFO
+        where ID IN
+        <foreach
+                item="item"
+                index="index"
+                collection="ids"
+                open="("
+                separator=","
+                close=")">
+            #{item}
+        </foreach>
+         and CREATE_USER =#{userId}
+    </select>
+    <delete id="deleteFileByIds">
+        delete from FILE_INFO where ID IN
+        <foreach
+                item="item"
+                index="index"
+                collection="ids"
+                open="("
+                separator=","
+                close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>
+    </delete>
+    <update id="updateFileById" parameterType="com.hsfw.dbmodule.entity.FileInfoQuery">
+        <if test="_databaseId =='dm'">
+            update FILE_INFO
+            <set>
+                <if test="name != null and name != ''">
+                    NAME = #{name,jdbcType=VARCHAR},
+                </if>
+                <if test="category != null and category != ''">
+                    CATEGORY = #{category,jdbcType=VARCHAR},
+                </if>
+                <if test="source != null and source != ''">
+                    SOURCE = #{source,jdbcType=VARCHAR},
+                </if>
+                <if test="modifyid !=null and modifyid != ''">
+                    MODIFY_ID = #{modifyid},
+                </if>
+                    MODIFY_TIME = now(),
+                <if test="updateUser != null" >
+                    UPDATE_USER= #{updateUser},
+                </if>
+                    UPDATE_DATE = now()
+            </set>
+            where ID = #{id,jdbcType=INTEGER}
+        </if>
+        <if test="_databaseId =='mysql'">
+            update file_info
+            <set>
+                <if test="name != null and name != ''">
+                    `name` = #{name,jdbcType=VARCHAR},
+                </if>
+                <if test="category != null and category != ''">
+                    category = #{category,jdbcType=VARCHAR},
+                </if>
+                <if test="source != null and source != ''">
+                    `source` = #{source,jdbcType=VARCHAR},
+                </if>
+                <if test="modifyid !=null and modifyid != ''">
+                    modify_id = #{modifyid},
+                </if>
+                modify_time= now(),
+                <if test="updateUser != null" >
+                    update_user=#{updateUser},
+                </if>
+                update_date = now()
+            </set>
+            where id = #{id,jdbcType=INTEGER}
+        </if>
+    </update>
+    <select id="enumIsExist" resultType="string">
+    select TYPECODE "typecode"
+    from ${tableName}
+    where TYPENAME = #{enumName}
+  </select>
+    <insert id="insertEnumData">
+        <if test="_databaseId =='dm'">
+            insert into ${tableName} (TYPECODE, TYPENAME, ORDERNUM,CREATE_USER,CREATE_DATE)
+            values (
+            (SELECT case when ISNULL( MAX( TYPECODE + 0 ))  then 1 else MAX( TYPECODE + 0 )+ 1 end typeCode FROM ${tableName} e),
+            #{enumName,jdbcType=VARCHAR},
+            (SELECT case when ISNULL( MAX( ORDERNUM))  then 1 else MAX(ORDERNUM)+ 1 end typeCode FROM ${tableName} e),#{userId},now()
+            )
+        </if>
+        <if test="_databaseId =='mysql'">
+            insert into ${tableName} (typeCode, typeName, orderNum,create_user,create_date)
+            values (
+            (select IF(ISNULL(MAX(typeCode+0)),1,MAX(typeCode+0)+1) from ${tableName} e),
+            #{enumName,jdbcType=VARCHAR},
+            (select IF(ISNULL(MAX(orderNum)),1,MAX(orderNum)+1) from ${tableName} e),#{userId},now()
+            )
+        </if>
+
+    </insert>
+    <update id="updateEnumDataById">
+        update ${tableName}
+        <set>
+            <if test="enumName != null and enumName != ''">
+                TYPENAME = #{enumName},
+            </if>
+            <if test="userId != null" >
+                UPDATE_USER=#{userId},
+            </if>
+                UPDATE_DATE = now()
+        </set>
+        where ID = #{enumId}
+    </update>
+    <delete id="deleteEnumDataById">
+        delete from ${tableName}
+        where ID = #{enumId}
+        <if test="userId !='admin'">
+             and CREATE_USER =#{userId}
+        </if>
+  </delete>
+    <select id="enumIsUsed" resultType="integer">
+        select count(1) from FILE_INFO
+        <where>
+            <if test="tableName.equalsIgnoreCase('file_source')">
+                SOURCE = #{typeCode}
+            </if>
+            <if test="tableName.equalsIgnoreCase('file_category')">
+                CATEGORY = #{typeCode}
+            </if>
+        </where>
+    </select>
+    <insert id="insertFileData" parameterType="com.hsfw.dbmodule.entity.FileInfoDO">
+        <if test="_databaseId =='dm'">
+            insert into FILE_INFO
+            <trim prefix="(" suffix=")" suffixOverrides=",">
+                <if test="name != null">
+                    NAME,
+                </if>
+                <if test="format != null">
+                    FORMAT,
+                </if>
+                <if test="category != null">
+                    CATEGORY,
+                </if>
+                <if test="source != null">
+                    SOURCE,
+                </if>
+                <if test="size != null">
+                    SIZE,
+                </if>
+                <if test="uploadId != null">
+                    UPLOAD_ID,
+                </if>
+                <if test="uploadTime != null">
+                    UPLOAD_TIME,
+                </if>
+                <if test="modifyId != null">
+                    MODIFY_ID,
+                </if>
+                <if test="modifyTime != null">
+                    MODIFY_TIME,
+                </if>
+                <if test="gridfsid != null">
+                    GRIDFSID,
+                </if>
+                <if test="contentType != null">
+                    CONTENT_TYPE,
+                </if>
+                <if test="filePath != null">
+                    FILE_PATH,
+                </if>
+                <if test="createUser != null" >
+                    CREATE_USER,
+                </if>
+                    CREATE_DATE
+            </trim>
+            <trim prefix="values (" suffix=")" suffixOverrides=",">
+                <if test="name != null">
+                    #{name,jdbcType=VARCHAR},
+                </if>
+                <if test="format != null">
+                    #{format,jdbcType=VARCHAR},
+                </if>
+                <if test="category != null">
+                    #{category,jdbcType=VARCHAR},
+                </if>
+                <if test="source != null">
+                    #{source,jdbcType=VARCHAR},
+                </if>
+                <if test="size != null">
+                    #{size,jdbcType=DOUBLE},
+                </if>
+                <if test="uploadId != null">
+                    #{uploadId,jdbcType=INTEGER},
+                </if>
+                <if test="uploadTime != null">
+                    #{uploadTime,jdbcType=TIMESTAMP},
+                </if>
+                <if test="modifyId != null">
+                    #{modifyId,jdbcType=INTEGER},
+                </if>
+                <if test="modifyTime != null">
+                    #{modifyTime,jdbcType=TIMESTAMP},
+                </if>
+                <if test="gridfsid != null">
+                    #{gridfsid,jdbcType=VARCHAR},
+                </if>
+                <if test="contentType != null">
+                    #{contentType,jdbcType=VARCHAR},
+                </if>
+                <if test="filePath != null">
+                    #{filePath,jdbcType=VARCHAR},
+                </if>
+                <if test="createUser != null" >
+                    #{createUser,jdbcType=VARCHAR},
+                </if>
+                now()
+            </trim>
+        </if>
+        <if test="_databaseId =='mysql'">
+            insert into file_info
+            <trim prefix="(" suffix=")" suffixOverrides=",">
+                <if test="name != null">
+                    `name`,
+                </if>
+                <if test="format != null">
+                    format,
+                </if>
+                <if test="category != null">
+                    category,
+                </if>
+                <if test="source != null">
+                    `source`,
+                </if>
+                <if test="size != null">
+                    `size`,
+                </if>
+                <if test="uploadId != null">
+                    upload_id,
+                </if>
+                <if test="uploadTime != null">
+                    upload_time,
+                </if>
+                <if test="modifyId != null">
+                    modify_id,
+                </if>
+                <if test="modifyTime != null">
+                    modify_time,
+                </if>
+                <if test="gridfsid != null">
+                    gridfsid,
+                </if>
+                <if test="contentType != null">
+                    content_type,
+                </if>
+                <if test="filePath != null">
+                    file_path,
+                </if>
+                <if test="createUser != null" >
+                    create_user,
+                </if>
+                create_date
+            </trim>
+            <trim prefix="values (" suffix=")" suffixOverrides=",">
+                <if test="name != null">
+                    #{name,jdbcType=VARCHAR},
+                </if>
+                <if test="format != null">
+                    #{format,jdbcType=VARCHAR},
+                </if>
+                <if test="category != null">
+                    #{category,jdbcType=VARCHAR},
+                </if>
+                <if test="source != null">
+                    #{source,jdbcType=VARCHAR},
+                </if>
+                <if test="size != null">
+                    #{size,jdbcType=DOUBLE},
+                </if>
+                <if test="uploadId != null">
+                    #{uploadId,jdbcType=INTEGER},
+                </if>
+                <if test="uploadTime != null">
+                    #{uploadTime,jdbcType=TIMESTAMP},
+                </if>
+                <if test="modifyId != null">
+                    #{modifyId,jdbcType=INTEGER},
+                </if>
+                <if test="modifyTime != null">
+                    #{modifyTime,jdbcType=TIMESTAMP},
+                </if>
+                <if test="gridfsid != null">
+                    #{gridfsid,jdbcType=VARCHAR},
+                </if>
+                <if test="contentType != null">
+                    #{contentType,jdbcType=VARCHAR},
+                </if>
+                <if test="filePath != null">
+                    #{filePath,jdbcType=VARCHAR},
+                </if>
+                <if test="createUser != null" >
+                    #{createUser,jdbcType=VARCHAR},
+                </if>
+                now()
+            </trim>
+        </if>
+    </insert>
+</mapper>

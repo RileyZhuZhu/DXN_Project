@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.hsfw.dbmodule.dao.efficiencyAnaly.SystemExperResultDao">
+    <insert id="addSystemExperResult" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemExperResult">
+        <if test="_databaseId =='dm'">
+            insert into SYSTEM_EXPER_RESULT (
+            EXPER_ID,
+            FILE_NAME,
+            PLAN_ID,
+            RUN_SEQ_NO,
+            FILE_EXTEND,
+            FILE_SIZE,
+            GRIDFSID,
+            STATUS,
+            CREATE_USER,
+            CREATE_DATE
+            )values(
+            #{experId},
+            #{fileName},
+            #{planId},
+            #{runSeqNo},
+            #{fileExtend},
+            #{fileSize},
+            #{gridfsid},
+            #{status},
+            #{createUser},
+            now()
+            )
+        </if>
+        <if test="_databaseId =='mysql'">
+            insert into system_exper_result (
+            exper_id,
+            file_name,
+            plan_id,
+            run_seq_no,
+            file_extend,
+            file_size,
+            gridfsid,
+            status,
+            create_user,
+            create_date
+            )values(
+            #{experId},
+            #{fileName},
+            #{planId},
+            #{runSeqNo},
+            #{fileExtend},
+            #{fileSize},
+            #{gridfsid},
+            #{status},
+            #{createUser},
+            now()
+            )
+        </if>
+    </insert>
+    <delete id="deleteExperResultByExperId">
+        delete from SYSTEM_EXPER_RESULT where EXPER_ID=#{experId}
+    </delete>
+    <select id="selectSystemExperResultByIds" resultType="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemExperResult">
+        select ID "id",EXPER_ID "experId",PLAN_ID "planId",FILE_NAME "fileName",RUN_SEQ_NO "runSeqNo",FILE_EXTEND
+        "fileExtend",FILE_SIZE fileSize ,CREATE_USER "createUser",CREATE_DATE "createDate",GRIDFSID "gridfsid"  from SYSTEM_EXPER_RESULT
+        where ID IN
+        <foreach
+                item="item"
+                index="index"
+                collection="ids"
+                open="("
+                separator=","
+                close=")">
+            #{item}
+        </foreach>
+    </select>
+    <select id="selectExperResultByParams" parameterType="com.hsfw.dbmodule.dto.efficiencyAnaly.ResultParamDto"
+            resultType="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemExperResult">
+        <if test="_databaseId =='dm'">
+            select t.ID "id",t.EXPER_ID "experId",t.PLAN_ID "planId",t.FILE_NAME "fileName",t.RUN_SEQ_NO "runSeqNo",t.FILE_EXTEND
+            "fileExtend",t.FILE_SIZE "fileSize" ,t.CREATE_USER "createUser",t.CREATE_DATE "createDate" from SYSTEM_EXPER_RESULT t
+            <if test="paramList !=null">
+                <foreach collection="paramList" item="item" index="index">
+                    ,SYSTEM_EXPER_RESULT_PARAM t${index}
+                </foreach>
+            </if>
+            where t.EXPER_ID=#{experId}
+            <if test="planId != null and planId !=''">
+                and  to_char(t.PLAN_ID) in (${planId})
+            </if>
+            <if test="runSeqNo != null and runSeqNo !=''">
+                and  to_char(t.RUN_SEQ_NO) in (${runSeqNo})
+            </if>
+            <if test="paramList !=null">
+                <foreach collection="paramList" item="item" index="index">
+                    AND t${index}.EXPER_ID = t.EXPER_ID
+                    AND t${index}.PLAN_ID = t.PLAN_ID
+                    AND t${index}.PARAM_ID = #{item.paramId}
+                </foreach>
+            </if>
+            LIMIT #{fromRecord}, #{pageSize}
+        </if>
+        <if test="_databaseId =='mysql'">
+            select t.id,t.exper_id experId,t.plan_id planId,t.file_name fileName,t.run_seq_no runSeqNo,t.file_extend
+            fileExtend,t.file_size fileSize ,t.create_User createUser,t.create_Date createDate from system_exper_result t
+            <if test="paramList !=null">
+                <foreach collection="paramList" item="item" index="index">
+                    ,system_exper_result_param t#{index}
+                </foreach>
+            </if>
+            where t.exper_id=#{experId}
+            <if test="planId != null and planId !=''">
+                and  t.plan_id in (${planId})
+            </if>
+            <if test="runSeqNo != null and runSeqNo !=''">
+                and  t.run_seq_no in (${runSeqNo})
+            </if>
+            <if test="paramList !=null">
+                <foreach collection="paramList" item="item" index="index">
+                    AND t#{index}.exper_id = t.exper_id
+                    AND t#{index}.plan_id = t.plan_id
+                    AND t#{index}.param_id = #{item.paramId}
+                </foreach>
+            </if>
+            LIMIT #{fromRecord}, #{pageSize}
+        </if>
+    </select>
+    <select id="selectExperResultCountByParams" parameterType="com.hsfw.dbmodule.dto.efficiencyAnaly.ResultParamDto"
+            resultType="java.lang.Integer">
+        <if test="_databaseId =='dm'">
+            select count(1) from SYSTEM_EXPER_RESULT t
+            <if test="paramList !=null">
+                <foreach collection="paramList" item="item" index="index">
+                    ,SYSTEM_EXPER_RESULT_PARAM t${index}
+                </foreach>
+            </if>
+            where t.EXPER_ID=#{experId}
+            <if test="planId != null and planId !=''">
+                and  to_char(t.PLAN_ID) in (${planId})
+            </if>
+            <if test="runSeqNo != null and runSeqNo !=''">
+                and  to_char(t.RUN_SEQ_NO) in (${runSeqNo})
+            </if>
+            <if test="paramList !=null">
+                <foreach collection="paramList" item="item" index="index">
+                    AND t${index}.EXPER_ID = t.EXPER_ID
+                    AND t${index}.PLAN_ID = t.PLAN_ID
+                    AND t${index}.PARAM_ID = #{item.paramId}
+                </foreach>
+            </if>
+        </if>
+        <if test="_databaseId =='mysql'">
+            select count(1) from system_exper_result t
+            <if test="paramList !=null">
+                <foreach collection="paramList" item="item" index="index">
+                    ,system_exper_result_param t#{index}
+                </foreach>
+            </if>
+            where t.exper_id=#{experId}
+            <if test="planId != null and planId !=''">
+                and  t.plan_id in (${planId})
+            </if>
+            <if test="runSeqNo != null and runSeqNo !=''">
+                and  t.run_seq_no in (${runSeqNo})
+            </if>
+            <if test="paramList !=null">
+                <foreach collection="paramList" item="item" index="index">
+                    AND t#{index}.exper_id = t.exper_id
+                    AND t#{index}.plan_id = t.plan_id
+                    AND t#{index}.param_id = #{item.paramId}
+                </foreach>
+            </if>
+        </if>
+    </select>
+    <select id="selectExperPlanCountByParams" parameterType="com.hsfw.dbmodule.dto.efficiencyAnaly.ResultParamDto"
+            resultType="map">
+        <if test="_databaseId =='dm'">
+            select COUNT(DISTINCT t.plan_id) "planCount",(count(DISTINCT t.run_seq_no)*COUNT(DISTINCT t.plan_id)) "sampleCount" from
+            system_exper_result t
+            <foreach collection="paramList" item="item" index="index">
+                ,system_exper_result_param t${index}
+            </foreach>
+            where t.exper_id=#{experId}
+            <foreach collection="paramList" item="item" index="index">
+                AND t${index}.exper_id = t.exper_id
+                AND t${index}.plan_id = t.plan_id
+                AND t${index}.param_id = #{item.paramId}
+            </foreach>
+        </if>
+        <if test="_databaseId =='mysql'">
+            select COUNT(DISTINCT t.plan_id)planCount,count(DISTINCT t.plan_id,t.run_seq_no) sampleCount from
+            system_exper_result t
+            <foreach collection="paramList" item="item" index="index">
+                ,system_exper_result_param t#{index}
+            </foreach>
+            where t.exper_id=#{experId}
+            <foreach collection="paramList" item="item" index="index">
+                AND t#{index}.exper_id = t.exper_id
+                AND t#{index}.plan_id = t.plan_id
+                AND t#{index}.param_id = #{item.paramId}
+            </foreach>
+        </if>
+
+    </select>
+    <select id="selectSystemExperResultInfo" resultType="hashmap"
+            parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemExperResult">
+        <if test="_databaseId =='dm'">
+            select ID "id", GRIDFSID "gridfsid" from SYSTEM_EXPER_RESULT where EXPER_ID =#{experId} and FILE_NAME = #{fileName} and PLAN_ID = #{planId} and RUN_SEQ_NO = #{runSeqNo}
+        </if>
+        <if test="_databaseId =='mysql'">
+            select id , gridfsid from system_exper_result where exper_id =#{experId} and file_name = #{fileName} and plan_id = #{planId} and run_seq_no = #{runSeqNo}
+        </if>
+    </select>
+    <update id="updateSystemExperResult" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemExperResult">
+        <if test="_databaseId =='dm'">
+            update SYSTEM_EXPER_RESULT set
+                UPDATE_DATE=now()
+            <if test="experId !=null">
+                ,EXPER_ID = #{experId}
+            </if>
+            <if test="fileName !=null">
+                ,FILE_NAME = #{fileName}
+            </if>
+            <if test="runSeqNo !=null">
+                ,RUN_SEQ_NO = #{runSeqNo}
+            </if>
+            <if test="fileExtend !=null">
+                ,FILE_EXTEND = #{fileExtend}
+            </if>
+            <if test="fileSize !=null">
+                ,FILE_SIZE = #{fileSize}
+            </if>
+            <if test="gridfsid !=null">
+                ,GRIDFSID = #{gridfsid}
+            </if>
+            <if test="createUser !=null">
+                ,CREATE_USER = #{createUser}
+            </if>
+            <if test="status !=null">
+                ,STATUS=#{status}
+            </if>
+            where ID = #{id}
+        </if>
+        <if test="_databaseId =='mysql'">
+            update system_exper_result set
+            update_date=now()
+            <if test="experId !=null">
+                ,exper_id = #{experId}
+            </if>
+            <if test="fileName !=null">
+                ,file_name = #{fileName}
+            </if>
+            <if test="runSeqNo !=null">
+                ,run_seq_no = #{runSeqNo}
+            </if>
+            <if test="fileExtend !=null">
+                ,file_extend = #{fileExtend}
+            </if>
+            <if test="fileSize !=null">
+                ,file_size = #{fileSize}
+            </if>
+            <if test="gridfsid !=null">
+                ,gridfsid = #{gridfsid}
+            </if>
+            <if test="createUser !=null">
+                ,create_user = #{createUser}
+            </if>
+            <if test="status !=null">
+                ,status=#{status}
+            </if>
+            where id = #{id}
+        </if>
+    </update>
+
+    <select id="getResultCountByStatus" resultType="java.lang.Integer">
+          select count(1) from SYSTEM_EXPER_RESULT t
+          where t.STATUS is null
+          and t.EXPER_ID = #{experId}
+    </select>
+    <select id="selectPlanNumber" resultType="int" parameterType="com.hsfw.dbmodule.dto.efficiencyAnaly.ResultParamDto">
+          select  t.PLAN_SUM "plandId" from SYSTEM_EXPERIMENT_EXPER_INFO t
+          where  t.ID = #{experId}
+    </select>
+    <select id="selectRunsNumber" resultType="int" parameterType="com.hsfw.dbmodule.dto.efficiencyAnaly.ResultParamDto">
+          select  t.RUNS "runSeqNo" from SYSTEM_EXPERIMENT_EXPER_INFO t
+          where  t.ID = #{experId}
+    </select>
+    <select id="selectExperPlanCountByExperId" resultType="map"  parameterType="com.hsfw.dbmodule.dto.efficiencyAnaly.ResultParamDto">
+           select  t.PLAN_SUM "planCount",t.RUNS "runSeqNo",(t.PLAN_SUM*t.RUNS) "sampleCount" from SYSTEM_EXPERIMENT_EXPER_INFO t
+          where  t.ID = #{experId}
+    </select>
+</mapper>

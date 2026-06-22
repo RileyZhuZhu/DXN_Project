@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.hsfw.dbmodule.dao.efficiencyAnaly.ExperimentInfoDao">
+
+    <select id="selectSystemExperimentInfo" resultType="java.util.HashMap" parameterType="java.lang.String">
+        select ID "id",EXPER_NAME "exper_name",RUNS "runs",PLAN_SUM plan_sum ,STATUS "status",GRIDFSID "gridfsid" from SYSTEM_EXPERIMENT_EXPER_INFO where 1=1
+        <if test="experName!=null and experName!=''">
+            and EXPER_NAME = #{experName}
+        </if>
+        <if test="id!=null and id!=''">
+            and ID= #{id}
+        </if>
+    </select>
+
+    <select id="getSystemExperimentInfo" resultType="java.util.HashMap"
+            parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemExperimentExperInfo">
+        select ID "id", EXPER_NAME "experName",RUNS "runs",PLAN_SUM "planCount",STATUS "status",(PLAN_SUM *RUNS) "planNumber",PARENT_ID "parentId"
+        from SYSTEM_EXPERIMENT_EXPER_INFO
+        where 1=1
+        <if test="flag ==1">
+            and STATUS !=2
+        </if>
+        <if test="flag ==2">
+            and STATUS =2
+        </if>
+        <if test="beginDate!=null and endDate !=null">
+            and CREATE_DATE between #{beginDate} and #{endDate}
+        </if>
+        <if test="experName !=null">
+            and EXPER_NAME like concat('%',#{experName},'%')
+        </if>
+        <if test="id !=null and id !=''">
+            and ID = #{id}
+        </if>
+    </select>
+
+    <select id="getSystemExperimentInfo1" resultType="java.util.HashMap"
+            parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemExperimentExperInfo">
+        select  ID "id", EXPER_NAME "experName",PARENT_ID "parentId",FOLDER "folder"
+        from SYSTEM_EXPERIMENT_EXPER_INFO
+        where 1=1 and STATUS =2
+        <if test="id!=null and id !=null">
+            and PARENT_ID = #{id}
+        </if>
+        <if test="beginDate!=null and endDate !=null">
+            and CREATE_DATE between #{beginDate} and #{endDate}
+        </if>
+        <if test="experName !=null">
+            and EXPER_NAME like concat('%',#{experName},'%')
+        </if>
+    </select>
+
+    <insert id="addSystemExperimentInfo"
+            parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemExperimentExperInfo">
+        <selectKey keyProperty="id" order="AFTER" resultType="int" databaseId="dm">
+             select @@IDENTITY
+        </selectKey>
+        <selectKey keyProperty="id" order="AFTER" resultType="int" databaseId="mysql">
+            select LAST_INSERT_ID()
+        </selectKey>
+        <if test="_databaseId =='dm'">
+            insert into SYSTEM_EXPERIMENT_EXPER_INFO (
+            EXPER_NAME,
+            PLAN_SUM,
+            CREATE_USER,
+            CREATE_DATE,
+            STATUS,
+            GRIDFSID,
+            FOLDER
+            )values(
+            #{experName},
+            #{planSum},
+            #{createUser},
+            now(),
+            #{status},
+            #{gridfsid},
+            #{folder}
+            )
+        </if>
+        <if test="_databaseId =='mysql'">
+            insert into system_experiment_exper_info (id,
+            exper_name,
+            plan_sum,
+            create_user,
+            create_date,
+            status,
+            gridfsid,
+            folder
+            )values(
+            #{id},
+            #{experName},
+            #{planSum},
+            #{createUser},
+            now(),
+            #{status},
+            #{gridfsid},
+            #{folder}
+            )
+        </if>
+
+    </insert>
+
+    <update id="updateSystemExperimentInfo" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemExperimentExperInfo">
+        update SYSTEM_EXPERIMENT_EXPER_INFO set
+        <if test="updateUser!=null and updateUser!=''">
+            UPDATE_USER = #{updateUser},
+        </if>
+        <if test="experName!=null and experName!=''">
+            EXPER_NAME = #{experName},
+        </if>
+        <if test="parentId !=null">
+            PARENT_ID = #{parentId},
+        </if>
+            UPDATE_DATE = now()
+        where ID = #{id}
+    </update>
+
+    <insert id="addsystemExperimentPlanInfo" parameterType="java.lang.String">
+        <if test="_databaseId =='dm'">
+            insert into SYSTEM_EXPERIMENT_PLAN_INFO (
+            EXPER_ID,
+            PLAN_ID,
+            CREATE_USER,
+            CREATE_DATE
+            )values(
+            #{experId},
+            #{planId},
+            #{createUser},
+            now()
+            )
+        </if>
+        <if test="_databaseId =='mysql'">
+            insert into system_experiment_plan_info (
+            exper_id,
+            plan_id,
+            create_user,
+            create_date
+            )values(
+            #{experId},
+            #{planId},
+            #{createUser},
+            now()
+            )
+        </if>
+    </insert>
+</mapper>

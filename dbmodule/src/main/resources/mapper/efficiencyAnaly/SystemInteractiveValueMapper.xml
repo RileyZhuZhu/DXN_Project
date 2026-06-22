@@ -1,0 +1,350 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.hsfw.dbmodule.dao.efficiencyAnaly.SystemInteractiveValueDao">
+    <resultMap id="BaseResultMap" type="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemInteractiveValue">
+        <id column="id" jdbcType="INTEGER" property="id"/>
+        <result column="exper_id" jdbcType="INTEGER" property="experId"/>
+        <result column="estimate_system_id" jdbcType="INTEGER" property="estimateSystemId"/>
+        <result column="indicator_id" jdbcType="INTEGER" property="indicatorId"/>
+        <result column="param_id" jdbcType="VARCHAR" property="paramId"/>
+        <result column="node_key" jdbcType="VARCHAR" property="nodeKey"/>
+        <result column="name" jdbcType="VARCHAR" property="name"/>
+        <result column="title_id" jdbcType="VARCHAR" property="titleId"/>
+        <result column="description" jdbcType="VARCHAR" property="description"/>
+        <result column="create_user" jdbcType="VARCHAR" property="createUser"/>
+        <result column="create_date" jdbcType="TIMESTAMP" property="createDate"/>
+        <result column="update_user" jdbcType="VARCHAR" property="updateUser"/>
+        <result column="update_date" jdbcType="TIMESTAMP" property="updateDate"/>
+    </resultMap>
+    <insert id="insert" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemInteractiveValue">
+        <if test="_databaseId =='dm'">
+            insert into SYSTEM_INTERACTIVE_VALUE
+            <trim prefix="(" suffix=")" suffixOverrides=",">
+                <if test="experId != null">
+                    EXPER_ID,
+                </if>
+                <if test="estimateSystemId != null">
+                    ESTIMATE_SYSTEM_ID,
+                </if>
+                <if test="indicatorId != null">
+                    INDICATOR_ID,
+                </if>
+                <if test="nodeKey != null and nodeKey != ''">
+                    NODE_KEY,
+                </if>
+                <if test="paramId != null and paramId !=''">
+                    PARAM_ID,
+                </if>
+                <if test="name != null and name !=''">
+                    NAME,
+                </if>
+                <if test="titleId != null and titleId !=''">
+                    TITLE_ID,
+                </if>
+                <if test="description != null and description !=''">
+                    DESCRIPTION,
+                </if>
+            </trim>
+            <trim prefix="values (" suffix=")" suffixOverrides=",">
+                <if test="experId != null">
+                    #{experId},
+                </if>
+                <if test="estimateSystemId != null">
+                    #{estimateSystemId},
+                </if>
+                <if test="indicatorId != null">
+                    #{indicatorId},
+                </if>
+                <if test="nodeKey != null and nodeKey != ''">
+                    #{nodeKey},
+                </if>
+                <if test="paramId != null and paramId !=''">
+                    #{paramId},
+                </if>
+                <if test="name != null and name !=''">
+                    #{name},
+                </if>
+                <if test="titleId != null and titleId !=''">
+                    #{titleId},
+                </if>
+                <if test="description != null and description !=''">
+                    #{description},
+                </if>
+            </trim>
+        </if>
+        <if test="_databaseId =='mysql'">
+            insert into system_interactive_value
+            <trim prefix="(" suffix=")" suffixOverrides=",">
+                <if test="experId != null">
+                    exper_id,
+                </if>
+                <if test="estimateSystemId != null">
+                    estimate_system_id,
+                </if>
+                <if test="indicatorId != null">
+                    indicator_id,
+                </if>
+                <if test="nodeKey != null and nodeKey != ''">
+                    node_key,
+                </if>
+                <if test="paramId != null and paramId !=''">
+                    param_id,
+                </if>
+                <if test="name != null and name !=''">
+                    name,
+                </if>
+                <if test="titleId != null and titleId !=''">
+                    title_id,
+                </if>
+                <if test="description != null and description !=''">
+                    description,
+                </if>
+            </trim>
+            <trim prefix="values (" suffix=")" suffixOverrides=",">
+                <if test="experId != null">
+                    #{experId},
+                </if>
+                <if test="estimateSystemId != null">
+                    #{estimateSystemId},
+                </if>
+                <if test="indicatorId != null">
+                    #{indicatorId},
+                </if>
+                <if test="nodeKey != null and nodeKey != ''">
+                    #{nodeKey},
+                </if>
+                <if test="paramId != null and paramId !=''">
+                    #{paramId},
+                </if>
+                <if test="name != null and name !=''">
+                    #{name},
+                </if>
+                <if test="titleId != null and titleId !=''">
+                    #{titleId},
+                </if>
+                <if test="description != null and description !=''">
+                    #{description},
+                </if>
+            </trim>
+        </if>
+    </insert>
+
+    <select id="selectByPrimaryKey" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemInteractiveValue" resultMap="BaseResultMap">
+        <if test="_databaseId =='dm'">
+            select ID "id",NAME "name",DESCRIPTION "description"
+            from SYSTEM_INTERACTIVE_VALUE
+            where NAME = #{name}
+            and EXPER_ID = #{experId}
+            and INDICATOR_ID = #{indicatorId}
+            and ESTIMATE_SYSTEM_ID = #{estimateSystemId}
+            and NODE_KEY = #{nodeKey}
+            and TITLE_ID = #{titleId}
+            and PARAM_ID = #{paramId}
+        </if>
+        <if test="_databaseId =='mysql'">
+            select id,name,description
+            from system_interactive_value
+            where name = #{name}
+            and exper_id = #{experId}
+            and indicator_id = #{indicatorId}
+            and estimate_system_id = #{estimateSystemId}
+            and node_key = #{nodeKey}
+            and title_id = #{titleId}
+            and param_id = #{paramId}
+        </if>
+    </select>
+    <update id="update" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemInteractiveValue">
+        <if test="_databaseId =='dm'">
+            update SYSTEM_INTERACTIVE_VALUE
+            set UPDATE_DATE=now()
+            <if test="description != null and description !=''">
+                ,DESCRIPTION =#{description}
+            </if>
+            where NAME =#{name}
+            and EXPER_ID = #{experId}
+            and INDICATOR_ID = #{indicatorId}
+            and ESTIMATE_SYSTEM_ID = #{estimateSystemId}
+            and NODE_KEY = #{nodeKey}
+            and TITLE_ID = #{titleId}
+            and PARAM_ID = #{paramId}
+        </if>
+        <if test="_databaseId =='mysql'">
+            update system_interactive_value
+            set update_date=now()
+            <if test="description != null and description !=''">
+                ,description =#{description}
+            </if>
+            where name =#{name}
+            and exper_id = #{experId}
+            and indicator_id = #{indicatorId}
+            and estimate_system_id = #{estimateSystemId}
+            and node_key = #{nodeKey}
+            and title_id = #{titleId}
+            and param_id = #{paramId}
+        </if>
+    </update>
+
+    <select id="selectSystemInteractiveValueList" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemInteractiveValue" resultType="map">
+        <if test="_databaseId =='dm'">
+            select ID "id",NAME "name",DESCRIPTION "description"
+            from SYSTEM_INTERACTIVE_VALUE
+            where PARAM_ID= #{paramId}
+            and EXPER_ID = #{experId}
+            and INDICATOR_ID = #{indicatorId}
+            and ESTIMATE_SYSTEM_ID = #{estimateSystemId}
+            and NODE_KEY = #{nodeKey}
+            and TITLE_ID = #{titleId}
+            ORDER BY ID asc
+        </if>
+        <if test="_databaseId =='mysql'">
+            select id,name,description
+            from system_interactive_value
+            where param_id= #{paramId}
+            and exper_id = #{experId}
+            and indicator_id = #{indicatorId}
+            and estimate_system_id = #{estimateSystemId}
+            and node_key = #{nodeKey}
+            and title_id = #{titleId}
+            ORDER BY id asc
+        </if>
+    </select>
+
+    <select id="selectSystemInteractiveValueList1" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemInteractiveValue" resultType="map">
+        <if test="_databaseId =='dm'">
+            SELECT
+            WM_CONCAT( NAME ) "NAME"
+            FROM
+            SYSTEM_INTERACTIVE_VALUE
+            WHERE
+            PARAM_ID = #{paramId}
+            AND EXPER_ID = #{experId}
+            AND INDICATOR_ID = #{indicatorId}
+            AND ESTIMATE_SYSTEM_ID = #{estimateSystemId}
+            AND NODE_KEY = #{nodeKey}
+            AND TITLE_ID = #{titleId}
+            ORDER BY ID ASC
+        </if>
+        <if test="_databaseId =='mysql'">
+            SELECT
+            GROUP_CONCAT( NAME ) NAME
+            FROM
+            system_interactive_value
+            WHERE
+            param_id = #{paramId}
+            AND exper_id = #{experId}
+            AND indicator_id = #{indicatorId}
+            AND estimate_system_id = #{estimateSystemId}
+            AND node_key = #{nodeKey}
+            AND title_id = #{titleId}
+            ORDER BY id ASC
+        </if>
+
+    </select>
+
+    <select id="selectInteractiveValueList" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemInteractiveValue" resultType="map">
+        <if test="_databaseId =='dm'">
+            SELECT
+            t.PARAMNAME "paramName",
+            WM_CONCAT(t.PARAM_VALUE) "paramValue",
+            WM_CONCAT( t.MEAN_VALUE) "meanValue"
+            FROM
+            ( SELECT
+            b.PARAM_NAME paramName,
+            b.PARAM_VALUE param_value,
+            a.MEAN_VALUE mean_value
+            FROM
+            SYSTEM_INDICATOR_MEAN_VALUE a
+            LEFT JOIN SYSTEM_EXPER_PARAMS b ON a.EXPER_ID = b.EXPER_ID
+            AND a.PARAM_ID = b.PARAM_ID
+            WHERE
+            a.EXPER_ID = #{experId}
+            AND a.INDICATOR_ID = #{indicatorId}
+            and a.ESTIMATE_SYSTEM_ID = #{estimateSystemId}
+            and a.NODE_KEY = #{nodeKey} ) t
+            GROUP BY t.PARAMNAME
+        </if>
+        <if test="_databaseId =='mysql'">
+            SELECT
+            b.param_name paramName,
+            GROUP_CONCAT( b.param_value ORDER BY a.mean_value ASC ) paramValue,
+            GROUP_CONCAT( a.mean_value ORDER BY a.mean_value ASC ) meanValue
+            FROM
+            system_indicator_mean_value a
+            LEFT JOIN system_exper_params b ON a.exper_id = b.exper_id
+            AND a.param_id = b.param_id
+            WHERE
+            a.exper_id = #{experId}
+            AND a.indicator_id = #{indicatorId}
+            and a.estimate_system_id =#{estimateSystemId}
+            and a.node_key = #{nodeKey} GROUP BY b.param_name
+        </if>
+    </select>
+    <select id="selectInteractiveValueCount" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemInteractiveValue" resultType="integer">
+        <if test="_databaseId =='dm'">
+            SELECT
+            MAX( t.PARAM_ID )
+            FROM
+            (
+            SELECT
+            count( b.PARAM_ID ) param_id
+            FROM
+            SYSTEM_INDICATOR_MEAN_VALUE a
+            LEFT JOIN SYSTEM_EXPER_PARAMS b ON a.EXPER_ID = b.EXPER_ID
+            AND a.PARAM_ID = b.PARAM_ID
+            WHERE
+            a.EXPER_ID = #{experId}
+            AND a.INDICATOR_ID = #{indicatorId}
+            and a.ESTIMATE_SYSTEM_ID =#{estimateSystemId}
+            and a.NODE_KEY = #{nodeKey}
+            GROUP BY b.PARAM_NAME) t
+        </if>
+        <if test="_databaseId =='mysql'">
+            SELECT
+            MAX( t.param_id )
+            FROM
+            (
+            SELECT
+            count( b.param_id ) param_id
+            FROM
+            system_indicator_mean_value a
+            LEFT JOIN system_exper_params b ON a.exper_id = b.exper_id
+            AND a.param_id = b.param_id
+            WHERE
+            a.exper_id = #{experId}
+            AND a.indicator_id = #{indicatorId}
+            and a.estimate_system_id =#{estimateSystemId}
+            and a.node_key = #{nodeKey}
+            GROUP BY b.param_name) t
+        </if>
+    </select>
+    <select id="selectInteractiveValueList1" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemInteractiveValue" resultType="map">
+        <if test="_databaseId =='dm'">
+            SELECT
+            b.PARAM_NAME "paramName",
+            a.MEAN_VALUE "meanValue"
+            FROM
+            SYSTEM_INDICATOR_MEAN_VALUE a
+            LEFT JOIN SYSTEM_EXPER_PARAMS b ON a.EXPER_ID = b.EXPER_ID
+            AND a.PARAM_ID = b.PARAM_ID
+            WHERE
+            a.EXPER_ID = #{experId}
+            AND a.INDICATOR_ID = #{indicatorId}
+            and a.ESTIMATE_SYSTEM_ID = #{estimateSystemId}
+            and a.NODE_KEY = #{nodeKey}
+        </if>
+        <if test="_databaseId =='mysql'">
+            SELECT
+            b.param_name paramName,
+            a.mean_value meanValue
+            FROM
+            system_indicator_mean_value a
+            LEFT JOIN system_exper_params b ON a.exper_id = b.exper_id
+            AND a.param_id = b.param_id
+            WHERE
+            a.exper_id = #{experId}
+            AND a.indicator_id = #{indicatorId}
+            and a.estimate_system_id = #{estimateSystemId}
+            and a.node_key = #{nodeKey}
+        </if>
+    </select>
+</mapper>

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.hsfw.dbmodule.dao.efficiencyAnaly.InitorderBattleDao">
+
+    <insert id="insertInitorderBattle">
+        insert into ${tableName}(UnitID,UnitDBGUID,UnitType,SubType,UnitCategory,UnitName,UnitClass,UnitSide,GroupID,GroupName)
+        values (#{unitId},#{unitDbGuid},#{unitType},#{subType},#{unitCategory},#{unitName},#{unitClass},#{unitSide},#{groupId},#{groupName})
+    </insert>
+    <update id="createInitorderBattle">
+        create temporary table if not exists ${tableName}
+        (UnitID varchar(200),
+        UnitDBGUID varchar(200),
+        UnitType varchar(200),
+        SubType varchar(200),
+        UnitCategory varchar(200),
+        UnitName varchar(200),
+        UnitClass varchar(200),
+        UnitSide varchar(200),
+        GroupID varchar(200),
+        GroupName varchar(200))
+    </update>
+    <select id="selectInitorderBattle" resultType="java.util.HashMap" >
+        select * from  ${tableName}
+    </select>
+    <select id="runSqlStatement " statementType="CALLABLE" resultType="java.util.Map" >
+        { CALL run_sql_statement (#{sqlStatement,mode=IN,jdbcType=BLOB}) }
+    </select>
+    <select id="selectSideInfo" resultType="java.util.HashMap" >
+        select UNITSIDE "side" from  INITORDERBATTLE_${experId} where EXPERID = #{experId} group by UNITSIDE
+    </select>
+
+    <select id="selectPlatFormInfo" resultType="java.util.HashMap" >
+        select DISTINCT UNITID "UnitID",UNITNAME "UnitName",UNITTYPE "UnitType" from  INITORDERBATTLE_${experId} where EXPERID = #{experId}  and UNITSIDE = #{side}
+    </select>
+    <select id="selectPlatFormCount" resultType="integer"  parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.InitOrderBattle">
+        select count(UNITID) from  INITORDERBATTLE_${experId}
+        where 1=1
+        <if test="experId != null ">
+            and EXPERID = #{experId}
+        </if>
+        <if test="unitSide != null and unitSide != '' ">
+            and UNITSIDE in
+            <foreach item="item" index="index" collection="unitSide.split(',')" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        <if test="planId != null">
+            and PLANID = #{planId}
+        </if>
+        <if test="runSeqNo != null">
+            and RUNSEQNO = #{runSeqNo}
+        </if>
+    </select>
+    <select id="selectOODAInfo" resultType="map"  parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.InitOrderBattle">
+        select to_char(avg(OODADETECTIONCYCLE)) "oODADetectionCycle",to_char(avg(OODATARGETINGCYCLE)) "oODATargetingCycle",to_char(avg(OODAEVASIVECYCLE)) "oODAEvasiveCycle" from  INITORDERBATTLE_${experId}
+        where 1=1
+        <if test="experId != null ">
+            and EXPERID = #{experId}
+        </if>
+        <if test="unitId != null and unitId != '' ">
+            and UNITID in
+            <foreach item="item" index="index" collection="unitId.split(',')" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        <if test="unitSide != null and unitSide != '' ">
+            and UNITSIDE in
+            <foreach item="item" index="index" collection="unitSide.split(',')" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        <if test="planId != null">
+            and PLANID = #{planId}
+        </if>
+        <if test="runSeqNo != null">
+            and RUNSEQNO = #{runSeqNo}
+        </if>
+    </select>
+
+    <select id="selectBattleDamageInfo" resultType="String"  parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.InitOrderBattle">
+        SELECT
+        sum((a.CURRENTDP - b.UNITCURRENTDP)* a.UNITVALUE) "UnitValue"
+        FROM
+        INITORDERBATTLE_${experId} a,
+        FINISHORDERBATTLE_${experId} b
+        WHERE
+        a.UnitID = b.UnitID
+        AND a.UNITSIDE = #{unitSide}
+        <if test="experId != null ">
+            and a.EXPERID = #{experId}
+        </if>
+        <if test="planId != null">
+            and a.PLANID = #{planId}
+        </if>
+        <if test="runSeqNo != null">
+            and a.RUNSEQNO = #{runSeqNo}
+        </if>
+    </select>
+</mapper>

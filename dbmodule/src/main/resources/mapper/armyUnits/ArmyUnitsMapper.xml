@@ -1,0 +1,557 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.hsfw.dbmodule.dao.armyUnits.ArmyUnitsDao">
+    <resultMap id="ArmyTreeMap" type="com.hsfw.dbmodule.entity.armyUnits.BattleFrameDir">
+        <result column="id" jdbcType="INTEGER" property="id"/>
+        <result column="guid" jdbcType="VARCHAR" property="guid"/>
+        <result column="name" jdbcType="VARCHAR" property="name"/>
+        <result column="parentId" jdbcType="INTEGER" property="parentId"/>
+        <result column="ParentGUID" jdbcType="VARCHAR" property="parentGuid"/>
+        <result column="createby" jdbcType="VARCHAR" property="createBy"/>
+        <result column="createtime" jdbcType="VARCHAR" property="createTime"/>
+        <result column="comments" jdbcType="VARCHAR" property="comments"/>
+        <result column="ordernum" jdbcType="INTEGER" property="orderNum"/>
+    </resultMap>
+    <resultMap id="BattleFrameArmMap" type="com.hsfw.dbmodule.entity.armyUnits.BattleFrameArm">
+        <result column="id" jdbcType="INTEGER" property="id"/>
+        <result column="guid" jdbcType="VARCHAR" property="guid"/>
+        <result column="armName" jdbcType="VARCHAR" property="armName"/>
+        <result column="parentId" jdbcType="INTEGER" property="parentId"/>
+        <result column="parentGuid" jdbcType="VARCHAR" property="parentGuid"/>
+        <result column="armCount" jdbcType="INTEGER" property="armCount"/>
+        <result column="armType" jdbcType="VARCHAR" property="armType"/>
+        <result column="armId" jdbcType="INTEGER" property="armId"/>
+        <result column="armGuid" jdbcType="VARCHAR" property="armGuid"/>
+        <result column="loadoutId" jdbcType="INTEGER" property="loadoutId"/>
+        <result column="loadoutGuid" jdbcType="VARCHAR" property="loadoutGuid"/>
+        <result column="path" jdbcType="VARCHAR" property="path"/>
+        <result column="create_user" jdbcType="VARCHAR" property="createUser"/>
+        <result column="update_user" jdbcType="VARCHAR" property="updateUser"/>
+    </resultMap>
+    <resultMap id="EntityDataMap" type="com.hsfw.dbmodule.entity.armyUnits.EntityData">
+        <result column="id" jdbcType="INTEGER" property="id"/>
+        <result column="guid" jdbcType="VARCHAR" property="guid"/>
+        <result column="type" jdbcType="VARCHAR" property="type"/>
+        <result column="name" jdbcType="VARCHAR" property="name"/>
+        <result column="operatorCountry" jdbcType="VARCHAR" property="operatorCountry"/>
+        <result column="countryId" jdbcType="VARCHAR" property="countryId"/>
+        <result column="yearCommissioned" jdbcType="VARCHAR" property="yearCommissioned"/>
+        <result column="yearDecommissioned" jdbcType="VARCHAR" property="yearDecommissioned"/>
+        <result column="hypothetical" jdbcType="VARCHAR" property="hypothetical"/>
+    </resultMap>
+
+    <select id="getArmyTreeMenu" parameterType="com.hsfw.dbmodule.entity.armyUnits.BattleFrameDir"
+            resultMap="ArmyTreeMap">
+        select  ID "id",GUID "guid",
+        NAME "name",PARENTID "parentid",PARENTGUID "parentguid",COMMENTS "Comments",
+        ORDERNUM "OrderNum",CREATEBY "createby",CREATETIME "createtime",
+        CREATE_USER "create_user",CREATE_DATE "create_date" from BATTLEFRAMEDIR where 1=1
+        <if test="id!=null">
+            and ID= #{id}
+        </if>
+        <if test="guid!=null and guid !=''">
+            and GUID=#{guid}
+        </if>
+        <if test="name !=null and name !=''">
+            and NAME=#{name}
+        </if>
+        <if test="parentId !=null">
+            and PARENTID=#{parentId}
+        </if>
+        <if test="parentGuid !=null and parentGuid !=''">
+            and PARENTGUID=#{parentGuid}
+        </if>
+        <if test="createUser !='admin'">
+            and (CREATE_USER ='admin' or CREATE_USER =#{createUser})
+        </if>
+        order by ORDERNUM
+    </select>
+
+    <select id="getChildIdListByIdList" resultType="STRING">
+        SELECT GUID "guid"
+        FROM BATTLEFRAMEDIR
+        WHERE PARENTGUID IN
+        <foreach
+                item="item"
+                index="index"
+                collection="guidList"
+                open="("
+                separator=","
+                close=")">
+            #{item}
+        </foreach>
+    </select>
+
+    <update id="updateArmyTreeNode" parameterType="com.hsfw.dbmodule.entity.armyUnits.BattleFrameDir">
+        update BATTLEFRAMEDIR
+        <set>
+            <if test="name!=null and name !=''">
+                NAME = #{name},
+            </if>
+            <if test="comments !=null">
+                COMMENTS = #{comments},
+            </if>
+            <if test="orderNum !=null and orderNum!=''">
+                ORDERNUM = #{orderNum},
+            </if>
+            <if test="updateUser != null" >
+                UPDATE_USER = #{updateUser,jdbcType=VARCHAR},
+            </if>
+                UPDATE_DATE = now()
+        </set>
+        where GUID = #{guid}
+    </update>
+    <update id="updateTreeNodeOrder">
+        update BATTLEFRAMEDIR set ORDERNUM = ${newOrderNum},UPDATE_USER=#{userId},UPDATE_DATE = now() where GUID = #{guid};
+        update BATTLEFRAMEDIR set ORDERNUM = ${oldOrderNum},UPDATE_USER=#{userId},UPDATE_DATE = now() where GUID  = #{changeGUID};
+    </update>
+    <insert id="insertArmyTreeNode" parameterType="com.hsfw.dbmodule.entity.armyUnits.BattleFrameDir">
+        <selectKey keyProperty="id" order="AFTER" resultType="int" databaseId="dm">
+             select @@IDENTITY
+        </selectKey>
+        <selectKey keyProperty="id" order="AFTER" resultType="int" databaseId="mysql">
+            select LAST_INSERT_ID()
+        </selectKey>
+        <if test="_databaseId =='dm'">
+            insert into BATTLEFRAMEDIR(
+            GUID,
+            NAME,
+            PARENTID,
+            PARENTGUID,
+            comments,
+            ORDERNUM,
+            CREATEBY,
+            CREATETIME,
+            CREATE_USER,
+            CREATE_DATE)values
+            (
+            #{guid},
+            #{name},
+            #{parentId},
+            #{parentGuid},
+            #{comments},
+            #{orderNum},
+            #{createBy},
+            now(),
+            #{createUser},
+            now())
+        </if>
+        <if test="_databaseId =='mysql'">
+            insert into battleframedir(id,
+            guid,
+            name,
+            parentid,
+            parentguid,
+            Comments,
+            OrderNum,
+            createby,
+            createtime,
+            create_user,
+            create_date
+            )values
+            (#{id},
+            #{guid},
+            #{name},
+            #{parentId},
+            #{parentGuid},
+            #{comments},
+            #{orderNum},
+            #{createBy},
+            now(),
+            #{createUser},
+            now())
+        </if>
+    </insert>
+
+    <delete id="deleteArmyTreeNode">
+        delete from BATTLEFRAMEDIR where GUID in
+        <foreach
+                item="item"
+                index="index"
+                collection="idList"
+                open="("
+                separator=","
+                close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+          and CREATE_USER = #{userId}
+         </if>
+    </delete>
+
+    <select id="getArmyData" resultMap="BattleFrameArmMap">
+        <if test="_databaseId =='dm'">
+            select ID "id",GUID "guid",ARMNAME "armName",PARENTID "parentId",PARENTGUID "parentGuid",ARMCOUNT "armCount",ARMTYPE "armType",
+             ARMID "armId",ARMGUID "armGuid",LOADOUTID "loadoutId",LOADOUTGUID "loadoutGuid" from BATTLEFRAMEARM where 1=1
+            <if test="armName != null">
+                AND ARMNAME LIKE '%${armName}%'
+            </if>
+            <if test="parentGUIDList !=null and parentGUIDList.size()>0">
+                and PARENTGUID in
+                <foreach
+                        item="item"
+                        index="index"
+                        collection="parentGUIDList"
+                        open="("
+                        separator=","
+                        close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="armType !=null and armType !=''">
+                and ARMTYPE =#{armType}
+            </if>
+            <if test="createUser !='admin'">
+                and (CREATE_USER = 'admin' or CREATE_USER =#{createUser})
+            </if>
+            LIMIT #{fromRecord}, #{pageSize}
+        </if>
+        <if test="_databaseId =='mysql'">
+            select
+            id,guid,armName,parentId,parentGuid,armCount,armType,armId,
+            armGuid,loadoutId,loadoutGuid,create_user,create_date,update_user,
+            update_date from battleframearm where 1=1
+            <if test="armName != null">
+                AND ArmName LIKE CONCAT(CONCAT('%',#{armName}),'%')
+            </if>
+            <if test="parentGUIDList !=null and parentGUIDList.size()>0">
+                and parentGUID in
+                <foreach
+                        item="item"
+                        index="index"
+                        collection="parentGUIDList"
+                        open="("
+                        separator=","
+                        close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="armType !=null and armType !=''">
+                and armType =#{armType}
+            </if>
+            <if test="createUser !='admin'">
+                and (create_user = 'admin' or create_user =#{createUser})
+            </if>
+            LIMIT #{fromRecord}, #{pageSize}
+        </if>
+    </select>
+
+    <select id="getArmyDataCount" resultType="INTEGER">
+        <if test="_databaseId =='dm'">
+            select count(1) from BATTLEFRAMEARM where 1=1
+            <if test="armName != null">
+                AND ARMNAME LIKE '%${armName}%'
+            </if>
+            <if test="parentGUIDList !=null and parentGUIDList.size()>0">
+                and PARENTGUID in
+                <foreach
+                        item="item"
+                        index="index"
+                        collection="parentGUIDList"
+                        open="("
+                        separator=","
+                        close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="armType !=null and armType !=''">
+                and ARMTYPE =#{armType}
+            </if>
+            <if test="createUser !='admin'">
+                and (CREATE_USER = 'admin' or CREATE_USER =#{createUser})
+            </if>
+        </if>
+        <if test="_databaseId =='mysql'">
+            select count(1) from battleframearm where 1=1
+            <if test="armName != null">
+                AND ArmName LIKE CONCAT(CONCAT('%',#{armName}),'%')
+            </if>
+            <if test="parentGUIDList !=null and parentGUIDList.size()>0">
+                and parentGUID in
+                <foreach
+                        item="item"
+                        index="index"
+                        collection="parentGUIDList"
+                        open="("
+                        separator=","
+                        close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="armType !=null and armType !=''">
+                and armType =#{armType}
+            </if>
+            <if test="createUser !='admin'">
+                and (create_user = 'admin' or create_user =#{createUser})
+            </if>
+        </if>
+    </select>
+    <insert id="insertArmyData" parameterType="com.hsfw.dbmodule.entity.armyUnits.BattleFrameArm">
+        <selectKey keyProperty="id" order="AFTER" resultType="int" databaseId="dm">
+             select @@IDENTITY
+        </selectKey>
+        <selectKey keyProperty="id" order="AFTER" resultType="int" databaseId="mysql">
+            select LAST_INSERT_ID()
+        </selectKey>
+        <if test="_databaseId =='dm'">
+            insert into
+             BATTLEFRAMEARM(GUID,ARMNAME,ARMCOUNT,PARENTID,PARENTGUID,ARMTYPE,ARMID,ARMGUID,CREATE_USER,CREATE_DATE)
+            values
+             (#{guid},#{armName},#{armCount},#{parentId},#{parentGuid},#{armType},#{armId},#{armGuid},#{createUser},now())
+        </if>
+        <if test="_databaseId =='mysql'">
+            insert into
+            battleframearm(id,guid,armName,armCount,parentId,parentGuid,ArmType,ArmId,ArmGuid,loadoutId,loadoutGuid,create_user,create_date)
+            values
+            (#{id},#{guid},#{armName},#{armCount},#{parentId},#{parentGuid},#{armType},#{armId},#{armGuid},#{loadoutId},#{loadoutGuid},#{createUser},now())
+        </if>
+    </insert>
+    <update id="updateArmyData" parameterType="com.hsfw.dbmodule.entity.armyUnits.BattleFrameArm">
+        update BATTLEFRAMEARM
+        <set>
+            <if test="armName !=null and armName!=''">
+                ARMNAME=#{armName},
+            </if>
+            <if test="armCount !=null and armCount !=''">
+                ARMCOUNT=#{armCount},
+            </if>
+            <if test="parentId !=null and parentId !=''">
+                PARENTID =#{parentId},
+            </if>
+            <if test="parentGuid !=null and parentGuid !=''">
+                PARENTGUID =#{parentGuid},
+            </if>
+            <if test="updateUser != null" >
+                UPDATE_USER=#{updateUser}
+            </if>
+                UPDATE_DATE = now()
+        </set>
+        where ID=#{id}
+    </update>
+
+    <delete id="deleteArmyData" parameterType="com.hsfw.dbmodule.entity.armyUnits.BattleFrameArm">
+        delete from BATTLEFRAMEARM where ID=#{id} and CREATE_USER =#{createUser}
+    </delete>
+
+    <select id="getArmyDataById" resultMap="BattleFrameArmMap">
+        select ID "id",
+        GUID "guid",
+        ARMNAME "armName",
+        PARENTID "parentId",
+        PARENTGUID "parentGuid",
+        ARMCOUNT "armCount",
+        ARMTYPE "armType",
+        ARMID "armId",
+        ARMGUID "armGuid",
+        LOADOUTID "loadoutId",
+        LOADOUTGUID "loadoutGuid",
+        CREATE_USER "createUser",
+        UPDATE_USER "updateUser",
+        CREATE_DATE "createDate",
+        UPDATE_DATE "updateDate" from BATTLEFRAMEARM where 1=1
+        <if test="id!=null and id !=''">
+            and ID=#{id}
+        </if>
+        <if test="armName != null and armName !=''">
+            and ARMNAME=#{armName}
+        </if>
+        <if test="parentId !=null and parentId !=''">
+            and PARENTID=#{id}
+        </if>
+    </select>
+    <select id="getEntityData" resultMap="EntityDataMap"
+            parameterType="com.hsfw.dbmodule.dto.armyUnits.EntityDataDto">
+        <if test="_databaseId =='dm'">
+            select ID "id",GUID "guid","TYPE" "type",NAME "name",COUNTRYID "countryid",CASE  when OPERATORCOUNTRY is null then '无' else OPERATORCOUNTRY end as "operatorCountry",
+            YEARCOMMISSIONED "yearCommissioned",YEARDECOMMISSIONED "yearDecommissioned",CASE HYPOTHETICAL when '0' then '否' else '是' end as "hypothetical"
+            from ENTITY_DATA_V
+            where 1=1
+            and "TYPE" =#{type}
+            <if test="name !=null and name !=''">
+                and NAME like '%${name}%'
+            </if>
+            <if test="operatorCountry !=null and operatorCountry !=''">
+                and OPERATORCOUNTRY =#{operatorCountry}
+            </if>
+            <if test="countryId !=null and countryId !=''">
+                and COUNTRYID like '%${countryId}%'
+            </if>
+            <if test="yearCommissioned !=null and yearCommissioned!=''">
+                and YEARCOMMISSIONED = #{yearCommissioned}
+            </if>
+            <if test="yearDecommissioned!=null and yearDecommissioned !=''">
+                and YEARDECOMMISSIONED = #{yearDecommissioned}
+            </if>
+            <if test="hypothetical!=null and hypothetical !=''">
+                and HYPOTHETICAL = #{hypothetical}
+            </if>
+            <if test="createUser !='admin'">
+                and (CREATEUSER = 'admin' or CREATEUSER =#{createUser})
+            </if>
+            ORDER BY ID ASC
+            LIMIT #{fromRecord}, #{pageSize}
+        </if>
+        <if test="_databaseId =='mysql'">
+            select id,guid,type,countryid,name,operatorCountry,yearCommissioned,yearDecommissioned,CASE hypothetical when '0' then '否' else '是' end as hypothetical
+            from entity_data_v
+            where 1=1
+            and type =#{type}
+            <if test="name !=null and name !=''">
+                and name like concat(concat('%',#{name}),'%')
+            </if>
+            <if test="operatorCountry !=null and operatorCountry !=''">
+                and operatorCountry =#{operatorCountry}
+            </if>
+            <if test="countryId !=null and countryId !=''">
+                and countryId =#{countryId}
+            </if>
+            <if test="yearCommissioned !=null and yearCommissioned!=''">
+                and yearCommissioned = #{yearCommissioned}
+            </if>
+            <if test="yearDecommissioned!=null and yearDecommissioned !=''">
+                and yearDecommissioned =#{yearDecommissioned}
+            </if>
+            <if test="hypothetical!=null and hypothetical !=''">
+                and hypothetical =#{hypothetical}
+            </if>
+            <if test="createUser !='admin'">
+                and (createUser = 'admin' or createUser =#{createUser})
+            </if>
+            order by id asc
+            LIMIT #{fromRecord}, #{pageSize}
+        </if>
+    </select>
+
+    <select id="getEntityDataCount" resultType="INTEGER"
+            parameterType="com.hsfw.dbmodule.dto.armyUnits.EntityDataDto">
+        <if test="_databaseId =='dm'">
+            select count(1)
+            from ENTITY_DATA_V
+            where 1=1
+            and TYPE =#{type}
+            <if test="name !=null and name !=''">
+                and NAME like '%${name}%'
+            </if>
+            <if test="operatorCountry !=null and operatorCountry !=''">
+                and OPERATORCOUNTRY =#{operatorCountry}
+            </if>
+            <if test="countryId !=null and countryId !=''">
+                and COUNTRYID like '%${countryId}%'
+            </if>
+            <if test="yearCommissioned !=null and yearCommissioned!=''">
+                and YEARCOMMISSIONED = #{yearCommissioned}
+            </if>
+            <if test="yearDecommissioned!=null and yearDecommissioned !=''">
+                and YEARDECOMMISSIONED =#{yearDecommissioned}
+            </if>
+            <if test="hypothetical!=null and hypothetical !=''">
+                and HYPOTHETICAL =#{hypothetical}
+            </if>
+            <if test="createUser !='admin'">
+                and (CREATEUSER = 'admin' or CREATEUSER =#{createUser})
+            </if>
+        </if>
+        <if test="_databaseId =='mysql'">
+            select count(1)
+            from entity_data_v
+            where 1=1
+            and type =#{type}
+            <if test="name !=null and name !=''">
+                and name like '%${name}%'
+            </if>
+            <if test="operatorCountry !=null and operatorCountry !=''">
+                and operatorCountry =#{operatorCountry}
+            </if>
+            <if test="countryId !=null and countryId !=''">
+                and countryId = #{countryId}
+            </if>
+            <if test="yearCommissioned !=null and yearCommissioned!=''">
+                and yearCommissioned = #{yearCommissioned}
+            </if>
+            <if test="yearDecommissioned!=null and yearDecommissioned !=''">
+                and yearDecommissioned =#{yearDecommissioned}
+            </if>
+            <if test="hypothetical!=null and hypothetical !=''">
+                and hypothetical =#{hypothetical}
+            </if>
+            <if test="createUser !='admin'">
+                and (createUser = 'admin' or createUser =#{createUser})
+            </if>
+        </if>
+    </select>
+
+    <select id="getArmyTypeNum" resultType="INTEGER">
+        <if test="_databaseId =='dm'">
+            select count(DISTINCT ARMGUID) from BATTLEFRAMEARM where 1=1
+            <if test="parentGUIDList !=null and parentGUIDList.size()>0">
+                and PARENTGUID in
+                <foreach
+                        item="item"
+                        index="index"
+                        collection="parentGUIDList"
+                        open="("
+                        separator=","
+                        close=")">
+                    #{item}
+                </foreach>
+            </if>
+        </if>
+        <if test="_databaseId =='mysql'">
+            select count(DISTINCT ArmGUID,ArmType) from battleframearm where 1=1
+            <if test="parentGUIDList !=null and parentGUIDList.size()>0">
+                and parentGUID in
+                <foreach
+                        item="item"
+                        index="index"
+                        collection="parentGUIDList"
+                        open="("
+                        separator=","
+                        close=")">
+                    #{item}
+                </foreach>
+            </if>
+        </if>
+    </select>
+    <select id="getArmyEquipSum" resultType="INTEGER">
+        <if test="_databaseId =='dm'">
+            select case when ISNULL(SUM(ARMCOUNT)) then 0 else sum(ARMCOUNT) end armCount from BATTLEFRAMEARM where 1=1
+            <if test="parentGUIDList !=null and parentGUIDList.size()>0">
+                and PARENTGUID in
+                <foreach
+                        item="item"
+                        index="index"
+                        collection="parentGUIDList"
+                        open="("
+                        separator=","
+                        close=")">
+                    #{item}
+                </foreach>
+            </if>
+        </if>
+        <if test="_databaseId =='mysql'">
+            select if (isnull(sum(armCount)), 0, sum(armCount)) from battleframearm where 1=1
+            <if test="parentGUIDList !=null and parentGUIDList.size()>0">
+                and parentGUID in
+                <foreach
+                        item="item"
+                        index="index"
+                        collection="parentGUIDList"
+                        open="("
+                        separator=","
+                        close=")">
+                    #{item}
+                </foreach>
+            </if>
+        </if>
+    </select>
+
+    <select id="selectMaxOrderNumByParentGUID" resultType="Integer" parameterType="string">
+      select MAX(ORDERNUM) from  BATTLEFRAMEDIR where PARENTGUID = #{parentGUID}
+    </select>
+    <select id="selectByPrimaryKey" resultMap="ArmyTreeMap" parameterType="Integer" >
+        select
+        ID "id",NAME "Name",PARENTID "parentID",CREATEBY "CreateBy",CREATETIME "CreateTime",COMMENTS "Comments",ORDERNUM "orderNum"
+        from BATTLEFRAMEDIR
+        where ID = #{id,jdbcType=INTEGER}
+    </select>
+</mapper>

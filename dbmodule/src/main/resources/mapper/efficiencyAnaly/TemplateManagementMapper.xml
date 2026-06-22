@@ -1,0 +1,875 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hsfw.dbmodule.dao.efficiencyAnaly.TemplateManagementDao">
+    <resultMap id="templateMap" type="com.hsfw.dbmodule.entityext.efficiencyAnaly.SystemIndicatorTemplateExt">
+        <result column="id" jdbcType="INTEGER" property="id"/>
+        <result column="template_name" jdbcType="VARCHAR" property="templateName"/>
+        <result column="template_desc" jdbcType="VARCHAR" property="templateDesc"/>
+        <result column="create_user" jdbcType="VARCHAR" property="createUser"/>
+        <result column="update_user" jdbcType="VARCHAR" property="updateUser"/>
+        <result column="create_date" jdbcType="TIMESTAMP" property="createDate"/>
+        <result column="update_date" jdbcType="TIMESTAMP" property="updateDate"/>
+        <collection property="lineExt" column="{templateId=id}"
+                    select="getTemplateLineExt"/>
+    </resultMap>
+    <resultMap id="lineExtMap" type="com.hsfw.dbmodule.entityext.efficiencyAnaly.SystemIndicatorTemplateLineExt">
+        <result column="id" jdbcType="INTEGER" property="id"/>
+        <result column="template_id" jdbcType="INTEGER" property="templateId"/>
+        <result column="parent_id" jdbcType="INTEGER" property="parentId"/>
+        <result column="node_name" jdbcType="VARCHAR" property="nodeName"/>
+        <result column="node_code" jdbcType="VARCHAR" property="nodeCode"/>
+        <result column="indicator_id" jdbcType="INTEGER" property="indicatorId"/>
+        <result column="weight" jdbcType="DECIMAL" property="weight"/>
+        <result column="point_zero" jdbcType="VARCHAR" property="pointZero"/>
+        <result column="point_middle" jdbcType="VARCHAR" property="pointMiddle"/>
+        <result column="point_one" jdbcType="VARCHAR" property="pointOne"/>
+        <result column="good_value" jdbcType="VARCHAR" property="goodValue"/>
+        <result column="bad_value" jdbcType="VARCHAR" property="badValue"/>
+        <result column="turn_value" jdbcType="VARCHAR" property="turnValue"/>
+        <result column="turn_work_value" jdbcType="VARCHAR" property="turnWorkValue"/>
+        <result column="node_desc" jdbcType="VARCHAR" property="nodeDesc"/>
+        <result column="parent_name" jdbcType="VARCHAR" property="parentName"/>
+        <result column="create_user" jdbcType="VARCHAR" property="createUser"/>
+        <result column="update_user" jdbcType="VARCHAR" property="updateUser"/>
+        <result column="create_date" jdbcType="TIMESTAMP" property="createDate"/>
+        <result column="update_date" jdbcType="TIMESTAMP" property="updateDate"/>
+        <result column="node_function" jdbcType="VARCHAR" property="nodeFunction"/>
+        <result column="expression" jdbcType="VARCHAR" property="expression"/>
+        <collection property="children" column="{parentId=id}"
+                    select="getChildrenLine"/>
+    </resultMap>
+
+    <select id="listIndicatorCategory" resultType="hashmap">
+        <if test="_databaseId =='dm'">
+            select DISTINCT a.INDICATOR_GROUP "value", b.DICT_NAME "label",a.INDICATOR_CATEGORY "indicatorCategory"
+            from SYSTEM_INDICATOR a left join SYS_DICT b
+            on a.INDICATOR_GROUP = b.ID
+        </if>
+        <if test="_databaseId =='mysql'">
+            select DISTINCT a.indicator_group value, b.dict_name label,a.indicator_category indicatorCategory
+            from system_indicator a left join sys_dict b
+            on a.indicator_group =b.id
+        </if>
+    </select>
+    <select id="listIndicatorsByCategory" resultType="hashmap">
+        <if test="_databaseId =='dm'">
+            select  ID "id", INDICATOR_NAME "name", INDICATOR_GROUP "indicator_group", INDICATOR_DESC "indicator_desc",
+            ENABLE_FLAG "enable_flag", ENABLE_DEL "enable_del", CREATE_USER "create_user", CREATE_DATE "create_date",
+            UPDATE_USER "update_user", UPDATE_DATE "update_date"
+            from SYSTEM_INDICATOR
+            where 1=1 and ENABLE_FLAG =1
+            <if test="category !=''">
+                and INDICATOR_GROUP = #{category}
+            </if>
+        </if>
+        <if test="_databaseId =='mysql'">
+            select id id, indicator_name name, indicator_group indicator_group, indicator_desc indicator_desc,
+            enable_flag enable_flag, enable_del enable_del, create_user create_user, create_date create_date,
+            update_user update_user, update_date update_date
+            from system_indicator
+            where 1=1 and enable_flag =1
+            <if test="category !=''">
+                and indicator_group = #{category}
+            </if>
+        </if>
+    </select>
+
+    <select id="listTemplateData" resultType="hashmap"
+            parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemIndicatorTemplateLine">
+        <if test="_databaseId =='dm'">
+            select
+            max(ID) "id", TEMPLATE_NAME "template_name", TEMPLATE_DESC "template_desc", CREATE_USER "create_user", CREATE_DATE
+            "create_date",UPDATE_USER "update_user", UPDATE_DATE "update_date"
+            from SYSTEM_INDICATOR_TEMPLATE
+            where 1=1
+            <if test="templateName !=''">
+                and TEMPLATE_NAME = #{templateName}
+            </if>
+        </if>
+        <if test="_databaseId =='mysql'">
+            select
+            max(id) id, template_name template_name, template_desc template_desc, create_user create_user, create_date
+            create_date,
+            update_user update_user, update_date update_date
+            from system_indicator_template
+            where 1=1
+            <if test="templateName !=''">
+                and template_name = #{templateName}
+            </if>
+        </if>
+    </select>
+    <select id="selectTemplateData" resultType="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemIndicatorTemplate"
+            parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemIndicatorTemplate">
+        <if test="_databaseId =='dm'">
+            select
+            ID "id", TEMPLATE_NAME "templateName", TEMPLATE_DESC "templateDesc", CREATE_USER "createUser", CREATE_DATE
+            "createDate",UPDATE_USER "updateUser", UPDATE_DATE "updateDate"
+            from SYSTEM_INDICATOR_TEMPLATE
+            where 1=1
+            <if test=" templateName != null and templateName !=''">
+                and TEMPLATE_NAME = #{templateName}
+            </if>
+            <if test="id !=null and id !=0">
+                and ID = #{id}
+            </if>
+            <if test="enableFlag !=null">
+                and ENABLE_FLAG =#{enableFlag}
+            </if>
+        </if>
+        <if test="_databaseId =='mysql'">
+            select
+            id id, template_name templateName, template_desc templateDesc, create_user createUser, create_date
+            createDate,update_user updateUser, update_date updateDate
+            from system_indicator_template
+            where 1=1
+            <if test=" templateName != null and templateName !=''">
+                and template_name = #{templateName}
+            </if>
+            <if test="id !=null and id !=0">
+                and id = #{id}
+            </if>
+            <if test="enableFlag !=null">
+                and enable_flag =#{enableFlag}
+            </if>
+        </if>
+    </select>
+    <delete id="deleteTemplateDataByID" parameterType="integer">
+        delete from SYSTEM_INDICATOR_TEMPLATE where ID = #{id,jdbcType=INTEGER};
+        delete from  SYSTEM_INDICATOR_TEMPLATE_LINE where TEMPLATE_ID = #{id,jdbcType=INTEGER}
+    </delete>
+    <update id="updateTemplateDataByID">
+        update SYSTEM_INDICATOR_TEMPLATE
+        <set>
+            <if test="template_name != null">
+                TEMPLATE_NAME = #{template_name,jdbcType=VARCHAR},
+            </if>
+            <if test="template_desc != null">
+                TEMPLATE_DESC = #{template_desc,jdbcType=VARCHAR},
+            </if>
+            <if test="update_user != null">
+                UPDATE_USER = #{update_user,jdbcType=VARCHAR},
+            </if>
+            <if test="update_date != null">
+                UPDATE_DATE = #{update_date,jdbcType=TIMESTAMP},
+            </if>
+        </set>
+        where ID = #{id,jdbcType=INTEGER}
+    </update>
+    <insert id="insertTemplateData">
+        insert into SYSTEM_INDICATOR_TEMPLATE (TEMPLATE_NAME, TEMPLATE_DESC, CREATE_USER,
+          CREATE_DATE, UPDATE_USER, UPDATE_DATE
+          )
+        values (#{template_name,jdbcType=VARCHAR}, #{template_desc,jdbcType=VARCHAR}, #{create_user,jdbcType=VARCHAR},
+          #{create_date,jdbcType=TIMESTAMP}, #{update_user,jdbcType=VARCHAR}, #{update_date,jdbcType=TIMESTAMP}
+          )
+    </insert>
+    <select id="listIndicatorDataByTemplateID" resultType="hashmap" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemIndicatorTemplateLine">
+        <if test="_databaseId =='dm'">
+            select
+            a.ID "id", a.TEMPLATE_ID "templateId", a.PARENT_ID "parentId",a.PARENT_NAME "parent" ,a.NODE_NAME "nodeName", a.NODE_CODE
+            "key", a.POINT_ONE "pointOne",
+            a.INDICATOR_ID "indicatorId", a.WEIGHT "weight",
+            a.GOOD_VALUE "goodValue",a.BAD_VALUE "badValue",a.TURN_VALUE "turnValue",a.TURN_WORK_VALUE "turnWorkValue",
+            a.NODE_FUNCTION "nodeFunction",a.NODE_DESC "nodeDesc",utl_raw.cast_to_varchar2(dbms_lob.substr(b.EXPRESSION,'3000',1)) "expression",
+            b.INDICATOR_TYPE "indicatorType",b.INDICATOR_CATEGORY "indicatorCategory"
+            from SYSTEM_INDICATOR_TEMPLATE_LINE a
+            left join SYSTEM_INDICATOR b on a.INDICATOR_ID = b.ID
+            <where>
+                <if test="templateId!=null">
+                    and a.TEMPLATE_ID = #{templateId}
+                </if>
+                <if test="id !=null">
+                    and a.ID = #{id}
+                </if>
+                <if test="parentId !='' and parentId !=null">
+                    and a.PARENT_ID = #{parentId}
+                </if>
+            </where>
+        </if>
+        <if test="_databaseId =='mysql'">
+            select
+            a.id id, a.template_id templateId, a.parent_id parentId,a.parent_name parent ,a.node_name nodeName, a.node_code
+            'key', a.point_one pointOne,
+            a.indicator_id indicatorId, a.weight weight,
+            a.good_value goodValue,a.bad_value badValue,a.turn_value turnValue,a.turn_work_value
+            turnWorkValue,a.node_function nodeFunction,a.node_desc nodeDesc,convert(b.expression using
+            utf8) expression,b.indicator_type indicatorType,b.indicator_category indicatorCategory
+            from system_indicator_template_line a
+            left join system_indicator b on a.indicator_id = b.id
+            where 1=1
+            <if test="templateId!=null">
+                and a.template_id = #{templateId}
+            </if>
+            <if test="id !=null">
+                and a.id = #{id}
+            </if>
+            <if test="parentId !='' and parentId !=null">
+                and a.parent_id = #{parentId}
+            </if>
+        </if>
+    </select>
+    <insert id="insertNodeData" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemIndicatorTemplateLine">
+        insert into SYSTEM_INDICATOR_TEMPLATE_LINE
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="templateId != null">
+                TEMPLATE_ID,
+            </if>
+            <if test="parentId != null">
+                PARENT_ID,
+            </if>
+            <if test="nodeName != null">
+                NODE_NAME,
+            </if>
+            <if test="nodeCode != null">
+                NODE_CODE,
+            </if>
+            <if test="indicatorId != null">
+                INDICATOR_ID,
+            </if>
+            <if test="weight != null">
+                WEIGHT,
+            </if>
+            <if test="createUser != null">
+                CREATE_USER,
+            </if>
+            <if test="pointZero != null">
+                POINT_ZERO,
+            </if>
+            <if test="pointMiddle != null">
+                POINT_MIDDLE,
+            </if>
+            <if test="pointOne != null">
+                POINT_ONE,
+            </if>
+            <if test="createDate != null">
+                CREATE_DATE,
+            </if>
+            <if test="updateUser != null">
+                UPDATE_USER,
+            </if>
+            <if test="updateDate != null">
+                UPDATE_DATE,
+            </if>
+            <if test="nodeFunction != null">
+                NODE_FUNCTION,
+            </if>
+            <if test="goodValue != null">
+                GOOD_VALUE,
+            </if>
+            <if test="badValue != null">
+                BAD_VALUE,
+            </if>
+            <if test="turnValue != null">
+                TURN_VALUE,
+            </if>
+            <if test="turnWorkValue != null">
+                TURN_WORK_VALUE,
+            </if>
+            <if test="nodeDesc != null">
+                NODE_DESC,
+            </if>
+            <if test="parentName != null">
+                PARENT_NAME,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="templateId != null">
+                #{templateId,jdbcType=INTEGER},
+            </if>
+            <if test="parentId != null">
+                #{parentId,jdbcType=INTEGER},
+            </if>
+            <if test="nodeName != null">
+                #{nodeName,jdbcType=VARCHAR},
+            </if>
+            <if test="nodeCode != null">
+                #{nodeCode,jdbcType=VARCHAR},
+            </if>
+            <if test="indicatorId != null">
+                #{indicatorId,jdbcType=INTEGER},
+            </if>
+            <if test="weight != null">
+                #{weight,jdbcType=DECIMAL},
+            </if>
+            <if test="createUser != null">
+                #{createUser,jdbcType=VARCHAR},
+            </if>
+            <if test="pointZero != null">
+                #{pointZero,jdbcType=VARCHAR},
+            </if>
+            <if test="pointMiddle != null">
+                #{pointMiddle,jdbcType=VARCHAR},
+            </if>
+            <if test="pointOne != null">
+                #{pointOne,jdbcType=VARCHAR},
+            </if>
+            <if test="createDate != null">
+                #{createDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="updateUser != null">
+                #{updateUser,jdbcType=VARCHAR},
+            </if>
+            <if test="updateDate != null">
+                #{updateDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="nodeFunction != null">
+                #{nodeFunction,jdbcType=VARCHAR},
+            </if>
+            <if test="goodValue != null">
+                #{goodValue,jdbcType=VARCHAR},
+            </if>
+            <if test="badValue != null">
+                #{badValue,jdbcType=VARCHAR},
+            </if>
+            <if test="turnValue != null">
+                #{turnValue,jdbcType=VARCHAR},
+            </if>
+            <if test="turnWorkValue != null">
+                #{turnWorkValue,jdbcType=VARCHAR},
+            </if>
+            <if test="nodeDesc != null">
+                #{nodeDesc,jdbcType=VARCHAR},
+            </if>
+            <if test="parentName != null">
+                #{parentName,jdbcType=VARCHAR},
+            </if>
+        </trim>
+    </insert>
+    <update id="updateNodeDataByID"
+            parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemIndicatorTemplateLine">
+        update SYSTEM_INDICATOR_TEMPLATE_LINE
+        <set>
+            <if test="parentId != null">
+                PARENT_ID = #{parentId,jdbcType=INTEGER},
+            </if>
+            <if test="nodeName != null">
+                NODE_NAME = #{nodeName,jdbcType=VARCHAR},
+            </if>
+            <if test="nodeCode != null">
+                NODE_CODE = #{nodeCode,jdbcType=VARCHAR},
+            </if>
+            <if test="indicatorId != null">
+                INDICATOR_ID = #{indicatorId,jdbcType=INTEGER},
+            </if>
+            <if test="weight != null">
+                WEIGHT = #{weight,jdbcType=DECIMAL},
+            </if>
+            <if test="goodValue != null">
+                GOOD_VALUE = #{goodValue,jdbcType=VARCHAR},
+            </if>
+            <if test="badValue != null">
+                BAD_VALUE = #{badValue,jdbcType=VARCHAR},
+            </if>
+            <if test="turnValue != null">
+                TURN_VALUE = #{turnValue,jdbcType=VARCHAR},
+            </if>
+            <if test="turnWorkValue != null">
+                TURN_WORK_VALUE = #{turnWorkValue,jdbcType=VARCHAR},
+            </if>
+            <if test="nodeDesc != null">
+                NODE_DESC = #{nodeDesc,jdbcType=VARCHAR},
+            </if>
+            <if test="nodeFunction != null">
+                NODE_FUNCTION = #{nodeFunction,jdbcType=VARCHAR},
+            </if>
+            <if test="updateUser != null">
+                UPDATE_USER = #{updateUser,jdbcType=VARCHAR},
+            </if>
+            <if test="updateDate != null">
+                UPDATE_DATE = #{updateDate,jdbcType=TIMESTAMP},
+            </if>
+        </set>
+        where ID = #{id,jdbcType=INTEGER}
+    </update>
+    <delete id="deleteNodeDataByID">
+        delete from SYSTEM_INDICATOR_TEMPLATE_LINE
+        where ID = #{id,jdbcType=INTEGER}
+    </delete>
+    <select id="selectByPrimaryKey" resultType="map">
+        select NODE_NAME "nodeName" from SYSTEM_INDICATOR_TEMPLATE_LINE where ID = #{id}
+    </select>
+    <select id="selectChildNodeInfo" resultType="hashmap"
+            parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemIndicatorTemplateLine">
+        select
+        ID "id", WEIGHT "weight",NODE_NAME "nodeName"
+        from SYSTEM_INDICATOR_TEMPLATE_LINE
+        where 1=1
+        <if test="templateId !=''">
+            and TEMPLATE_ID = #{templateId}
+        </if>
+        <if test="parentName !='' ">
+            and PARENT_NAME = #{parentName}
+        </if>
+    </select>
+
+    <delete id="deleteTemplateLineDataByID" parameterType="integer">
+        delete from  SYSTEM_INDICATOR_TEMPLATE_LINE where ID = #{id,jdbcType=INTEGER}
+    </delete>
+
+    <insert id="insertSystemIndicatorTemplate" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemIndicatorTemplate">
+        <selectKey keyProperty="id" order="AFTER" resultType="int" databaseId="dm">
+            select @@IDENTITY
+        </selectKey>
+        <selectKey keyProperty="id" order="AFTER" resultType="int" databaseId="mysql">
+            select LAST_INSERT_ID()
+        </selectKey>
+        <if test="_databaseId =='dm'">
+            insert into SYSTEM_INDICATOR_TEMPLATE (TEMPLATE_NAME, TEMPLATE_DESC, ENABLE_FLAG, CREATE_USER,
+            CREATE_DATE, UPDATE_USER, UPDATE_DATE)
+            values (#{templateName}, #{templateDesc},1, #{createUser},
+            now(), #{updateUser}, now()
+            )
+        </if>
+        <if test="_databaseId =='mysql'">
+            insert into system_indicator_template (id,template_name, template_desc, enable_flag, create_user,
+            create_date, update_user, update_date)
+            values (#{id},#{templateName}, #{templateDesc},1, #{createUser},
+            now(), #{updateUser}, now()
+            )
+        </if>
+    </insert>
+    <insert id="insertSystemIndicatorTemplateLine"
+            parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemIndicatorTemplateLine">
+        <selectKey keyProperty="id" order="AFTER" resultType="int" databaseId="dm">
+             select @@IDENTITY
+        </selectKey>
+        <selectKey keyProperty="id" order="AFTER" resultType="int" databaseId="mysql">
+            select LAST_INSERT_ID()
+        </selectKey>
+        <if test="_databaseId =='dm'">
+            insert into SYSTEM_INDICATOR_TEMPLATE_LINE
+            <trim prefix="(" suffix=")" suffixOverrides=",">
+                <if test="templateId != null">
+                    TEMPLATE_ID,
+                </if>
+                <if test="parentId != null">
+                    PARENT_ID,
+                </if>
+                <if test="nodeName != null">
+                    NODE_NAME,
+                </if>
+                <if test="nodeCode != null">
+                    NODE_CODE,
+                </if>
+                <if test="indicatorId != null">
+                    INDICATOR_ID,
+                </if>
+                <if test="weight != null">
+                    WEIGHT,
+                </if>
+                <if test="createUser != null">
+                    CREATE_USER,
+                </if>
+                <if test="pointZero != null">
+                    POINT_ZERO,
+                </if>
+                <if test="pointMiddle != null">
+                    POINT_MIDDLE,
+                </if>
+                <if test="pointOne != null">
+                    POINT_ONE,
+                </if>
+                <if test="createDate != null">
+                    CREATE_DATE,
+                </if>
+                <if test="updateUser != null">
+                    UPDATE_USER,
+                </if>
+                <if test="updateDate != null">
+                    UPDATE_DATE,
+                </if>
+                <if test="nodeFunction != null">
+                    NODE_FUNCTION,
+                </if>
+                <if test="goodValue != null">
+                    GOOD_VALUE,
+                </if>
+                <if test="badValue != null">
+                    BAD_VALUE,
+                </if>
+                <if test="turnValue != null">
+                    TURN_VALUE,
+                </if>
+                <if test="turnWorkValue != null">
+                    TURN_WORK_VALUE,
+                </if>
+                <if test="nodeDesc != null">
+                    NODE_DESC,
+                </if>
+                <if test="parentName != null">
+                    PARENT_NAME,
+                </if>
+            </trim>
+            <trim prefix="values (" suffix=")" suffixOverrides=",">
+                <if test="templateId != null">
+                    #{templateId,jdbcType=INTEGER},
+                </if>
+                <if test="parentId != null">
+                    #{parentId,jdbcType=INTEGER},
+                </if>
+                <if test="nodeName != null">
+                    #{nodeName,jdbcType=VARCHAR},
+                </if>
+                <if test="nodeCode != null">
+                    #{nodeCode,jdbcType=VARCHAR},
+                </if>
+                <if test="indicatorId != null">
+                    #{indicatorId,jdbcType=INTEGER},
+                </if>
+                <if test="weight != null">
+                    #{weight,jdbcType=DECIMAL},
+                </if>
+                <if test="createUser != null">
+                    #{createUser,jdbcType=VARCHAR},
+                </if>
+                <if test="pointZero != null">
+                    #{pointZero,jdbcType=VARCHAR},
+                </if>
+                <if test="pointMiddle != null">
+                    #{pointMiddle,jdbcType=VARCHAR},
+                </if>
+                <if test="pointOne != null">
+                    #{pointOne,jdbcType=VARCHAR},
+                </if>
+                <if test="createDate != null">
+                    #{createDate,jdbcType=TIMESTAMP},
+                </if>
+                <if test="updateUser != null">
+                    #{updateUser,jdbcType=VARCHAR},
+                </if>
+                <if test="updateDate != null">
+                    #{updateDate,jdbcType=TIMESTAMP},
+                </if>
+                <if test="nodeFunction != null">
+                    #{nodeFunction,jdbcType=VARCHAR},
+                </if>
+                <if test="goodValue != null">
+                    #{goodValue,jdbcType=VARCHAR},
+                </if>
+                <if test="badValue != null">
+                    #{badValue,jdbcType=VARCHAR},
+                </if>
+                <if test="turnValue != null">
+                    #{turnValue,jdbcType=VARCHAR},
+                </if>
+                <if test="turnWorkValue != null">
+                    #{turnWorkValue,jdbcType=VARCHAR},
+                </if>
+                <if test="nodeDesc != null">
+                    #{nodeDesc,jdbcType=VARCHAR},
+                </if>
+                <if test="parentName != null">
+                    #{parentName,jdbcType=VARCHAR},
+                </if>
+            </trim>
+        </if>
+        <if test="_databaseId =='mysql'">
+            insert into system_indicator_template_line
+            <trim prefix="(" suffix=")" suffixOverrides=",">
+                <if test="id !=null">
+                    id,
+                </if>
+                <if test="templateId != null">
+                    template_id,
+                </if>
+                <if test="parentId != null">
+                    parent_id,
+                </if>
+                <if test="nodeName != null">
+                    node_name,
+                </if>
+                <if test="nodeCode != null">
+                    node_code,
+                </if>
+                <if test="indicatorId != null">
+                    indicator_id,
+                </if>
+                <if test="weight != null">
+                    weight,
+                </if>
+                <if test="createUser != null">
+                    create_user,
+                </if>
+                <if test="pointZero != null">
+                    point_zero,
+                </if>
+                <if test="pointMiddle != null">
+                    point_middle,
+                </if>
+                <if test="pointOne != null">
+                    point_one,
+                </if>
+                <if test="createDate != null">
+                    create_date,
+                </if>
+                <if test="updateUser != null">
+                    update_user,
+                </if>
+                <if test="updateDate != null">
+                    update_date,
+                </if>
+                <if test="nodeFunction != null">
+                    node_function,
+                </if>
+                <if test="goodValue != null">
+                    good_value,
+                </if>
+                <if test="badValue != null">
+                    bad_value,
+                </if>
+                <if test="turnValue != null">
+                    turn_value,
+                </if>
+                <if test="turnWorkValue != null">
+                    turn_work_value,
+                </if>
+                <if test="nodeDesc != null">
+                    node_desc,
+                </if>
+                <if test="parentName != null">
+                    parent_name,
+                </if>
+            </trim>
+            <trim prefix="values (" suffix=")" suffixOverrides=",">
+                <if test="id !=null">
+                    #{id},
+                </if>
+                <if test="templateId != null">
+                    #{templateId,jdbcType=INTEGER},
+                </if>
+                <if test="parentId != null">
+                    #{parentId,jdbcType=INTEGER},
+                </if>
+                <if test="nodeName != null">
+                    #{nodeName,jdbcType=VARCHAR},
+                </if>
+                <if test="nodeCode != null">
+                    #{nodeCode,jdbcType=VARCHAR},
+                </if>
+                <if test="indicatorId != null">
+                    #{indicatorId,jdbcType=INTEGER},
+                </if>
+                <if test="weight != null">
+                    #{weight,jdbcType=DECIMAL},
+                </if>
+                <if test="createUser != null">
+                    #{createUser,jdbcType=VARCHAR},
+                </if>
+                <if test="pointZero != null">
+                    #{pointZero,jdbcType=VARCHAR},
+                </if>
+                <if test="pointMiddle != null">
+                    #{pointMiddle,jdbcType=VARCHAR},
+                </if>
+                <if test="pointOne != null">
+                    #{pointOne,jdbcType=VARCHAR},
+                </if>
+                <if test="createDate != null">
+                    #{createDate,jdbcType=TIMESTAMP},
+                </if>
+                <if test="updateUser != null">
+                    #{updateUser,jdbcType=VARCHAR},
+                </if>
+                <if test="updateDate != null">
+                    #{updateDate,jdbcType=TIMESTAMP},
+                </if>
+                <if test="nodeFunction != null">
+                    #{nodeFunction,jdbcType=VARCHAR},
+                </if>
+                <if test="goodValue != null">
+                    #{goodValue,jdbcType=VARCHAR},
+                </if>
+                <if test="badValue != null">
+                    #{badValue,jdbcType=VARCHAR},
+                </if>
+                <if test="turnValue != null">
+                    #{turnValue,jdbcType=VARCHAR},
+                </if>
+                <if test="turnWorkValue != null">
+                    #{turnWorkValue,jdbcType=VARCHAR},
+                </if>
+                <if test="nodeDesc != null">
+                    #{nodeDesc,jdbcType=VARCHAR},
+                </if>
+                <if test="parentName != null">
+                    #{parentName,jdbcType=VARCHAR},
+                </if>
+            </trim>
+        </if>
+    </insert>
+    <update id="updateSystemIndicatorTemplate" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemIndicatorTemplate">
+        update SYSTEM_INDICATOR_TEMPLATE
+        set
+        <if test="templateName != null">
+            TEMPLATE_NAME = #{templateName,jdbcType=VARCHAR},
+        </if>
+        <if test="templateDesc != null">
+            TEMPLATE_DESC = #{templateDesc,jdbcType=VARCHAR},
+        </if>
+        <if test="enableFlag !=null">
+            ENABLE_FLAG=#{enableFlag},
+        </if>
+        <if test="updateUser != null">
+            UPDATE_USER = #{updateUser,jdbcType=VARCHAR},
+        </if>
+            UPDATE_DATE =now()
+        where ID = #{id,jdbcType=INTEGER}
+    </update>
+    <update id="updateSystemIndicatorTemplateLine"
+            parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemIndicatorTemplateLine">
+        update SYSTEM_INDICATOR_TEMPLATE_LINE
+        set
+        <if test="parentId != null">
+            PARENT_ID = #{parentId,jdbcType=INTEGER},
+        </if>
+        <if test="nodeName != null">
+            NODE_NAME = #{nodeName,jdbcType=VARCHAR},
+        </if>
+        <if test="nodeCode != null">
+            NODE_CODE = #{nodeCode,jdbcType=VARCHAR},
+        </if>
+        <if test="indicatorId != null">
+            INDICATOR_ID = #{indicatorId,jdbcType=INTEGER},
+        </if>
+        <if test="weight != null">
+            WEIGHT = #{weight,jdbcType=DECIMAL},
+        </if>
+        <if test="goodValue != null">
+            GOOD_VALUE = #{goodValue,jdbcType=VARCHAR},
+        </if>
+        <if test="badValue != null">
+            BAD_VALUE = #{badValue,jdbcType=VARCHAR},
+        </if>
+        <if test="turnValue != null">
+            TURN_VALUE = #{turnValue,jdbcType=VARCHAR},
+        </if>
+        <if test="turnWorkValue != null">
+            TURN_WORK_VALUE = #{turnWorkValue,jdbcType=VARCHAR},
+        </if>
+        <if test="nodeDesc != null">
+            NODE_DESC = #{nodeDesc,jdbcType=VARCHAR},
+        </if>
+        <if test="nodeFunction != null">
+            NODE_FUNCTION = #{nodeFunction,jdbcType=VARCHAR},
+        </if>
+        <if test="updateUser != null">
+            UPDATE_USER = #{updateUser,jdbcType=VARCHAR},
+        </if>
+            UPDATE_DATE = now()
+        where ID = #{id,jdbcType=INTEGER}
+    </update>
+
+    <delete id="deleteSystemIndicatorTemplateByID" parameterType="integer">
+        delete from SYSTEM_INDICATOR_TEMPLATE where ID = #{id,jdbcType=INTEGER}
+    </delete>
+    <delete id="deleteTemplateLine"
+            parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemIndicatorTemplateLine">
+        delete from SYSTEM_INDICATOR_TEMPLATE_LINE where 1=1
+        <if test="id!=null ">
+            and ID=#{id}
+        </if>
+        <if test="templateId!=null ">
+            and TEMPLATE_ID=#{templateId}
+        </if>
+        <if test="parentId !=null">
+            and PARENT_ID=#{parentId}
+        </if>
+        <if test="lineIds !=null">
+            and ID not in
+            <foreach collection="lineIds" index="index" item="item" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+    </delete>
+    <select id="getTemplateExt" parameterType="integer" resultMap="templateMap">
+        <if test="_databaseId =='dm'">
+            select ID "id",TEMPLATE_NAME "template_name",TEMPLATE_DESC "template_desc",
+            ENABLE_FLAG "enable_flag",CREATE_USER "create_user",CREATE_DATE "create_date",
+            UPDATE_USER "update_user",UPDATE_DATE "update_date"
+            from SYSTEM_INDICATOR_TEMPLATE where ID=#{id}
+        </if>
+        <if test="_databaseId =='mysql'">
+            select * from system_indicator_template where id=#{id}
+        </if>
+    </select>
+    <select id="getTemplateLineExt" resultMap="lineExtMap">
+        <if test="_databaseId =='dm'">
+            select ID "id",TEMPLATE_ID "template_id",PARENT_ID "parent_id",NODE_NAME "node_name",NODE_CODE "node_code",INDICATOR_ID "indicator_id",WEIGHT "weight",POINT_ZERO "point_zero",
+            POINT_MIDDLE "point_middle",POINT_ONE "point_one",GOOD_VALUE "good_value",BAD_VALUE "bad_value",TURN_VALUE "turn_value",TURN_WORK_VALUE "turn_work_value",NODE_DESC "node_desc",
+            PARENT_NAME "parent_name",CREATE_USER "create_user",UPDATE_USER "update_user",CREATE_DATE "create_date",UPDATE_DATE "update_date",NODE_FUNCTION "node_function"
+            from SYSTEM_INDICATOR_TEMPLATE_LINE where TEMPLATE_ID=#{templateId} and PARENT_ID is null
+        </if>
+        <if test="_databaseId =='mysql'">
+            select * from system_indicator_template_line where template_Id=#{templateId} and parent_id is null
+        </if>
+    </select>
+    <select id="getChildrenLine" resultMap="lineExtMap">
+        <if test="_databaseId =='dm'">
+            SELECT a.ID "id",
+                a.TEMPLATE_ID "template_id",
+                a.PARENT_ID "parent_id",
+                a.NODE_NAME "node_name",
+                a.NODE_CODE "node_code",
+                a.INDICATOR_ID "indicator_id",
+                a.WEIGHT "weight",
+                a.POINT_ZERO "point_zero",
+                a.POINT_MIDDLE "point_middle",
+                a.POINT_ONE "point_one",
+                a.GOOD_VALUE "good_value",
+                a.BAD_VALUE "bad_value",
+                a.TURN_VALUE "turn_value",
+                a.TURN_WORK_VALUE "turn_work_value",
+                a.NODE_DESC "node_desc",
+                a.PARENT_NAME "parent_name",
+                a.CREATE_USER "create_user",
+                a.UPDATE_USER "update_user",
+                a.CREATE_DATE "create_date",
+                a.UPDATE_DATE "update_date",
+                a.NODE_FUNCTION "node_function",
+                utl_raw.cast_to_varchar2(dbms_lob.substr(b.EXPRESSION,'3000',1)) "expression"
+            FROM SYSTEM_INDICATOR_TEMPLATE_LINE  a
+            LEFT JOIN  SYSTEM_INDICATOR b ON a.INDICATOR_ID = b.ID
+            WHERE a.PARENT_ID = #{parentId}
+        </if>
+        <if test="_databaseId =='mysql'">
+            select a.*,b.expression from system_indicator_template_line  a left JOIN  system_indicator b ON a.indicator_id = b.id where a.parent_id=#{parentId}
+        </if>
+    </select>
+    <select id="selectIndicatorIsUse" resultType="java.lang.Integer">
+        select count(1) from SYSTEM_INDICATOR_TEMPLATE_LINE where INDICATOR_ID= #{indicatorId} LIMIT 1
+    </select>
+    <select id="selectTemplateScore"  resultType="hashmap" parameterType="com.hsfw.dbmodule.dto.efficiencyAnaly.EstimateSystemDto">
+        <if test="_databaseId =='dm'">
+            SELECT
+            round(avg(r.SCORE) ,3) "score",r.TEMPLATE_LINE_ID "template_line_id"
+            FROM
+            SYSTEM_INDICATOR_TEMPLATE_LINE l,ESTIMATE_SYSTEM_RESULT r
+            WHERE l.ID = r.TEMPLATE_LINE_ID
+            AND  r.ESTIMATE_SYSTEM_ID = #{id}
+            AND l.TEMPLATE_ID = #{templateId}
+            <if test="planId != null">
+                and r.PLAN_ID = #{planId}
+            </if>
+            <if test="experId != null">
+                and r.EXPER_ID = #{experId}
+            </if>
+            GROUP BY r.TEMPLATE_LINE_ID
+        </if>
+        <if test="_databaseId =='mysql'">
+            SELECT
+            round(avg(r.score) ,3) score,r.template_line_id
+            FROM
+            system_indicator_template_line l,estimate_system_result r
+            WHERE l.id = r.template_line_id
+            AND  r.estimate_system_id = #{id}
+            AND l.template_id = #{templateId}
+            <if test="planId != null">
+                and r.plan_id = #{planId}
+            </if>
+            <if test="experId != null">
+                and r.exper_id = #{experId}
+            </if>
+            GROUP BY r.template_line_id
+        </if>
+    </select>
+</mapper>

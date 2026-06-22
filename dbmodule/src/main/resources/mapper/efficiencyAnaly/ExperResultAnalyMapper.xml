@@ -1,0 +1,2593 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.hsfw.dbmodule.dao.efficiencyAnaly.ExperResultAnalyDao">
+    <select id="selectExperResultByExperId" resultType="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemExperResult">
+        select id "id",exper_id "experId",file_name "fileName",plan_id "planId",run_seq_no "runSeqNo",file_extend
+        "fileExtend",file_size "fileSize",gridfsid "gridfsid",status "status" from SYSTEM_EXPER_RESULT where EXPER_ID=#{experId}
+        <if test="planId !=null">
+            and PLAN_ID=#{planId}
+        </if>
+        <if test="runSeqNo !=null">
+            and RUN_SEQ_NO = #{runSeqNo}
+        </if>
+    </select>
+
+    <insert id="insertWeaponFired">
+        INSERT INTO weaponfired (
+        TimelineID,
+        Time,
+        FiringUnitID,
+        FiringUnitName,
+        FiringGroupID,
+        FiringGroupName,
+        FiringUnitClass,
+        FiringUnitSide,
+        FiringUnitLongitude,
+        FiringUnitLatitude,
+        FiringUnitCourse,
+        FiringUnitSpeed_kts,
+        FiringUnitAltitude_m,
+        FiringUnitAGL_m,
+        WeaponID,
+        WeaponClass,
+        WeaponType,
+        WeaponValue,
+        TargetContactID,
+        TargetContactLongitude,
+        TargetContactLatitude,
+        TargetContactHeading,
+        TargetContactSpeed,
+        TargetContactAltitude,
+        TargetContactRangeHoriz_nm,
+        TargetContactRangeSlant_nm,
+        TargetContactAndGroupLeaderRangeHoriz_nm,
+        TargetContactAndGroupLeaderRangeSlant_nm,
+        TargetContactActualUnitID,
+        TargetContactActualUnitName,
+        TargetContactActualUnitClass,
+        TargetContactActualUnitSide,
+        ExperId,
+        PlanId,
+        RunSeqNo
+        )
+        VALUES
+        <foreach collection="list" item="weaponfired" separator=",">
+            ( #{weaponfired.TimelineID},
+            #{weaponfired.Time},
+            #{weaponfired.FiringUnitID},
+            #{weaponfired.FiringUnitName},
+            #{weaponfired.FiringGroupID},
+            #{weaponfired.FiringGroupName},
+            #{weaponfired.FiringUnitClass},
+            #{weaponfired.FiringUnitSide},
+            #{weaponfired.FiringUnitLongitude},
+            #{weaponfired.FiringUnitLatitude},
+            #{weaponfired.FiringUnitCourse},
+            #{weaponfired.FiringUnitSpeed_kts},
+            #{weaponfired.FiringUnitAltitude_m},
+            #{weaponfired.FiringUnitAGL_m},
+            #{weaponfired.WeaponID},
+            #{weaponfired.WeaponClass},
+            #{weaponfired.WeaponType},
+            #{weaponfired.WeaponValue},
+            #{weaponfired.TargetContactID},
+            #{weaponfired.TargetContactLongitude},
+            #{weaponfired.TargetContactLatitude},
+            #{weaponfired.TargetContactHeading},
+            #{weaponfired.TargetContactSpeed},
+            #{weaponfired.TargetContactAltitude},
+            #{weaponfired.TargetContactRangeHoriz_nm},
+            #{weaponfired.TargetContactRangeSlant_nm},
+            #{weaponfired.TargetContactAndGroupLeaderRangeHoriz_nm},
+            #{weaponfired.TargetContactAndGroupLeaderRangeSlant_nm},
+            #{weaponfired.TargetContactActualUnitID},
+            #{weaponfired.TargetContactActualUnitName},
+            #{weaponfired.TargetContactActualUnitClass},
+            #{weaponfired.TargetContactActualUnitSide},
+            #{weaponfired.ExperId},
+            #{weaponfired.PlanId},
+            #{weaponfired.RunSeqNo})
+        </foreach>
+
+    </insert>
+    <delete id="deleteWeaponFiredByExperId">
+        delete from WeaponFired where experId=#{experId}
+        <if test="planId !=null">
+            and planId=#{planId}
+        </if>
+        <if test="runSeqNo !=null">
+            and runSeqNo = #{runSeqNo}
+        </if>
+    </delete>
+    <insert id="insertEngagementCycle">
+        INSERT INTO EngagementCycle (
+        TimelineID,
+        Time,
+        UnitID,
+        UnitSide,
+        CycleAction,
+        ContactID,
+        ContactName,
+        ContactLongitude,
+        ContactLatitude,
+        ContactRangeHoriz_km,
+        ContactRangeSlant_km,
+        ContactActualUnitID,
+        ContactActualUnitName,
+        ContactActualUnitClass,
+        ContactActualUnitSide,
+        MiscInfo,
+        ExperId,
+        PlanId,
+        RunSeqNo
+        )
+        VALUES
+        <foreach collection="list" item="engagementCycle" separator=",">
+            ( #{engagementCycle.TimelineID},
+            #{engagementCycle.Time},
+            #{engagementCycle.UnitID},
+            #{engagementCycle.UnitSide},
+            #{engagementCycle.CycleAction},
+            #{engagementCycle.ContactID},
+            #{engagementCycle.ContactName},
+            #{engagementCycle.ContactLongitude},
+            #{engagementCycle.ContactLatitude},
+            #{engagementCycle.ContactRangeHoriz_km},
+            #{engagementCycle.ContactRangeSlant_km},
+            #{engagementCycle.ContactActualUnitID},
+            #{engagementCycle.ContactActualUnitName},
+            #{engagementCycle.ContactActualUnitClass},
+            #{engagementCycle.ContactActualUnitSide},
+            #{engagementCycle.MiscInfo},
+            #{engagementCycle.ExperId},
+            #{engagementCycle.PlanId},
+            #{engagementCycle.RunSeqNo})
+        </foreach>
+    </insert>
+    <delete id="deleteEngagementCycleByExperId">
+        delete from EngagementCycle where experId=#{experId}
+        <if test="planId !=null">
+            and planId=#{planId}
+        </if>
+        <if test="runSeqNo !=null">
+            and runSeqNo = #{runSeqNo}
+        </if>
+    </delete>
+
+    <insert id="insertDetectingStatus" parameterType="java.util.List">
+        insert into DetectingStatus (
+        TimeLineID,
+        Time,
+        UnitSide,
+        SensorId,
+        SensorDBID,
+        SensorName,
+        SensorParentId,
+        DetectionMode,
+        DetectionRange,
+        DtctStatus,
+        ExperId,
+        PlanId,
+        RunSeqNo
+        )values
+        <foreach collection="list" item="detectingStatus" separator=",">
+            (
+            #{detectingStatus.TimeLineID},
+            #{detectingStatus.Time},
+            #{detectingStatus.UnitSide},
+            #{detectingStatus.SensorId},
+            #{detectingStatus.SensorDBID},
+            #{detectingStatus.SensorName},
+            #{detectingStatus.SensorParentId},
+            #{detectingStatus.DetectionMode},
+            #{detectingStatus.DetectionRange},
+            #{detectingStatus.DtctStatus},
+            #{detectingStatus.ExperId},
+            #{detectingStatus.PlanId},
+            #{detectingStatus.RunSeqNo}
+            )
+        </foreach>
+    </insert>
+    <delete id="deleteDetectingStatusByExperId">
+        delete from DetectingStatus where experId=#{experId}
+        <if test="planId !=null">
+            and planId=#{planId}
+        </if>
+        <if test="runSeqNo !=null">
+            and runSeqNo = #{runSeqNo}
+        </if>
+    </delete>
+
+    <insert id="insertSensorDetectionAttempt">
+        INSERT INTO SensorDetectionAttempt (
+        TimelineID,
+        Time,
+        SensorID,
+        SensorName,
+        SensorParentID,
+        SensorParentName,
+        GroupID,
+        GroupName,
+        SensorParentLongitude,
+        SensorParentLatitude,
+        SensorParentAltitude_ASL,
+        SensorParentAltitude_AGL,
+        SensorParentSide,
+        DetectionMode,
+        TargetID,
+        TargetName,
+        TargetDBGUID,
+        TargetSide,
+        TargetLongitude,
+        TargetLatitude,
+        TargetAltitude_ASL_m,
+        TargetAltitude_AGL_m,
+        TargetSpeed_kms,
+        TargetHeading,
+        TargetRangeHoriz_km,
+        TargetRangeSlant_km,
+        TargetAndGroupLeaderRangeHoriz_km,
+        TargetAndGroupLeaderRangeSlant_km,
+        TargetDamagePts,
+        TargetBattleDamageAssessment,
+        DetectionResult,
+        DetectionAOU,
+        SensorType,
+        DLevel,
+        DTargetLongitude,
+        DTargetLatitude,
+        DTargetAltitude_ASL_m,
+        DTargetAltitude_AGL_m,
+        DTargetSpeed_kmh,
+        DTargetHeading,
+        DTargetRangeHoriz_km,
+        DTargetRangeSlant_km,
+        TargetTotalJourney_nm,
+        ScanInterval,
+        IdentificationStatus,
+        SensorTypeValue,
+        ExperId,
+        PlanId,
+        RunSeqNo
+        )
+        VALUES
+        <foreach collection="list" item="sensorDetectionAttempt" separator=",">
+            (
+            #{sensorDetectionAttempt.TimelineID},
+            #{sensorDetectionAttempt.Time},
+            #{sensorDetectionAttempt.SensorID},
+            #{sensorDetectionAttempt.SensorName},
+            #{sensorDetectionAttempt.SensorParentID},
+            #{sensorDetectionAttempt.SensorParentName},
+            #{sensorDetectionAttempt.GroupID},
+            #{sensorDetectionAttempt.GroupName},
+            #{sensorDetectionAttempt.SensorParentLongitude},
+            #{sensorDetectionAttempt.SensorParentLatitude},
+            #{sensorDetectionAttempt.SensorParentAltitude_ASL},
+            #{sensorDetectionAttempt.SensorParentAltitude_AGL},
+            #{sensorDetectionAttempt.SensorParentSide},
+            #{sensorDetectionAttempt.DetectionMode},
+            #{sensorDetectionAttempt.TargetID},
+            #{sensorDetectionAttempt.TargetName},
+            #{sensorDetectionAttempt.TargetDBGUID},
+            #{sensorDetectionAttempt.TargetSide},
+            #{sensorDetectionAttempt.TargetLongitude},
+            #{sensorDetectionAttempt.TargetLatitude},
+            #{sensorDetectionAttempt.TargetAltitude_ASL_m},
+            #{sensorDetectionAttempt.TargetAltitude_AGL_m},
+            #{sensorDetectionAttempt.TargetSpeed_kms},
+            #{sensorDetectionAttempt.TargetHeading},
+            #{sensorDetectionAttempt.TargetRangeHoriz_km},
+            #{sensorDetectionAttempt.TargetRangeSlant_km},
+            #{sensorDetectionAttempt.TargetAndGroupLeaderRangeHoriz_km},
+            #{sensorDetectionAttempt.TargetAndGroupLeaderRangeSlant_km},
+            #{sensorDetectionAttempt.TargetDamagePts},
+            #{sensorDetectionAttempt.TargetBattleDamageAssessment},
+            #{sensorDetectionAttempt.DetectionResult},
+            #{sensorDetectionAttempt.DetectionAOU},
+            #{sensorDetectionAttempt.SensorType},
+            #{sensorDetectionAttempt.DLevel},
+            #{sensorDetectionAttempt.DTargetLongitude},
+            #{sensorDetectionAttempt.DTargetLatitude},
+            #{sensorDetectionAttempt.DTargetAltitude_ASL_m},
+            #{sensorDetectionAttempt.DTargetAltitude_AGL_m},
+            #{sensorDetectionAttempt.DTargetSpeed_kmh},
+            #{sensorDetectionAttempt.DTargetHeading},
+            #{sensorDetectionAttempt.DTargetRangeHoriz_km},
+            #{sensorDetectionAttempt.DTargetRangeSlant_km},
+            #{sensorDetectionAttempt.TargetTotalJourney_nm},
+            #{sensorDetectionAttempt.ScanInterval},
+            #{sensorDetectionAttempt.IdentificationStatus},
+            #{sensorDetectionAttempt.SensorTypeValue},
+            #{sensorDetectionAttempt.ExperId},
+            #{sensorDetectionAttempt.PlanId},
+            #{sensorDetectionAttempt.RunSeqNo}
+            )
+        </foreach>
+    </insert>
+    <delete id="deleteSensorDetectionAttemptByExperId">
+        delete from SensorDetectionAttempt where experId=#{experId}
+        <if test="planId !=null">
+            and planId=#{planId}
+        </if>
+        <if test="runSeqNo !=null">
+            and runSeqNo = #{runSeqNo}
+        </if>
+    </delete>
+
+    <insert id="insertContactDetectionRecordsAndSenseReport"
+            parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.csvAnaly.ContactDetectionRecordsAndSenseReport">
+        INSERT INTO ContactDetectionRecordsAndSenseReport (
+        TimelineID,
+        Time,
+        ContactGuid,
+        ContactOriginalDetectorSide,
+        ElectromagnetismEradiateTitle,
+        ElectromagnetismEradiate,
+        MatchingTitle,
+        MatchingDBIDList,
+        RadiantPoint,
+        DetectionRecord,
+        ExperId,
+        PlanId,
+        RunSeqNo
+        )
+        VALUES
+        <foreach collection="list" item="contactDetectionRecordsAndSenseReport" separator=",">
+            (
+            {contactDetectionRecordsAndSenseReport.TimelineID},
+            {contactDetectionRecordsAndSenseReport.Time},
+            {contactDetectionRecordsAndSenseReport.ContactGuid},
+            {contactDetectionRecordsAndSenseReport.ContactOriginalDetectorSide},
+            {contactDetectionRecordsAndSenseReport.ElectromagnetismEradiateTitle},
+            {contactDetectionRecordsAndSenseReport.ElectromagnetismEradiate},
+            {contactDetectionRecordsAndSenseReport.MatchingTitle},
+            {contactDetectionRecordsAndSenseReport.MatchingDBIDList},
+            {contactDetectionRecordsAndSenseReport.RadiantPoint},
+            {contactDetectionRecordsAndSenseReport.DetectionRecord},
+            {contactDetectionRecordsAndSenseReport.ExperId},
+            {contactDetectionRecordsAndSenseReport.PlanId},
+            {contactDetectionRecordsAndSenseReport.RunSeqNo}
+            )
+        </foreach>
+    </insert>
+    <delete id="deleteContactDetectionRecordsAndSenseReportByExperId">
+        delete from WeaponEndgame where experId=#{experId}
+        <if test="planId !=null">
+            and planId=#{planId}
+        </if>
+        <if test="runSeqNo !=null">
+            and runSeqNo = #{runSeqNo}
+        </if>
+    </delete>
+
+
+    <insert id="insertContactPositions">
+
+        INSERT INTO ContactPositions (
+        TimelineID,
+        Time,
+        ContactName,
+        ContactGuid,
+        ContactAltitude_AGL,
+        ContactAltitude_ASL,
+        ContactSide,
+        ContactClass,
+        ContactLatitude,
+        ContactLongitude,
+        ContactCurrentHeading,
+        ContactCurrentSpeed,
+        ContactCurrentAltitude_ASL,
+        ContactPitch,
+        ContactRoll,
+        ContactIsOnLand,
+        ContactType,
+        ContactSideIsKnown,
+        ContactIdentificationStatus,
+        ContactActualUnit,
+        ContactOriginalDetectorSide,
+        ContactSidePostureStanceDictionary,
+        ContactSpeedKnown,
+        ContactHeadingKnown,
+        ContactAltitudeKnown,
+        ContactUncertaintyArea,
+        ContactAge,
+        ContactMaxDetectRange,
+        ContactMaxRange_DetectSurfaceAndFacility,
+        ContactMaxRange_DetectSubsurface,
+        ContactTimeSinceDetection_Visual,
+        ContactWeaponsAimingAtMe,
+        ContactAirRangeMax,
+        ContactSurfaceRangeMax,
+        ContactLandRangeMax,
+        ContactSubsurfaceRangeMax,
+        ContactEmissionContainer,
+        bFirstDetection,
+        ExperId,
+        PlanId,
+        RunSeqNo
+        )
+        VALUES
+        <foreach collection="list" item="contactPositions" separator=",">
+            (
+            #{contactPositions.TimelineID},
+            #{contactPositions.Time},
+            #{contactPositions.ContactName},
+            #{contactPositions.ContactGuid},
+            #{contactPositions.ContactAltitude_AGL},
+            #{contactPositions.ContactAltitude_ASL},
+            #{contactPositions.ContactSide},
+            #{contactPositions.ContactClass},
+            #{contactPositions.ContactLatitude},
+            #{contactPositions.ContactLongitude},
+            #{contactPositions.ContactCurrentHeading},
+            #{contactPositions.ContactCurrentSpeed},
+            #{contactPositions.ContactCurrentAltitude_ASL},
+            #{contactPositions.ContactPitch},
+            #{contactPositions.ContactRoll},
+            #{contactPositions.ContactIsOnLand},
+            #{contactPositions.ContactType},
+            #{contactPositions.ContactSideIsKnown},
+            #{contactPositions.ContactIdentificationStatus},
+            #{contactPositions.ContactActualUnit},
+            #{contactPositions.ContactOriginalDetectorSide},
+            #{contactPositions.ContactSidePostureStanceDictionary},
+            #{contactPositions.ContactSpeedKnown},
+            #{contactPositions.ContactHeadingKnown},
+            #{contactPositions.ContactAltitudeKnown},
+            #{contactPositions.ContactUncertaintyArea},
+            #{contactPositions.ContactAge},
+            #{contactPositions.ContactMaxDetectRange},
+            #{contactPositions.ContactMaxRange_DetectSurfaceAndFacility},
+            #{contactPositions.ContactMaxRange_DetectSubsurface},
+            #{contactPositions.ContactTimeSinceDetection_Visual},
+            #{contactPositions.ContactWeaponsAimingAtMe},
+            #{contactPositions.ContactAirRangeMax},
+            #{contactPositions.ContactSurfaceRangeMax},
+            #{contactPositions.ContactLandRangeMax},
+            #{contactPositions.ContactSubsurfaceRangeMax},
+            #{contactPositions.ContactEmissionContainer},
+            #{contactPositions.bFirstDetection},
+            #{contactPositions.ExperId},
+            #{contactPositions.PlanId},
+            #{contactPositions.RunSeqNo}
+            )
+        </foreach>
+    </insert>
+    <delete id="deleteContactPositionsByExperId">
+        delete from ContactPositions where experId=#{experId}
+        <if test="planId !=null">
+            and planId=#{planId}
+        </if>
+        <if test="runSeqNo !=null">
+            and runSeqNo = #{runSeqNo}
+        </if>
+    </delete>
+
+
+    <insert id="insertUnitLoadoutWeapons">
+        INSERT INTO UnitLoadoutWeapons (
+        TimelineID,
+        Time,
+        LoadoutID,
+        LoadoutName,
+        LoadoutSide,
+        LoadoutParentId,
+        WeaponRecID,
+        WeaponName,
+        WeaponDBID,
+        WeaponRecCurrentLoadCount,
+        WeaponRecMaxLoad,
+        RangeAAWMax,
+        RangeAAWMin,
+        RangeLandMax,
+        RangeLandMin,
+        ExperId,
+        PlanId,
+        RunSeqNo
+        )
+        VALUES
+        <foreach collection="list" item="unitLoadoutWeapons" separator=",">
+            (
+            #{unitLoadoutWeapons.TimelineID},
+            #{unitLoadoutWeapons.Time},
+            #{unitLoadoutWeapons.LoadoutID},
+            #{unitLoadoutWeapons.LoadoutName},
+            #{unitLoadoutWeapons.LoadoutSide},
+            #{unitLoadoutWeapons.LoadoutParentId},
+            #{unitLoadoutWeapons.WeaponRecID},
+            #{unitLoadoutWeapons.WeaponName},
+            #{unitLoadoutWeapons.WeaponDBID},
+            #{unitLoadoutWeapons.WeaponRecCurrentLoadCount},
+            #{unitLoadoutWeapons.WeaponRecMaxLoad},
+            #{unitLoadoutWeapons.RangeAAWMax},
+            #{unitLoadoutWeapons.RangeAAWMin},
+            #{unitLoadoutWeapons.RangeLandMax},
+            #{unitLoadoutWeapons.RangeLandMin},
+            #{unitLoadoutWeapons.ExperId},
+            #{unitLoadoutWeapons.PlanId},
+            #{unitLoadoutWeapons.RunSeqNo}
+            )
+        </foreach>
+    </insert>
+    <delete id="deleteUnitLoadoutWeaponsByExperId">
+        delete from UnitLoadoutWeapons where experId=#{experId}
+        <if test="planId !=null">
+            and planId=#{planId}
+        </if>
+        <if test="runSeqNo !=null">
+            and runSeqNo = #{runSeqNo}
+        </if>
+    </delete>
+
+
+    <insert id="insertUnitMountWeapons">
+        INSERT INTO UnitMountWeapons (
+        TimelineID,
+        Time,
+        MountID,
+        MountName,
+        MountSide,
+        MountParentId,
+        MountStatus,
+        MountDamageSeverity,
+        WeaponRecID,
+        WeaponName,
+        WeaponDBID,
+        WeaponFireState,
+        WeaponRecCurrentLoadCount,
+        WeaponRecMaxLoad,
+        RangeAAWMax,
+        RangeAAWMin,
+        RangeLandMax,
+        RangeLandMin,
+        ExperId,
+        PlanId,
+        RunSeqNo
+        )
+        VALUES
+        <foreach collection="list" item="unitMountWeapons" separator=",">
+            (
+            #{unitMountWeapons.TimelineID},
+            #{unitMountWeapons.Time},
+            #{unitMountWeapons.MountID},
+            #{unitMountWeapons.MountName},
+            #{unitMountWeapons.MountSide},
+            #{unitMountWeapons.MountParentId},
+            #{unitMountWeapons.MountStatus},
+            #{unitMountWeapons.MountDamageSeverity},
+            #{unitMountWeapons.WeaponRecID},
+            #{unitMountWeapons.WeaponName},
+            #{unitMountWeapons.WeaponDBID},
+            #{unitMountWeapons.WeaponFireState},
+            #{unitMountWeapons.WeaponRecCurrentLoadCount},
+            #{unitMountWeapons.WeaponRecMaxLoad},
+            #{unitMountWeapons.RangeAAWMax},
+            #{unitMountWeapons.RangeAAWMin},
+            #{unitMountWeapons.RangeLandMax},
+            #{unitMountWeapons.RangeLandMin},
+            #{unitMountWeapons.ExperId},
+            #{unitMountWeapons.PlanId},
+            #{unitMountWeapons.RunSeqNo}
+            )
+        </foreach>
+    </insert>
+    <delete id="deleteUnitMountWeaponsByExperId">
+        delete from UnitMountWeapons where experId=#{experId}
+        <if test="planId !=null">
+            and planId=#{planId}
+        </if>
+        <if test="runSeqNo !=null">
+            and runSeqNo = #{runSeqNo}
+        </if>
+    </delete>
+
+
+    <insert id="insertWeaponEndgame">
+        INSERT INTO WeaponEndgame (
+        TimelineID,
+        Time,
+        WeaponID,
+        WeaponName,
+        WeaponSide,
+        ParentFiringUnitID,
+        ParentFiringUnitName,
+        TargetID,
+        TargetName,
+        TargetSide,
+        TargetLongitude,
+        TargetLatitude,
+        TargetAltitude_ASL_m,
+        TargetAltitude_AGL_m,
+        TargetDamagePts,
+        DistanceFromFiringUnit_Horiz,
+        Result,
+        EndgameMessage,
+        ExperId,
+        PlanId,
+        RunSeqNo
+        )
+        VALUES
+        <foreach collection="list" item="weaponEndgame" separator=",">
+            (
+            #{weaponEndgame.TimelineID},
+            #{weaponEndgame.Time},
+            #{weaponEndgame.WeaponID},
+            #{weaponEndgame.WeaponName},
+            #{weaponEndgame.WeaponSide},
+            #{weaponEndgame.ParentFiringUnitID},
+            #{weaponEndgame.ParentFiringUnitName},
+            #{weaponEndgame.TargetID},
+            #{weaponEndgame.TargetName},
+            #{weaponEndgame.TargetSide},
+            #{weaponEndgame.TargetLongitude},
+            #{weaponEndgame.TargetLatitude},
+            #{weaponEndgame.TargetAltitude_ASL_m},
+            #{weaponEndgame.TargetAltitude_AGL_m},
+            #{weaponEndgame.TargetDamagePts},
+            #{weaponEndgame.DistanceFromFiringUnit_Horiz},
+            #{weaponEndgame.Result},
+            #{weaponEndgame.EndgameMessage},
+            #{weaponEndgame.ExperId},
+            #{weaponEndgame.PlanId},
+            #{weaponEndgame.RunSeqNo}
+            )
+        </foreach>
+    </insert>
+    <delete id="deleteWeaponEndgameByExperId">
+        delete from WeaponEndgame where experId=#{experId}
+        <if test="planId !=null">
+            and planid=#{planId}
+        </if>
+        <if test="runSeqNo !=null">
+            and runSeqNo = #{runSeqNo}
+        </if>
+    </delete>
+
+    <delete id="deleteInitOrderBattleByExperId">
+        delete from InitOrderBattle where experId=#{experId}
+        <if test="planId !=null">
+            and planid=#{planId}
+        </if>
+        <if test="runSeqNo !=null">
+            and runSeqNo = #{runSeqNo}
+        </if>
+    </delete>
+
+    <insert id="insertInitOrderBattle">
+        insert into InitOrderBattle (
+        TimelineID,
+        Time,
+        UnitID,
+        UnitDBGUID,
+        UnitType,
+        SubType,
+        UnitCategory,
+        UnitName,
+        UnitClass,
+        UnitSide,
+        GroupID,
+        GroupName,
+        TotalDP,
+        CurrentDP,
+        InitialDP,
+        UnitValue,
+        OODADetectionCycle,
+        OODATargetingCycle,
+        OODAEvasiveCycle,
+        ExperId,
+        PlanId,
+        RunSeqNo
+        )values
+        <foreach collection="list" item="initOrderBattle" separator=",">
+            ( #{initOrderBattle.TimelineID},
+            #{initOrderBattle.Time},
+            #{initOrderBattle.UnitID},
+            #{initOrderBattle.UnitDBGUID},
+            #{initOrderBattle.UnitType},
+            #{initOrderBattle.SubType},
+            #{initOrderBattle.UnitCategory},
+            #{initOrderBattle.UnitName},
+            #{initOrderBattle.UnitClass},
+            #{initOrderBattle.UnitSide},
+            #{initOrderBattle.GroupID},
+            #{initOrderBattle.GroupName},
+            #{initOrderBattle.TotalDP},
+            #{initOrderBattle.CurrentDP},
+            #{initOrderBattle.InitialDP},
+            #{initOrderBattle.UnitValue},
+            #{initOrderBattle.OODADetectionCycle},
+            #{initOrderBattle.OODATargetingCycle},
+            #{initOrderBattle.OODAEvasiveCycle},
+            #{initOrderBattle.ExperId},
+            #{initOrderBattle.PlanId},
+            #{initOrderBattle.RunSeqNo}
+            )
+        </foreach>
+    </insert>
+
+    <delete id="deleteUnitPositionsByExperId">
+        delete from UnitPositions where experId=#{experId}
+        <if test="planId !=null">
+            and planId=#{planId}
+        </if>
+        <if test="runSeqNo !=null">
+            and runSeqNo = #{runSeqNo}
+        </if>
+    </delete>
+
+    <insert id="insertUnitPositions" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.csvAnaly.UnitPositions">
+        insert into UnitPositions (
+        TimelineID,
+        Time,
+        UnitID,
+        UnitName,
+        UnitClass,
+        UnitSide,
+        UnitLongitude,
+        UnitLatitude,
+        UnitCourse,
+        UnitSpeed_kms,
+        UnitAltitude_m,
+        UnitAttitude_Pitch,
+        UnitAttitude_Roll,
+        UnitType,
+        OperationalMission,
+        NextNavigatorLatitude,
+        NextNavigatorLongitude,
+        DamageValue,
+        DamageControlInformation,
+        SID,
+        UnitDBGUID,
+        UnitState,
+        MissionID,
+        Escort,
+        PrimaryTargetID,
+        ValidTargetingContactIDs,
+        ExperId,
+        PlanId,
+        RunSeqNo
+        )values
+        <foreach collection="list" item="unitPositions" separator=",">
+            (
+            #{unitPositions.TimelineID},
+            #{unitPositions.Time},
+            #{unitPositions.UnitID},
+            #{unitPositions.UnitName},
+            #{unitPositions.UnitClass},
+            #{unitPositions.UnitSide},
+            #{unitPositions.UnitLongitude},
+            #{unitPositions.UnitLatitude},
+            #{unitPositions.UnitCourse},
+            #{unitPositions.UnitSpeed_kms},
+            #{unitPositions.UnitAltitude_m},
+            #{unitPositions.UnitAttitude_Pitch},
+            #{unitPositions.UnitAttitude_Roll},
+            #{unitPositions.UnitType},
+            #{unitPositions.OperationalMission},
+            #{unitPositions.NextNavigatorLatitude},
+            #{unitPositions.NextNavigatorLongitude},
+            #{unitPositions.DamageValue},
+            #{unitPositions.DamageControlInformation},
+            #{unitPositions.SID},
+            #{unitPositions.UnitDBGUID},
+            #{unitPositions.UnitState},
+            #{unitPositions.MissionID},
+            #{unitPositions.Escort},
+            #{unitPositions.PrimaryTargetID},
+            #{unitPositions.ValidTargetingContactIDs},
+            #{unitPositions.ExperId},
+            #{unitPositions.PlanId},
+            #{unitPositions.RunSeqNo}
+            )
+        </foreach>
+    </insert>
+
+    <delete id="deleteUnitSensorsByExperId">
+        delete from UnitSensors where experId=#{experId}
+        <if test="planId !=null">
+            and planId=#{planId}
+        </if>
+        <if test="runSeqNo !=null">
+            and runSeqNo = #{runSeqNo}
+        </if>
+    </delete>
+
+    <insert id="insertUnitSensors">
+        insert into UnitSensors (
+        TimelineID,
+        Time,
+        SensorID,
+        SensorName,
+        SensorDBID,
+        SensorSide,
+        SensorParentId,
+        SensorType,
+        SensorRole,
+        DetectionMode,
+        DetectionMaxRange,
+        DetectionMinRange,
+        DtctStatus,
+        SensorStatus,
+        SensorDamageSeverity,
+        TrackingTargetsWhenUsedAsDirector,
+        ExperId,
+        PlanId,
+        RunSeqNo
+        )values
+        <foreach collection="list" item="unitSensors" separator=",">
+            (
+            #{unitSensors.TimelineID},
+            #{unitSensors.Time},
+            #{unitSensors.SensorID},
+            #{unitSensors.SensorName},
+            #{unitSensors.SensorDBID},
+            #{unitSensors.SensorSide},
+            #{unitSensors.SensorParentId},
+            #{unitSensors.SensorType},
+            #{unitSensors.SensorRole},
+            #{unitSensors.DetectionMode},
+            #{unitSensors.DetectionMaxRange},
+            #{unitSensors.DetectionMinRange},
+            #{unitSensors.DtctStatus},
+            #{unitSensors.SensorStatus},
+            #{unitSensors.SensorDamageSeverity},
+            #{unitSensors.TrackingTargetsWhenUsedAsDirector},
+            #{unitSensors.ExperId},
+            #{unitSensors.PlanId},
+            #{unitSensors.RunSeqNo}
+            )
+        </foreach>
+    </insert>
+
+    <delete id="deleteFuelConsumedByExperId">
+        delete from FuelConsumed where experId=#{experId}
+        <if test="planId !=null">
+            and planId=#{planId}
+        </if>
+        <if test="runSeqNo !=null">
+            and runSeqNo = #{runSeqNo}
+        </if>
+    </delete>
+
+    <insert id="insertFuelConsumed">
+        insert into FuelConsumed(
+        TimelineID,
+        Time,
+        UnitID,
+        UnitName,
+        UnitClass,
+        UnitSide,
+        FuelQuantity,
+        FuelType,
+        MiscInfo,
+        RemainFuel,
+        ExperId,
+        PlanId,
+        RunSeqNo
+        )values
+        <foreach collection="list" item="fuelConsumed" separator=",">
+            (
+            #{fuelConsumed.TimelineID},
+            #{fuelConsumed.Time},
+            #{fuelConsumed.UnitID},
+            #{fuelConsumed.UnitName},
+            #{fuelConsumed.UnitClass},
+            #{fuelConsumed.UnitSide},
+            #{fuelConsumed.FuelQuantity},
+            #{fuelConsumed.FuelType},
+            #{fuelConsumed.MiscInfo},
+            #{fuelConsumed.RemainFuel},
+            #{fuelConsumed.ExperId},
+            #{fuelConsumed.PlanId},
+            #{fuelConsumed.RunSeqNo}
+            )
+        </foreach>
+    </insert>
+
+    <delete id="deleteSidesPointsByExperId">
+        delete from SidesPoints where experId=#{experId}
+        <if test="planId !=null">
+            and planId=#{planId}
+        </if>
+        <if test="runSeqNo !=null">
+            and runSeqNo = #{runSeqNo}
+        </if>
+    </delete>
+
+    <insert id="insertSidesPoints">
+        insert into SidesPoints(
+        TimelineID,
+        Time,
+        SideName,
+        Points,
+        ExperId,
+        PlanId,
+        RunSeqNo
+        )values
+        <foreach collection="list" item="sidesPoints" separator=",">
+            (
+            #{sidesPoints.TimelineID},
+            #{sidesPoints.Time},
+            #{sidesPoints.SideName},
+            #{sidesPoints.Points},
+            #{sidesPoints.ExperId},
+            #{sidesPoints.PlanId},
+            #{sidesPoints.RunSeqNo}
+            )
+        </foreach>
+    </insert>
+
+    <delete id="deleteFuelTransferByExperId">
+        delete from FuelTransfer where experId=#{experId}
+        <if test="planId !=null">
+            and planId=#{planId}
+        </if>
+        <if test="runSeqNo !=null">
+            and runSeqNo = #{runSeqNo}
+        </if>
+    </delete>
+
+    <insert id="insertFuelTransfer">
+        insert into FuelTransfer(
+        TimelineID,
+        Time,
+        UnitID,
+        UnitName,
+        UnitClass,
+        UnitSide,
+        ReceiverID,
+        ReceiverName,
+        ReceiverClass,
+        ReceiverSide,
+        FuelQuantity,
+        FuelType,
+        MiscInfo,
+        ExperId,
+        PlanId,
+        RunSeqNo
+        )values
+        <foreach collection="list" item="fuelTransfer" separator=",">
+            (
+            #{fuelTransfer.TimelineID},
+            #{fuelTransfer.Time},
+            #{fuelTransfer.UnitID},
+            #{fuelTransfer.UnitName},
+            #{fuelTransfer.UnitClass},
+            #{fuelTransfer.UnitSide},
+            #{fuelTransfer.ReceiverID},
+            #{fuelTransfer.ReceiverName},
+            #{fuelTransfer.ReceiverClass},
+            #{fuelTransfer.ReceiverSide},
+            #{fuelTransfer.FuelQuantity},
+            #{fuelTransfer.FuelType},
+            #{fuelTransfer.MiscInfo},
+            #{fuelTransfer.ExperId},
+            #{fuelTransfer.PlanId},
+            #{fuelTransfer.RunSeqNo}
+            )
+        </foreach>
+    </insert>
+
+    <delete id="deleteInFoeAreaByExperId">
+        delete from InFoeArea where experId=#{experId}
+        <if test="planId !=null">
+            and planId=#{planId}
+        </if>
+        <if test="runSeqNo !=null">
+            and runSeqNo = #{runSeqNo}
+        </if>
+    </delete>
+
+    <insert id="insertInFoeArea">
+        insert into InFoeArea(
+        TimelineID,
+        Time,
+        UnitID,
+        UnitName,
+        UnitClass,
+        UnitSide,
+        TargetAreaID,
+        TargetAreaName,
+        TargetAreaSideName,
+        EnterOrLeave,
+        ExperId,
+        PlanId,
+        RunSeqNo
+        )values
+        <foreach collection="list" item="inFoeArea" separator=",">
+            (
+            #{inFoeArea.TimelineID},
+            #{inFoeArea.Time},
+            #{inFoeArea.UnitID},
+            #{inFoeArea.UnitName},
+            #{inFoeArea.UnitClass},
+            #{inFoeArea.UnitSide},
+            #{inFoeArea.TargetAreaID},
+            #{inFoeArea.TargetAreaName},
+            #{inFoeArea.TargetAreaSideName},
+            #{inFoeArea.EnterOrLeave},
+            #{inFoeArea.ExperId},
+            #{inFoeArea.PlanId},
+            #{inFoeArea.RunSeqNo}
+            )
+        </foreach>
+    </insert>
+
+    <delete id="deleteUnitMissionByExperId">
+        delete from UnitMission where experId=#{experId}
+        <if test="planId !=null">
+            and planId=#{planId}
+        </if>
+        <if test="runSeqNo !=null">
+            and runSeqNo = #{runSeqNo}
+        </if>
+    </delete>
+
+    <insert id="insertUnitMission">
+        insert into UnitMission(
+        TimelineID,
+        Time,
+        MissionID,
+        MissionName,
+        MissionSide,
+        MissionState,
+        MissionClass,
+        MissionType,
+        Attacktarget,
+        PatrolZone,
+        PrecautionArea,
+        SupportArea,
+        ExperId,
+        PlanId,
+        RunSeqNo
+        )values
+        <foreach collection="list" item="unitMission" separator=",">
+            (
+            #{unitMission.TimelineID},
+            #{unitMission.Time},
+            #{unitMission.MissionID},
+            #{unitMission.MissionName},
+            #{unitMission.MissionSide},
+            #{unitMission.MissionState},
+            #{unitMission.MissionClass},
+            #{unitMission.MissionType},
+            #{unitMission.Attacktarget},
+            #{unitMission.PatrolZone},
+            #{unitMission.PrecautionArea},
+            #{unitMission.SupportArea},
+            #{unitMission.ExperId},
+            #{unitMission.PlanId},
+            #{unitMission.RunSeqNo}
+            )
+        </foreach>
+    </insert>
+
+    <delete id="deleteCommDeviceRadiateOpTypeFeatureByExperId">
+        delete from CommDeviceRadiateOpTypeFeature where experId=#{experId}
+        <if test="planId !=null">
+            and planId=#{planId}
+        </if>
+        <if test="runSeqNo !=null">
+            and runSeqNo = #{runSeqNo}
+        </if>
+    </delete>
+
+    <insert id="insertCommDeviceRadiateOpTypeFeature">
+        insert into CommDeviceRadiateOpTypeFeature(
+        TimelineID,
+        Time,
+        TimeSecond,
+        CommDeviceID,
+        CommDeviceName,
+        CommDeviceDBID,
+        CommDeviceSide,
+        CommDeviceParentId,
+        CommDeviceType,
+        CommDeviceIsActive,
+        CommDeviceComponentStatus,
+        CommDeviceDamageSeverity,
+        CommDeviceMode,
+        CommDeviceStatus,
+        CommDeviceTypeMode,
+        CommDeviceTypeSent,
+        CommDeviceFrequency,
+        CommDevicePulseWidth,
+        ExperId,
+        PlanId,
+        RunSeqNo
+        )values
+        <foreach collection="list" item="commDeviceRadiateOpTypeFeature" separator=",">
+            (
+            #{commDeviceRadiateOpTypeFeature.TimelineID},
+            #{commDeviceRadiateOpTypeFeature.Time},
+            #{commDeviceRadiateOpTypeFeature.TimeSecond},
+            #{commDeviceRadiateOpTypeFeature.CommDeviceID},
+            #{commDeviceRadiateOpTypeFeature.CommDeviceName},
+            #{commDeviceRadiateOpTypeFeature.CommDeviceDBID},
+            #{commDeviceRadiateOpTypeFeature.CommDeviceSide},
+            #{commDeviceRadiateOpTypeFeature.CommDeviceParentId},
+            #{commDeviceRadiateOpTypeFeature.CommDeviceType},
+            #{commDeviceRadiateOpTypeFeature.CommDeviceIsActive},
+            #{commDeviceRadiateOpTypeFeature.CommDeviceComponentStatus},
+            #{commDeviceRadiateOpTypeFeature.CommDeviceDamageSeverity},
+            #{commDeviceRadiateOpTypeFeature.CommDeviceMode},
+            #{commDeviceRadiateOpTypeFeature.CommDeviceStatus},
+            #{commDeviceRadiateOpTypeFeature.CommDeviceTypeMode},
+            #{commDeviceRadiateOpTypeFeature.CommDeviceTypeSent},
+            #{commDeviceRadiateOpTypeFeature.CommDeviceFrequency},
+            #{commDeviceRadiateOpTypeFeature.CommDevicePulseWidth},
+            #{commDeviceRadiateOpTypeFeature.ExperId},
+            #{commDeviceRadiateOpTypeFeature.PlanId},
+            #{commDeviceRadiateOpTypeFeature.RunSeqNo}
+            )
+        </foreach>
+    </insert>
+
+    <delete id="deleteInitRangeAnalysisByExperId">
+        delete from InitRangeAnalysis where experId=#{experId}
+        <if test="planId !=null">
+            and planId=#{planId}
+        </if>
+        <if test="runSeqNo !=null">
+            and runSeqNo = #{runSeqNo}
+        </if>
+    </delete>
+
+    <insert id="insertInitRangeAnalysis">
+        INSERT INTO InitRangeAnalysis (
+        TimelineID,
+        Time,
+        Side,
+        Detection_Air,
+        Detection_Land,
+        Detection_Sea,
+        Detection_Subsurface,
+        Strike_Air,
+        Strike_Land,
+        Strike_Sea,
+        Strike_Subsurface,
+        ExperId,
+        PlanId,
+        RunSeqNo
+        )
+        VALUES
+        <foreach collection="list" item="initRangeAnalysis" separator=",">
+            (
+            #{initRangeAnalysis.TimelineID},
+            #{initRangeAnalysis.Time},
+            #{initRangeAnalysis.Side},
+            #{initRangeAnalysis.Detection_Air},
+            #{initRangeAnalysis.Detection_Land},
+            #{initRangeAnalysis.Detection_Sea},
+            #{initRangeAnalysis.Detection_Subsurface},
+            #{initRangeAnalysis.Strike_Air},
+            #{initRangeAnalysis.Strike_Land},
+            #{initRangeAnalysis.Strike_Sea},
+            #{initRangeAnalysis.Strike_Subsurface},
+            #{initRangeAnalysis.ExperId},
+            #{initRangeAnalysis.PlanId},
+            #{initRangeAnalysis.RunSeqNo}
+            )
+        </foreach>
+    </insert>
+
+    <delete id="deleteFinishOrderBattleByExperId">
+        delete from finishorderbattle where experId=#{experId}
+        <if test="planId !=null">
+            and planid=#{planId}
+        </if>
+        <if test="runSeqNo !=null">
+            and runSeqNo = #{runSeqNo}
+        </if>
+    </delete>
+
+    <insert id="insertFinishOrderBattle">
+        insert into finishorderbattle (
+        UnitID,
+        UnitName,
+        UnitDBGUID,
+        UnitSide,
+        UnitCurrentDP,
+        ExperId,
+        PlanId,
+        RunSeqNo
+        )values
+        <foreach collection="list" item="finishOrderBattle" separator=",">
+            (#{finishOrderBattle.UnitID},
+            #{finishOrderBattle.UnitName},
+            #{finishOrderBattle.UnitDBGUID},
+            #{finishOrderBattle.UnitSide},
+            #{finishOrderBattle.UnitCurrentDP},
+            #{finishOrderBattle.ExperId},
+            #{finishOrderBattle.PlanId},
+            #{finishOrderBattle.RunSeqNo}
+            )
+        </foreach>
+    </insert>
+    <delete id="deleteDecoyTowedByExperId">
+        delete from DecoyTowed where experId=#{experId}
+        <if test="planId !=null">
+            and planid=#{planId}
+        </if>
+        <if test="runSeqNo !=null">
+            and runSeqNo = #{runSeqNo}
+        </if>
+    </delete>
+
+    <insert id="insertDecoyTowed">
+        insert into DecoyTowed (
+        TimelineID,
+        Time,
+        FiringUnitID,
+        FiringUnitName,
+        FiringUnitSide,
+        WeaponID,
+        WeaponName,
+        WeaponDBID,
+        WeaponValue,
+        TargetContactID,
+        bSuccess,
+        ExperId,
+        PlanId,
+        RunSeqNo
+        )values
+        <foreach collection="list" item="decoyTowed" separator=",">
+            (#{decoyTowed.TimelineID},
+            #{decoyTowed.Time},
+            #{decoyTowed.FiringUnitID},
+            #{decoyTowed.FiringUnitName},
+            #{decoyTowed.FiringUnitSide},
+            #{decoyTowed.WeaponID},
+            #{decoyTowed.WeaponName},
+            #{decoyTowed.WeaponDBID},
+            #{decoyTowed.WeaponValue},
+            #{decoyTowed.TargetContactID},
+            #{decoyTowed.bSuccess},
+            #{decoyTowed.ExperId},
+            #{decoyTowed.PlanId},
+            #{decoyTowed.RunSeqNo}
+            )
+        </foreach>
+    </insert>
+
+    <insert id="insertSensorDetectionAttempt1" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.csvAnaly.SensorDetectionAttempt">
+        INSERT INTO SensorDetectionAttempt (
+        TimelineID,
+        Time,
+        SensorID,
+        SensorName,
+        SensorParentID,
+        SensorParentName,
+        GroupID,
+        GroupName,
+        SensorParentLongitude,
+        SensorParentLatitude,
+        SensorParentAltitude_ASL,
+        SensorParentAltitude_AGL,
+        SensorParentSide,
+        DetectionMode,
+        TargetID,
+        TargetName,
+        TargetDBGUID,
+        TargetSide,
+        TargetLongitude,
+        TargetLatitude,
+        TargetAltitude_ASL_m,
+        TargetAltitude_AGL_m,
+        TargetSpeed_kms,
+        TargetHeading,
+        TargetRangeHoriz_km,
+        TargetRangeSlant_km,
+        TargetAndGroupLeaderRangeHoriz_km,
+        TargetAndGroupLeaderRangeSlant_km,
+        TargetDamagePts,
+        TargetBattleDamageAssessment,
+        DetectionResult,
+        DetectionAOU,
+        SensorType,
+        DLevel,
+        DTargetLongitude,
+        DTargetLatitude,
+        DTargetAltitude_ASL_m,
+        DTargetAltitude_AGL_m,
+        DTargetSpeed_kmh,
+        DTargetHeading,
+        DTargetRangeHoriz_km,
+        DTargetRangeSlant_km,
+        TargetTotalJourney_nm,
+        ScanInterval,
+        IdentificationStatus,
+        SensorTypeValue,
+        ExperId,
+        PlanId,
+        RunSeqNo
+        )
+        VALUES
+            (
+             #{TimelineID},
+            #{Time},
+            #{SensorID},
+            #{SensorName},
+            #{SensorParentID},
+            #{SensorParentName},
+            #{GroupID},
+            #{GroupName},
+            #{SensorParentLongitude},
+            #{SensorParentLatitude},
+            #{SensorParentAltitude_ASL},
+            #{SensorParentAltitude_AGL},
+            #{SensorParentSide},
+            #{DetectionMode},
+            #{TargetID},
+            #{TargetName},
+            #{TargetDBGUID},
+            #{TargetSide},
+            #{TargetLongitude},
+            #{TargetLatitude},
+            #{TargetAltitude_ASL_m},
+            #{TargetAltitude_AGL_m},
+            #{TargetSpeed_kms},
+            #{TargetHeading},
+            #{TargetRangeHoriz_km},
+            #{TargetRangeSlant_km},
+            #{TargetAndGroupLeaderRangeHoriz_km},
+            #{TargetAndGroupLeaderRangeSlant_km},
+            #{TargetDamagePts},
+            #{TargetBattleDamageAssessment},
+            #{DetectionResult},
+            #{DetectionAOU},
+            #{SensorType},
+            #{DLevel},
+            #{DTargetLongitude},
+            #{DTargetLatitude},
+            #{DTargetAltitude_ASL_m},
+            #{DTargetAltitude_AGL_m},
+            #{DTargetSpeed_kmh},
+            #{DTargetHeading},
+            #{DTargetRangeHoriz_km},
+            #{DTargetRangeSlant_km},
+            #{TargetTotalJourney_nm},
+            #{ScanInterval},
+            #{IdentificationStatus},
+            #{SensorTypeValue},
+            #{ExperId},
+            #{PlanId},
+            #{RunSeqNo}
+            )
+    </insert>
+    <delete id="deletePlayTimeByExperId">
+        delete from PlayTime where experId=#{experId}
+    </delete>
+
+    <insert id="insertPlayTime">
+        insert into PlayTime (
+            Time,
+            ExperId
+        )values
+        <foreach collection="list" item="playTime" separator=",">
+            (#{playTime.Time},
+            #{playTime.ExperId}
+            )
+        </foreach>
+    </insert>
+    <!-- 查询指定的表是否存在 -->
+    <!-- 查询指定的表是否存在 -->
+    <select id="existTable" parameterType="string" resultType="Integer">
+        <if test="_databaseId =='dm'">
+            select count(*) from USER_TABLES where  TABLE_NAME = #{tableName}
+        </if>
+        <if test="_databaseId =='mysql'">
+            select count(*) from information_schema.TABLES where table_name = #{tableName}
+        </if>
+    </select>
+    <update id="dropTable">
+        <if test="_databaseId =='dm'">
+            DROP TABLE ${tableName}
+        </if>
+        <if test="_databaseId =='mysql'">
+            DROP TABLE IF EXISTS ${tableName}
+        </if>
+    </update>
+    <update id="createTable" parameterType="string">
+        <if test="_databaseId =='dm'">
+            <if test='tableName.contains("COMMDEVICERADIATEOPTYPEFEATURE")'>
+                CREATE TABLE "${tableName}"
+                (
+                "TIMELINEID" VARCHAR(200),
+                "TIME" VARCHAR(200),
+                "TIMESECOND" VARCHAR(200),
+                "COMMDEVICEID" VARCHAR(200),
+                "COMMDEVICENAME" VARCHAR(200),
+                "COMMDEVICEDBID" VARCHAR(200),
+                "COMMDEVICESIDE" VARCHAR(200),
+                "COMMDEVICEPARENTID" VARCHAR(200),
+                "COMMDEVICETYPE" VARCHAR(200),
+                "COMMDEVICEISACTIVE" VARCHAR(200),
+                "COMMDEVICECOMPONENTSTATUS" VARCHAR(200),
+                "COMMDEVICEDAMAGESEVERITY" VARCHAR(200),
+                "COMMDEVICEMODE" VARCHAR(200),
+                "COMMDEVICESTATUS" VARCHAR(200),
+                "COMMDEVICETYPEMODE" VARCHAR(200),
+                "COMMDEVICETYPESENT" VARCHAR(200),
+                "COMMDEVICEFREQUENCY" VARCHAR(200),
+                "COMMDEVICEPULSEWIDTH" VARCHAR(200),
+                "EXPERID" INT,
+                "PLANID" INT,
+                "RUNSEQNO" INT);
+            </if>
+            <if test='tableName.contains("CONTACTDETECTIONRECORDSANDSENSEREPORT")'>
+                CREATE TABLE "${tableName}"
+                (
+                "TIMELINEID" VARCHAR(200),
+                "TIME" VARCHAR(200),
+                "CONTACTGUID" VARCHAR(200),
+                "CONTACTORIGINALDETECTORSIDE" VARCHAR(200),
+                "ELECTROMAGNETISMERADIATETITLE" VARCHAR(200),
+                "ELECTROMAGNETISMERADIATE" VARCHAR(200),
+                "MATCHINGTITLE" VARCHAR(200),
+                "MATCHINGDBIDLIST" VARCHAR(200),
+                "RADIANTPOINT" VARCHAR(200),
+                "DETECTIONRECORD" VARCHAR(200),
+                "EXPERID" INT,
+                "PLANID" INT,
+                "RUNSEQNO" INT);
+            </if>
+            <if test='tableName.contains("CONTACTPOSITIONS")'>
+                CREATE TABLE "${tableName}"
+                (
+                "TIMELINEID" VARCHAR(100),
+                "TIME" VARCHAR(100),
+                "CONTACTNAME" VARCHAR(100),
+                "CONTACTGUID" VARCHAR(100),
+                "CONTACTALTITUDE_AGL" VARCHAR(100),
+                "CONTACTALTITUDE_ASL" VARCHAR(100),
+                "CONTACTSIDE" VARCHAR(100),
+                "CONTACTCLASS" VARCHAR(100),
+                "CONTACTLATITUDE" VARCHAR(100),
+                "CONTACTLONGITUDE" VARCHAR(100),
+                "CONTACTCURRENTHEADING" VARCHAR(100),
+                "CONTACTCURRENTSPEED" VARCHAR(100),
+                "CONTACTCURRENTALTITUDE_ASL" VARCHAR(100),
+                "CONTACTPITCH" VARCHAR(100),
+                "CONTACTROLL" VARCHAR(100),
+                "CONTACTISONLAND" VARCHAR(100),
+                "CONTACTTYPE" VARCHAR(100),
+                "CONTACTSIDEISKNOWN" VARCHAR(100),
+                "CONTACTIDENTIFICATIONSTATUS" VARCHAR(100),
+                "CONTACTACTUALUNIT" VARCHAR(100),
+                "CONTACTORIGINALDETECTORSIDE" VARCHAR(100),
+                "CONTACTSIDEPOSTURESTANCEDICTIONARY" VARCHAR(100),
+                "CONTACTSPEEDKNOWN" VARCHAR(100),
+                "CONTACTHEADINGKNOWN" VARCHAR(100),
+                "CONTACTALTITUDEKNOWN" VARCHAR(100),
+                "CONTACTUNCERTAINTYAREA" VARCHAR2(3000),
+                "CONTACTAGE" VARCHAR(100),
+                "CONTACTMAXDETECTRANGE" VARCHAR(100),
+                "CONTACTMAXRANGE_DETECTSURFACEANDFACILITY" VARCHAR(100),
+                "CONTACTMAXRANGE_DETECTSUBSURFACE" VARCHAR(100),
+                "CONTACTTIMESINCEDETECTION_VISUAL" VARCHAR(100),
+                "CONTACTWEAPONSAIMINGATME" VARCHAR(100),
+                "CONTACTAIRRANGEMAX" VARCHAR(100),
+                "CONTACTSURFACERANGEMAX" VARCHAR(100),
+                "CONTACTLANDRANGEMAX" VARCHAR(100),
+                "CONTACTSUBSURFACERANGEMAX" VARCHAR(100),
+                "CONTACTEMISSIONCONTAINER" VARCHAR2(500),
+                "BFIRSTDETECTION" VARCHAR2(50),
+                "EXPERID" INT,
+                "PLANID" INT,
+                "RUNSEQNO" INT);
+            </if>
+            <if test='tableName.contains("DECOYTOWED")'>
+                CREATE TABLE "${tableName}"
+                (
+                "TIMELINEID" VARCHAR(255),
+                "TIME" VARCHAR(255),
+                "FIRINGUNITID" VARCHAR(255),
+                "FIRINGUNITNAME" VARCHAR(255),
+                "FIRINGUNITSIDE" VARCHAR(255),
+                "WEAPONID" VARCHAR(255),
+                "WEAPONNAME" VARCHAR(255),
+                "WEAPONDBID" VARCHAR(255),
+                "WEAPONVALUE" VARCHAR(255),
+                "TARGETCONTACTID" VARCHAR(255),
+                "BSUCCESS" VARCHAR(255),
+                "EXPERID" INT,
+                "PLANID" INT,
+                "RUNSEQNO" INT);
+            </if>
+            <if test='tableName.contains("DETECTINGSTATUS")'>
+                CREATE TABLE "${tableName}"
+                (
+                "TIMELINEID" VARCHAR(200),
+                "TIME" VARCHAR(200),
+                "UNITSIDE" VARCHAR(200),
+                "SENSORID" VARCHAR(200),
+                "SENSORDBID" VARCHAR(200),
+                "SENSORNAME" VARCHAR(200),
+                "SENSORPARENTID" VARCHAR(200),
+                "DETECTIONMODE" VARCHAR(200),
+                "DETECTIONRANGE" VARCHAR(200),
+                "DTCTSTATUS" VARCHAR(200),
+                "EXPERID" INT,
+                "PLANID" INT,
+                "RUNSEQNO" INT);
+            </if>
+            <if test='tableName.contains("ENGAGEMENTCYCLE")'>
+                CREATE TABLE "${tableName}"
+                (
+                "TIMELINEID" VARCHAR(200),
+                "TIME" VARCHAR(200),
+                "UNITID" VARCHAR(200),
+                "UNITSIDE" VARCHAR(200),
+                "CYCLEACTION" VARCHAR(200),
+                "CONTACTID" VARCHAR(200),
+                "CONTACTNAME" VARCHAR(200),
+                "CONTACTLONGITUDE" VARCHAR(200),
+                "CONTACTLATITUDE" VARCHAR(200),
+                "CONTACTRANGEHORIZ_KM" VARCHAR(200),
+                "CONTACTRANGESLANT_KM" VARCHAR(200),
+                "CONTACTACTUALUNITID" VARCHAR(200),
+                "CONTACTACTUALUNITNAME" VARCHAR(200),
+                "CONTACTACTUALUNITCLASS" VARCHAR(200),
+                "CONTACTACTUALUNITSIDE" VARCHAR(200),
+                "MISCINFO" VARCHAR(200),
+                "EXPERID" INT,
+                "PLANID" INT,
+                "RUNSEQNO" INT);
+            </if>
+            <if test='tableName.contains("FINISHORDERBATTLE")'>
+                CREATE TABLE "${tableName}"
+                (
+                "UNITID" VARCHAR(200),
+                "UNITNAME" VARCHAR(200),
+                "UNITDBGUID" VARCHAR(200),
+                "UNITCLASS" VARCHAR(200),
+                "UNITCURRENTDP" VARCHAR(200),
+                "UNITSIDE" VARCHAR(200),
+                "EXPERID" INT,
+                "PLANID" INT,
+                "RUNSEQNO" INT);
+            </if>
+            <if test='tableName.contains("FUELCONSUMED")'>
+                CREATE TABLE "${tableName}"
+                (
+                "TIMELINEID" VARCHAR(200),
+                "TIME" VARCHAR(200),
+                "UNITID" VARCHAR(200),
+                "UNITNAME" VARCHAR(200),
+                "UNITCLASS" VARCHAR(200),
+                "UNITSIDE" VARCHAR(200),
+                "FUELQUANTITY" VARCHAR(200),
+                "FUELTYPE" VARCHAR(200),
+                "MISCINFO" VARCHAR(200),
+                "REMAINFUEL" VARCHAR(200),
+                "EXPERID" VARCHAR(200),
+                "PLANID" VARCHAR(200),
+                "RUNSEQNO" VARCHAR(200));
+            </if>
+            <if test='tableName.contains("FUELTRANSFER")'>
+                CREATE TABLE "${tableName}"
+                (
+                "TIMELINEID" VARCHAR(200),
+                "TIME" VARCHAR(200),
+                "UNITID" VARCHAR(200),
+                "UNITNAME" VARCHAR(200),
+                "UNITCLASS" VARCHAR(200),
+                "UNITSIDE" VARCHAR(200),
+                "RECEIVERID" VARCHAR(200),
+                "RECEIVERNAME" VARCHAR(200),
+                "RECEIVERCLASS" VARCHAR(200),
+                "RECEIVERSIDE" VARCHAR(200),
+                "FUELQUANTITY" VARCHAR(200),
+                "FUELTYPE" VARCHAR(200),
+                "MISCINFO" VARCHAR(200),
+                "EXPERID" VARCHAR(200),
+                "PLANID" VARCHAR(200),
+                "RUNSEQNO" VARCHAR(200));
+            </if>
+            <if test='tableName.contains("INFOEAREA")'>
+                CREATE TABLE "${tableName}"
+                (
+                "TIMELINEID" VARCHAR(200),
+                "TIME" VARCHAR(200),
+                "UNITID" VARCHAR(200),
+                "UNITNAME" VARCHAR(200),
+                "UNITCLASS" VARCHAR(200),
+                "UNITSIDE" VARCHAR(200),
+                "TARGETAREAID" VARCHAR(200),
+                "TARGETAREANAME" VARCHAR(200),
+                "TARGETAREASIDENAME" VARCHAR(200),
+                "ENTERORLEAVE" VARCHAR(200),
+                "EXPERID" VARCHAR(200),
+                "PLANID" VARCHAR(200),
+                "RUNSEQNO" VARCHAR(200));
+            </if>
+            <if test='tableName.contains("INITORDERBATTLE")'>
+                CREATE TABLE "${tableName}"
+                (
+                "TIMELINEID" VARCHAR(200),
+                "TIME" VARCHAR(200),
+                "UNITID" VARCHAR(200),
+                "UNITDBGUID" VARCHAR(200),
+                "UNITTYPE" VARCHAR(200),
+                "SUBTYPE" VARCHAR(200),
+                "UNITCATEGORY" VARCHAR(200),
+                "UNITNAME" VARCHAR(200),
+                "UNITCLASS" VARCHAR(200),
+                "UNITSIDE" VARCHAR(200),
+                "GROUPID" VARCHAR(200),
+                "GROUPNAME" VARCHAR(200),
+                "TOTALDP" VARCHAR(200),
+                "CURRENTDP" VARCHAR(200),
+                "INITIALDP" VARCHAR(200),
+                "UNITVALUE" VARCHAR(200),
+                "OODADETECTIONCYCLE" VARCHAR(200),
+                "OODATARGETINGCYCLE" VARCHAR(200),
+                "OODAEVASIVECYCLE" VARCHAR(200),
+                "EXPERID" INT,
+                "PLANID" INT,
+                "RUNSEQNO" INT);
+            </if>
+            <if test='tableName.contains("INITRANGEANALYSIS")'>
+                CREATE TABLE "${tableName}"
+                (
+                "TIMELINEID" VARCHAR(200),
+                "TIME" VARCHAR(200),
+                "SIDE" VARCHAR(200),
+                "DETECTION_AIR" VARCHAR(200),
+                "DETECTION_LAND" VARCHAR(200),
+                "DETECTION_SEA" VARCHAR(200),
+                "DETECTION_SUBSURFACE" VARCHAR(255),
+                "STRIKE_AIR" VARCHAR(200),
+                "STRIKE_LAND" VARCHAR(200),
+                "STRIKE_SEA" VARCHAR(200),
+                "STRIKE_SUBSURFACE" VARCHAR(200),
+                "EXPERID" INT,
+                "PLANID" INT,
+                "RUNSEQNO" INT);
+            </if>
+            <if test='tableName.contains("PLAYTIME")'>
+                CREATE TABLE "${tableName}"
+                (
+                "TIME" VARCHAR(200),
+                "EXPERID" INT);
+            </if>
+            <if test='tableName.contains("SENSORDETECTIONATTEMPT")'>
+                CREATE TABLE "${tableName}"
+                (
+                "TIMELINEID" VARCHAR(200),
+                "TIME" VARCHAR(200),
+                "SENSORID" VARCHAR(200),
+                "SENSORNAME" VARCHAR(200),
+                "SENSORPARENTID" VARCHAR(200),
+                "SENSORPARENTNAME" VARCHAR(200),
+                "GROUPID" VARCHAR(200),
+                "GROUPNAME" VARCHAR(200),
+                "SENSORPARENTLONGITUDE" VARCHAR(200),
+                "SENSORPARENTLATITUDE" VARCHAR(200),
+                "SENSORPARENTALTITUDE_ASL" VARCHAR(200),
+                "SENSORPARENTALTITUDE_AGL" VARCHAR(200),
+                "SENSORPARENTSIDE" VARCHAR(200),
+                "DETECTIONMODE" VARCHAR(200),
+                "TARGETID" VARCHAR(200),
+                "TARGETNAME" VARCHAR(200),
+                "TARGETDBGUID" VARCHAR(200),
+                "TARGETSIDE" VARCHAR(200),
+                "TARGETLONGITUDE" VARCHAR(200),
+                "TARGETLATITUDE" VARCHAR(200),
+                "TARGETALTITUDE_ASL_M" VARCHAR(200),
+                "TARGETALTITUDE_AGL_M" VARCHAR(200),
+                "TARGETSPEED_KMS" VARCHAR(200),
+                "TARGETHEADING" VARCHAR(200),
+                "TARGETRANGEHORIZ_KM" VARCHAR(200),
+                "TARGETRANGESLANT_KM" VARCHAR(200),
+                "TARGETANDGROUPLEADERRANGEHORIZ_KM" VARCHAR(200),
+                "TARGETANDGROUPLEADERRANGESLANT_KM" VARCHAR(200),
+                "TARGETDAMAGEPTS" VARCHAR(200),
+                "TARGETBATTLEDAMAGEASSESSMENT" VARCHAR(200),
+                "DETECTIONRESULT" VARCHAR(200),
+                "DETECTIONAOU" TEXT,
+                "SENSORTYPE" VARCHAR(200),
+                "DTARGETLONGITUDE" VARCHAR(200),
+                "DTARGETLATITUDE" VARCHAR(200),
+                "DTARGETALTITUDE_ASL_M" VARCHAR(200),
+                "DTARGETALTITUDE_AGL_M" VARCHAR(200),
+                "DTARGETSPEED_KMH" VARCHAR(200),
+                "DTARGETHEADING" VARCHAR(200),
+                "DTARGETRANGEHORIZ_KM" VARCHAR(200),
+                "DTARGETRANGESLANT_KM" VARCHAR(200),
+                "TARGETTOTALJOURNEY_NM" VARCHAR(200),
+                "DLEVEL" VARCHAR(200),
+                "EXPERID" INT,
+                "PLANID" INT,
+                "RUNSEQNO" INT,
+                "IDENTIFICATIONSTATUS" VARCHAR(200),
+                "SCANINTERVAL" VARCHAR(200),
+                "SENSORTYPEVALUE" VARCHAR(40),
+                "SENSORWORKMODEL" VARCHAR(100) DEFAULT NULL,
+                "TARGETTYPE" VARCHAR(100) DEFAULT NULL);
+            </if>
+            <if test='tableName.contains("SIDESPOINTS")'>
+                CREATE TABLE "${tableName}"
+                (
+                "TIMELINEID" VARCHAR(200),
+                "TIME" VARCHAR(200),
+                "SIDENAME" VARCHAR(200),
+                "POINTS" VARCHAR(200),
+                "EXPERID" VARCHAR(200),
+                "PLANID" VARCHAR(200),
+                "RUNSEQNO" VARCHAR(200));
+            </if>
+            <if test='tableName.contains("UNITLOADOUTWEAPONS")'>
+                CREATE TABLE "${tableName}"
+                (
+                "TIMELINEID" VARCHAR(200),
+                "TIME" VARCHAR(200),
+                "LOADOUTID" VARCHAR(200),
+                "LOADOUTNAME" VARCHAR(200),
+                "LOADOUTSIDE" VARCHAR(200),
+                "LOADOUTPARENTID" VARCHAR(200),
+                "WEAPONRECID" VARCHAR(200),
+                "WEAPONNAME" VARCHAR(200),
+                "WEAPONDBID" VARCHAR(200),
+                "WEAPONRECCURRENTLOADCOUNT" VARCHAR(200),
+                "WEAPONRECMAXLOAD" VARCHAR(200),
+                "RANGEAAWMAX" VARCHAR(200),
+                "RANGEAAWMIN" VARCHAR(200),
+                "RANGELANDMAX" VARCHAR(200),
+                "RANGELANDMIN" VARCHAR(200),
+                "EXPERID" INT,
+                "PLANID" INT,
+                "RUNSEQNO" INT);
+            </if>
+            <if test='tableName.contains("UNITMISSION")'>
+                CREATE TABLE "${tableName}"
+                (
+                "TIMELINEID" VARCHAR(200),
+                "TIME" VARCHAR(200),
+                "MISSIONID" VARCHAR(200),
+                "MISSIONNAME" VARCHAR(200),
+                "MISSIONSIDE" VARCHAR(200),
+                "MISSIONSTATE" VARCHAR(200),
+                "MISSIONCLASS" VARCHAR(200),
+                "MISSIONTYPE" VARCHAR(200),
+                "ATTACKTARGET" VARCHAR(200),
+                "PATROLZONE" VARCHAR(200),
+                "PRECAUTIONAREA" VARCHAR(200),
+                "SUPPORTAREA" VARCHAR(200),
+                "EXPERID" VARCHAR(200),
+                "PLANID" VARCHAR(200),
+                "RUNSEQNO" VARCHAR(200));
+            </if>
+            <if test='tableName.contains("UNITMOUNTWEAPONS")'>
+                CREATE TABLE "${tableName}"
+                (
+                "TIMELINEID" VARCHAR(200),
+                "TIME" VARCHAR(200),
+                "MOUNTID" VARCHAR(200),
+                "MOUNTNAME" VARCHAR(200),
+                "MOUNTSIDE" VARCHAR(200),
+                "MOUNTPARENTID" VARCHAR(200),
+                "MOUNTSTATUS" VARCHAR(200),
+                "MOUNTDAMAGESEVERITY" VARCHAR(200),
+                "WEAPONRECID" VARCHAR(200),
+                "WEAPONNAME" VARCHAR(200),
+                "WEAPONDBID" VARCHAR(200),
+                "WEAPONFIRESTATE" VARCHAR(200),
+                "WEAPONRECCURRENTLOADCOUNT" VARCHAR(200),
+                "WEAPONRECMAXLOAD" VARCHAR(200),
+                "RANGEAAWMAX" VARCHAR(200),
+                "RANGEAAWMIN" VARCHAR(200),
+                "RANGELANDMAX" VARCHAR(200),
+                "RANGELANDMIN" VARCHAR(200),
+                "EXPERID" INT,
+                "PLANID" INT,
+                "RUNSEQNO" INT);
+            </if>
+            <if test='tableName.contains("UNITPOSITIONS")'>
+                CREATE TABLE "${tableName}"
+                (
+                "TIMELINEID" VARCHAR(200),
+                "TIME" VARCHAR(200),
+                "UNITID" VARCHAR(200),
+                "UNITNAME" VARCHAR(200),
+                "UNITCLASS" VARCHAR(200),
+                "UNITSIDE" VARCHAR(200),
+                "UNITLONGITUDE" VARCHAR(200),
+                "UNITLATITUDE" VARCHAR(200),
+                "UNITCOURSE" VARCHAR(200),
+                "UNITSPEED_KMS" VARCHAR(200),
+                "UNITALTITUDE_M" VARCHAR(200),
+                "UNITATTITUDE_PITCH" VARCHAR(200),
+                "UNITATTITUDE_ROLL" VARCHAR(200),
+                "UNITTYPE" VARCHAR(200),
+                "OPERATIONALMISSION" VARCHAR(200),
+                "NEXTNAVIGATORLATITUDE" VARCHAR(200),
+                "NEXTNAVIGATORLONGITUDE" VARCHAR(200),
+                "DAMAGEVALUE" VARCHAR(200),
+                "DAMAGECONTROLINFORMATION" VARCHAR(2000),
+                "SID" VARCHAR(200),
+                "UNITDBGUID" VARCHAR(200),
+                "UNITSTATE" VARCHAR(200),
+                "MISSIONID" VARCHAR(200),
+                "ESCORT" VARCHAR(200),
+                "PRIMARYTARGETID" VARCHAR(200),
+                "VALIDTARGETINGCONTACTIDS" VARCHAR(2000),
+                "EXPERID" INT,
+                "PLANID" INT,
+                "RUNSEQNO" INT);
+            </if>
+            <if test='tableName.contains("UNITSENSORS")'>
+                CREATE TABLE "${tableName}"
+                (
+                "TIMELINEID" VARCHAR(200),
+                "TIME" VARCHAR(200),
+                "SENSORID" VARCHAR(200),
+                "SENSORNAME" VARCHAR(200),
+                "SENSORDBID" VARCHAR(200),
+                "SENSORSIDE" VARCHAR(200),
+                "SENSORPARENTID" VARCHAR(200),
+                "SENSORTYPE" VARCHAR(200),
+                "SENSORROLE" VARCHAR(200),
+                "DETECTIONMODE" VARCHAR(200),
+                "DETECTIONMAXRANGE" VARCHAR(200),
+                "DETECTIONMINRANGE" VARCHAR(200),
+                "DTCTSTATUS" VARCHAR(200),
+                "SENSORSTATUS" VARCHAR(200),
+                "SENSORDAMAGESEVERITY" VARCHAR(200),
+                "TRACKINGTARGETSWHENUSEDASDIRECTOR" VARCHAR(200),
+                "EXPERID" INT,
+                "PLANID" INT,
+                "RUNSEQNO" INT)  ;
+            </if>
+            <if test='tableName.contains("WEAPONENDGAME")'>
+                CREATE TABLE "${tableName}"
+                (
+                "TIMELINEID" VARCHAR(200),
+                "TIME" VARCHAR(200),
+                "WEAPONID" VARCHAR(200),
+                "WEAPONNAME" VARCHAR(200),
+                "WEAPONSIDE" VARCHAR(200),
+                "PARENTFIRINGUNITID" VARCHAR(200),
+                "PARENTFIRINGUNITNAME" VARCHAR(200),
+                "TARGETID" VARCHAR(200),
+                "TARGETNAME" VARCHAR(200),
+                "TARGETSIDE" VARCHAR(200),
+                "TARGETLONGITUDE" VARCHAR(200),
+                "TARGETLATITUDE" VARCHAR(200),
+                "TARGETALTITUDE_ASL_M" VARCHAR(200),
+                "TARGETALTITUDE_AGL_M" VARCHAR(200),
+                "TARGETDAMAGEPTS" VARCHAR(200),
+                "TARGETCURRENTPTS" VARCHAR(200),
+                "FIREWEAPONWARHEADUNITGUID" VARCHAR(200),
+                "DISTANCEFROMFIRINGUNIT_HORIZ" VARCHAR(200),
+                "RESULT" VARCHAR(200),
+                "ENDGAMEMESSAGE" TEXT,
+                "EXPERID" INT,
+                "PLANID" INT,
+                "RUNSEQNO" INT);
+            </if>
+            <if test='tableName.contains("WEAPONFIRED")'>
+                CREATE TABLE "${tableName}"(
+                "TIMELINEID" VARCHAR(200),
+                "TIME" VARCHAR(200),
+                "FIRINGUNITID" VARCHAR(200),
+                "FIRINGUNITNAME" VARCHAR(200),
+                "FIRINGGROUPID" VARCHAR(200),
+                "FIRINGGROUPNAME" VARCHAR(200),
+                "FIRINGUNITCLASS" VARCHAR(200),
+                "FIRINGUNITSIDE" VARCHAR(200),
+                "FIRINGUNITLONGITUDE" VARCHAR(200),
+                "FIRINGUNITLATITUDE" VARCHAR(200),
+                "FIRINGUNITCOURSE" VARCHAR(200),
+                "FIRINGUNITSPEED_KTS" VARCHAR(200),
+                "FIRINGUNITALTITUDE_M" VARCHAR(200),
+                "FIRINGUNITAGL_M" VARCHAR(200),
+                "WEAPONID" VARCHAR(200),
+                "WEAPONCLASS" VARCHAR(200),
+                "WEAPONTYPE" VARCHAR(200),
+                "WEAPONVALUE" VARCHAR(200),
+                "TARGETCONTACTID" VARCHAR(200),
+                "TARGETCONTACTLONGITUDE" VARCHAR(200),
+                "TARGETCONTACTLATITUDE" VARCHAR(200),
+                "TARGETCONTACTHEADING" VARCHAR(200),
+                "TARGETCONTACTSPEED" VARCHAR(200),
+                "TARGETCONTACTALTITUDE" VARCHAR(200),
+                "TARGETCONTACTRANGEHORIZ_NM" VARCHAR(200),
+                "TARGETCONTACTRANGESLANT_NM" VARCHAR(200),
+                "TARGETCONTACTANDGROUPLEADERRANGEHORIZ_NM" VARCHAR(200),
+                "TARGETCONTACTANDGROUPLEADERRANGESLANT_NM" VARCHAR(200),
+                "TARGETCONTACTACTUALUNITID" VARCHAR(200),
+                "TARGETCONTACTACTUALUNITNAME" VARCHAR(200),
+                "TARGETCONTACTACTUALUNITCLASS" VARCHAR(200),
+                "TARGETCONTACTACTUALUNITSIDE" VARCHAR(200),
+                "EXPERID" INT,
+                "PLANID" INT,
+                "RUNSEQNO" INT);
+            </if>
+        </if>
+        <if test="_databaseId =='mysql'">
+            <if test='tableName.contains("COMMDEVICERADIATEOPTYPEFEATURE")'>
+                CREATE TABLE `${tableName}` (
+                `TimelineID` varchar(200) DEFAULT NULL,
+                `Time` varchar(200) DEFAULT NULL,
+                `TimeSecond` varchar(200) DEFAULT NULL,
+                `CommDeviceID` varchar(200) DEFAULT NULL,
+                `CommDeviceName` varchar(200) DEFAULT NULL,
+                `CommDeviceDBID` varchar(200) DEFAULT NULL,
+                `CommDeviceSide` varchar(200) DEFAULT NULL,
+                `CommDeviceParentId` varchar(200) DEFAULT NULL,
+                `CommDeviceType` varchar(200) DEFAULT NULL,
+                `CommDeviceIsActive` varchar(200) DEFAULT NULL,
+                `CommDeviceComponentStatus` varchar(200) DEFAULT NULL,
+                `CommDeviceDamageSeverity` varchar(200) DEFAULT NULL,
+                `CommDeviceMode` varchar(200) DEFAULT NULL,
+                `CommDeviceStatus` varchar(200) DEFAULT NULL,
+                `CommDeviceTypeMode` varchar(200) DEFAULT NULL,
+                `CommDeviceTypeSent` varchar(200) DEFAULT NULL,
+                `CommDeviceFrequency` varchar(200) DEFAULT NULL,
+                `CommDevicePulseWidth` varchar(200) DEFAULT NULL,
+                `ExperId` varchar(200) DEFAULT NULL,
+                `PlanId` varchar(200) DEFAULT NULL,
+                `RunSeqNo` varchar(200) DEFAULT NULL,
+                KEY `idx_CommDeviceName` (`CommDeviceName`) USING BTREE,
+                KEY `idx_CommDeviceSide` (`CommDeviceSide`) USING BTREE,
+                KEY `idx_ExperId` (`ExperId`) USING BTREE,
+                KEY `idx_PlanId` (`PlanId`) USING BTREE,
+                KEY `idx_RunSeqNo` (`RunSeqNo`) USING BTREE
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+            </if>
+            <if test='tableName.contains("CONTACTDETECTIONRECORDSANDSENSEREPORT")'>
+                CREATE TABLE `${tableName}` (
+                `TimelineID` varchar(200) DEFAULT NULL,
+                `Time` varchar(200) DEFAULT NULL,
+                `ContactGuid` varchar(200) DEFAULT NULL,
+                `ContactOriginalDetectorSide` varchar(200) DEFAULT NULL,
+                `ElectromagnetismEradiateTitle` varchar(200) DEFAULT NULL,
+                `ElectromagnetismEradiate` varchar(200) DEFAULT NULL,
+                `MatchingTitle` varchar(200) DEFAULT NULL,
+                `MatchingDBIDList` varchar(200) DEFAULT NULL,
+                `RadiantPoint` varchar(200) DEFAULT NULL,
+                `DetectionRecord` varchar(200) DEFAULT NULL,
+                `ExperId` int(11) DEFAULT NULL,
+                `PlanId` int(11) DEFAULT NULL,
+                `RunSeqNo` int(11) DEFAULT NULL,
+                KEY `Detection_Sense_report_n1` (`ExperId`) USING BTREE,
+                KEY `Detection_Sense_report_n2` (`ContactOriginalDetectorSide`) USING BTREE,
+                KEY `Detection_Sense_report_n3` (`PlanId`) USING BTREE,
+                KEY `Detection_Sense_report_n4` (`RunSeqNo`) USING BTREE
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+            </if>
+            <if test='tableName.contains("CONTACTPOSITIONS")'>
+                CREATE TABLE `${tableName}` (
+                `TimelineID` varchar(200) DEFAULT NULL,
+                `Time` varchar(200) DEFAULT NULL,
+                `ContactName` varchar(200) DEFAULT NULL,
+                `ContactGuid` varchar(200) DEFAULT NULL,
+                `ContactAltitude_AGL` varchar(200) DEFAULT NULL,
+                `ContactAltitude_ASL` varchar(200) DEFAULT NULL,
+                `ContactSide` varchar(200) DEFAULT NULL,
+                `ContactClass` varchar(200) DEFAULT NULL,
+                `ContactLatitude` varchar(200) DEFAULT NULL,
+                `ContactLongitude` varchar(200) DEFAULT NULL,
+                `ContactCurrentHeading` varchar(200) DEFAULT NULL,
+                `ContactCurrentSpeed` varchar(200) DEFAULT NULL,
+                `ContactCurrentAltitude_ASL` varchar(200) DEFAULT NULL,
+                `ContactPitch` varchar(200) DEFAULT NULL,
+                `ContactRoll` varchar(200) DEFAULT NULL,
+                `ContactIsOnLand` varchar(200) DEFAULT NULL,
+                `ContactType` varchar(200) DEFAULT NULL,
+                `ContactSideIsKnown` varchar(200) DEFAULT NULL,
+                `ContactIdentificationStatus` varchar(200) DEFAULT NULL,
+                `ContactActualUnit` varchar(200) DEFAULT NULL,
+                `ContactOriginalDetectorSide` varchar(200) DEFAULT NULL,
+                `ContactSidePostureStanceDictionary` varchar(200) DEFAULT NULL,
+                `ContactSpeedKnown` varchar(200) CHARACTER SET utf32 DEFAULT NULL,
+                `ContactHeadingKnown` varchar(200) DEFAULT NULL,
+                `ContactAltitudeKnown` varchar(200) DEFAULT NULL,
+                `ContactUncertaintyArea` varchar(4000) DEFAULT NULL,
+                `ContactAge` varchar(200) DEFAULT NULL,
+                `ContactMaxDetectRange` varchar(200) DEFAULT NULL,
+                `ContactMaxRange_DetectSurfaceAndFacility` varchar(200) DEFAULT NULL,
+                `ContactMaxRange_DetectSubsurface` varchar(200) DEFAULT NULL,
+                `ContactTimeSinceDetection_Visual` varchar(200) DEFAULT NULL,
+                `ContactWeaponsAimingAtMe` varchar(200) DEFAULT NULL,
+                `ContactAirRangeMax` varchar(200) DEFAULT NULL,
+                `ContactSurfaceRangeMax` varchar(200) DEFAULT NULL,
+                `ContactLandRangeMax` varchar(200) DEFAULT NULL,
+                `ContactSubsurfaceRangeMax` varchar(200) DEFAULT NULL,
+                `ContactEmissionContainer` varchar(1000) DEFAULT NULL,
+                `bFirstDetection` varchar(200) DEFAULT NULL,
+                `ExperId` int(11) DEFAULT NULL,
+                `PlanId` int(11) DEFAULT NULL,
+                `RunSeqNo` int(11) DEFAULT NULL,
+                KEY `contact_positions_n1` (`ExperId`) USING BTREE,
+                KEY `contact_positions_n2` (`ContactSide`) USING BTREE,
+                KEY `contact_positions_n3` (`ContactOriginalDetectorSide`) USING BTREE,
+                KEY `contact_positions_n4` (`PlanId`) USING BTREE,
+                KEY `contact_positions_n5` (`RunSeqNo`) USING BTREE
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+            </if>
+            <if test='tableName.contains("DECOYTOWED")'>
+                CREATE TABLE `${tableName}` (
+                `TimelineID` varchar(255) DEFAULT NULL,
+                `Time` varchar(255) DEFAULT NULL,
+                `FiringUnitID` varchar(255) DEFAULT NULL,
+                `FiringUnitName` varchar(255) DEFAULT NULL,
+                `FiringUnitSide` varchar(255) DEFAULT NULL,
+                `WeaponID` varchar(255) DEFAULT NULL,
+                `WeaponName` varchar(255) DEFAULT NULL,
+                `WeaponDBID` varchar(255) DEFAULT NULL,
+                `WeaponValue` varchar(255) DEFAULT NULL,
+                `TargetContactID` varchar(255) DEFAULT NULL,
+                `bSuccess` varchar(255) DEFAULT NULL,
+                `experId` int(11) DEFAULT NULL,
+                `planId` int(11) DEFAULT NULL,
+                `runSeqNo` int(11) DEFAULT NULL,
+                KEY `decoy_towed_n1` (`experId`) USING BTREE,
+                KEY `decoy_towed_n2` (`PlanId`) USING BTREE,
+                KEY `decoy_towed_n3` (`RunSeqNo`) USING BTREE
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+            </if>
+            <if test='tableName.contains("DETECTINGSTATUS")'>
+                CREATE TABLE `${tableName}` (
+                `TimelineID` varchar(200) DEFAULT NULL,
+                `Time` varchar(200) DEFAULT NULL,
+                `UnitSide` varchar(200) DEFAULT NULL,
+                `SensorId` varchar(200) DEFAULT NULL,
+                `SensorDBID` varchar(200) DEFAULT NULL,
+                `SensorName` varchar(200) DEFAULT NULL,
+                `SensorParentId` varchar(200) DEFAULT NULL,
+                `DetectionMode` varchar(200) DEFAULT NULL,
+                `DetectionRange` varchar(200) DEFAULT NULL,
+                `DtctStatus` varchar(200) DEFAULT NULL,
+                `ExperId` int(11) DEFAULT NULL,
+                `PlanId` int(11) DEFAULT NULL,
+                `RunSeqNo` int(11) DEFAULT NULL,
+                KEY `detecting_status_n1` (`ExperId`) USING BTREE,
+                KEY `detecting_status_n2` (`PlanId`) USING BTREE,
+                KEY `detecting_status_n3` (`RunSeqNo`) USING BTREE
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+            </if>
+            <if test='tableName.contains("ENGAGEMENTCYCLE")'>
+                CREATE TABLE `${tableName}` (
+                `TimelineID` varchar(200) DEFAULT NULL,
+                `Time` varchar(200) DEFAULT NULL,
+                `UnitID` varchar(200) DEFAULT NULL,
+                `UnitSide` varchar(200) DEFAULT NULL,
+                `CycleAction` varchar(200) DEFAULT NULL,
+                `ContactID` varchar(200) DEFAULT NULL,
+                `ContactName` varchar(200) DEFAULT NULL,
+                `ContactLongitude` varchar(200) DEFAULT NULL,
+                `ContactLatitude` varchar(200) DEFAULT NULL,
+                `ContactRangeHoriz_km` varchar(200) DEFAULT NULL,
+                `ContactRangeSlant_km` varchar(200) DEFAULT NULL,
+                `ContactActualUnitID` varchar(200) DEFAULT NULL,
+                `ContactActualUnitName` varchar(200) DEFAULT NULL,
+                `ContactActualUnitClass` varchar(200) DEFAULT NULL,
+                `ContactActualUnitSide` varchar(200) DEFAULT NULL,
+                `MiscInfo` varchar(200) DEFAULT NULL,
+                `ExperId` int(11) DEFAULT NULL,
+                `PlanId` int(11) DEFAULT NULL,
+                `RunSeqNo` int(11) DEFAULT NULL,
+                KEY `engagment_cycle_n1` (`UnitSide`) USING BTREE,
+                KEY `engagment_cycle_n2` (`ExperId`) USING BTREE,
+                KEY `engagment_cycle_n3` (`ContactActualUnitSide`) USING BTREE,
+                KEY `engagment_cycle_n4` (`PlanId`) USING BTREE,
+                KEY `engagment_cycle_n5` (`RunSeqNo`) USING BTREE
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+            </if>
+            <if test='tableName.contains("FINISHORDERBATTLE")'>
+                CREATE TABLE `${tableName}` (
+                `UnitID` varchar(200) DEFAULT NULL,
+                `UnitName` varchar(200) DEFAULT NULL,
+                `UnitDBGUID` varchar(200) DEFAULT NULL,
+                `UnitClass` VARCHAR(200)  DEFAULT NULL,
+                `UnitType` VARCHAR(200)  DEFAULT NULL,
+                `UnitSide` varchar(200) DEFAULT NULL,
+                `UnitCurrentDP` varchar(200) DEFAULT NULL,
+                `ExperId` int(11) DEFAULT NULL,
+                `PlanId` int(11) DEFAULT NULL,
+                `RunSeqNo` int(11) DEFAULT NULL,
+                KEY `finishorder_battle_n1` (`ExperId`) USING BTREE,
+                KEY `finishorder_battle_n2` (`PlanId`) USING BTREE,
+                KEY `finishorder_battle_n3` (`RunSeqNo`) USING BTREE
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+            </if>
+            <if test='tableName.contains("FUELCONSUMED")'>
+                CREATE TABLE `${tableName}` (
+                `TimelineID` varchar(200) DEFAULT NULL,
+                `Time` varchar(200) DEFAULT NULL,
+                `UnitID` varchar(200) DEFAULT NULL,
+                `UnitName` varchar(200) DEFAULT NULL,
+                `UnitClass` varchar(200) DEFAULT NULL,
+                `UnitSide` varchar(200) DEFAULT NULL,
+                `FuelQuantity` varchar(200) DEFAULT NULL,
+                `FuelType` varchar(200) DEFAULT NULL,
+                `MiscInfo` varchar(200) DEFAULT NULL,
+                `RemainFuel` varchar(200) DEFAULT NULL,
+                `ExperId` varchar(200) DEFAULT NULL,
+                `PlanId` varchar(200) DEFAULT NULL,
+                `RunSeqNo` varchar(200) DEFAULT NULL,
+                KEY `idx_UnitSide` (`UnitSide`) USING BTREE,
+                KEY `idx_UnitName` (`UnitName`) USING BTREE,
+                KEY `idx_ExperId` (`ExperId`) USING BTREE,
+                KEY `idx_PlanId` (`PlanId`) USING BTREE,
+                KEY `idx_RunSeqNo` (`RunSeqNo`) USING BTREE
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+            </if>
+            <if test='tableName.contains("FUELTRANSFER")'>
+                CREATE TABLE `${tableName}` (
+                `TimelineID` varchar(200) DEFAULT NULL,
+                `Time` varchar(200) DEFAULT NULL,
+                `UnitID` varchar(200) DEFAULT NULL,
+                `UnitName` varchar(200) DEFAULT NULL,
+                `UnitClass` varchar(200) DEFAULT NULL,
+                `UnitSide` varchar(200) DEFAULT NULL,
+                `ReceiverID` varchar(200) DEFAULT NULL,
+                `ReceiverName` varchar(200) DEFAULT NULL,
+                `ReceiverClass` varchar(200) DEFAULT NULL,
+                `ReceiverSide` varchar(200) DEFAULT NULL,
+                `FuelQuantity` varchar(200) DEFAULT NULL,
+                `FuelType` varchar(200) DEFAULT NULL,
+                `MiscInfo` varchar(200) DEFAULT NULL,
+                `ExperId` varchar(200) DEFAULT NULL,
+                `PlanId` varchar(200) DEFAULT NULL,
+                `RunSeqNo` varchar(200) DEFAULT NULL,
+                KEY `idx_UnitName` (`UnitName`) USING BTREE,
+                KEY `idx_UnitSide` (`UnitSide`) USING BTREE,
+                KEY `idx_ExperId` (`ExperId`) USING BTREE,
+                KEY `idx_PlanId` (`PlanId`) USING BTREE,
+                KEY `idx_RunSeqNo` (`RunSeqNo`) USING BTREE
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+            </if>
+            <if test='tableName.contains("INFOEAREA")'>
+                CREATE TABLE `${tableName}` (
+                `TimelineID` varchar(200) DEFAULT NULL,
+                `Time` varchar(200) DEFAULT NULL,
+                `UnitID` varchar(200) DEFAULT NULL,
+                `UnitName` varchar(200) DEFAULT NULL,
+                `UnitClass` varchar(200) DEFAULT NULL,
+                `UnitSide` varchar(200) DEFAULT NULL,
+                `TargetAreaID` varchar(200) DEFAULT NULL,
+                `TargetAreaName` varchar(200) DEFAULT NULL,
+                `TargetAreaSideName` varchar(200) DEFAULT NULL,
+                `EnterOrLeave` varchar(200) DEFAULT NULL,
+                `ExperId` varchar(200) DEFAULT NULL,
+                `PlanId` varchar(200) DEFAULT NULL,
+                `RunSeqNo` varchar(200) DEFAULT NULL,
+                KEY `idx_UnitName` (`UnitName`) USING BTREE,
+                KEY `idx_UnitSide` (`UnitSide`) USING BTREE,
+                KEY `idx_ExperId` (`ExperId`) USING BTREE,
+                KEY `idx_PlanId` (`PlanId`) USING BTREE,
+                KEY `idx_RunSeqNo` (`RunSeqNo`) USING BTREE
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+            </if>
+            <if test='tableName.contains("INITORDERBATTLE")'>
+                CREATE TABLE `${tableName}` (
+                `TimelineID` varchar(200) DEFAULT NULL,
+                `Time` varchar(200) DEFAULT NULL,
+                `UnitID` varchar(200) DEFAULT NULL,
+                `UnitDBGUID` varchar(200) DEFAULT NULL,
+                `UnitType` varchar(200) DEFAULT NULL,
+                `SubType` varchar(200) DEFAULT NULL,
+                `UnitCategory` varchar(200) DEFAULT NULL,
+                `UnitName` varchar(200) DEFAULT NULL,
+                `UnitClass` varchar(200) DEFAULT NULL,
+                `UnitSide` varchar(200) DEFAULT NULL,
+                `GroupID` varchar(200) DEFAULT NULL,
+                `GroupName` varchar(200) DEFAULT NULL,
+                `TotalDP` varchar(200) DEFAULT NULL,
+                `CurrentDP` varchar(200) DEFAULT NULL,
+                `InitialDP` varchar(200) DEFAULT NULL,
+                `UnitValue` varchar(200) DEFAULT NULL,
+                `OODADetectionCycle` varchar(200) DEFAULT NULL,
+                `OODATargetingCycle` varchar(200) DEFAULT NULL,
+                `OODAEvasiveCycle` varchar(200) DEFAULT NULL,
+                `ExperId` int(11) DEFAULT NULL,
+                `PlanId` int(11) DEFAULT NULL,
+                `RunSeqNo` int(11) DEFAULT NULL,
+                KEY `init_order_battle_n1` (`ExperId`) USING BTREE,
+                KEY `init_order_battle_n2` (`UnitSide`) USING BTREE,
+                KEY `init_order_battle_n3` (`PlanId`) USING BTREE,
+                KEY `init_order_battle_n4` (`RunSeqNo`) USING BTREE
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+            </if>
+            <if test='tableName.contains("INITRANGEANALYSIS")'>
+                CREATE TABLE `${tableName}` (
+                `TimelineID` varchar(200) DEFAULT NULL,
+                `Time` varchar(200) DEFAULT NULL,
+                `Side` varchar(200) DEFAULT NULL,
+                `Detection_Air` varchar(200) DEFAULT NULL,
+                `Detection_Land` varchar(200) DEFAULT NULL,
+                `Detection_Sea` varchar(200) DEFAULT NULL,
+                `Detection_Subsurface` varchar(255) DEFAULT NULL,
+                `Strike_Air` varchar(200) DEFAULT NULL,
+                `Strike_Land` varchar(200) DEFAULT NULL,
+                `Strike_Sea` varchar(200) DEFAULT NULL,
+                `Strike_Subsurface` varchar(200) DEFAULT NULL,
+                `ExperId` int(11) DEFAULT NULL,
+                `PlanId` int(11) DEFAULT NULL,
+                `RunSeqNo` int(11) DEFAULT NULL,
+                KEY `InitRangeAnalysis_n1` (`ExperId`) USING BTREE,
+                KEY `InitRangeAnalysis_n2` (`Side`) USING BTREE,
+                KEY `InitRangeAnalysis_n3` (`PlanId`) USING BTREE,
+                KEY `InitRangeAnalysis_n4` (`RunSeqNo`) USING BTREE
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+            </if>
+            <if test='tableName.contains("PLAYTIME")'>
+                CREATE TABLE `${tableName}` (
+                `Time` varchar(200) DEFAULT NULL,
+                `ExperId` int(11) DEFAULT NULL
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+            </if>
+            <if test='tableName.contains("SENSORDETECTIONATTEMPT")'>
+                CREATE TABLE `${tableName}` (
+                `TimelineID` varchar(200) DEFAULT NULL,
+                `Time` varchar(200) DEFAULT NULL,
+                `SensorID` varchar(200) DEFAULT NULL,
+                `SensorName` varchar(200) DEFAULT NULL,
+                `SensorParentID` varchar(200) DEFAULT NULL,
+                `SensorParentName` varchar(200) DEFAULT NULL,
+                `GroupID` varchar(200) DEFAULT NULL,
+                `GroupName` varchar(200) DEFAULT NULL,
+                `SensorParentLongitude` varchar(200) DEFAULT NULL,
+                `SensorParentLatitude` varchar(200) DEFAULT NULL,
+                `SensorParentAltitude_ASL` varchar(200) DEFAULT NULL,
+                `SensorParentAltitude_AGL` varchar(200) DEFAULT NULL,
+                `SensorParentSide` varchar(200) DEFAULT NULL,
+                `DetectionMode` varchar(200) DEFAULT NULL,
+                `TargetID` varchar(200) DEFAULT NULL,
+                `TargetName` varchar(200) DEFAULT NULL,
+                `TargetDBGUID` varchar(200) DEFAULT NULL,
+                `TargetSide` varchar(200) DEFAULT NULL,
+                `TargetLongitude` varchar(200) DEFAULT NULL,
+                `TargetLatitude` varchar(200) DEFAULT NULL,
+                `TargetAltitude_ASL_m` varchar(200) DEFAULT NULL,
+                `TargetAltitude_AGL_m` varchar(200) DEFAULT NULL,
+                `TargetSpeed_kms` varchar(200) DEFAULT NULL,
+                `TargetHeading` varchar(200) DEFAULT NULL,
+                `TargetRangeHoriz_km` varchar(200) DEFAULT NULL,
+                `TargetRangeSlant_km` varchar(200) DEFAULT NULL,
+                `TargetAndGroupLeaderRangeHoriz_km` varchar(200) DEFAULT NULL,
+                `TargetAndGroupLeaderRangeSlant_km` varchar(200) DEFAULT NULL,
+                `TargetDamagePts` varchar(200) DEFAULT NULL,
+                `TargetBattleDamageAssessment` varchar(200) DEFAULT NULL,
+                `DetectionResult` varchar(200) DEFAULT NULL,
+                `DetectionAOU` text,
+                `SensorType` varchar(200) DEFAULT NULL COMMENT '传感器类型',
+                `DTargetLongitude` varchar(200) DEFAULT NULL COMMENT '探测状态下目标经度',
+                `DTargetLatitude` varchar(200) DEFAULT NULL COMMENT '探测状态下目标纬度',
+                `DTargetAltitude_ASL_m` varchar(200) DEFAULT NULL COMMENT '探测状态下目标海拔高度',
+                `DTargetAltitude_AGL_m` varchar(200) DEFAULT NULL COMMENT '探测状态下目标离地高度',
+                `DTargetSpeed_kmh` varchar(200) DEFAULT NULL COMMENT '探测状态下目标速度',
+                `DTargetHeading` varchar(200) DEFAULT NULL COMMENT '探测状态下目标朝向',
+                `DTargetRangeHoriz_km` varchar(200) DEFAULT NULL COMMENT '探测状态下目标水平距离',
+                `DTargetRangeSlant_km` varchar(200) DEFAULT NULL COMMENT '探测状态下目标直线距离',
+                `TargetTotalJourney_nm` varchar(200) DEFAULT NULL,
+                `DLevel` varchar(200) DEFAULT NULL,
+                `IdentificationStatus` varchar(200) DEFAULT NULL,
+                `ScanInterval` varchar(200) DEFAULT NULL,
+                `SensorTypeValue` varchar(40) DEFAULT NULL,
+                `SensorWorkModel` varchar(100) DEFAULT NULL,
+                `TargetType` varchar(100) DEFAULT NULL,
+                `ExperId` int(11) DEFAULT NULL,
+                `PlanId` int(11) DEFAULT NULL,
+                `RunSeqNo` int(11) DEFAULT NULL,
+                KEY `SensorDetectionAttempt_n1` (`TargetSide`) USING BTREE,
+                KEY `SensorDetectionAttempt_n2` (`ExperId`) USING BTREE,
+                KEY `SensorDetectionAttempt_n3` (`PlanId`) USING BTREE,
+                KEY `SensorDetectionAttempt_n4` (`RunSeqNo`) USING BTREE
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+            </if>
+            <if test='tableName.contains("SIDESPOINTS")'>
+                CREATE TABLE `${tableName}` (
+                `TimelineID` varchar(200) DEFAULT NULL,
+                `Time` varchar(200) DEFAULT NULL,
+                `SideName` varchar(200) DEFAULT NULL,
+                `Points` varchar(200) DEFAULT NULL,
+                `ExperId` varchar(200) DEFAULT NULL,
+                `PlanId` varchar(200) DEFAULT NULL,
+                `RunSeqNo` varchar(200) DEFAULT NULL,
+                KEY `idx_SideName` (`SideName`) USING BTREE,
+                KEY `idx_ExperId` (`ExperId`) USING BTREE,
+                KEY `idx_PlanId` (`PlanId`) USING BTREE,
+                KEY `idx_RunSeqNo` (`RunSeqNo`) USING BTREE
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+            </if>
+            <if test='tableName.contains("UNITLOADOUTWEAPONS")'>
+                CREATE TABLE `${tableName}` (
+                `TimelineID` varchar(200) DEFAULT NULL,
+                `Time` varchar(200) DEFAULT NULL,
+                `LoadoutID` varchar(200) DEFAULT NULL,
+                `LoadoutName` varchar(200) DEFAULT NULL,
+                `LoadoutSide` varchar(200) DEFAULT NULL,
+                `LoadoutParentId` varchar(200) DEFAULT NULL,
+                `WeaponRecID` varchar(200) DEFAULT NULL,
+                `WeaponName` varchar(200) DEFAULT NULL,
+                `WeaponDBID` varchar(200) DEFAULT NULL,
+                `WeaponRecCurrentLoadCount` varchar(200) DEFAULT NULL,
+                `WeaponRecMaxLoad` varchar(200) DEFAULT NULL,
+                `RangeAAWMax` varchar(200) DEFAULT NULL,
+                `RangeAAWMin` varchar(200) DEFAULT NULL,
+                `RangeLandMax` varchar(200) DEFAULT NULL,
+                `RangeLandMin` varchar(200) DEFAULT NULL,
+                `ExperId` int(11) DEFAULT NULL,
+                `PlanId` int(11) DEFAULT NULL,
+                `RunSeqNo` int(11) DEFAULT NULL,
+                KEY `Unit_loadout_weapons_n1` (`ExperId`) USING BTREE,
+                KEY `Unit_loadout_weapons_n2` (`LoadoutSide`) USING BTREE,
+                KEY `Unit_loadout_weapons_n3` (`PlanId`) USING BTREE,
+                KEY `Unit_loadout_weapons_n4` (`RunSeqNo`) USING BTREE
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+            </if>
+            <if test='tableName.contains("UNITMISSION")'>
+                CREATE TABLE `${tableName}` (
+                `TimelineID` varchar(200) DEFAULT NULL,
+                `Time` varchar(200) DEFAULT NULL,
+                `MissionID` varchar(200) DEFAULT NULL,
+                `MissionName` varchar(200) DEFAULT NULL,
+                `MissionSide` varchar(200) DEFAULT NULL,
+                `MissionState` varchar(200) DEFAULT NULL,
+                `MissionClass` varchar(200) DEFAULT NULL,
+                `MissionType` varchar(200) DEFAULT NULL,
+                `Attacktarget` varchar(200) DEFAULT NULL,
+                `PatrolZone` varchar(200) DEFAULT NULL,
+                `PrecautionArea` varchar(200) DEFAULT NULL,
+                `SupportArea` varchar(200) DEFAULT NULL,
+                `ExperId` varchar(200) DEFAULT NULL,
+                `PlanId` varchar(200) DEFAULT NULL,
+                `RunSeqNo` varchar(200) DEFAULT NULL,
+                KEY `idx_MissionName` (`MissionName`) USING BTREE,
+                KEY `idx_MissionSide` (`MissionSide`) USING BTREE,
+                KEY `idx_ExperId` (`ExperId`) USING BTREE,
+                KEY `idx_PlanId` (`PlanId`) USING BTREE,
+                KEY `idx_RunSeqNo` (`RunSeqNo`) USING BTREE
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+            </if>
+            <if test='tableName.contains("UNITMOUNTWEAPONS")'>
+                CREATE TABLE `${tableName}` (
+                `TimelineID` varchar(200) DEFAULT NULL,
+                `Time` varchar(200) DEFAULT NULL,
+                `MountID` varchar(200) DEFAULT NULL,
+                `MountName` varchar(200) DEFAULT NULL,
+                `MountSide` varchar(200) DEFAULT NULL,
+                `MountParentId` varchar(200) DEFAULT NULL,
+                `MountStatus` varchar(200) DEFAULT NULL,
+                `MountDamageSeverity` varchar(200) DEFAULT NULL,
+                `WeaponRecID` varchar(200) DEFAULT NULL,
+                `WeaponName` varchar(200) DEFAULT NULL,
+                `WeaponDBID` varchar(200) DEFAULT NULL,
+                `WeaponFireState` varchar(200) DEFAULT NULL,
+                `WeaponRecCurrentLoadCount` varchar(200) DEFAULT NULL,
+                `WeaponRecMaxLoad` varchar(200) DEFAULT NULL,
+                `RangeAAWMax` varchar(200) DEFAULT NULL,
+                `RangeAAWMin` varchar(200) DEFAULT NULL,
+                `RangeLandMax` varchar(200) DEFAULT NULL,
+                `RangeLandMin` varchar(200) DEFAULT NULL,
+                `ExperId` int(11) DEFAULT NULL,
+                `PlanId` int(11) DEFAULT NULL,
+                `RunSeqNo` int(11) DEFAULT NULL,
+                KEY `unit_mount_weapons_n1` (`ExperId`) USING BTREE,
+                KEY `unit_mount_weapons_n2` (`MountSide`) USING BTREE,
+                KEY `unit_mount_weapons_n3` (`PlanId`) USING BTREE,
+                KEY `unit_mount_weapons_n4` (`RunSeqNo`) USING BTREE
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+            </if>
+            <if test='tableName.contains("UNITPOSITIONS")'>
+                CREATE TABLE `${tableName}` (
+                `TimelineID` varchar(200) DEFAULT NULL,
+                `Time` varchar(200) DEFAULT NULL,
+                `UnitID` varchar(200) DEFAULT NULL,
+                `UnitName` varchar(200) DEFAULT NULL,
+                `UnitClass` varchar(200) DEFAULT NULL,
+                `UnitSide` varchar(200) DEFAULT NULL,
+                `UnitLongitude` varchar(200) DEFAULT NULL,
+                `UnitLatitude` varchar(200) DEFAULT NULL,
+                `UnitCourse` varchar(200) DEFAULT NULL,
+                `UnitSpeed_kms` varchar(200) DEFAULT NULL,
+                `UnitAltitude_m` varchar(200) DEFAULT NULL,
+                `UnitAttitude_Pitch` varchar(200) DEFAULT NULL,
+                `UnitAttitude_Roll` varchar(200) DEFAULT NULL,
+                `UnitType` varchar(200) DEFAULT NULL,
+                `OperationalMission` varchar(200) DEFAULT NULL,
+                `NextNavigatorLatitude` varchar(200) DEFAULT NULL,
+                `NextNavigatorLongitude` varchar(200) DEFAULT NULL,
+                `DamageValue` varchar(200) DEFAULT NULL,
+                `DamageControlInformation` varchar(2000) DEFAULT NULL,
+                `SID` varchar(200) DEFAULT NULL,
+                `UnitDBGUID` varchar(200) DEFAULT NULL,
+                `UnitState` varchar(200) DEFAULT NULL,
+                `MissionID` varchar(200) DEFAULT NULL,
+                `Escort` varchar(200) DEFAULT NULL,
+                `PrimaryTargetID` varchar(200) DEFAULT NULL,
+                `ValidTargetingContactIDs` varchar(2000) DEFAULT NULL,
+                `ExperId` int(11) DEFAULT NULL,
+                `PlanId` int(11) DEFAULT NULL,
+                `RunSeqNo` int(11) DEFAULT NULL,
+                KEY `unit_positions_n1` (`ExperId`) USING BTREE,
+                KEY `unit_positions_n2` (`UnitSide`) USING BTREE,
+                KEY `unit_positions_n3` (`PlanId`) USING BTREE,
+                KEY `unit_positions_n4` (`RunSeqNo`) USING BTREE
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+            </if>
+            <if test='tableName.contains("UNITSENSORS")'>
+                CREATE TABLE `${tableName}` (
+                `TimelineID` varchar(200) DEFAULT NULL,
+                `Time` varchar(200) DEFAULT NULL,
+                `SensorID` varchar(200) DEFAULT NULL,
+                `SensorName` varchar(200) DEFAULT NULL,
+                `SensorDBID` varchar(200) DEFAULT NULL,
+                `SensorSide` varchar(200) DEFAULT NULL,
+                `SensorParentId` varchar(200) DEFAULT NULL,
+                `SensorType` varchar(200) DEFAULT NULL,
+                `SensorRole` varchar(200) DEFAULT NULL,
+                `DetectionMode` varchar(200) DEFAULT NULL,
+                `DetectionMaxRange` varchar(200) DEFAULT NULL,
+                `DetectionMinRange` varchar(200) DEFAULT NULL,
+                `DtctStatus` varchar(200) DEFAULT NULL,
+                `SensorStatus` varchar(200) DEFAULT NULL,
+                `SensorDamageSeverity` varchar(200) DEFAULT NULL,
+                `TrackingTargetsWhenUsedAsDirector` varchar(200) DEFAULT NULL,
+                `ExperId` int(11) DEFAULT NULL,
+                `PlanId` int(11) DEFAULT NULL,
+                `RunSeqNo` int(11) DEFAULT NULL,
+                KEY `unit_sensors_n1` (`ExperId`) USING BTREE,
+                KEY `unit_sensors_n2` (`SensorSide`) USING BTREE,
+                KEY `unit_sensors_n3` (`PlanId`) USING BTREE,
+                KEY `unit_sensors_n4` (`RunSeqNo`) USING BTREE
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+            </if>
+            <if test='tableName.contains("WEAPONENDGAME")'>
+                CREATE TABLE `${tableName}` (
+                `TimelineID` varchar(200) DEFAULT NULL,
+                `Time` varchar(200) DEFAULT NULL,
+                `WeaponID` varchar(200) DEFAULT NULL,
+                `WeaponName` varchar(200) DEFAULT NULL,
+                `WeaponSide` varchar(200) DEFAULT NULL,
+                `ParentFiringUnitID` varchar(200) DEFAULT NULL,
+                `ParentFiringUnitName` varchar(200) DEFAULT NULL,
+                `TargetID` varchar(200) DEFAULT NULL,
+                `TargetName` varchar(200) DEFAULT NULL,
+                `TargetSide` varchar(200) DEFAULT NULL,
+                `TargetLongitude` varchar(200) DEFAULT NULL,
+                `TargetLatitude` varchar(200) DEFAULT NULL,
+                `TargetAltitude_ASL_m` varchar(200) DEFAULT NULL,
+                `TargetAltitude_AGL_m` varchar(200) DEFAULT NULL,
+                `TargetDamagePts` varchar(200) DEFAULT NULL,
+                `TargetCurrentPts` VARCHAR(200) DEFAULT NULL,
+                `FireWeaponWarheadUnitGuid` VARCHAR(200) DEFAULT NULL,
+                `DistanceFromFiringUnit_Horiz` varchar(200) DEFAULT NULL,
+                `Result` varchar(200) DEFAULT NULL,
+                `EndgameMessage` text,
+                `ExperId` int(11) DEFAULT NULL,
+                `PlanId` int(11) DEFAULT NULL,
+                `RunSeqNo` int(11) DEFAULT NULL,
+                KEY `weaponend_endgame_n1` (`ExperId`) USING BTREE,
+                KEY `weaponend_endgame_n2` (`WeaponSide`) USING BTREE,
+                KEY `weaponend_endgame_n3` (`TargetSide`) USING BTREE,
+                KEY `weaponend_endgame_n4` (`PlanId`) USING BTREE,
+                KEY `weaponend_endgame_n5` (`RunSeqNo`) USING BTREE
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+            </if>
+            <if test='tableName.contains("WEAPONFIRED")'>
+                CREATE TABLE `${tableName}` (
+                `TimelineID` varchar(200) DEFAULT NULL,
+                `Time` varchar(200) DEFAULT NULL,
+                `FiringUnitID` varchar(200) DEFAULT NULL,
+                `FiringUnitName` varchar(200) DEFAULT NULL,
+                `FiringGroupID` varchar(200) DEFAULT NULL,
+                `FiringGroupName` varchar(200) DEFAULT NULL,
+                `FiringUnitClass` varchar(200) DEFAULT NULL,
+                `FiringUnitSide` varchar(200) DEFAULT NULL,
+                `FiringUnitLongitude` varchar(200) DEFAULT NULL,
+                `FiringUnitLatitude` varchar(200) DEFAULT NULL,
+                `FiringUnitCourse` varchar(200) DEFAULT NULL,
+                `FiringUnitSpeed_kts` varchar(200) DEFAULT NULL,
+                `FiringUnitAltitude_m` varchar(200) DEFAULT NULL,
+                `FiringUnitAGL_m` varchar(200) DEFAULT NULL,
+                `WeaponID` varchar(200) DEFAULT NULL,
+                `WeaponClass` varchar(200) DEFAULT NULL,
+                `WeaponType` varchar(200) DEFAULT NULL,
+                `WeaponValue` varchar(200) DEFAULT NULL,
+                `TargetContactID` varchar(200) DEFAULT NULL,
+                `TargetContactLongitude` varchar(200) DEFAULT NULL,
+                `TargetContactLatitude` varchar(200) DEFAULT NULL,
+                `TargetContactHeading` varchar(200) DEFAULT NULL,
+                `TargetContactSpeed` varchar(200) DEFAULT NULL,
+                `TargetContactAltitude` varchar(200) DEFAULT NULL,
+                `TargetContactRangeHoriz_nm` varchar(200) DEFAULT NULL,
+                `TargetContactRangeSlant_nm` varchar(200) DEFAULT NULL,
+                `TargetContactAndGroupLeaderRangeHoriz_nm` varchar(200) DEFAULT NULL,
+                `TargetContactAndGroupLeaderRangeSlant_nm` varchar(200) DEFAULT NULL,
+                `TargetContactActualUnitID` varchar(200) DEFAULT NULL,
+                `TargetContactActualUnitName` varchar(200) DEFAULT NULL,
+                `TargetContactActualUnitClass` varchar(200) DEFAULT NULL,
+                `TargetContactActualUnitSide` varchar(200) DEFAULT NULL,
+                `ExperId` int(11) DEFAULT NULL,
+                `PlanId` int(11) DEFAULT NULL,
+                `RunSeqNo` int(11) DEFAULT NULL,
+                KEY `weapon_fired_n1` (`ExperId`) USING BTREE,
+                KEY `weapon_fired_n2` (`FiringUnitSide`) USING BTREE,
+                KEY `weapon_fired_n3` (`PlanId`) USING BTREE,
+                KEY `weapon_fired_n4` (`RunSeqNo`) USING BTREE
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+            </if>
+        </if>
+    </update>
+    <update id="createTableIndex" parameterType="string">
+        <if test="_databaseId =='dm'">
+            <if test='tableName.contains("COMMDEVICERADIATEOPTYPEFEATURE")'>
+                create index "${tableName}_n1" on "${tableName}"(ExperId,PlanId,RunSeqNo);
+            </if>
+            <if test='tableName.contains("CONTACTDETECTIONRECORDSANDSENSEREPORT")'>
+                create index "${tableName}_n1" on "${tableName}"(ExperId,PlanId,RunSeqNo);
+            </if>
+            <if test='tableName.contains("CONTACTPOSITIONS")'>
+                create index "${tableName}_n1" on "${tableName}"(ExperId,PlanId,RunSeqNo);
+            </if>
+            <if test='tableName.contains("DECOYTOWED")'>
+                create index "${tableName}_n1" on "${tableName}"(ExperId,PlanId,RunSeqNo);
+            </if>
+            <if test='tableName.contains("DETECTINGSTATUS")'>
+                create index "${tableName}_n1" on "${tableName}"(ExperId,PlanId,RunSeqNo);
+            </if>
+            <if test='tableName.contains("ENGAGEMENTCYCLE")'>
+                create index "${tableName}_n1" on "${tableName}"(ExperId,PlanId,RunSeqNo);
+            </if>
+            <if test='tableName.contains("FINISHORDERBATTLE")'>
+                create index "${tableName}_n1" on "${tableName}"(ExperId,PlanId,RunSeqNo);
+            </if>
+            <if test='tableName.contains("FUELCONSUMED")'>
+                create index "${tableName}_n1" on "${tableName}"(ExperId,PlanId,RunSeqNo);
+            </if>
+            <if test='tableName.contains("FUELTRANSFER")'>
+                create index "${tableName}_n1" on "${tableName}"(ExperId,PlanId,RunSeqNo);
+            </if>
+            <if test='tableName.contains("INFOEAREA")'>
+                create index "${tableName}_n1" on "${tableName}"(ExperId,PlanId,RunSeqNo);
+            </if>
+            <if test='tableName.contains("INITORDERBATTLE")'>
+                create index "${tableName}_n1" on "${tableName}"(ExperId,PlanId,RunSeqNo);
+            </if>
+            <if test='tableName.contains("INITRANGEANALYSIS")'>
+                create index "${tableName}_n1" on "${tableName}"(ExperId,PlanId,RunSeqNo);
+            </if>
+            <if test='tableName.contains("PLAYTIME")'>
+                create index "${tableName}_n1" on "${tableName}"(ExperId);
+            </if>
+            <if test='tableName.contains("SENSORDETECTIONATTEMPT")'>
+                create index "${tableName}_n1" on "${tableName}"(ExperId,PlanId,RunSeqNo);
+            </if>
+            <if test='tableName.contains("SIDESPOINTS")'>
+                create index "${tableName}_n1" on "${tableName}"(ExperId,PlanId,RunSeqNo);
+            </if>
+            <if test='tableName.contains("UNITLOADOUTWEAPONS")'>
+                create index "${tableName}_n1" on "${tableName}"(ExperId,PlanId,RunSeqNo);
+            </if>
+            <if test='tableName.contains("UNITMISSION")'>
+                create index "${tableName}_n1" on "${tableName}"(ExperId,PlanId,RunSeqNo);
+            </if>
+            <if test='tableName.contains("UNITMOUNTWEAPONS")'>
+                create index "${tableName}_n1" on "${tableName}"(ExperId,PlanId,RunSeqNo);
+            </if>
+            <if test='tableName.contains("UNITPOSITIONS")'>
+                create index "${tableName}_n1" on "${tableName}"(ExperId,PlanId,RunSeqNo);
+            </if>
+            <if test='tableName.contains("UNITSENSORS")'>
+                create index "${tableName}_n1" on "${tableName}"(ExperId,PlanId,RunSeqNo);
+            </if>
+            <if test='tableName.contains("WEAPONENDGAME")'>
+                create index "${tableName}_n1" on "${tableName}"(ExperId,PlanId,RunSeqNo);
+            </if>
+            <if test='tableName.contains("WEAPONFIRED")'>
+                create index "${tableName}_n1" on "${tableName}"(ExperId,PlanId,RunSeqNo);
+            </if>
+        </if>
+        <if test="_databaseId =='mysql'">
+            select 1 from dual
+        </if>
+    </update>
+
+</mapper>

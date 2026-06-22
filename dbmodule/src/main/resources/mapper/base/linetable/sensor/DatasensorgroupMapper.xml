@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hsfw.dbmodule.dao.base.linetable.sensor.DatasensorgroupMapper">
+  <resultMap id="BaseResultMap" type="com.hsfw.dbmodule.entity.base.linetable.sensor.Datasensorgroup" >
+    <result column="ID" property="id" jdbcType="INTEGER" />
+    <result column="GUID" property="guid" jdbcType="VARCHAR" />
+    <result column="ComponentNumber" property="componentnumber" jdbcType="INTEGER" />
+    <result column="ComponentID" property="componentid" jdbcType="INTEGER" />
+      <result column="ComponentGUID" property="componentguid" jdbcType="VARCHAR" />
+  </resultMap>
+
+    <select id="selectByPrimaryKey" resultType="com.hsfw.dbmodule.entity.base.linetable.sensor.Datasensorgroup">
+        select
+        ID "id",
+        GUID "guid",
+        ComponentNumber "componentnumber",
+        ComponentID "componentid",
+        ComponentGUID "componentguid"
+        from DATASENSORSENSORGROUPS
+        where GUID = #{guid,jdbcType=VARCHAR}
+    </select>
+    <select id="selectByGuid" resultType="map" parameterType="string">
+        SELECT
+        ID "id",
+        GUID "guid",
+        ComponentNumber "componentnumber",
+        ComponentID "componentid",
+        ComponentGUID "componentguid",
+        CREATE_USER "createUser",
+        CREATE_DATE "create_date"
+        FROM DATASENSORSENSORGROUPS where
+        GUID = #{id,jdbcType=VARCHAR}
+        <if test="componentguid != null and componentguid != ''">
+            and  COMPONENTGUID = #{componentguid}
+        </if>
+        <if test="componentnumber != null and componentnumber != ''">
+            and  COMPONENTNUMBER = #{componentnumber}
+        </if>
+    </select>
+</mapper>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hsfw.dbmodule.dao.base.linetable.loadout.DataloadoutweaponsMapper">
+  <resultMap id="BaseResultMap" type="com.hsfw.dbmodule.entity.base.linetable.loadout.Dataloadoutweapons" >
+    <result column="ID" property="id" jdbcType="INTEGER" />
+    <result column="GUID" property="guid" jdbcType="VARCHAR" />
+    <result column="ComponentNumber" property="componentnumber" jdbcType="INTEGER" />
+    <result column="ComponentID" property="componentid" jdbcType="INTEGER" />
+    <result column="ComponentGUID" property="componentguid" jdbcType="VARCHAR" />
+    <result column="Optional" property="optional" jdbcType="INTEGER" />
+    <result column="Internal" property="internal" jdbcType="INTEGER" />
+  </resultMap>
+
+  <sql id="Base_Column_List" >
+      ID,GUID,COMPONENTNUMBER "ComponentNumber",COMPONENTID "ComponentID",COMPONENTGUID "ComponentGUID",OPTIONAL "Optional",INTERNAL "Internal"
+  </sql>
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="string" >
+    select 
+    <include refid="Base_Column_List" />
+    from DATALOADOUTWEAPONS
+    where GUID = #{guid,jdbcType=VARCHAR}
+  </select>
+  <select id="selectGuid" resultType="map" parameterType="string">
+      SELECT
+      ID "id",
+      GUID "guid",
+      COMPONENTNUMBER "componentnumber",
+      COMPONENTID "componentid",
+      COMPONENTGUID "componentguid",
+      OPTIONAL "optional",
+      INTERNAL "internal",
+      CREATE_USER "createUser"
+  FROM
+      DATALOADOUTWEAPONS
+  WHERE
+      GUID = #{guid,jdbcType=VARCHAR} and COMPONENTGUID =#{componentguid}
+  </select>
+</mapper>

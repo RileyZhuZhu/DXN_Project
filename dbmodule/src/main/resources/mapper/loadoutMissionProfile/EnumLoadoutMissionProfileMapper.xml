@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.hsfw.dbmodule.dao.base.linetable.loadoutMissionProfile.EnumLoadoutMissionProfileMapper">
+    <select id="selectByGuid" resultType="map" parameterType="string">
+            <if test="_databaseId =='dm'">
+                    SELECT  ID "id",
+                    GUID "guid",
+                    DESCRIPTION "description",
+                    "COMMENT" "comment",
+                    FORMUPTIME "formuptime",
+                    FORMUPALTITUDE "formupaltitude",
+                    CRUISEALTITUDEINGRESS "cruisealtitudeingress",
+                    CRUISEALTITUDEINGRESSTERRAINFOLLOWING "cruisealtitudeingressterrainfollowing",
+                    CRUISEALTITUDEEGRESS "cruisealtitudeegress",
+                    CRUISEALTITUDEEGRESSTERRAINFOLLOWING "cruisealtitudeegressterrainfollowing",
+                    CRUISETHROTTLESETTINGINGRESS "cruisethrottlesettingingress",
+                    CRUISETHROTTLESETTINGEGRESS "cruisethrottlesettingegress",
+                    CRUISEONEWAYONLY "cruiseonewayonly",
+                    CRUISEATOPTIMUMALTITUDE "cruiseatoptimumaltitude",
+                    ATTACKALTITUDEEGRESS "attackaltitudeegress",
+                    ATTACKALTITUDEEGRESSTERRAINFOLLOWING "attackaltitudeegressterrainfollowing",
+                    ATTACKALTITUDEINGRESS "attackaltitudeingress",
+                    ATTACKALTITUDEINGRESSTERRAINFOLLOWING "attackaltitudeingressterrainfollowing",
+                    ATTACKTHROTTLESETTING "attackthrottlesetting",
+                    ATTACKDISTANCEINGRESS "attackdistanceingress",
+                    ATTACKDISTANCEEGRESS "attackdistanceegress",
+                    DROPBOMBSATMAXRANGE "dropbombsatmaxrange",
+                    STATIONALTITUDE "stationaltitude",
+                    STATIONALTITUDETERRAINFOLLOWING "stationaltitudeterrainfollowing",
+                    STATIONTHROTTLESETTING "stationthrottlesetting",
+                    COMBATALTITUDE "combataltitude",
+                    COMBATTHROTTLESETTING "combatthrottlesetting",
+                    COMBATDURATION "combatduration",
+                    RESERVEPERCENTAGE "reservepercentage",
+                    RESERVELOITERTIME "reserveloitertime",
+                    RESERVELOITERALTITUDE "reserveloiteraltitude",
+                    CREATE_USER "createUser",
+                    CREATE_DATE "create_date"
+                    FROM ENUMLOADOUTMISSIONPROFILE where GUID = #{guid,jdbcType=VARCHAR}
+            </if>
+            <if test="_databaseId =='mysql'">
+                    SELECT  id,
+                    guid,
+                    description,
+                    comment,
+                    formuptime,
+                    formupaltitude,
+                    cruisealtitudeingress,
+                    cruisealtitudeingressterrainfollowing,
+                    cruisealtitudeegress,
+                    cruisealtitudeegressterrainfollowing,
+                    cruisethrottlesettingingress,
+                    cruisethrottlesettingegress,
+                    cruiseonewayonly,
+                    cruiseatoptimumaltitude,
+                    attackaltitudeegress,
+                    attackaltitudeegressterrainfollowing,
+                    attackaltitudeingress,
+                    attackaltitudeingressterrainfollowing,
+                    attackthrottlesetting,
+                    attackdistanceingress,
+                    attackdistanceegress,
+                    dropbombsatmaxrange,
+                    stationaltitude,
+                    stationaltitudeterrainfollowing,
+                    stationthrottlesetting,
+                    combataltitude,
+                    combatthrottlesetting,
+                    combatduration,
+                    reservepercentage,
+                    reserveloitertime,
+                    reserveloiteraltitude,
+                    create_user createUser,
+                    create_date
+                    FROM enumloadoutmissionprofile where GUID = #{guid,jdbcType=VARCHAR}
+            </if>
+    </select>
+</mapper>

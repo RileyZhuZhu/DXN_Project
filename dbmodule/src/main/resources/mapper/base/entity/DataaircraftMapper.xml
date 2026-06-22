@@ -1,0 +1,408 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hsfw.dbmodule.dao.base.entity.DataaircraftMapper">
+  <resultMap id="BaseResultMap" type="com.hsfw.dbmodule.entity.base.entitymodel.Dataaircraft" >
+    <result column="ID" property="id" jdbcType="INTEGER" />
+    <result column="GUID" property="guid" jdbcType="VARCHAR" />
+    <result column="Category" property="category" jdbcType="INTEGER" />
+    <result column="Type" property="type" jdbcType="INTEGER" />
+    <result column="Name" property="name" jdbcType="VARCHAR" />
+    <result column="Comments" property="comments" jdbcType="VARCHAR" />
+    <result column="IconType" property="icontype" jdbcType="VARCHAR" />
+    <result column="OperatorCountry" property="operatorcountry" jdbcType="INTEGER" />
+    <result column="OperatorService" property="operatorservice" jdbcType="INTEGER" />
+    <result column="YearCommissioned" property="yearcommissioned" jdbcType="INTEGER" />
+    <result column="YearDecommissioned" property="yeardecommissioned" jdbcType="INTEGER" />
+    <result column="Length" property="length" jdbcType="DOUBLE" />
+    <result column="Span" property="span" jdbcType="DOUBLE" />
+    <result column="Height" property="height" jdbcType="DOUBLE" />
+    <result column="WeightEmpty" property="weightempty" jdbcType="INTEGER" />
+    <result column="WeightMax" property="weightmax" jdbcType="INTEGER" />
+    <result column="WeightPayload" property="weightpayload" jdbcType="INTEGER" />
+    <result column="Crew" property="crew" jdbcType="INTEGER" />
+    <result column="Agility" property="agility" jdbcType="DOUBLE" />
+    <result column="ClimbRate" property="climbrate" jdbcType="DOUBLE" />
+    <result column="OODADetectionCycle" property="oodadetectioncycle" jdbcType="INTEGER" />
+    <result column="OODATargetingCycle" property="oodatargetingcycle" jdbcType="INTEGER" />
+    <result column="OODAEvasiveCycle" property="oodaevasivecycle" jdbcType="INTEGER" />
+    <result column="TotalEndurance" property="totalendurance" jdbcType="INTEGER" />
+    <result column="PhysicalSizeCode" property="physicalsizecode" jdbcType="INTEGER" />
+    <result column="RunwayLengthCode" property="runwaylengthcode" jdbcType="INTEGER" />
+    <result column="Hypothetical" property="hypothetical" jdbcType="INTEGER" />
+    <result column="Cost" property="cost" jdbcType="DOUBLE" />
+    <result column="DamagePoints" property="damagepoints" jdbcType="DOUBLE" />
+    <result column="AircraftEngineArmor" property="aircraftenginearmor" jdbcType="INTEGER" />
+    <result column="AircraftFuselageArmor" property="aircraftfuselagearmor" jdbcType="INTEGER" />
+    <result column="AircraftCockpitArmor" property="aircraftcockpitarmor" jdbcType="INTEGER" />
+    <result column="Visibility" property="visibility" jdbcType="VARCHAR" />
+    <result column="FuelOffloadRate" property="fueloffloadrate" jdbcType="INTEGER" />
+    <result column="Model3D" property="model3d" jdbcType="VARCHAR" />
+    <result column="Description" property="description" jdbcType="VARCHAR" />
+    <result column="ParentDirId" property="parentdirid" jdbcType="INTEGER" />
+    <result column="CommonIconType" property="commonicontype" jdbcType="VARCHAR" />
+    <result column="Deprecated" property="deprecated" jdbcType="VARCHAR" />
+    <result column="tacviewname" property="tacviewname" jdbcType="VARCHAR" />
+    <result column="refuelingincapability" property="refuelingincapability" jdbcType="DOUBLE" />
+    <result column="sensorthermaldefenseprobability" property="sensorthermaldefenseprobability" jdbcType="DOUBLE" />
+    <result column="thermalprotectionthreshold" property="thermalprotectionthreshold" jdbcType="INTEGER" />
+    <result column="thermaleffectoutflowrate" property="thermaleffectoutflowrate" jdbcType="DOUBLE" />
+    <result column="laserintermittentlaunchwaitingtime" property="laserintermittentlaunchwaitingtime" jdbcType="INTEGER" />
+    <result column="laseronceexposureduration" property="laseronceexposureduration" jdbcType="INTEGER" />
+    <result column="quiltirradiationinterruptionmaxtime" property="quiltirradiationinterruptionmaxtime" jdbcType="INTEGER" />
+    <result column="electromagneticaccumulationpercentage" property="electromagneticaccumulationpercentage" jdbcType="DOUBLE" />
+    <result column="retentiontimeofelectromagneticeffect" property="retentiontimeofelectromagneticeffect" jdbcType="INTEGER" />
+    <result column="lossrateofelectromagneticeffect" property="lossrateofelectromagneticeffect" jdbcType="DOUBLE" />
+    <result column="microwaveweaponmaxdurationofrecovery" property="microwaveweaponmaxdurationofrecovery" jdbcType="INTEGER" />
+    <result column="microwaveweapononceexposureduration" property="microwaveweapononceexposureduration" jdbcType="INTEGER" />
+    <result column="microwaveweaponirradiationinterruption" property="microwaveweaponirradiationinterruption" jdbcType="INTEGER" />
+    <result column="pulseemissionrate" property="pulseemissionrate" jdbcType="DOUBLE" />
+    <result column="decodingsuccessprobability" property="decodingsuccessprobability" jdbcType="DOUBLE" />
+    <result column="jammedactiontimedelay" property="jammedactiontimedelay" jdbcType="INTEGER" />
+    <result column="dbinertialnaverrordistance" property="dbinertialnaverrordistance" jdbcType="FLOAT" />
+    <result column="dbinertialnaverrorangle" property="dbinertialnaverrorangle" jdbcType="FLOAT" />
+    <result column="errorinertialnavangle" property="errorinertialnavangle" jdbcType="DOUBLE" />
+  </resultMap>
+
+    <sql id="Base_Column_List" >
+        ID,GUID,CATEGORY "Category",
+        <choose>
+            <when test="_databaseId == 'dm'">
+                "TYPE" "Type",
+            </when>
+            <otherwise >
+                Type,
+            </otherwise>
+        </choose>
+        NAME "Name",COMMENTS "Comments",ICONTYPE "IconType",OPERATORCOUNTRY "OperatorCountry",OPERATORSERVICE "OperatorService",YEARCOMMISSIONED "YearCommissioned",YEARDECOMMISSIONED "YearDecommissioned",
+        LENGTH "Length",SPAN "Span",HEIGHT "Height",WEIGHTEMPTY "WeightEmpty",WEIGHTMAX "WeightMax",WEIGHTPAYLOAD "WeightPayload",CREW "Crew",AGILITY "Agility",CLIMBRATE "ClimbRate",OODADETECTIONCYCLE "OODADetectionCycle",OODATARGETINGCYCLE "OODATargetingCycle",
+        OODAEVASIVECYCLE "OODAEvasiveCycle",TOTALENDURANCE "TotalEndurance",PHYSICALSIZECODE "PhysicalSizeCode",RUNWAYLENGTHCODE "RunwayLengthCode",HYPOTHETICAL "Hypothetical",COST "Cost",DAMAGEPOINTS "DamagePoints",AIRCRAFTENGINEARMOR "AircraftEngineArmor",
+        AIRCRAFTFUSELAGEARMOR "AircraftFuselageArmor",AIRCRAFTCOCKPITARMOR "AircraftCockpitArmor",VISIBILITY "Visibility",FUELOFFLOADRATE "FuelOffloadRate",MODEL3D "Model3D",DESCRIPTION "Description",PARENTDIRID "ParentDirId",COMMONICONTYPE "CommonIconType",
+        DEPRECATED "Deprecated",TACVIEWNAME "tacviewname",REFUELINGINCAPABILITY "refuelingincapability",SENSORTHERMALDEFENSEPROBABILITY "sensorthermaldefenseprobability",THERMALPROTECTIONTHRESHOLD "thermalprotectionthreshold",THERMALEFFECTOUTFLOWRATE "thermaleffectoutflowrate",
+        LASERINTERMITTENTLAUNCHWAITINGTIME "laserintermittentlaunchwaitingtime",LASERONCEEXPOSUREDURATION "laseronceexposureduration",QUILTIRRADIATIONINTERRUPTIONMAXTIME "quiltirradiationinterruptionmaxtime",ELECTROMAGNETICACCUMULATIONPERCENTAGE "electromagneticaccumulationpercentage",
+        RETENTIONTIMEOFELECTROMAGNETICEFFECT "retentiontimeofelectromagneticeffect",LOSSRATEOFELECTROMAGNETICEFFECT "lossrateofelectromagneticeffect",MICROWAVEWEAPONMAXDURATIONOFRECOVERY "microwaveweaponmaxdurationofrecovery",MICROWAVEWEAPONONCEEXPOSUREDURATION "microwaveweapononceexposureduration",
+        MICROWAVEWEAPONIRRADIATIONINTERRUPTION "microwaveweaponirradiationinterruption",PULSEEMISSIONRATE "pulseemissionrate",DECODINGSUCCESSPROBABILITY "decodingsuccessprobability",JAMMEDACTIONTIMEDELAY "jammedactiontimedelay",DBINERTIALNAVERRORDISTANCE "dbinertialnaverrordistance",
+        DBINERTIALNAVERRORANGLE "dbinertialnaverrorangle",ERRORINERTIALNAVANGLE "errorinertialnavangle"
+    </sql>
+
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="string" >
+        select
+        <include refid="Base_Column_List" />
+        from DATAAIRCRAFT
+        where GUID = #{guid,jdbcType=VARCHAR}
+    </select>
+
+  <select id="selectdataaircraft" resultType="map" parameterType="string" >
+      <if test="_databaseId =='dm'">
+          select ID,GUID,Name "Name","Type",ParentDirId "ParentDirId",LongName "LongName",OperatorCountry "OperatorCountry",
+          CountryString "CountryString",YearCommissioned "YearCommissioned",Hypothetical "Hypothetical" from (SELECT
+          DataAircraft.ID,
+          DataAircraft.GUID,
+          NAME Name,
+          "TYPE" "Type",
+          PARENTDIRID ParentDirId,
+          CONCAT(
+          NAME,
+          '--',
+          EOC.DESCRIPTION,
+          '(',
+          EOS.DESCRIPTION,
+          ')',
+          CASE
+          WHEN YEARCOMMISSIONED = '0'
+          AND YEARDECOMMISSIONED = '0' THEN
+          '' ELSE ', '
+          END,
+          CASE
+          WHEN YEARCOMMISSIONED = '0' THEN
+          '' ELSE YearCommissioned
+          END,
+          CASE
+          WHEN YEARDECOMMISSIONED = '0' THEN
+          '' ELSE '-'
+          END,
+          CASE
+          WHEN YEARDECOMMISSIONED = '' THEN
+          '' ELSE YearDecommissioned
+          END,
+          CASE
+          WHEN COMMENTS = '' THEN
+          '-' ELSE ', '
+          END,
+          IFNULL( COMMENTS, '' )) AS LongName,
+          OPERATORCOUNTRY OperatorCountry,
+          EOC.DESCRIPTION AS CountryString,
+          YEARCOMMISSIONED YearCommissioned,
+          YEARDECOMMISSIONED YearDecommissioned,
+          HYPOTHETICAL Hypothetical
+          FROM
+          DATAAIRCRAFT,
+          ENUMOPERATORCOUNTRY AS EOC,
+          ENUMOPERATORSERVICE AS EOS
+          WHERE
+          EOC.ID = DATAAIRCRAFT.OPERATORCOUNTRY
+          AND EOS.ID = DATAAIRCRAFT.OPERATORSERVICE
+          AND TYPE >= 1001
+          ORDER BY
+          to_char(NAME),
+          to_char(EOC.DESCRIPTION),
+          to_char(EOS.DESCRIPTION),
+          to_char(YEARCOMMISSIONED)) t
+          <where>
+              <if test="name !=null and name !=''">
+                  and t.NAME like concat('%',#{name},'%')
+              </if>
+              <if test="operatorCountry !=null">
+                  and t.OPERATORCOUNTRY = #{operatorCountry}
+              </if>
+              <if test="type == 1">
+                  and t.HYPOTHETICAL = 0
+              </if>
+              <if test="type == 2">
+                  and t.HYPOTHETICAL = 1
+              </if>
+          </where>
+          LIMIT ${startPage}, ${pageSize}
+      </if>
+      <if test="_databaseId =='mysql'">
+          select * from (SELECT
+          DataAircraft.ID,
+          DataAircraft.GUID,
+          NAME Name,
+          TYPE "Type",
+          PARENTDIRID ParentDirId,
+          CONCAT(
+          NAME,
+          '--',
+          EOC.DESCRIPTION,
+          '(',
+          EOS.DESCRIPTION,
+          ')',
+          CASE
+
+          WHEN YEARCOMMISSIONED = '0'
+          AND YEARDECOMMISSIONED = '0' THEN
+          '' ELSE ', '
+          END,
+          CASE
+
+          WHEN YEARCOMMISSIONED = '0' THEN
+          '' ELSE YearCommissioned
+          END,
+          CASE
+
+          WHEN YEARDECOMMISSIONED = '0' THEN
+          '' ELSE '-'
+          END,
+          CASE
+
+          WHEN YEARDECOMMISSIONED = '' THEN
+          '' ELSE YearDecommissioned
+          END,
+          CASE
+
+          WHEN COMMENTS = '' THEN
+          '-' ELSE ', '
+          END,
+          IFNULL( COMMENTS, '' )) AS LongName,
+          OPERATORCOUNTRY OperatorCountry,
+          EOC.DESCRIPTION AS CountryString,
+          YEARCOMMISSIONED YearCommissioned,
+          YEARDECOMMISSIONED YearDecommissioned,
+          HYPOTHETICAL Hypothetical
+          FROM
+          DATAAIRCRAFT,
+          ENUMOPERATORCOUNTRY AS EOC,
+          ENUMOPERATORSERVICE AS EOS
+          WHERE
+          EOC.ID = DATAAIRCRAFT.OPERATORCOUNTRY
+          AND EOS.ID = DATAAIRCRAFT.OPERATORSERVICE
+          AND TYPE >= 1001
+          ORDER BY
+          NAME,
+          EOC.DESCRIPTION,
+          EOS.DESCRIPTION,
+          YEARCOMMISSIONED) t
+          <where>
+              <if test="name !=null and name !=''">
+                  and t.NAME like concat('%',#{name},'%')
+              </if>
+              <if test="operatorCountry !=null">
+                  and t.OPERATORCOUNTRY = #{operatorCountry}
+              </if>
+              <if test="type == 1">
+                  and t.HYPOTHETICAL = 0
+              </if>
+              <if test="type == 2">
+                  and t.HYPOTHETICAL = 1
+              </if>
+          </where>
+          LIMIT ${startPage}, ${pageSize}
+      </if>
+
+  </select>
+    <select id="selectdataaircraftCount" resultType="integer" parameterType="string" >
+        <if test="_databaseId =='dm'">
+            select count(1) from (SELECT
+            DataAircraft.ID,
+            DataAircraft.GUID,
+            NAME Name,
+            "TYPE" "Type",
+            PARENTDIRID ParentDirId,
+            CONCAT(
+            NAME,
+            '--',
+            EOC.DESCRIPTION,
+            '(',
+            EOS.DESCRIPTION,
+            ')',
+            CASE
+            WHEN YEARCOMMISSIONED = '0'
+            AND YEARDECOMMISSIONED = '0' THEN
+            '' ELSE ', '
+            END,
+            CASE
+
+            WHEN YEARCOMMISSIONED = '0' THEN
+            '' ELSE YearCommissioned
+            END,
+            CASE
+
+            WHEN YEARDECOMMISSIONED = '0' THEN
+            '' ELSE '-'
+            END,
+            CASE
+
+            WHEN YEARDECOMMISSIONED = '' THEN
+            '' ELSE YearDecommissioned
+            END,
+            CASE
+
+            WHEN COMMENTS = '' THEN
+            '-' ELSE ', '
+            END,
+            IFNULL( COMMENTS, '' )) AS LongName,
+            OPERATORCOUNTRY OperatorCountry,
+            EOC.DESCRIPTION AS CountryString,
+            YEARCOMMISSIONED YearCommissioned,
+            YEARDECOMMISSIONED YearDecommissioned,
+            HYPOTHETICAL Hypothetical
+            FROM
+            DATAAIRCRAFT,
+            ENUMOPERATORCOUNTRY AS EOC,
+            ENUMOPERATORSERVICE AS EOS
+            WHERE
+            EOC.ID = DATAAIRCRAFT.OPERATORCOUNTRY
+            AND EOS.ID = DATAAIRCRAFT.OPERATORSERVICE
+            AND TYPE >= 1001
+            ORDER BY
+            NAME,
+            EOC.DESCRIPTION,
+            EOS.DESCRIPTION,
+            YEARCOMMISSIONED) t
+            <where>
+                <if test="name !=null and name !=''">
+                    and t.name like concat('%',#{name},'%')
+                </if>
+                <if test="operatorCountry !=null">
+                    and t.OperatorCountry = #{operatorCountry}
+                </if>
+                <if test="type ==1">
+                    and t.Hypothetical = 0
+                </if>
+                <if test="type == 2">
+                    and t.Hypothetical = 1
+                </if>
+            </where>
+        </if>
+        <if test="_databaseId =='mysql'">
+            select count(1) from (SELECT
+            DataAircraft.ID,
+            DataAircraft.GUID,
+            NAME Name,
+            TYPE Type,
+            PARENTDIRID ParentDirId,
+            CONCAT(
+            NAME,
+            '--',
+            EOC.DESCRIPTION,
+            '(',
+            EOS.DESCRIPTION,
+            ')',
+            CASE
+
+            WHEN YEARCOMMISSIONED = '0'
+            AND YEARDECOMMISSIONED = '0' THEN
+            '' ELSE ', '
+            END,
+            CASE
+
+            WHEN YEARCOMMISSIONED = '0' THEN
+            '' ELSE YearCommissioned
+            END,
+            CASE
+
+            WHEN YEARDECOMMISSIONED = '0' THEN
+            '' ELSE '-'
+            END,
+            CASE
+
+            WHEN YEARDECOMMISSIONED = '' THEN
+            '' ELSE YearDecommissioned
+            END,
+            CASE
+
+            WHEN COMMENTS = '' THEN
+            '-' ELSE ', '
+            END,
+            IFNULL( COMMENTS, '' )) AS LongName,
+            OPERATORCOUNTRY OperatorCountry,
+            EOC.DESCRIPTION AS CountryString,
+            YEARCOMMISSIONED YearCommissioned,
+            YEARDECOMMISSIONED YearDecommissioned,
+            HYPOTHETICAL Hypothetical
+            FROM
+            DATAAIRCRAFT,
+            ENUMOPERATORCOUNTRY AS EOC,
+            ENUMOPERATORSERVICE AS EOS
+            WHERE
+            EOC.ID = DATAAIRCRAFT.OPERATORCOUNTRY
+            AND EOS.ID = DATAAIRCRAFT.OPERATORSERVICE
+            AND TYPE >= 1001
+            ORDER BY
+            NAME,
+            EOC.DESCRIPTION,
+            EOS.DESCRIPTION,
+            YEARCOMMISSIONED) t
+            <where>
+                <if test="name !=null and name !=''">
+                    and t.name like concat('%',#{name},'%')
+                </if>
+                <if test="operatorCountry !=null">
+                    and t.OperatorCountry = #{operatorCountry}
+                </if>
+                <if test="type ==1">
+                    and t.Hypothetical = 0
+                </if>
+                <if test="type == 2">
+                    and t.Hypothetical = 1
+                </if>
+            </where>
+        </if>
+
+    </select>
+
+    <select id="selectDataAircraftInfo" resultType="map" parameterType="string" >
+        <if test="_databaseId =='dm'">
+            select b.DESCRIPTION category,c.DESCRIPTION "type" from DATAAIRCRAFT a
+            LEFT JOIN ENUMAIRCRAFTCATEGORY b on a.CATEGORY= b.ID
+            LEFT JOIN ENUMAIRCRAFTTYPE c on a.TYPE= c.ID
+            where a.GUID = #{guid,jdbcType=VARCHAR}
+        </if>
+        <if test="_databaseId =='mysql'">
+            select b.DESCRIPTION category,c.DESCRIPTION type from DATAAIRCRAFT a
+            LEFT JOIN ENUMAIRCRAFTCATEGORY b on a.CATEGORY= b.ID
+            LEFT JOIN ENUMAIRCRAFTTYPE c on a.TYPE= c.ID
+            where a.GUID = #{guid,jdbcType=VARCHAR}
+        </if>
+    </select>
+</mapper>

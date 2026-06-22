@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.hsfw.dbmodule.dao.efficiencyAnaly.ExperimentalDesign.SystemDesignPlanDao">
+    <resultMap id="BaseResultMap" type="com.hsfw.dbmodule.entity.efficiencyAnaly.ExperimentalDesign.SystemDesignPlan">
+        <id column="id" jdbcType="INTEGER" property="id"/>
+        <result column="scenario_id" jdbcType="INTEGER" property="scenarioId"/>
+        <result column="title" jdbcType="VARCHAR" property="title"/>
+        <result column="line" jdbcType="VARCHAR" property="line"/>
+        <result column="plan_detail" jdbcType="VARCHAR" property="planDetail"/>
+        <result column="create_user" jdbcType="VARCHAR" property="createUser"/>
+        <result column="create_date" jdbcType="TIMESTAMP" property="createDate"/>
+        <result column="update_user" jdbcType="VARCHAR" property="updateUser"/>
+        <result column="update_date" jdbcType="TIMESTAMP" property="updateDate"/>
+    </resultMap>
+    <insert id="insertSystemDesignPlan" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.ExperimentalDesign.SystemDesignPlan">
+        <selectKey keyProperty="id" order="AFTER" resultType="int" databaseId="dm">
+             select @@IDENTITY
+        </selectKey>
+        <selectKey keyProperty="id" order="AFTER" resultType="int" databaseId="mysql">
+            select LAST_INSERT_ID()
+        </selectKey>
+        <if test="_databaseId =='dm'">
+            insert into SYSTEM_DESIGN_PLAN(SCENARIO_ID,TITLE,LINE,PLAN_DETAIL,CREATE_USER,CREATE_DATE,UPDATE_USER,UPDATE_DATE)
+            values
+            ( #{scenarioId,jdbcType=INTEGER},#{title,jdbcType=VARCHAR},#{line,jdbcType=VARCHAR},#{planDetail,jdbcType=VARCHAR},#{createUser,jdbcType=VARCHAR},now(),#{updateUser,jdbcType=VARCHAR},now())
+        </if>
+        <if test="_databaseId =='mysql'">
+            insert into system_design_plan(scenario_id,title,line,plan_detail,create_user,create_date,update_user,update_date)
+            values
+            ( #{scenarioId,jdbcType=INTEGER},#{title,jdbcType=VARCHAR},#{line,jdbcType=VARCHAR},#{planDetail,jdbcType=VARCHAR},#{createUser,jdbcType=VARCHAR},now(),#{updateUser,jdbcType=VARCHAR},now())
+        </if>
+    </insert>
+
+    <select id="selectSystemDesignPlan" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.ExperimentalDesign.SystemDesignPlan" resultType="map">
+        <if test="_databaseId =='dm'">
+            SELECT ID "id",TITLE "title",LINE "line",SCENARIO_ID "scenario_id",PLAN_DETAIL "planDetail" FROM SYSTEM_DESIGN_PLAN  where SCENARIO_ID=#{scenarioId}
+        </if>
+        <if test="_databaseId =='mysql'">
+            SELECT id,title,line,scenario_id,plan_detail planDetail FROM system_design_plan  where scenario_id=#{scenarioId}
+        </if>
+    </select>
+
+    <update id="updateSystemDesignPlan" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.ExperimentalDesign.SystemDesignPlan" >
+        <if test="_databaseId =='dm'">
+            update SYSTEM_DESIGN_PLAN
+            set
+             TITLE = #{title},
+             LINE = #{line},
+             PLAN_DETAIL = #{planDetail}
+            where SCENARIO_ID = #{scenarioId}
+        </if>
+        <if test="_databaseId =='mysql'">
+            update system_design_plan set title = #{title},line = #{line},plan_detail = #{planDetail} where scenario_id = #{scenarioId}
+        </if>
+    </update>
+    <delete id="deleteSystemDesignPlan" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.ExperimentalDesign.SystemDesignPlan">
+       delete from  SYSTEM_DESIGN_PLAN where scenario_id = #{scenarioId}
+    </delete>
+</mapper>

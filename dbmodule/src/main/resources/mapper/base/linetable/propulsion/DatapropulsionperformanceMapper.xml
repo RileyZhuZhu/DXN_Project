@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hsfw.dbmodule.dao.base.linetable.propulsion.DatapropulsionperformanceMapper">
+  <resultMap id="BaseResultMap" type="com.hsfw.dbmodule.entity.base.linetable.propulsion.Datapropulsionperformance" >
+    <result column="ID" property="id" jdbcType="INTEGER" />
+    <result column="GUID" property="guid" jdbcType="VARCHAR" />
+    <result column="AltitudeBand" property="altitudeband" jdbcType="INTEGER" />
+    <result column="Throttle" property="throttle" jdbcType="INTEGER" />
+    <result column="Speed" property="speed" jdbcType="INTEGER" />
+    <result column="AltitudeMin" property="altitudemin" jdbcType="DOUBLE" />
+    <result column="AltitudeMax" property="altitudemax" jdbcType="DOUBLE" />
+    <result column="Consumption" property="consumption" jdbcType="DOUBLE" />
+  </resultMap>
+
+  <sql id="Base_Column_List" >
+      ID,GUID,ALTITUDEBAND "AltitudeBand",THROTTLE "Throttle",SPEED "Speed",ALTITUDEMIN "AltitudeMin",ALTITUDEMAX "AltitudeMax",CONSUMPTION "Consumption"
+  </sql>
+
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="string" >
+    select 
+    <include refid="Base_Column_List" />
+    from DATAPROPULSIONPERFORMANCE
+    where GUID = #{guid,jdbcType=VARCHAR}
+  </select>
+  <delete id="deletePropulsionInfo" parameterType="string">
+     delete  from  DATAPROPULSIONPERFORMANCE where GUID = #{guid} and ALTITUDEBAND =#{altitudeband} and THROTTLE = #{throttle} and CREATE_USER = #{userId}
+  </delete>
+  <select id="selectByGuid" resultType="map" parameterType="string">
+    SELECT
+        ID "id",
+        GUID "guid",
+        ALTITUDEBAND "altitudeband",
+        THROTTLE "throttle",
+        SPEED "speed",
+        ALTITUDEMIN "altitudemin",
+        ALTITUDEMAX "altitudemax",
+        CONSUMPTION "consumption",
+        CREATE_USER "createUser",
+        CREATE_DATE "create_date"
+    FROM DATAPROPULSIONPERFORMANCE
+    where GUID = #{guid,jdbcType=VARCHAR}
+    and ALTITUDEBAND =#{altitudeband}
+    and THROTTLE = #{throttle}
+  </select>
+</mapper>

@@ -1,0 +1,1448 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.hsfw.dbmodule.dao.base.DeleteBasicDataDao">
+    <delete id="deleteImgByGuid">
+        delete from ${tablename} where GUID=#{guid}
+        <if test="userId !='admin'">
+         and CREATE_USER = #{userId}
+        </if>
+    </delete>
+
+    <delete id="deleteAircraftAssociatedDataByGuid">
+        delete from DATAAIRCRAFT where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATAAIRCRAFTSENSORS where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+       </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATAAIRCRAFTMOUNTS where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATAAIRCRAFTLOADOUTS where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATAAIRCRAFTCOMMS where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATAAIRCRAFTSIGNATURES where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATAAIRCRAFTCODES where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATAAIRCRAFTPROPULSION where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATAAIRCRAFTFUEL where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATAHOSTAIRAIRCRAFTFACILITIES  where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATAAIRCRAFTWARHEADS where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATAAIRCRAFTTARGETS  where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+    </delete>
+    <delete id="deleteShipAssociatedDataByGuid" parameterType="java.lang.String">
+        delete from DATASHIP where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+            </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATASHIPSENSORS where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+            </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATASHIPAIRCRAFTFACILITIES where GUID IN <foreach
+                item="item"
+                index="index"
+                collection="ids"
+                open="("
+                separator=","
+                close=")">
+                #{item}
+            </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATASHIPMOUNTS where GUID IN <foreach
+                item="item"
+                index="index"
+                collection="ids"
+                open="("
+                separator=","
+                close=")">
+                #{item}
+            </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATASHIPMAGAZINES where GUID IN <foreach
+                item="item"
+                index="index"
+                collection="ids"
+                open="("
+                separator=","
+                close=")">
+                #{item}
+            </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATASHIPCOMMS where GUID IN <foreach
+                item="item"
+                index="index"
+                collection="ids"
+                open="("
+                separator=","
+                close=")">
+                #{item}
+            </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATASHIPSIGNATURES where GUID IN <foreach
+                item="item"
+                index="index"
+                collection="ids"
+                open="("
+                separator=","
+                close=")">
+                #{item}
+            </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATASHIPCODES where GUID IN <foreach
+                item="item"
+                index="index"
+                collection="ids"
+                open="("
+                separator=","
+                close=")">
+                #{item}
+            </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATASHIPPROPULSION where GUID IN <foreach
+                item="item"
+                index="index"
+                collection="ids"
+                open="("
+                separator=","
+                close=")">
+                #{item}
+            </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATASHIPFUEL where GUID IN <foreach
+                item="item"
+                index="index"
+                collection="ids"
+                open="("
+                separator=","
+                close=")">
+                #{item}
+            </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATASHIPDOCKINGFACILITIES where GUID IN <foreach
+                item="item"
+                index="index"
+                collection="ids"
+                open="("
+                separator=","
+                close=")">
+                #{item}
+            </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+    </delete>
+    <delete id="deleteSubmarineAssociatedDataByGuid" parameterType="java.lang.String">
+        delete from DATASUBMARINE where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATASUBMARINESENSORS where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATASUBMARINEMOUNTS where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATASUBMARINEMAGAZINES where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATASUBMARINECOMMS where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATASUBMARINESIGNATURES where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATASUBMARINECODES where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATASUBMARINEPROPULSION where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATASUBMARINEFUEL where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATASUBMARINEDOCKINGFACILITIES where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATASUBMARINEAIRCRAFTFACILITIES where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+    </delete>
+    <delete id="deleteFacilityAssociatedDataByGuid" parameterType="java.lang.String">
+        delete from DATAFACILITY where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATAFACILITYSENSORS where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATAFACILITYAIRCRAFTFACILITIES where GUID IN <foreach
+                item="item"
+                index="index"
+                collection="ids"
+                open="("
+                separator=","
+                close=")">
+                #{item}
+            </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATAFACILITYMOUNTS where GUID IN <foreach
+                item="item"
+                index="index"
+                collection="ids"
+                open="("
+                separator=","
+                close=")">
+                #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATAFACILITYMAGAZINES where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATAFACILITYCOMMS where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATAFACILITYSIGNATURES where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATAFACILITYFUEL where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATAFACILITYDOCKINGFACILITIES where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+    </delete>
+    <delete id="deleteSatelliteAssociatedDataByGuid" parameterType="java.lang.String">
+        delete from DATASATELLITE where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATASATELLITESENSORS where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATASATELLITECODES where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATASATELLITESIGNATURES where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATASATELLITECOMMS where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATASATELLITEORBITS where GUID IN
+        <foreach
+                item="item"
+                index="index"
+                collection="ids"
+                open="("
+                separator=","
+                close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+    </delete>
+    <delete id="deleteSatelliteorbitAssociatedDataByGuid">
+        delete from DATASATELLITEORBITS where GUID = #{guid} and COMPONENTNUMBER = #{componentNumber}
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>
+    </delete>
+    <delete id="deleteWeaponAssociatedDataByGuid" parameterType="java.lang.String">
+        delete from DATAWEAPON where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATAWEAPONTARGETS where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATAWEAPONWARHEADS where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATAWEAPONCOMMS where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATAWEAPONDIRECTORS where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATAWEAPONSIGNATURES where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATAWEAPONCODES where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATAWEAPONPROPULSION where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATAWEAPONFUEL where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATAWEAPONSENSORS where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATAWEAPONWRA where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATAWEAPONRECORD where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+    </delete>
+    <delete id="deleteSensorAssociatedDataByGuid" parameterType="java.lang.String">
+        delete from DATASENSOR where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATASENSORCODES where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATASENSORCAPABILITIES where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATASENSORFAKETARGET where Guid IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+        #{item}
+    </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATASENSORFREQUENCYILLUMINATE where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATASENSORFREQUENCYSEARCHANDTRACK where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATAAIRCRAFTSENSORS where COMPONENTGUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and create_user = #{userId}
+        </if>;
+        delete from DATASHIPSENSORS where COMPONENTGUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATASUBMARINESENSORS where COMPONENTGUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATAFACILITYSENSORS where COMPONENTGUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATASATELLITESENSORS where COMPONENTGUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATAWEAPONSENSORS where COMPONENTGUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+    </delete>
+    <delete id="deleteCommAssociatedDataByGuid" parameterType="java.lang.String">
+        delete from DATACOMM where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATACOMMCAPABILITIES where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATACOMMDIRECTORS where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATAAIRCRAFTCOMMS where COMPONENTGUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATASHIPCOMMS where COMPONENTGUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATASUBMARINECOMMS where COMPONENTGUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATAFACILITYCOMMS where COMPONENTGUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATASATELLITECOMMS where COMPONENTGUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATAWEAPONCOMMS where COMPONENTGUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+    </delete>
+    <delete id="deletePropulsionAssociatedDataByGuid" parameterType="java.lang.String">
+        delete from DATAPROPULSION where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATAPROPULSIONPERFORMANCE where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATAAIRCRAFTPROPULSION where COMPONENTGUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATASHIPPROPULSION where COMPONENTGUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATASUBMARINEPROPULSION where COMPONENTGUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATAWEAPONPROPULSION where COMPONENTGUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+    </delete>
+    <delete id="deleteWarheadAssociatedDataByGuid" parameterType="java.lang.String">
+        delete from DATAWARHEAD where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATAAIRCRAFTWARHEADS where COMPONENTGUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATAWEAPONWARHEADS where COMPONENTGUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+    </delete>
+    <delete id="deleteMagazineAssociatedDataByGuid" parameterType="java.lang.String">
+        delete from DATAMAGAZINE where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATAMAGAZINEWEAPONS where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATASHIPMAGAZINES where COMPONENTGUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATASUBMARINEMAGAZINES where COMPONENTGUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATAFACILITYMAGAZINES where COMPONENTGUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+    </delete>
+    <delete id="deleteLoadoutAssociatedDataByGuid" parameterType="java.lang.String">
+        delete from DATALOADOUT where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATALOADOUTWEAPONS where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATAAIRCRAFTLOADOUTS where componentGuid IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+    </delete>
+    <delete id="deleteMountAssociatedDataByGuid" parameterType="java.lang.String">
+        delete from DATAMOUNT where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATAMOUNTCOMMS where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATAMOUNTWEAPONS where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATAMOUNTDIRECTORS where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATAMOUNTMAGAZINEWEAPONS where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATAMOUNTSENSORS where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATAAIRCRAFTMOUNTS where COMPONENTGUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATASHIPMOUNTS where COMPONENTGUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATASUBMARINEMOUNTS where COMPONENTGUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from DATAFACILITYMOUNTS where COMPONENTGUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+    </delete>
+    <delete id="deleteMissionProfileDataByGuid" parameterType="java.lang.Integer">
+        delete from ENUMLOADOUTMISSIONPROFILE
+        where GUID IN
+        <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+    </delete>
+
+    <delete id="deleteComponentDataByComponentNumber">
+        delete from ${tableName} where GUID = #{guid} and COMPONENTNUMBER=#{componentNumber};
+    </delete>
+    <delete id="deleteComponentDataBycodeId">
+        delete from ${tableName} where GUID = #{guid} and CODEID=#{codeId};
+    </delete>
+    <delete id="deleteComponentDataByType">
+        delete from ${tableName} where GUID = #{guid} and TYPE=#{type};
+    </delete>
+    <delete id="deleteComponentDataByMode">
+        delete from ${tableName} where GUID = #{guid} and MODE=#{mode};
+    </delete>
+    <delete id="deleteComponentDataByFrequency">
+        delete from ${tableName} where GUID = #{guid} and FREQUENCY=#{frequency};
+    </delete>
+    <delete id="deleteComponentDataByComponentGuid">
+        delete from ${tableName} where GUID = #{guid} and COMPONENTGUID=#{componentGuid};
+    </delete>
+    <delete id="deletePerformanceData">
+        delete from DATAPROPULSIONPERFORMANCE
+        where GUID = #{guid} and ALTITUDEBAND=#{altitudeBand}
+        and THROTTLE=#{throttle};
+    </delete>
+    <delete id="deleteComponentDataByRcs">
+        delete from ${tableName}
+        where GUID = #{guid} and RCS=#{rcs}
+        and SPEED=#{speed} and HEIGHT=#{height};
+    </delete>
+    <delete id="deleteComponentDataByGuid">
+        delete from ${tableName}
+        where GUID = #{guid}
+    </delete>
+    <delete id="deleteWeaponRecordDataByGuid">
+        delete from DATAWEAPONRECORD where GUID IN <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>
+    </delete>
+
+    <delete id="deleteTreeNodeByIds" parameterType="java.lang.String">
+        delete from BASEENTITYDIR
+        where ID in (${ids})
+    </delete>
+    <delete id="delIconDataByIcontype">
+        delete from ICONSETINFO
+        where ICONTYPE = #{iconType}
+    </delete>
+
+    <delete id="deleteRcsDataById">
+        delete from ENUMRCS
+        where ID = #{id}
+    </delete>
+    <delete id="deleteSpeedDataById">
+        delete from ENUMSPEED
+        where ID = #{id}
+    </delete>
+    <delete id="deleteHeightDataById">
+        delete from ENUMHEIGHT
+        where ID = #{id}
+    </delete>
+    <delete id="deleteExtendAttributeById" parameterType="string">
+        delete from DATAWEAPONDAMAGEABILITY
+        where GUID = #{guid,jdbcType=VARCHAR}
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>
+    </delete>
+    <delete id="deleteWeaponProfileData" parameterType="string">
+        delete from DATAWEAPONTOWEAPONPROFILE
+        where GUID = #{guid,jdbcType=VARCHAR} and COMPONENTGUID = #{componentGuid} and COMPONENTNUMBER = #{componentNumber}
+    </delete>
+</mapper>

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.hsfw.dbmodule.dao.efficiencyAnaly.SystemDirectedRelationDao">
+    <resultMap id="BaseResultMap" type="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemDirectedRelation">
+        <id column="id" jdbcType="INTEGER" property="id"/>
+        <result column="exper_id" jdbcType="INTEGER" property="experId"/>
+        <result column="estimate_system_id" jdbcType="INTEGER" property="estimateSystemId"/>
+        <result column="name" jdbcType="VARCHAR" property="name"/>
+        <result column="description" jdbcType="VARCHAR" property="description"/>
+        <result column="param" jdbcType="VARCHAR" property="param"/>
+    </resultMap>
+
+    <insert id="insert">
+         insert into SYSTEM_DIRECTED_RELATION (
+            ESTIMATE_SYSTEM_ID,
+            NAME,
+            DESCRIPTION,
+            PARAM
+            )values(
+            #{estimateSystemId},
+            #{name},
+            #{description},
+            #{param}
+            )
+    </insert>
+    <update id="updateByPrimaryKey">
+        update SYSTEM_DIRECTED_RELATION
+        set
+        NAME = #{name},
+        DESCRIPTION = #{description},
+        PARAM = #{param}
+        where ESTIMATE_SYSTEM_ID =  #{estimateSystemId}
+    </update>
+    <select id="selectByPrimaryKey" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemDirectedRelation" resultMap="BaseResultMap">
+        <if test="_databaseId =='dm'">
+            select ID "id",
+            ESTIMATE_SYSTEM_ID "estimate_system_id",
+            REPLACE(NAME,'=',':') "name",
+            REPLACE(DESCRIPTION,'=',':') "description",
+            REPLACE(PARAM,'=',':') "param"
+            from SYSTEM_DIRECTED_RELATION
+            where  ESTIMATE_SYSTEM_ID =  #{estimateSystemId}
+        </if>
+        <if test="_databaseId =='mysql'">
+            select id,
+            estimate_system_id ,
+            REPLACE(name,'=',':') name,
+            REPLACE(description,'=',':') description,
+            REPLACE(param,'=',':') param
+            from system_directed_relation
+            where  estimate_system_id =  #{estimateSystemId}
+        </if>
+    </select>
+    <select id="selectByPrimaryKey1" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemDirectedRelation" resultMap="BaseResultMap">
+        <if test="_databaseId =='dm'">
+            select ID "id",
+            ESTIMATE_SYSTEM_ID "estimateSystemId",
+            REPLACE(NAME,'=',':') "name",
+            REPLACE(DESCRIPTION,'=',':') "description",
+            REPLACE(PARAM,'=',':') "param"
+            from SYSTEM_DIRECTED_RELATION
+            where  ESTIMATE_SYSTEM_ID =  #{estimateSystemId}
+        </if>
+        <if test="_databaseId =='mysql'">
+            select id,
+            estimate_system_id estimateSystemId,
+            REPLACE(name,'=',':') name,
+            REPLACE(description,'=',':') description,
+            REPLACE(param,'=',':') param
+            from system_directed_relation
+            where  estimate_system_id =  #{estimateSystemId}
+        </if>
+    </select>
+</mapper>

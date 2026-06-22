@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.hsfw.dbmodule.dao.efficiencyAnaly.UnitMountWeaponsDao">
+    <select id="selectMountWeaponsInfo" resultType="java.util.HashMap" >
+        select WEAPONNAME "WeaponName",WEAPONRECID "WeaponRecID" from UNITMOUNTWEAPONS where MOUNTSIDE = #{side} and EXPERID = #{experId} and MOUNTPARENTID in
+        <foreach item="item" index="index" collection="unitID.split(',')" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+    </select>
+</mapper>

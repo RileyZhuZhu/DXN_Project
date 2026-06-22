@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hsfw.dbmodule.dao.wqzf.EnergyAdaptabilityAnalysisDao">
+    
+    <!-- 基础结果映射 -->
+    <resultMap type="com.hsfw.dbmodule.entity.wqzf.EnergyAdaptabilityAnalysis" id="BaseResultMap">
+        <id column="id" property="id"/>
+        <result column="step_id" property="stepId"/>
+        <result column="type" property="type"/>
+        <result column="order" property="order"/>
+        <result column="weapon_id" property="weaponId"/>
+        <result column="technological_id" property="technologicalId"/>
+        <result column="adaptability_score" property="adaptabilityScore"/>
+        <result column="calculate_time" property="calculateTime"/>
+        <result column="innovation" property="innovation"/>
+        <result column="maturity" property="maturity"/>
+        <result column="enhance" property="enhance"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+    
+    <!-- 基础列名列表 -->
+    <sql id="Base_Column_List">
+        <if test="_databaseId == 'dm'">
+            ID, STEP_ID, TYPE, "ORDER", WEAPON_ID, TECHNOLOGICAL_ID, ADAPTABILITY_SCORE, CALCULATE_TIME, INNOVATION, MATURITY, ENHANCE, CREATE_TIME, UPDATE_TIME
+        </if>
+        <if test="_databaseId == 'mysql' or _databaseId == null">
+            id, step_id, type, `order`, weapon_id, technological_id, adaptability_score, calculate_time, innovation, maturity, enhance, create_time, update_time
+        </if>
+    </sql>
+    
+    <!-- 添加批量技术点适配度分析 -->
+    <insert id="addBatch" parameterType="java.util.List">
+        <if test="_databaseId == 'dm'">
+            INSERT INTO ENERGY_ADAPTABILITY_ANALYSIS (STEP_ID, TYPE, "ORDER", WEAPON_ID, TECHNOLOGICAL_ID, ADAPTABILITY_SCORE, CALCULATE_TIME, INNOVATION, MATURITY, ENHANCE, CREATE_TIME) VALUES
+            <foreach collection="list" item="item" separator=",">
+                (#{item.stepId}, #{item.type}, #{item.order}, #{item.weaponId}, #{item.technologicalId}, #{item.adaptabilityScore}, #{item.calculateTime}, #{item.innovation}, #{item.maturity}, #{item.enhance}, #{item.createTime})
+            </foreach>
+        </if>
+        <if test="_databaseId == 'mysql' or _databaseId == null">
+            INSERT INTO energy_adaptability_analysis (step_id, type, `order`, weapon_id, technological_id, adaptability_score, calculate_time, innovation, maturity, enhance, create_time) VALUES
+            <foreach collection="list" item="item" separator=",">
+                (#{item.stepId}, #{item.type}, #{item.order}, #{item.weaponId}, #{item.technologicalId}, #{item.adaptabilityScore}, #{item.calculateTime}, #{item.innovation}, #{item.maturity}, #{item.enhance}, #{item.createTime})
+            </foreach>
+        </if>
+    </insert>
+
+    <!-- 查询场景步骤的适配度分析 -->
+    <select id="queryByStepId" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+        <if test="_databaseId == 'dm'">
+            SELECT <include refid="Base_Column_List"/> FROM ENERGY_ADAPTABILITY_ANALYSIS WHERE STEP_ID = #{stepId} ORDER BY "ORDER"
+        </if>
+        <if test="_databaseId == 'mysql' or _databaseId == null">
+            SELECT <include refid="Base_Column_List"/> FROM energy_adaptability_analysis WHERE step_id = #{stepId} ORDER BY `order`
+        </if>
+    </select>
+
+    
+    <select id="queryByStepIds" parameterType="java.util.List" resultMap="BaseResultMap">
+        <if test="_databaseId == 'dm'">
+            SELECT <include refid="Base_Column_List"/> FROM ENERGY_ADAPTABILITY_ANALYSIS WHERE STEP_ID IN
+            <foreach collection="list" item="id" open="(" separator="," close=")">
+                #{id,jdbcType=INTEGER}
+            </foreach>
+            ORDER BY "ORDER"
+        </if>
+        <if test="_databaseId == 'mysql' or _databaseId == null">
+            SELECT <include refid="Base_Column_List"/> FROM energy_adaptability_analysis WHERE step_id IN
+            <foreach collection="list" item="id" open="(" separator="," close=")">
+                #{id,jdbcType=INTEGER}
+            </foreach>
+            ORDER BY `order`    
+        </if>
+    </select>
+
+    
+
+    <!-- 根据场景步骤ID删除适配度分析记录 -->
+    <delete id="delAnalysisByStepId" parameterType="java.lang.Integer">
+        <if test="_databaseId == 'dm'">
+            DELETE FROM ENERGY_ADAPTABILITY_ANALYSIS WHERE STEP_ID IN
+            <foreach collection="list" item="id" open="(" separator="," close=")">
+                #{id,jdbcType=INTEGER}
+            </foreach>
+        </if>
+        <if test="_databaseId == 'mysql' or _databaseId == null">
+            DELETE FROM energy_adaptability_analysis WHERE step_id IN
+            <foreach collection="list" item="id" open="(" separator="," close=")">
+                #{id,jdbcType=INTEGER}
+            </foreach>
+        </if>
+    </delete>
+
+        <!-- 根据ID查询技术点适配度分析 -->
+    <select id="queryByIds" parameterType="java.util.List" resultMap="BaseResultMap">
+        <if test="_databaseId == 'dm'">
+            SELECT <include refid="Base_Column_List"/> FROM ENERGY_ADAPTABILITY_ANALYSIS WHERE ID IN
+            <foreach collection="list" item="id" open="(" separator="," close=")">
+                #{id,jdbcType=INTEGER}
+            </foreach>
+            ORDER BY "ORDER"
+        </if>
+        <if test="_databaseId == 'mysql' or _databaseId == null">
+            SELECT <include refid="Base_Column_List"/> FROM energy_adaptability_analysis WHERE id IN
+            <foreach collection="list" item="id" open="(" separator="," close=")">
+                #{id,jdbcType=INTEGER}
+            </foreach>
+            ORDER BY `order`
+        </if>
+    </select>
+
+    <select id="queryById"  resultMap="BaseResultMap">
+        <if test="_databaseId == 'dm'">
+            SELECT <include refid="Base_Column_List"/> FROM ENERGY_ADAPTABILITY_ANALYSIS WHERE ID = #{id,jdbcType=INTEGER}
+        </if>
+        <if test="_databaseId == 'mysql' or _databaseId == null">
+            SELECT <include refid="Base_Column_List"/> FROM energy_adaptability_analysis WHERE id = #{id,jdbcType=INTEGER}
+        </if>
+    </select>
+</mapper>

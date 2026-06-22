@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.hsfw.dbmodule.dao.efficiencyAnaly.ScenarioCargoDetailDao">
+    <insert id="insertScenarioCargoDetail" parameterType="com.hsfw.dbmodule.entity.base.ScenarioCargoDetail">
+        <selectKey keyProperty="id" order="AFTER" resultType="int" databaseId="dm">
+            select @@IDENTITY
+        </selectKey>
+        <selectKey keyProperty="id" order="AFTER" resultType="int" databaseId="mysql">
+            select LAST_INSERT_ID()
+        </selectKey>
+        <if test="_databaseId =='dm'">
+            INSERT INTO SCENARIO_CARGO_DETAIL
+            <trim prefix="(" suffix=")" suffixOverrides="," >
+                <if test="scenarioId != null" >
+                    SCENARIO_ID,
+                </if>
+                <if test="side != null" >
+                    SIDE,
+                </if>
+                <if test="taskId != null" >
+                    TASK_ID,
+                </if>
+                <if test="unitId != null" >
+                    UNIT_ID,
+                </if>
+                <if test="motherShipId != null" >
+                    MOTHER_SHIP_ID,
+                </if>
+                <if test="motherShipGuid != null" >
+                    MOTHER_SHIP_GUID,
+                </if>
+                <if test="motherShipName != null" >
+                    MOTHER_SHIP_NAME,
+                </if>
+                <if test="cargoGuid != null" >
+                    CARGO_GUID,
+                </if>
+                <if test="allocatedAmount != null" >
+                    ALLOCATED_AMOUNT,
+                </if>
+            </trim>
+            <trim prefix="values (" suffix=")" suffixOverrides="," >
+                <if test="scenarioId != null" >
+                    #{scenarioId},
+                </if>
+                <if test="side != null" >
+                    #{side},
+                </if>
+                <if test="taskId != null" >
+                    #{taskId},
+                </if>
+                <if test="unitId != null" >
+                    #{unitId},
+                </if>
+                <if test="motherShipId != null" >
+                    #{motherShipId},
+                </if>
+                <if test="motherShipGuid != null" >
+                    #{motherShipGuid},
+                </if>
+                <if test="motherShipName != null" >
+                    #{motherShipName},
+                </if>
+                <if test="cargoGuid != null" >
+                    #{cargoGuid},
+                </if>
+                <if test="allocatedAmount != null" >
+                    #{allocatedAmount},
+                </if>
+            </trim>
+        </if>
+        <if test="_databaseId =='mysql'">
+            INSERT INTO scenario_cargo_detail
+            <trim prefix="(" suffix=")" suffixOverrides="," >
+                <if test="scenarioId != null" >
+                    scenario_id,
+                </if>
+                <if test="side != null" >
+                    side,
+                </if>
+                <if test="taskId != null" >
+                    task_id,
+                </if>
+                <if test="unitId != null" >
+                    unit_id,
+                </if>
+                <if test="motherShipId != null" >
+                    mother_ship_id,
+                </if>
+                <if test="motherShipGuid != null" >
+                    mother_ship_Guid,
+                </if>
+                <if test="motherShipName != null" >
+                    mother_ship_name,
+                </if>
+                <if test="cargoGuid != null" >
+                    cargo_guid,
+                </if>
+                <if test="allocatedAmount != null" >
+                    allocated_amount,
+                </if>
+            </trim>
+            <trim prefix="values (" suffix=")" suffixOverrides="," >
+                <if test="scenarioId != null" >
+                    #{scenarioId},
+                </if>
+                <if test="side != null" >
+                    #{side},
+                </if>
+                <if test="taskId != null" >
+                    #{taskId},
+                </if>
+                <if test="unitId != null" >
+                    #{unitId},
+                </if>
+                <if test="motherShipId != null" >
+                    #{motherShipId},
+                </if>
+                <if test="motherShipGuid != null" >
+                    #{motherShipGuid},
+                </if>
+                <if test="motherShipName != null" >
+                    #{motherShipName},
+                </if>
+                <if test="cargoGuid != null" >
+                    #{cargoGuid},
+                </if>
+                <if test="allocatedAmount != null" >
+                    #{allocatedAmount},
+                </if>
+            </trim>
+        </if>
+    </insert>
+    <select id="selectScenarioCargoDetailList" resultType="map">
+        <if test="_databaseId =='dm'">
+            SELECT
+            a.SCENARIO_ID "scenarioId",a.SIDE "side",a.TASK_ID "taskId",a.UNIT_ID "unitId",a.MOTHER_SHIP_ID "motherShipId",a.MOTHER_SHIP_GUID "motherShipGuid",a.MOTHER_SHIP_NAME "motherShipName",
+            a.ALLOCATED_AMOUNT "allocatedAmount",a.CARGO_GUID "cargoGuid",(SELECT  B.CARGO_NAME FROM SCENARIO_CARGO B WHERE  A.CARGO_GUID = B.CARGO_GUID
+            AND A.SCENARIO_ID = B.SCENARIO_ID
+            AND A.SIDE = B.SIDE  GROUP BY B.CARGO_GUID) "cargoName",
+            (SELECT COUNT(1) FROM SCENARIO_CARGO B WHERE  A.CARGO_GUID = B.CARGO_GUID
+            AND A.SCENARIO_ID = B.SCENARIO_ID
+            AND A.SIDE = B.SIDE  GROUP BY B.CARGO_GUID) "number"
+            FROM
+            SCENARIO_CARGO_DETAIL a
+            AND a.SCENARIO_ID = #{scenarioId}
+            <if test="side !=null and side !=''">
+                and a.SIDE = #{side}
+            </if>
+            <if test="taskId !=null and taskId !=''">
+                and a.TASK_ID = #{taskId}
+            </if>
+            <if test="unitIds !=null ">
+                and a.UNIT_ID in <foreach
+                    item="item"
+                    index="index"
+                    collection="unitIds"
+                    open="("
+                    separator=","
+                    close=")">
+                #{item}
+            </foreach>
+            </if>
+            GROUP BY a.cargo_guid
+        </if>
+        <if test="_databaseId =='mysql'">
+            SELECT
+            a.scenario_id scenarioId,
+            a.side,
+            a.task_id taskId,
+            a.unit_id unitId,
+            a.mother_ship_id motherShipId,
+            a.mother_ship_guid motherShipGuid,
+            a.mother_ship_name motherShipName,
+            a.allocated_amount allocatedAmount,
+            a.cargo_guid cargoGuid,
+            (select  b.cargo_name from scenario_cargo b where  a.cargo_guid = b.cargo_guid
+            AND a.scenario_id = b.scenario_id
+            AND a.side = b.side  GROUP BY b.cargo_guid) cargoName,
+            (select count(1) from scenario_cargo b where  a.cargo_guid = b.cargo_guid
+            AND a.scenario_id = b.scenario_id
+            AND a.side = b.side  GROUP BY b.cargo_guid) number
+            FROM
+            scenario_cargo_detail a
+            WHERE
+            1=1
+            AND a.scenario_id = #{scenarioId}
+            <if test="side !=null and side !=''">
+                and a.side = #{side}
+            </if>
+            <if test="taskId !=null and taskId !=''">
+                and a.task_id = #{taskId}
+            </if>
+            <if test="unitIds !=null ">
+                and a.unit_id in <foreach
+                    item="item"
+                    index="index"
+                    collection="unitIds"
+                    open="("
+                    separator=","
+                    close=")">
+                #{item}
+                </foreach>
+            </if>
+            GROUP BY a.cargo_guid
+        </if>
+    </select>
+    <delete id="deleteScenarioCargoDetail" parameterType="com.hsfw.dbmodule.entity.base.ScenarioCargoDetail">
+        delete from scenario_cargo_detail  where scenario_id = #{scenarioId} and side = #{side} and task_id = #{taskId} and unit_id = #{unitId}
+    </delete>
+    <update id="updateScenarioCargoDetail" parameterType="com.hsfw.dbmodule.entity.base.ScenarioCargoDetail" >
+        update scenario_cargo_detail set allocated_amount = #{allocatedAmount}  where scenario_id = #{scenarioId} and side = #{side} and task_id = #{taskId} and unit_id = #{unitId}
+    </update>
+    <select id="selectScenarioCargoDetailCount" parameterType="com.hsfw.dbmodule.entity.base.ScenarioCargoDetail" resultType="int">
+        select count(1) from scenario_cargo_detail
+        where scenario_id = #{scenarioId}
+          and side = #{side}
+          and task_id = #{taskId}
+          and unit_id = #{unitId}
+          and mother_ship_id = #{motherShipId}
+          and cargo_guid = #{cargoGuid}
+    </select>
+</mapper>

@@ -1,0 +1,477 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.hsfw.dbmodule.dao.base.RoleDao">
+    <resultMap id="roleExtMap" type="com.hsfw.dbmodule.entityext.base.RoleExt">
+        <result column="id" jdbcType="VARCHAR" property="id"/>
+        <result column="role_code" jdbcType="VARCHAR" property="roleCode"/>
+        <result column="role_name" jdbcType="VARCHAR" property="roleName"/>
+        <result column="user_count" jdbcType="INTEGER" property="userCount"/>
+        <result column="create_user" jdbcType="VARCHAR" property="createUser"/>
+        <result column="update_user" jdbcType="VARCHAR" property="updateUser"/>
+        <result column="create_date" jdbcType="TIMESTAMP" property="createDate"/>
+        <result column="update_date" jdbcType="TIMESTAMP" property="updateDate"/>
+        <result column="user_count" jdbcType="TIMESTAMP" property="userCount"/>
+
+        <collection property="roleAuthorityDOList" column="id" select="selectLineByRoleId"></collection>
+    </resultMap>
+    <resultMap id="lineMap" type="com.hsfw.dbmodule.entity.base.RoleAuthorityDO">
+        <result column="id" jdbcType="VARCHAR" property="id"/>
+        <result column="role_id" jdbcType="VARCHAR" property="roleId"/>
+        <result column="menu_code" jdbcType="VARCHAR" property="menuCode"/>
+        <result column="author_type" jdbcType="INTEGER" property="authorType"/>
+        <result column="create_user" jdbcType="VARCHAR" property="createUser"/>
+        <result column="update_user" jdbcType="VARCHAR" property="updateUser"/>
+        <result column="create_date" jdbcType="TIMESTAMP" property="createDate"/>
+        <result column="update_date" jdbcType="TIMESTAMP" property="updateDate"/>
+    </resultMap>
+    <select id="findRoleList" parameterType="com.hsfw.dbmodule.dto.base.RoleDto" resultMap="roleExtMap">
+        <if test="_databaseId =='dm'">
+            SELECT ID "id",ROLE_CODE "role_code",ROLE_NAME "role_name",CREATE_USER "create_user",UPDATE_USER "update_user",
+            CREATE_DATE "create_date",UPDATE_DATE "update_date",(SELECT COUNT(1) FROM "USER" T WHERE
+            T.ROLE_ID=ROLE.ID)USER_COUNT FROM ROLE
+            WHERE
+            1=1
+            <if test="id !=null">
+                and ID=#{id,jdbcType=VARCHAR}
+            </if>
+            <if test="roleName !=null">
+                and ROLE_NAME=#{roleName,jdbcType=VARCHAR}
+            </if>
+            <if test="roleCode !=null">
+                and ROLE_CODE=#{roleCode,jdbcType=VARCHAR}
+            </if>
+            LIMIT #{fromRecord}, #{pageSize}
+        </if>
+        <if test="_databaseId =='mysql'">
+            select id,role_code,role_name,create_user,update_user,create_date,update_date,(SELECT count(1) from user t where
+            t.role_id=role.id)user_count from role
+            WHERE
+            1=1
+            <if test="id !=null">
+                and id=#{id,jdbcType=VARCHAR}
+            </if>
+            <if test="roleName !=null">
+                and role_name=#{roleName,jdbcType=VARCHAR}
+            </if>
+            <if test="roleCode !=null">
+                and role_code=#{roleCode,jdbcType=VARCHAR}
+            </if>
+            LIMIT #{fromRecord}, #{pageSize}
+        </if>
+    </select>
+    <select id="selectLineByRoleId" parameterType="java.lang.String" resultMap="lineMap">
+        <if test="_databaseId =='dm'">
+            SELECT ID "id",ROLE_ID "role_id",MENU_CODE "menu_code",AUTHOR_TYPE "author_type",CREATE_USER "create_user",
+            UPDATE_USER "update_user",CREATE_DATE "create_date",UPDATE_DATE "update_date"
+            FROM ROLE_AUTHORITY
+            WHERE ROLE_ID=#{id}
+            ORDER BY MENU_CODE
+        </if>
+        <if test="_databaseId =='mysql'">
+            select id,role_id,menu_code,author_type,create_user,update_user,create_date,update_date from role_authority where role_id=#{id} order by menu_code
+        </if>
+
+    </select>
+    <select id="getRoleCount" parameterType="com.hsfw.dbmodule.dto.base.RoleDto" resultType="java.lang.Integer">
+        <if test="_databaseId =='dm'">
+            SELECT COUNT(1) FROM ROLE
+            WHERE 1=1
+            <if test="id !=null">
+                AND ID=#{id,jdbcType=VARCHAR}
+            </if>
+            <if test="roleName !=null">
+                AND ROLE_NAME=#{roleName,jdbcType=VARCHAR}
+            </if>
+            <if test="roleCode !=null">
+                AND ROLE_CODE=#{roleCode,jdbcType=VARCHAR}
+            </if>
+        </if>
+        <if test="_databaseId =='mysql'">
+            select count(1) from role
+            WHERE 1=1
+            <if test="id !=null">
+                and id=#{id,jdbcType=VARCHAR}
+            </if>
+            <if test="roleName !=null">
+                and role_name=#{roleName,jdbcType=VARCHAR}
+            </if>
+            <if test="roleCode !=null">
+                and role_code=#{roleCode,jdbcType=VARCHAR}
+            </if>
+        </if>
+    </select>
+    <insert id="insertRole" parameterType="com.hsfw.dbmodule.entity.base.RoleDO">
+        <if test="_databaseId =='dm'">
+            INSERT INTO ROLE
+            <trim prefix="(" suffix=")" suffixOverrides=",">
+                <if test="id != null">
+                    ID,
+                </if>
+                <if test="roleCode != null">
+                    ROLE_CODE,
+                </if>
+                <if test="roleName != null">
+                    ROLE_NAME,
+                </if>
+                <if test="createUser != null">
+                    CREATE_USER,
+                </if>
+                <if test="updateUser != null">
+                    UPDATE_USER,
+                </if>
+                <if test="createDate != null">
+                    CREATE_DATE,
+                </if>
+                <if test="updateDate != null">
+                    UPDATE_DATE,
+                </if>
+            </trim>
+            <trim prefix="values (" suffix=")" suffixOverrides=",">
+                <if test="id != null">
+                    #{id,jdbcType=VARCHAR},
+                </if>
+                <if test="roleCode != null">
+                    #{roleCode,jdbcType=VARCHAR},
+                </if>
+                <if test="roleName != null">
+                    #{roleName,jdbcType=VARCHAR},
+                </if>
+                <if test="createUser != null">
+                    #{createUser,jdbcType=VARCHAR},
+                </if>
+                <if test="updateUser != null">
+                    #{updateUser,jdbcType=VARCHAR},
+                </if>
+                <if test="createDate != null">
+                    #{createDate,jdbcType=TIMESTAMP},
+                </if>
+                <if test="updateDate != null">
+                    #{updateDate,jdbcType=TIMESTAMP},
+                </if>
+            </trim>
+        </if>
+        <if test="_databaseId =='mysql'">
+            insert into role
+            <trim prefix="(" suffix=")" suffixOverrides=",">
+                <if test="id != null">
+                    id,
+                </if>
+                <if test="roleCode != null">
+                    role_code,
+                </if>
+                <if test="roleName != null">
+                    role_name,
+                </if>
+                <if test="createUser != null">
+                    create_user,
+                </if>
+                <if test="updateUser != null">
+                    update_user,
+                </if>
+                <if test="createDate != null">
+                    create_date,
+                </if>
+                <if test="updateDate != null">
+                    update_date,
+                </if>
+            </trim>
+            <trim prefix="values (" suffix=")" suffixOverrides=",">
+                <if test="id != null">
+                    #{id,jdbcType=VARCHAR},
+                </if>
+                <if test="roleCode != null">
+                    #{roleCode,jdbcType=VARCHAR},
+                </if>
+                <if test="roleName != null">
+                    #{roleName,jdbcType=VARCHAR},
+                </if>
+                <if test="createUser != null">
+                    #{createUser,jdbcType=VARCHAR},
+                </if>
+                <if test="updateUser != null">
+                    #{updateUser,jdbcType=VARCHAR},
+                </if>
+                <if test="createDate != null">
+                    #{createDate,jdbcType=TIMESTAMP},
+                </if>
+                <if test="updateDate != null">
+                    #{updateDate,jdbcType=TIMESTAMP},
+                </if>
+            </trim>
+        </if>
+    </insert>
+
+    <insert id="insertRoleAuthority" parameterType="com.hsfw.dbmodule.entity.base.RoleAuthorityDO">
+        <if test="_databaseId =='dm'">
+            INSERT INTO ROLE_AUTHORITY
+            <trim prefix="(" suffix=")" suffixOverrides=",">
+                <if test="id != null">
+                    ID,
+                </if>
+                <if test="roleId != null">
+                    ROLE_ID,
+                </if>
+                <if test="menuCode !=null">
+                    MENU_CODE,
+                </if>
+                <if test="authorType !=null">
+                    AUTHOR_TYPE,
+                </if>
+                <if test="createUser != null">
+                    CREATE_USER,
+                </if>
+                <if test="updateUser != null">
+                    UPDATE_USER,
+                </if>
+                <if test="createDate != null">
+                    CREATE_DATE,
+                </if>
+                <if test="updateDate != null">
+                    UPDATE_DATE,
+                </if>
+            </trim>
+            <trim prefix="values (" suffix=")" suffixOverrides=",">
+                <if test="id != null">
+                    #{id,jdbcType=VARCHAR},
+                </if>
+                <if test="roleId != null">
+                    #{roleId,jdbcType=VARCHAR},
+                </if>
+                <if test="menuCode != null">
+                    #{menuCode,jdbcType=VARCHAR},
+                </if>
+                <if test="authorType != null">
+                    #{authorType,jdbcType=INTEGER},
+                </if>
+                <if test="createUser != null">
+                    #{createUser,jdbcType=VARCHAR},
+                </if>
+                <if test="updateUser != null">
+                    #{updateUser,jdbcType=VARCHAR},
+                </if>
+                <if test="createDate != null">
+                    #{createDate,jdbcType=TIMESTAMP},
+                </if>
+                <if test="updateDate != null">
+                    #{updateDate,jdbcType=TIMESTAMP},
+                </if>
+            </trim>
+        </if>
+        <if test="_databaseId =='mysql'">
+            insert into role_authority
+            <trim prefix="(" suffix=")" suffixOverrides=",">
+                <if test="id != null">
+                    id,
+                </if>
+                <if test="roleId != null">
+                    role_id,
+                </if>
+                <if test="menuCode !=null">
+                    menu_code,
+                </if>
+                <if test="authorType !=null">
+                    author_type,
+                </if>
+                <if test="createUser != null">
+                    create_user,
+                </if>
+                <if test="updateUser != null">
+                    update_user,
+                </if>
+                <if test="createDate != null">
+                    create_date,
+                </if>
+                <if test="updateDate != null">
+                    update_date,
+                </if>
+            </trim>
+            <trim prefix="values (" suffix=")" suffixOverrides=",">
+                <if test="id != null">
+                    #{id,jdbcType=VARCHAR},
+                </if>
+                <if test="roleId != null">
+                    #{roleId,jdbcType=VARCHAR},
+                </if>
+                <if test="menuCode != null">
+                    #{menuCode,jdbcType=VARCHAR},
+                </if>
+                <if test="authorType != null">
+                    #{authorType,jdbcType=INTEGER},
+                </if>
+                <if test="createUser != null">
+                    #{createUser,jdbcType=VARCHAR},
+                </if>
+                <if test="updateUser != null">
+                    #{updateUser,jdbcType=VARCHAR},
+                </if>
+                <if test="createDate != null">
+                    #{createDate,jdbcType=TIMESTAMP},
+                </if>
+                <if test="updateDate != null">
+                    #{updateDate,jdbcType=TIMESTAMP},
+                </if>
+            </trim>
+        </if>
+    </insert>
+    <update id="updateRole" parameterType="com.hsfw.dbmodule.entity.base.RoleDO">
+        <if test="_databaseId =='dm'">
+            UPDATE ROLE
+            <set>
+                <if test="roleCode !=null">
+                    ROLE_CODE = #{roleCode,jdbcType=VARCHAR},
+                </if>
+                <if test="roleName !=null">
+                    ROLE_NAME = #{roleName,jdbcType=VARCHAR},
+                </if>
+                <if test="updateUser !=null">
+                    UPDATE_USER = #{updateUser,jdbcType=VARCHAR},
+                </if>
+                <if test="updateDate !=null">
+                    UPDATE_DATE = #{updateDate,jdbcType=TIMESTAMP},
+                </if>
+            </set>
+            where ID = #{id,jdbcType=VARCHAR}
+        </if>
+        <if test="_databaseId =='mysql'">
+            update role
+            <set>
+                <if test="roleCode !=null">
+                    role_code = #{roleCode,jdbcType=VARCHAR},
+                </if>
+                <if test="roleName !=null">
+                    role_name = #{roleName,jdbcType=VARCHAR},
+                </if>
+                <if test="updateUser !=null">
+                    update_user = #{updateUser,jdbcType=VARCHAR},
+                </if>
+                <if test="updateDate !=null">
+                    update_date = #{updateDate,jdbcType=TIMESTAMP},
+                </if>
+            </set>
+            where id = #{id,jdbcType=VARCHAR}
+        </if>
+    </update>
+    <update id="updateRoleAuthority" parameterType="com.hsfw.dbmodule.entity.base.RoleAuthorityDO">
+        <if test="_databaseId =='dm'">
+            UPDATE ROLE_AUTHORITY
+            <set>
+                <if test="roleId !=null">
+                    ROLE_ID = #{roleId,jdbcType=VARCHAR},
+                </if>
+                <if test="menuCode !=null">
+                    MENU_CODE = #{menuCode,jdbcType=VARCHAR},
+                </if>
+                <if test="authorType !=null">
+                    AUTHOR_TYPE = #{authorType,jdbcType=INTEGER},
+                </if>
+                <if test="updateUser !=null">
+                    UPDATE_USER = #{updateUser,jdbcType=VARCHAR},
+                </if>
+                <if test="updateDate !=null">
+                    UPDATE_DATE = #{updateDate,jdbcType=TIMESTAMP},
+                </if>
+            </set>
+            where ID = #{id,jdbcType=VARCHAR}
+        </if>
+        <if test="_databaseId =='mysql'">
+            update role_authority
+            <set>
+                <if test="roleId !=null">
+                    role_id = #{roleId,jdbcType=VARCHAR},
+                </if>
+                <if test="menuCode !=null">
+                    menu_code = #{menuCode,jdbcType=VARCHAR},
+                </if>
+                <if test="authorType !=null">
+                    author_type = #{authorType,jdbcType=INTEGER},
+                </if>
+                <if test="updateUser !=null">
+                    update_user = #{updateUser,jdbcType=VARCHAR},
+                </if>
+                <if test="updateDate !=null">
+                    update_date = #{updateDate,jdbcType=TIMESTAMP},
+                </if>
+            </set>
+            where id = #{id,jdbcType=VARCHAR}
+        </if>
+    </update>
+    <delete id="deleteRoleAuthority">
+        <if test="_databaseId =='dm'">
+            DELETE FROM ROLE_AUTHORITY  WHERE ROLE_ID=#{roleId} AND ID NOT IN
+            <foreach
+                    item="item"
+                    index="index"
+                    collection="idList"
+                    open="("
+                    separator=","
+                    close=")">
+                #{item}
+            </foreach>
+        </if>
+        <if test="_databaseId =='mysql'">
+            delete from role_authority  where role_id=#{roleId} and id not in
+            <foreach
+                    item="item"
+                    index="index"
+                    collection="idList"
+                    open="("
+                    separator=","
+                    close=")">
+                #{item}
+            </foreach>
+        </if>
+    </delete>
+
+    <delete id="deleteRoleById">
+        <if test="_databaseId =='dm'">
+            DELETE FROM ROLE WHERE ID =#{id}
+        </if>
+        <if test="_databaseId =='mysql'">
+            delete from role where id =#{id}
+        </if>
+    </delete>
+    <delete id="deleteRoleAuthorityByRoleId">
+        <if test="_databaseId =='dm'">
+            DELETE FROM ROLE_AUTHORITY WHERE ROLE_ID=#{roleId}
+        </if>
+        <if test="_databaseId =='mysql'">
+            delete from role_authority where role_id=#{roleId}
+        </if>
+    </delete>
+    <select id="selectRoleAuthorityId" parameterType="java.lang.String" resultMap="lineMap">
+        <if test="_databaseId =='dm'">
+            SELECT ID "id",ROLE_ID "role_id",MENU_CODE "menu_code",AUTHOR_TYPE "author_type",
+            CREATE_USER "create_user",UPDATE_USER "update_user",CREATE_DATE "create_date",UPDATE_DATE "update_date" FROM ROLE_AUTHORITY WHERE ROLE_ID=#{roleId} AND ID=#{roleAuthorityId} ORDER BY MENU_CODE
+        </if>
+        <if test="_databaseId =='mysql'">
+            select id,role_id,menu_code,author_type,create_user,update_user,create_date,update_date from role_authority where role_id=#{roleId} and id=#{roleAuthorityId} order by menu_code
+        </if>
+    </select>
+    <select id="selectRoleByUserId" parameterType="java.lang.String" resultMap="roleExtMap">
+        <if test="_databaseId == 'mysql'">
+            select role.id,role.role_code,role.role_name,role.create_user,role.update_user,role.create_date,role.update_date,(SELECT count(1) from user t where
+            t.type=role.id)user_count from user left JOIN role on user.role_id=role.id
+            where user.Account = #{userName}
+        </if>
+        <if test="_databaseId == 'dm'">
+            select
+            c.ID "id"       ,
+            c.ROLE_CODE "role_code",
+            c.ROLE_NAME "role_name",
+            c.CREATE_USER "create_user",
+            c.UPDATE_USER "update_user",
+            c.CREATE_DATE "create_date",
+            c.UPDATE_DATE "update_date",
+            (
+            SELECT count(1) from "USER" t where  to_char(t.TYPE)=to_char(c.ID)
+            )
+            "user_count"
+            from
+            "USER" b
+            left JOIN ROLE c
+            on
+            to_char(b.ROLE_ID)  =  to_char(c.ID)
+            where b.ACCOUNT=#{userName}
+        </if>
+    </select>
+</mapper>

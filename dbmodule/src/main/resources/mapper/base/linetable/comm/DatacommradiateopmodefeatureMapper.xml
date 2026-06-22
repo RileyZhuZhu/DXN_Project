@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hsfw.dbmodule.dao.base.linetable.comm.DatacommextendattributeMapper">
+    <resultMap id="BaseResultMap" type="com.hsfw.dbmodule.entity.base.linetable.comm.Datacommradiateopmodefeature" >
+        <result column="ID" property="id" jdbcType="INTEGER" />
+        <result column="GUID" property="guid" jdbcType="VARCHAR" />
+        <result column="Mode" property="mode" jdbcType="INTEGER" />
+        <result column="Status" property="status" jdbcType="INTEGER" />
+        <result column="Type_Mode" property="type_mode" jdbcType="INTEGER" />
+        <result column="Type_Sent" property="type_sent" jdbcType="INTEGER" />
+        <result column="Frequency" property="frequency" jdbcType="DOUBLE" />
+        <result column="Pulse_Width" property="pulse_width" jdbcType="DOUBLE" />
+        <result column="Is_Used_by" property="is_used_by" jdbcType="INTEGER" />
+    </resultMap>
+    <sql id="Base_Column_List" >
+        ID,GUID,MODE "Mode",STATUS "Status",TYPE_MODE "Type_Mode",TYPE_SENT "Type_Sent",FREQUENCY "Frequency",PULSE_WIDTH "Pulse_Width",IS_USED_BY "Is_Used_by"
+    </sql>
+
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="string" >
+        select
+        <include refid="Base_Column_List" />
+        from DATACOMMRADIATEOPMODEFEATURE
+        where GUID = #{guid,jdbcType=VARCHAR}
+    </select>
+
+</mapper>

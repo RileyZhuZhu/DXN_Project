@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.hsfw.dbmodule.dao.efficiencyAnaly.SystemSensitiveAnalysisResultDao">
+    <update id="updateSystemSensitiveAnalysisResult">
+        update SYSTEM_SENSITIVE_ANALYSIS_RESULT
+        set ID = #{id}
+        <if test="score">
+            ,SCORE=#{score}
+        </if>
+        where ID=#{id}
+    </update>
+    <insert id="insertSystemSensitiveAnalysisResult"
+            parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemSensitiveAnalysisResult">
+        <if test="_databaseId =='dm'">
+            insert into
+            SYSTEM_SENSITIVE_ANALYSIS_RESULT(ESTIMATE_SYSTEM_ID,TEMPLATE_LINE_ID,EXPER_ID,PLAN_ID,RUN_SEQ_NO,SCORE,CREATE_USER,CREATE_DATE,UPDATE_USER,UPDATE_DATE)values
+            (#{estimateSystemId},#{templateLineId},#{experId},#{planId},#{runSeqNo},#{score},#{createUser},now(),#{updateUser},now())
+        </if>
+        <if test="_databaseId =='mysql'">
+            insert into
+            system_sensitive_analysis_result(id,estimate_system_id,template_line_id,exper_id,plan_id,run_seq_no,score,create_user,create_date,update_user,update_date)values
+            (#{id},#{estimateSystemId},#{templateLineId},#{experId},#{planId},#{runSeqNo},#{score},#{createUser},now(),#{updateUser},now())
+        </if>
+    </insert>
+
+    <delete id="deleteSystemSensitiveAnalysisResult">
+        delete from SYSTEM_SENSITIVE_ANALYSIS_RESULT
+        <where>
+            <if test="experId !=null">
+                and EXPER_ID=#{experId}
+            </if>
+            <if test="id !=null">
+                and ESTIMATE_SYSTEM_ID =#{id}
+            </if>
+            <if test="templateId !=null">
+                and TEMPLATE_LINE_ID in (select ID id from SYSTEM_INDICATOR_TEMPLATE_LINE where TEMPLATE_ID=#{templateId})
+            </if>
+        </where>
+    </delete>
+
+</mapper>

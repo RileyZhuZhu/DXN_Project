@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.hsfw.dbmodule.dao.sys.SystemPrivateConfigureDao">
+    <resultMap id="BaseMap" type="com.hsfw.dbmodule.entity.sys.SystemPrivateConfigure">
+        <result column="id" jdbcType="INTEGER" property="id"/>
+        <result column="type" jdbcType="INTEGER" property="type"/>
+    </resultMap>
+    <select id="selectSystemPrivateConfigure" resultMap="BaseMap">
+        <if test="_databaseId =='dm'">
+            SELECT ID "id",TYPE "type" FROM SYSTEM_PRIVATE_CONFIGURE
+        </if>
+        <if test="_databaseId =='mysql'">
+            select id,type from system_private_configure
+        </if>
+    </select>
+
+    <update id="updateSystemPrivateConfigure" parameterType="java.lang.String">
+        <if test="_databaseId =='dm'">
+            UPDATE SYSTEM_PRIVATE_CONFIGURE SET TYPE =#{type} WHERE ID = #{id}
+        </if>
+        <if test="_databaseId =='mysql'">
+            update system_private_configure set type =#{type} where id = #{id}
+        </if>
+    </update>
+</mapper>

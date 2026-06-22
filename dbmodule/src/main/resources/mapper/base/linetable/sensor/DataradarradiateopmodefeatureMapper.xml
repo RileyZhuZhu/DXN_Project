@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hsfw.dbmodule.dao.base.linetable.sensor.DataradarradiateopmodefeatureMapper">
+    <resultMap id="BaseResultMap" type="com.hsfw.dbmodule.entity.base.linetable.sensor.Dataradarradiateopmodefeature" >
+        <result column="ID" property="id" jdbcType="INTEGER" />
+        <result column="GUID" property="guid" jdbcType="VARCHAR" />
+        <result column="Mode" property="mode" jdbcType="INTEGER" />
+        <result column="Status" property="status" jdbcType="INTEGER" />
+        <result column="Frequency" property="frequency" jdbcType="DOUBLE" />
+        <result column="Pluse_Repetition_Period" property="pluse_repetition_period" jdbcType="DOUBLE" />
+        <result column="Pulse_Width" property="pulse_width" jdbcType="DOUBLE" />
+        <result column="Pluse_Series_Repetition_Period" property="pluse_series_repetition_period" jdbcType="DOUBLE" />
+        <result column="Pluse_Series_Width" property="pluse_series_width" jdbcType="DOUBLE" />
+        <result column="Signal_Spectral_Width" property="signal_spectral_width" jdbcType="DOUBLE" />
+        <result column="Is_Used_by" property="is_used_by" jdbcType="INTEGER" />
+    </resultMap>
+    <sql id="Base_Column_List" >
+        ID,GUID,MODE "Mode",STATUS "Status",FREQUENCY "Frequency",PLUSE_REPETITION_PERIOD "Pluse_Repetition_Period",PULSE_WIDTH "Pulse_Width",
+        PLUSE_SERIES_REPETITION_PERIOD "Pluse_Series_Repetition_Period",PLUSE_SERIES_WIDTH "Pluse_Series_Width",SIGNAL_SPECTRAL_WIDTH "Signal_Spectral_Width",IS_USED_BY "Is_Used_by"
+    </sql>
+
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="string" >
+        select
+        <include refid="Base_Column_List" />
+        from DATARADARRADIATEOPMODEFEATURE
+        where GUID = #{guid,jdbcType=VARCHAR}
+    </select>
+    <select id="selectByGuid" resultType="map" parameterType="string">
+       SELECT
+         ID "id",
+        GUID "guid",
+        MODE "mode",
+        STATUS "status",
+        FREQUENCY "frequency",
+        PLUSE_REPETITION_PERIOD "pluse_repetition_period",
+        PULSE_WIDTH "pulse_width",
+        PLUSE_SERIES_REPETITION_PERIOD "pluse_series_repetition_period",
+        PLUSE_SERIES_WIDTH "pluse_series_width",
+        SIGNAL_SPECTRAL_WIDTH "signal_spectral_width",
+        IS_USED_BY "is_used_by",
+        CREATE_USER "createUser",
+        CREATE_DATE "create_date"
+    FROM DATARADARRADIATEOPMODEFEATURE where GUID = #{guid,jdbcType=VARCHAR}
+    </select>
+    <select id="selectDatasensordetectabilityInfo" resultType="map" parameterType="string">
+        SELECT
+        ID "id",
+        GUID "guid",
+        MODE "mode",
+        STATUS "status",
+        FREQUENCY "frequency",
+        PLUSE_REPETITION_PERIOD "pluse_repetition_period",
+        PULSE_WIDTH "pulse_width",
+        PLUSE_SERIES_REPETITION_PERIOD "pluse_series_repetition_period",
+        PLUSE_SERIES_WIDTH "pluse_series_width",
+        SIGNAL_SPECTRAL_WIDTH "signal_spectral_width",
+        IS_USED_BY "is_used_by",
+        CREATE_USER "createUser",
+        CREATE_DATE "create_date"
+        FROM DATARADARRADIATEOPMODEFEATURE where GUID = #{id,jdbcType=VARCHAR}
+        <if test="mode !=null">
+            and MODE = #{mode}
+        </if>
+    </select>
+</mapper>

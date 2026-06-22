@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hsfw.dbmodule.dao.base.component.DatamagazineMapper">
+  <resultMap id="BaseResultMap" type="com.hsfw.dbmodule.entity.base.component.Datamagazine" >
+    <result column="ID" property="id" jdbcType="INTEGER" />
+    <result column="GUID" property="guid" jdbcType="VARCHAR" />
+    <result column="Name" property="name" jdbcType="VARCHAR" />
+    <result column="Comments" property="comments" jdbcType="VARCHAR" />
+    <result column="ArmorGeneral" property="armorgeneral" jdbcType="INTEGER" />
+    <result column="ROF" property="rof" jdbcType="INTEGER" />
+    <result column="Capacity" property="capacity" jdbcType="INTEGER" />
+    <result column="AviationMagazine" property="aviationmagazine" jdbcType="INTEGER" />
+    <result column="Hypothetical" property="hypothetical" jdbcType="INTEGER" />
+    <result column="ParentDirId" property="parentdirid" jdbcType="INTEGER" />
+  </resultMap>
+
+  <sql id="Base_Column_List" >
+      ID,GUID,NAME "Name",COMMENTS "Comments",ARMORGENERAL "ArmorGeneral",ROF,CAPACITY "Capacity",AVIATIONMAGAZINE "AviationMagazine",HYPOTHETICAL "Hypothetical",PARENTDIRID "ParentDirId"
+  </sql>
+
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="string" >
+    select 
+    <include refid="Base_Column_List" />
+    from DATAMAGAZINE
+    where GUID = #{guid,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByListId" parameterType="java.lang.String" >
+    delete from   DATAMAGAZINE where GUID IN
+    <foreach collection="ids" item="idString" open="(" close=")" separator="," >
+      #{idString}
+    </foreach>
+    ;
+    delete from   DATAMAGAZINEWEAPONS where GUID IN
+    <foreach collection="ids" item="idString" open="(" close=")" separator="," >
+      #{idString}
+    </foreach>
+    ;
+  </delete>
+  <select id="selectByGuid" resultType="map" parameterType="string">
+       SELECT
+          ID "id",
+          GUID "guid",
+          NAME "name",
+          COMMENTS "comments",
+          ARMORGENERAL "armorgeneral",
+          ROF "rof",
+          CAPACITY "capacity",
+          AVIATIONMAGAZINE "aviationmagazine",
+          HYPOTHETICAL "hypothetical",
+          PARENTDIRID "parentdirid",
+          DEPRECATED "deprecated",
+          CREATE_USER "createUser",
+          CREATE_DATE "create_date",
+          UPDATE_USER "update_user",
+          UPDATE_DATE "update_date",
+          REMARK "remark"
+    FROM DATAMAGAZINE where GUID = #{guid,jdbcType=VARCHAR}
+    </select>
+   </mapper>

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hsfw.dbmodule.dao.base.ImportDao">
+    <select id="getSignatureTypeDescription" parameterType="integer" resultType="string">
+        select DESCRIPTION "Description" from ENUMSIGNATURETYPE
+        where ID = #{id, jdbcType=INTEGER}
+    </select>
+    <select id="getTargetDescription" parameterType="integer" resultType="string">
+        select DESCRIPTION "Description" from ENUMWEAPONTARGET
+        where ID = #{id, jdbcType=INTEGER}
+    </select>
+    <select id="getWraDescription" resultType="string" parameterType="integer">
+        select DESCRIPTION "Description" from ENUMWEAPONWRA
+        where ID = #{id, jdbcType=INTEGER}
+    </select>
+    <select id="getRcsDescription" parameterType="integer"  resultType="string">
+        select RCS "Description" from ENUMRCS
+        where ID = #{id, jdbcType=INTEGER}
+    </select>
+    <select id="selectIsExist" resultType="string">
+        select GUID from ${tableName}
+        where GUID = #{guid, jdbcType=VARCHAR}
+    </select>
+
+    <select id="directInsert" parameterType="string" >
+        <if test="_databaseId == 'dm'">
+            <if test="isAoutIncrement ==1 and isAoutIncrement !=''">
+                set IDENTITY_INSERT ${tableName} ON;
+            </if>
+            insert into ${tableName}(${column}) values(${value});
+        </if>
+        <if test="_databaseId == 'mysql'">
+            insert into ${tableName}(${column}) values(${value});
+        </if>
+    </select>
+    <select id="selectNewID" resultType="integer">
+        select MAX(ID)+1 from ${tableName}
+    </select>
+    <select id="selectMiddleNewID" resultType="integer">
+        select MAX(ID)+1 from ${tableName} where ID &lt; 2000000
+    </select>
+    <select id="selectRsByGuid" resultType="hashmap">
+        select * from ${tableName} where GUID=#{guid, jdbcType=VARCHAR} and  COMPONENTGUID=#{ componentguid,jdbcType=VARCHAR}
+    </select>
+    <select id="selectIsAoutIncrement" resultType="string">
+        <if test="_databaseId == 'dm'">
+            select
+            sco.NAME as "name"
+            from
+            SYSCOLUMNS sco
+            join SYSOBJECTS st
+            on
+            sco.ID   = st.ID
+            and st.SUBTYPE$='UTAB'
+            where
+            bitand(sco.INFO2, 0x0001)=1
+            AND sf_get_schema_name_by_id(st.SCHID) ='ADMIN'
+            AND st.NAME =#{tableName}
+        </if>
+        <if test="_databaseId == 'mysql'">
+            select 1 from dual
+        </if>
+    </select>
+
+</mapper>

@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.hsfw.dbmodule.dao.efficiencyAnaly.DecoyTowedDao">
+    <select id="selectDecoyTowedInfo" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.csvAnaly.DecoyTowed" resultType="String">
+        <if test="_databaseId =='dm'">
+            select cast(sum(WEAPONVALUE) as int) "baitValue" from DECOYTOWED_${experId}
+            WHERE
+            FIRINGUNITID IN ( SELECT UNITID FROM FINISHORDERBATTLE_${experId} WHERE UNITSIDE = #{firingUnitSide} AND UNITCURRENTDP > 0 )
+            <if test="experId != null ">
+                and EXPERID = #{experId}
+            </if>
+            <if test="planId != null">
+                and PLANID = #{planId}
+            </if>
+            <if test="runSeqNo != null">
+                and RUNSEQNO = #{runSeqNo}
+            </if>
+        </if>
+        <if test="_databaseId =='mysql'">
+            select sum(WeaponValue) baitValue from DecoyTowed_${experId}
+            WHERE
+            FiringUnitID IN ( SELECT UnitID FROM FinishOrderBattle_${experId} WHERE unitSide = #{firingUnitSide} AND UnitCurrentDP > 0 )
+            <if test="experId != null ">
+                and ExperId = #{experId}
+            </if>
+            <if test="planId != null">
+                and planId = #{planId}
+            </if>
+            <if test="runSeqNo != null">
+                and runSeqNo = #{runSeqNo}
+            </if>
+        </if>
+    </select>
+    <select id="selectDecoyTowedCount" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.csvAnaly.DecoyTowed" resultType="integer">
+        <if test="_databaseId =='dm'">
+            select count(1) from DECOYTOWED_${experId}
+            WHERE 1=1
+            <if test="FiringUnitID != null and FiringUnitID != ''">
+                and FIRINGUNITID in
+                <foreach item="item" index="index" collection="FiringUnitID.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="FiringUnitName != null and FiringUnitName != ''">
+                and FIRINGUNITNAME in
+                <foreach item="item" index="index" collection="FiringUnitName.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="FiringUnitSide != null and FiringUnitSide != ''">
+                and FIRINGUNITSIDE = #{FiringUnitSide}
+            </if>
+            <if test="TargetContactID != null and TargetContactID != ''">
+                and TARGETCONTACTID in
+                <foreach item="item" index="index" collection="TargetContactID.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="bSuccess != null and bSuccess != '' ">
+                and BSUCCESS = #{bSuccess}
+            </if>
+            <if test="experId != null ">
+                and EXPERID = #{experId}
+            </if>
+            <if test="planId != null">
+                and PLANID = #{planId}
+            </if>
+            <if test="runSeqNo != null">
+                and RUNSEQNO = #{runSeqNo}
+            </if>
+        </if>
+        <if test="_databaseId =='mysql'">
+            select count(1) from DecoyTowed_${experId}
+            WHERE 1=1
+            <if test="FiringUnitID != null and FiringUnitID != ''">
+                and FiringUnitID in
+                <foreach item="item" index="index" collection="FiringUnitID.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="FiringUnitName != null and FiringUnitName != ''">
+                and FiringUnitName in
+                <foreach item="item" index="index" collection="FiringUnitName.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="FiringUnitSide != null and FiringUnitSide != ''">
+                and FiringUnitSide = #{FiringUnitSide}
+            </if>
+            <if test="TargetContactID != null and TargetContactID != ''">
+                and TargetContactID in
+                <foreach item="item" index="index" collection="TargetContactID.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="bSuccess != null and bSuccess != '' ">
+                and bSuccess = #{bSuccess}
+            </if>
+            <if test="experId != null ">
+                and ExperId = #{experId}
+            </if>
+            <if test="planId != null">
+                and planId = #{planId}
+            </if>
+            <if test="runSeqNo != null">
+                and runSeqNo = #{runSeqNo}
+            </if>
+        </if>
+
+    </select>
+</mapper>

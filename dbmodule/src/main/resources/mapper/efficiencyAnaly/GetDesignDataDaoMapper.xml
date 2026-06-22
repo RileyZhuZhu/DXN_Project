@@ -1,0 +1,687 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.hsfw.dbmodule.dao.efficiencyAnaly.ExperimentalDesign.GetDesignComponentDao">
+    <select id="getSensorData" resultType="java.util.Map">
+        <if test="_databaseId =='dm'">
+            SELECT
+            DATASENSOR.ID "DBID",
+            DATASENSOR.GUID "DBGUID",
+            DATASENSOR.NAME "Name",
+            ENUMSENSORTYPE.DESCRIPTION "type",
+            DATASENSOR.COMMENTS "comments",
+            round(DATASENSOR.RANGEMAX *1.852,4) "rangeMax"
+            FROM
+            DATASENSOR
+            LEFT JOIN ENUMSENSORTYPE ON DATASENSOR.TYPE = ENUMSENSORTYPE.ID
+            where 1=1
+            <if test="name != null &amp;&amp; name != ''">
+                and DATASENSOR.NAME like '%${name}%'
+            </if>
+            <if test="id != null">
+                and DATASENSOR.ID = #{id}
+            </if>
+            ORDER BY DATASENSOR.ID
+            LIMIT ${startNum}, ${pageNum}
+        </if>
+        <if test="_databaseId =='mysql'">
+            SELECT
+            datasensor.ID "DBID",
+            datasensor.GUID "DBGUID",
+            datasensor.Name "Name",
+            enumsensortype.Description "type",
+            datasensor.Comments "comments",
+            round(datasensor.RangeMax *1.852,4) "rangeMax"
+            FROM
+            DATASENSOR
+            LEFT JOIN ENUMSENSORTYPE ON DATASENSOR.TYPE = ENUMSENSORTYPE.ID
+            where 1=1
+            <if test="name != null &amp;&amp; name != ''">
+                and DATASENSOR.NAME like '%${name}%'
+            </if>
+            <if test="id != null">
+                and DATASENSOR.ID = #{id}
+            </if>
+            ORDER BY DATASENSOR.ID
+            LIMIT ${startNum}, ${pageNum}
+        </if>
+    </select>
+    <select id="getMountData" resultType="java.util.Map">
+        <if test="_databaseId =='dm'">
+            SELECT
+            DATAMOUNT.GUID "DBGUID",
+            DATAMOUNT.ID "DBID",
+            DATAMOUNT.Name "Name",
+            DATAMOUNT.COMMENTS "comments"
+            FROM
+            DATAMOUNT
+            where 1=1
+            <if test="name != null &amp;&amp; name != ''">
+                and DATAMOUNT.NAME like '%${name}%'
+            </if>
+            <if test="id != null">
+                and DATAMOUNT.ID = #{id}
+            </if>
+            ORDER BY DATAMOUNT.ID
+            LIMIT ${startNum}, ${pageNum}
+        </if>
+        <if test="_databaseId =='mysql'">
+            SELECT
+            datamount.GUID "DBGUID",
+            datamount.ID "DBID",
+            datamount.Name "Name",
+            datamount.Comments "comments"
+            FROM
+            DATAMOUNT
+            where 1=1
+            <if test="name != null &amp;&amp; name != ''">
+                and DATAMOUNT.NAME like '%${name}%'
+            </if>
+            <if test="id != null">
+                and DATAMOUNT.ID = #{id}
+            </if>
+            ORDER BY DATAMOUNT.ID
+            LIMIT ${startNum}, ${pageNum}
+        </if>
+    </select>
+    <select id="getLoadoutData" resultType="java.util.Map">
+        <if test="_databaseId =='dm'">
+            SELECT
+            dataloadout.ID "ID",
+            dataloadout.GUID "DBGUID",
+            dataloadout.Name "Name",
+            dataloadout.ROF "ROF",
+            dataloadout.Capacity "MC",
+            dataloadout.ReadyTime "RT",
+            dataloadout.ReadyTime_Sustained,
+            dataloadout.LoadoutRole "Role",
+            enumloadoutrole.Description "RoleName",
+            dataloadout.TimeofDay "TimeofDay",
+            dd.Description "TimeOfDayConditions",
+            dataloadout.Weather "Weather",
+            enumloadoutweather.Description "WeatherConditions",
+            dataloadout.PayloadWeightDragModifier "WeightDragModifier",
+            dataloadout.DefaultCombatRadius "CombatRadius",
+            dataloadout.DefaultTimeOnStation "TimeOnStation_Minutes",
+            dataloadout.QuickTurnaround "QuickTurnaround",
+            dataloadout.QuickTurnaround_ReadyTime "QT_ReadyTime",
+            dataloadout.QuickTurnaround_MaxSorties "QT_MaxSorties",
+            dataloadout.QuickTurnaround_AdditionalTimePenalty "QT_AdditionalTimePenalty",
+            dataloadout.QuickTurnaround_AirborneTime "QT_AirborneTime",
+            dataloadout.QuickTurnaround_TimeofDay "QT_TimeofDay",
+            enumloadouttimeofday.Description "QT_TimeofDayConditions",
+            dataloadout.WinchesterShotgun "WinchesterShotgun",
+            enumloadoutwinchestershotgun.Description "Description",
+            dataloadout.DefaultMissionProfileGUID "DefaultMissionProfileGUID",
+            dataloadout.DefaultMissionProfile "DefaultMissionProfile",
+            TO_CHAR(enumloadoutmissionprofile."COMMENT") "MissionProfile",
+            '无限制' "MagazineMount",
+            '无限制' "MagazineOfAirMount",
+            '无限制' "ForceMount",
+            '0' "PayloadWeightDroppable",
+            'false' "NOW"
+            FROM dataloadout
+            LEFT JOIN DataAircraftLoadouts on DataLoadout.GUID = DataAircraftLoadouts.ComponentGUID
+            LEFT JOIN enumloadoutrole ON dataloadout.LoadoutRole = enumloadoutrole.ID
+            LEFT JOIN enumloadoutmissionprofile ON dataloadout.DefaultMissionProfileGUID = enumloadoutmissionprofile.GUID
+            LEFT JOIN enumloadouttimeofday on dataloadout.QuickTurnaround_TimeofDay= enumloadouttimeofday.ID
+            LEFT JOIN enumloadouttimeofday dd on dataloadout.TimeofDay= dd.ID
+            LEFT JOIN enumloadoutwinchestershotgun on dataloadout.WinchesterShotgun= enumloadoutwinchestershotgun.ID
+            LEFT JOIN enumloadoutweather ON dataloadout.Weather=enumloadoutweather.ID
+            where DataAircraftLoadouts.GUID = #{guid}
+            ORDER BY DataLoadout.NAME ASC
+            LIMIT ${startNum}, ${pageNum}
+        </if>
+        <if test="_databaseId =='mysql'">
+            SELECT
+            dataloadout.ID ID,
+            dataloadout.GUID DBGUID,
+            dataloadout.Name Name,
+            dataloadout.ROF ROF,
+            dataloadout.Capacity MC,
+            dataloadout.ReadyTime RT,
+            dataloadout.ReadyTime_Sustained,
+            dataloadout.LoadoutRole Role,
+            enumloadoutrole.Description RoleName,
+            dataloadout.TimeofDay,
+            dd.Description TimeOfDayConditions,
+            dataloadout.Weather,
+            enumloadoutweather.Description WeatherConditions,
+            dataloadout.PayloadWeightDragModifier WeightDragModifier,
+            dataloadout.DefaultCombatRadius CombatRadius,
+            dataloadout.DefaultTimeOnStation TimeOnStation_Minutes,
+            dataloadout.QuickTurnaround QuickTurnaround,
+            dataloadout.QuickTurnaround_ReadyTime QT_ReadyTime,
+            dataloadout.QuickTurnaround_MaxSorties QT_MaxSorties,
+            dataloadout.QuickTurnaround_AdditionalTimePenalty QT_AdditionalTimePenalty,
+            dataloadout.QuickTurnaround_AirborneTime QT_AirborneTime,
+            dataloadout.QuickTurnaround_TimeofDay QT_TimeofDay,
+            enumloadouttimeofday.Description QT_TimeofDayConditions,
+            dataloadout.WinchesterShotgun WinchesterShotgun,
+            enumloadoutwinchestershotgun.Description,
+            dataloadout.DefaultMissionProfileGUID,
+            dataloadout.DefaultMissionProfile,
+            enumloadoutmissionprofile.`Comment` MissionProfile,
+            '无限制' MagazineMount,
+            '无限制' MagazineOfAirMount,
+            '无限制' ForceMount,
+            '0' PayloadWeightDroppable,
+            'false' NOW
+            FROM dataloadout
+            LEFT JOIN DataAircraftLoadouts on DataLoadout.GUID = DataAircraftLoadouts.ComponentGUID
+            LEFT JOIN enumloadoutrole ON dataloadout.LoadoutRole = enumloadoutrole.ID
+            LEFT JOIN enumloadoutmissionprofile ON dataloadout.DefaultMissionProfileGUID = enumloadoutmissionprofile.GUID
+            LEFT JOIN enumloadouttimeofday on dataloadout.QuickTurnaround_TimeofDay= enumloadouttimeofday.ID
+            LEFT JOIN enumloadouttimeofday dd on dataloadout.TimeofDay= dd.ID
+            LEFT JOIN enumloadoutwinchestershotgun on dataloadout.WinchesterShotgun= enumloadoutwinchestershotgun.ID
+            LEFT JOIN enumloadoutweather ON dataloadout.Weather=enumloadoutweather.ID
+            where DataAircraftLoadouts.GUID = #{guid}
+            ORDER BY DataLoadout.NAME ASC
+            LIMIT ${startNum}, ${pageNum}
+        </if>
+    </select>
+    <select id="getLoadoutCount" resultType="int">
+        <if test="_databaseId =='dm'">
+            SELECT
+            COUNT(1)
+            FROM DATALOADOUT
+            LEFT JOIN DATAAIRCRAFTLOADOUTS ON DATALOADOUT.GUID = DATAAIRCRAFTLOADOUTS.COMPONENTGUID
+            LEFT JOIN ENUMLOADOUTROLE ON DATALOADOUT.LOADOUTROLE = ENUMLOADOUTROLE.ID
+            LEFT JOIN ENUMLOADOUTMISSIONPROFILE ON DATALOADOUT.DEFAULTMISSIONPROFILEGUID = ENUMLOADOUTMISSIONPROFILE.GUID
+            LEFT JOIN ENUMLOADOUTTIMEOFDAY ON DATALOADOUT.QUICKTURNAROUND_TIMEOFDAY= ENUMLOADOUTTIMEOFDAY.ID
+            LEFT JOIN ENUMLOADOUTTIMEOFDAY DD ON DATALOADOUT.TIMEOFDAY= DD.ID
+            LEFT JOIN ENUMLOADOUTWINCHESTERSHOTGUN ON DATALOADOUT.WINCHESTERSHOTGUN= ENUMLOADOUTWINCHESTERSHOTGUN.ID
+            LEFT JOIN ENUMLOADOUTWEATHER ON DATALOADOUT.WEATHER=ENUMLOADOUTWEATHER.ID
+            WHERE DATAAIRCRAFTLOADOUTS.GUID = #{GUID}
+            ORDER BY DATALOADOUT.NAME ASC
+        </if>
+        <if test="_databaseId =='mysql'">
+            SELECT
+            count(1)
+            FROM dataloadout
+            LEFT JOIN DataAircraftLoadouts on DataLoadout.GUID = DataAircraftLoadouts.ComponentGUID
+            LEFT JOIN enumloadoutrole ON dataloadout.LoadoutRole = enumloadoutrole.ID
+            LEFT JOIN enumloadoutmissionprofile ON dataloadout.DefaultMissionProfileGUID = enumloadoutmissionprofile.GUID
+            LEFT JOIN enumloadouttimeofday on dataloadout.QuickTurnaround_TimeofDay= enumloadouttimeofday.ID
+            LEFT JOIN enumloadouttimeofday dd on dataloadout.TimeofDay= dd.ID
+            LEFT JOIN enumloadoutwinchestershotgun on dataloadout.WinchesterShotgun= enumloadoutwinchestershotgun.ID
+            LEFT JOIN enumloadoutweather ON dataloadout.Weather=enumloadoutweather.ID
+            where DataAircraftLoadouts.GUID = #{guid}
+            ORDER BY DataLoadout.NAME ASC
+        </if>
+    </select>
+    <select id="getPropulsionData" resultType="java.util.Map">
+        <if test="_databaseId =='dm'">
+            SELECT
+            DATAPROPULSION.GUID "DBGUID",
+            DATAPROPULSION.ID "componentid",
+            DATAPROPULSION.NAME "name",
+            ENUMPROPULSIONTYPE.DESCRIPTION "type",
+            DATAPROPULSION.COMMENTS "comments",
+            DATAPROPULSION.NUMBEROFENGINES "numberofengines"
+            FROM
+            DATAPROPULSION
+            LEFT JOIN ENUMPROPULSIONTYPE ON DATAPROPULSION.TYPE = ENUMPROPULSIONTYPE.ID
+            where 1=1
+            <if test="name != null &amp;&amp; name != ''">
+                and DATAPROPULSION.NAME like '%${name}%'
+            </if>
+            <if test="id != null">
+                and DATAPROPULSION.ID = #{id}
+            </if>
+            ORDER BY DATAPROPULSION.ID
+            LIMIT ${startNum}, ${pageNum}
+        </if>
+        <if test="_databaseId =='mysql'">
+            SELECT
+            datapropulsion.GUID "DBGUID",
+            datapropulsion.ID "componentid",
+            datapropulsion.Name "name",
+            enumpropulsiontype.Description "type",
+            datapropulsion.Comments "comments",
+            datapropulsion.NumberOfEngines "numberofengines"
+            FROM
+            datapropulsion
+            LEFT JOIN enumpropulsiontype ON datapropulsion.Type = enumpropulsiontype.ID
+            where 1=1
+            <if test="name != null &amp;&amp; name != ''">
+                and datapropulsion.Name like '%${name}%'
+            </if>
+            <if test="id != null">
+                and datapropulsion.ID = #{id}
+            </if>
+            ORDER BY datapropulsion.ID
+            LIMIT ${startNum}, ${pageNum}
+        </if>
+    </select>
+    <select id="getAircraftFacilitiesData" resultType="java.util.Map">
+        <if test="_databaseId =='dm'">
+            select
+            DATAAIRCRAFTFACILITY.GUID "DBGUID",
+            DATAAIRCRAFTFACILITY.ID "DBID",
+            ENUMAIRCRAFTFACILITYTYPE.DESCRIPTION "Type",
+            ENUMAIRCRAFTFACILITYPHYSICALSIZE.DESCRIPTION "Name",
+            DATAAIRCRAFTFACILITY.CAPACITY "Capacity",
+            ENUMAIRCRAFTFACILITYRUNWAYLENGTH.DESCRIPTION "runwaylength"
+            FROM DATAAIRCRAFTFACILITY
+            LEFT JOIN ENUMAIRCRAFTFACILITYTYPE ON ENUMAIRCRAFTFACILITYTYPE.ID=DATAAIRCRAFTFACILITY.TYPE
+            LEFT JOIN ENUMAIRCRAFTFACILITYPHYSICALSIZE ON ENUMAIRCRAFTFACILITYPHYSICALSIZE.ID=DATAAIRCRAFTFACILITY.PHYSICALSIZE
+            LEFT JOIN ENUMAIRCRAFTFACILITYRUNWAYLENGTH ON ENUMAIRCRAFTFACILITYRUNWAYLENGTH.ID=DATAAIRCRAFTFACILITY.RUNWAYLENGTH
+            where 1=1
+            <if test="componentType != null ">
+                and DATAAIRCRAFTFACILITY.Type = #{componentType}
+            </if>
+            ORDER BY DATAAIRCRAFTFACILITY.ID
+            LIMIT ${startNum}, ${pageNum}
+        </if>
+        <if test="_databaseId =='mysql'">
+            select
+            dataaircraftfacility.GUID "DBGUID",
+            dataaircraftfacility.ID "DBID",
+            enumaircraftfacilitytype.Description "Type",
+            enumaircraftfacilityphysicalsize.Description "Name",
+            dataaircraftfacility.Capacity "Capacity",
+            enumaircraftfacilityrunwaylength.Description "runwaylength"
+            from dataaircraftfacility
+            left join enumaircraftfacilitytype on enumaircraftfacilitytype.ID=dataaircraftfacility.Type
+            left join enumaircraftfacilityphysicalsize on enumaircraftfacilityphysicalsize.ID=dataaircraftfacility.PhysicalSize
+            left join enumaircraftfacilityrunwaylength on enumaircraftfacilityrunwaylength.ID=dataaircraftfacility.RunwayLength
+            where 1=1
+            <if test="componentType != null ">
+                and dataaircraftfacility.Type = #{componentType}
+            </if>
+            ORDER BY dataaircraftfacility.ID
+            LIMIT ${startNum}, ${pageNum}
+        </if>
+    </select>
+    <select id="getCommData" resultType="java.util.Map">
+        <if test="_databaseId =='dm'">
+            SELECT
+            datacomm.GUID "DBGUID",
+            datacomm.ID "DBID",
+            datacomm.Name "Name",
+            enumcommtype.Description "Type",
+            datacomm.Comments "comments",
+            round(datacomm.Range * 1.852,4) "range",
+            datacomm.Channels "OC"
+            FROM
+            datacomm
+            LEFT JOIN enumcommtype ON datacomm.Type = enumcommtype.ID
+            where 1=1
+            <if test="name != null &amp;&amp; name != ''">
+                and datacomm.Name like '%${name}%'
+            </if>
+            <if test="id != null">
+                and datacomm.ID = #{id}
+            </if>
+            <if test="parentdirid !=null and parentdirid !=''">
+                and datacomm.parentdirid=#{parentdirid}
+            </if>
+            ORDER BY datacomm.ID
+            LIMIT ${startNum}, ${pageNum}
+        </if>
+        <if test="_databaseId =='mysql'">
+            SELECT
+            datacomm.GUID DBGUID,
+            datacomm.ID DBID,
+            datacomm.Name Name,
+            enumcommtype.Description Type,
+            datacomm.Comments comments,
+            round(datacomm.Range * 1.852,4) `range`,
+            datacomm.Channels OC
+            FROM
+            datacomm
+            LEFT JOIN enumcommtype ON datacomm.Type = enumcommtype.ID
+            where 1=1
+            <if test="name != null &amp;&amp; name != ''">
+                and datacomm.Name like '%${name}%'
+            </if>
+            <if test="id != null">
+                and datacomm.ID = #{id}
+            </if>
+            <if test="parentdirid !=null and parentdirid !=''">
+                and datacomm.parentdirid=#{parentdirid}
+            </if>
+            ORDER BY datacomm.ID
+            LIMIT ${startNum}, ${pageNum}
+        </if>
+    </select>
+    <select id="getCodeData" resultType="java.util.Map" parameterType="string" >
+        <if test="_databaseId =='dm'">
+            select b.ID "CodeId", b.DESCRIPTION "Description" from  ${enumTableName} b
+        </if>
+        <if test="_databaseId =='mysql'">
+            select b.Id "CodeId", b.Description "Description" from  ${enumTableName} b
+        </if>
+    </select>
+    <select id="getFuelData" resultType="java.util.Map" >
+        <if test="_databaseId =='dm'">
+            select
+            DATAFUEL.ID "DBID",
+            DATAFUEL.GUID "DBGUID",
+            ENUMFUELTYPE.DESCRIPTION "Type",
+            DATAFUEL.CAPACITY "Capacity",
+            DATAFUEL.TYPE "ft"
+            FROM DATAFUEL
+            LEFT JOIN ENUMFUELTYPE ON ENUMFUELTYPE.ID=DATAFUEL.TYPE
+            where 1=1
+            <if test="componentType != null ">
+                and DATAFUEL.TYPE = #{componentType}
+            </if>
+            ORDER BY DATAFUEL.ID
+            LIMIT ${startNum}, ${pageNum}
+        </if>
+        <if test="_databaseId =='mysql'">
+            select
+            datafuel.ID "DBID",
+            datafuel.GUID "DBGUID",
+            EnumFuelType.Description "Type",
+            datafuel.Capacity "Capacity",
+            datafuel.Type "ft"
+            from datafuel
+            left join EnumFuelType on EnumFuelType.ID=datafuel.Type
+            where 1=1
+            <if test="componentType != null ">
+                and datafuel.Type = #{componentType}
+            </if>
+            ORDER BY datafuel.ID
+            LIMIT ${startNum}, ${pageNum}
+        </if>
+    </select>
+    <select id="getTargetComponentData" parameterType="java.lang.String" resultType="java.util.Map">
+        <if test="_databaseId =='dm'">
+            select
+            ENUMWEAPONTARGET.ID "CodeId",
+            ENUMWEAPONTARGET.DESCRIPTION "Name"
+            from ENUMWEAPONTARGET
+        </if>
+        <if test="_databaseId =='mysql'">
+            select
+            enumweapontarget.id "CodeId",
+            enumweapontarget.Description "Name"
+            from enumweapontarget
+        </if>
+    </select>
+    <select id="getSignatureComponentData" resultType="java.util.Map" parameterType="string" >
+        <if test="_databaseId =='dm'">
+            SELECT
+            ENUMSIGNATURETYPE.ID "Type",
+            ENUMSIGNATURETYPE.DESCRIPTION "Description",
+            ENUMSIGNATURETYPE."COMMENT" "typetip"
+            FROM
+            ENUMSIGNATURETYPE
+        </if>
+        <if test="_databaseId =='mysql'">
+            select enumsignaturetype.id Type,enumsignaturetype.Description Description,enumsignaturetype.Comment typetip from enumsignaturetype
+        </if>
+    </select>
+    <select id="getFuelComponentCount" resultType="int">
+        <if test="_databaseId =='dm'">
+            SELECT COUNT(1)
+            FROM DATAFUEL
+            WHERE 1=1
+            <if test="componentType != null ">
+                AND DATAFUEL.TYPE = #{componentType}
+            </if>
+        </if>
+        <if test="_databaseId =='mysql'">
+            select count(1)
+            from datafuel
+            where 1=1
+            <if test="componentType != null ">
+                and datafuel.Type = #{componentType}
+            </if>
+        </if>
+    </select>
+    <select id="getFacilitiesCount" resultType="int">
+        <if test="_databaseId =='dm'">
+            SELECT COUNT(1)
+            from ${tableName}
+            where 1=1
+            <if test="componentType != null ">
+                and TYPE = #{componentType}
+            </if>
+        </if>
+        <if test="_databaseId =='mysql'">
+            select count(1)
+            from ${tableName}
+            where 1=1
+            <if test="componentType != null ">
+                and Type = #{componentType}
+            </if>
+        </if>
+    </select>
+    <select id="getTableCount" resultType="int">
+        select count(1)
+        from ${tableName}
+        <where>
+            <if test="name != null and name != '' and name != 'null'">
+                and   Name like '%${name}%'
+            </if>
+            <if test="id != null">
+                and ID = #{id}
+            </if>
+        </where>
+    </select>
+    <select id="getLoadoutweaponDataByGuid" parameterType="java.lang.String" resultType="java.util.Map">
+        <if test="_databaseId =='dm'">
+            select
+            DATAWEAPON.NAME "Name",
+            DATAWEAPONRECORD.DEFAULTLOAD "DL",
+            DATAWEAPONRECORD.MAXLOAD "ML",
+            DATAWEAPONRECORD.ROF "ROF",
+            DATAWEAPONRECORD.MULTIPLE "Mult",
+            DATAWEAPON.GUID "WeapDBGUID",
+            DATAWEAPON.ID "DBID",
+            DATAWEAPON.WEIGHT "Weight"
+            from ${tableName} a,
+            DATAWEAPONRECORD,
+            DATAWEAPON
+            WHERE
+            A.COMPONENTGUID = DATAWEAPONRECORD.GUID
+            AND DATAWEAPONRECORD.COMPONENTGUID = DATAWEAPON.GUID
+            AND a.GUID = #{guid}
+        </if>
+        <if test="_databaseId =='mysql'">
+            select
+            DataWeapon.Name "Name",
+            DataWeaponRecord.DefaultLoad "DL",
+            DataWeaponRecord.MaxLoad "ML",
+            DataWeaponRecord.ROF "ROF",
+            DataWeaponRecord.Multiple "Mult",
+            DataWeapon.GUID "WeapDBGUID",
+            DataWeapon.ID "DBID",
+            DataWeapon.Weight "Weight"
+            from ${tableName} a,
+            DataWeaponRecord,
+            DataWeapon
+            where
+            a.ComponentGUID = DataWeaponRecord.GUID
+            AND DataWeaponRecord.ComponentGUID = DataWeapon.GUID
+            AND a.GUID = #{guid}
+        </if>
+
+    </select>
+
+    <select id="getMagazineData" resultType="java.util.Map">
+        <if test="_databaseId =='dm'">
+            SELECT
+            DATAMAGAZINE.GUID "DBGUID",
+            DATAMAGAZINE.ID "DBID",
+            DATAMAGAZINE.NAME "Name",
+            ENUMARMORTYPE.DESCRIPTION "Type",
+            DATAMAGAZINE.ROF "TTF",
+            DATAMAGAZINE.CAPACITY "Capacity",
+            DATAMAGAZINE.COMMENTS "Comments"
+            FROM
+            DATAMAGAZINE
+            LEFT JOIN ENUMARMORTYPE ON DATAMAGAZINE.ARMORGENERAL = ENUMARMORTYPE.ID
+            where 1=1
+            <if test="name != null &amp;&amp; name != ''">
+                and DATAMAGAZINE.NAME like '%${name}%'
+            </if>
+            <if test="id != null">
+                and DATAMAGAZINE.ID = #{id}
+            </if>
+            ORDER BY DATAMAGAZINE.ID
+            LIMIT ${startNum}, ${pageNum}
+        </if>
+        <if test="_databaseId =='mysql'">
+            SELECT
+            datamagazine.GUID "DBGUID",
+            datamagazine.ID "DBID",
+            datamagazine.Name "Name",
+            enumarmortype.Description "Type",
+            datamagazine.ROF "TTF",
+            datamagazine.Capacity "Capacity",
+            datamagazine.Comments "Comments"
+            FROM
+            datamagazine
+            LEFT JOIN enumarmortype ON datamagazine.ArmorGeneral = enumarmortype.ID
+            where 1=1
+            <if test="name != null &amp;&amp; name != ''">
+                and datamagazine.Name like '%${name}%'
+            </if>
+            <if test="id != null">
+                and datamagazine.ID = #{id}
+            </if>
+            ORDER BY datamagazine.ID
+            LIMIT ${startNum}, ${pageNum}
+        </if>
+    </select>
+
+    <select id="getDockingFacilitiesData" resultType="java.util.Map">
+        select
+        DATADOCKINGFACILITY.GUID "DBGUID",
+        DATADOCKINGFACILITY.ID "DBID",
+        ENUMDOCKINGFACILITYTYPE.DESCRIPTION "Type",
+        ENUMDOCKINGFACILITYPHYSICALSIZE.DESCRIPTION "Physicalsize",
+        DATADOCKINGFACILITY.CAPACITY "Capacity"
+        from DATADOCKINGFACILITY
+        left join ENUMDOCKINGFACILITYTYPE on ENUMDOCKINGFACILITYTYPE.ID=DATADOCKINGFACILITY.Type
+        left join ENUMDOCKINGFACILITYPHYSICALSIZE on ENUMDOCKINGFACILITYPHYSICALSIZE.ID=DATADOCKINGFACILITY.PhysicalSize
+        where 1=1
+        <if test="componentType != null ">
+            and DATADOCKINGFACILITY.Type = #{componentType}
+        </if>
+        ORDER BY DATADOCKINGFACILITY.ID
+        LIMIT ${startNum}, ${pageNum}
+    </select>
+
+    <select id="getWeaponDataByGuid" parameterType="java.lang.String" resultType="java.util.HashMap">
+        <if test="_databaseId =='dm'">
+            select
+            a.ID "id", a.GUID "guid", a.COMPONENTNUMBER "componentnumber", a.COMPONENTID "componentid", a.COMPONENTGUID "componentguid",
+            DATAWEAPONRECORD.GUID "recordguid",
+            DATAWEAPONRECORD.DEFAULTLOAD "defaultload",
+            DATAWEAPONRECORD.MAXLOAD "maxload",
+            DATAWEAPONRECORD.ROF "rof",
+            DATAWEAPONRECORD.MULTIPLE "multiple",
+            DATAWEAPON.NAME "name",
+            DATAWEAPON.GUID "weaponguid",
+            DATAWEAPON.ID "weaponid"
+            from ${tableName} a,
+            DATAWEAPONRECORD,
+            DATAWEAPON
+            where
+            a.COMPONENTGUID = DATAWEAPONRECORD.GUID
+            AND DATAWEAPONRECORD.ComponentGUID = DATAWEAPON.GUID
+            AND a.GUID = #{guid}
+        </if>
+        <if test="_databaseId =='mysql'">
+            select
+            a.ID "id", a.GUID "guid", a.ComponentNumber "componentnumber", a.ComponentID "componentid", a.ComponentGUID "componentguid",
+            dataweaponrecord.GUID "recordguid",
+            dataweaponrecord.DefaultLoad "defaultload",
+            dataweaponrecord.MaxLoad "maxload",
+            dataweaponrecord.ROF "rof",
+            dataweaponrecord.Multiple "multiple",
+            dataweapon.Name "name",
+            dataweapon.GUID "weaponguid",
+            dataweapon.ID "weaponid"
+            from ${tableName} a,
+            DATAWEAPONRECORD,
+            DATAWEAPON
+            where
+            a.ComponentGUID = DATAWEAPONRECORD.GUID
+            AND DATAWEAPONRECORD.ComponentGUID = DATAWEAPON.GUID
+            AND a.GUID = #{guid}
+        </if>
+   </select>
+    <select id="getWarheadComponentData" resultType="java.util.Map">
+        <if test="_databaseId =='dm'">
+            SELECT
+            DATAWARHEAD.GUID "guid",
+            DATAWARHEAD.ID "componentid",
+            DATAWARHEAD.NAME "name",
+            ENUMWARHEADEXPLOSIVESTYPE.DESCRIPTION "explosivestype",
+            DATAWARHEAD.COMMENTS "comments",
+            ENUMWARHEADTYPE.DESCRIPTION "type"
+            FROM
+            DATAWARHEAD
+            LEFT JOIN ENUMWARHEADEXPLOSIVESTYPE ON DATAWARHEAD.EXPLOSIVESTYPE = ENUMWARHEADEXPLOSIVESTYPE.ID
+            LEFT JOIN ENUMWARHEADTYPE ON DATAWARHEAD.TYPE = ENUMWARHEADTYPE.ID
+            WHERE 1=1
+            <if test="name != null &amp;&amp; name != ''">
+                AND DATAWARHEAD.NAME like '%${name}%'
+            </if>
+            <if test="id != null">
+                AND DATAWARHEAD.ID = #{id}
+            </if>
+            ORDER BY DATAWARHEAD.ID
+            LIMIT ${startNum}, ${pageNum}
+        </if>
+        <if test="_databaseId =='mysql'">
+            SELECT
+            datawarhead.GUID guid,
+            datawarhead.ID componentid,
+            datawarhead.Name name,
+            enumwarheadexplosivestype.Description explosivestype,
+            datawarhead.Comments comments,
+            enumwarheadtype.Description type
+            FROM
+            datawarhead
+            LEFT JOIN enumwarheadexplosivestype ON datawarhead.ExplosivesType = enumwarheadexplosivestype.ID
+            LEFT JOIN enumwarheadtype ON datawarhead.Type = enumwarheadtype.ID
+            where 1=1
+            <if test="name != null &amp;&amp; name != ''">
+                AND datawarhead.name like '%${name}%'
+            </if>
+            <if test="id != null">
+                AND datawarhead.id = #{id}
+            </if>
+            ORDER BY datawarhead.ID
+            LIMIT ${startNum}, ${pageNum}
+        </if>
+    </select>
+    <select id="getSensorTypeByName" parameterType="string" resultType="hashmap">
+        <if test="_databaseId =='dm'">
+            SELECT ID "id", DESCRIPTION "description", "COMMENT" "comment"
+            FROM ENUMSENSORTYPE
+            WHERE to_char(DESCRIPTION) = #{sensorTypeName}
+        </if>
+        <if test="_databaseId =='mysql'">
+            SELECT ID id, Description description, Comment comment
+            FROM enumsensortype
+            WHERE description = #{sensorTypeName}
+        </if>
+    </select>
+
+    <select id="getCommonTableCount" resultType="int">
+        select count(1)
+        from ${tableName}
+        <where>
+            <if test="name != null and name != '' and name != 'null'">
+                and  NAME like '%${name}%'
+            </if>
+            <if test="type != null and type != '' and type != 'null'">
+                and  TYPE != #{type}
+            </if>
+            <if test="id != null">
+                and ID = #{id}
+            </if>
+            <if test="parentdirid !=null">
+                and PARENTDIRID =#{parentdirid}
+            </if>
+        </where>
+    </select>
+</mapper>

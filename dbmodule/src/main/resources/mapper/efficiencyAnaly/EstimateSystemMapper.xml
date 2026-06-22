@@ -1,0 +1,504 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.hsfw.dbmodule.dao.efficiencyAnaly.EstimateSystemDao">
+
+    <resultMap id="ExperResultExtMap" type="com.hsfw.dbmodule.entityext.efficiencyAnaly.EstimateSystemResultExt">
+        <collection property="paramsList" column="{experId=experId,planId=planId}"
+                    select="selectParamList"></collection>
+    </resultMap>
+
+    <resultMap id="EstimateSystemExtMap" type="com.hsfw.dbmodule.entityext.efficiencyAnaly.EstimateSystemExt">
+        <collection property="estimateSystemSetList" column="{estimateSystemId=id}"
+                    select="getEstimateSystemSet"></collection>
+    </resultMap>
+
+    <insert id="insertEstimateSystem" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.EstimateSystem">
+        <selectKey keyProperty="id" order="AFTER" resultType="int" databaseId="dm">
+             select @@IDENTITY
+        </selectKey>
+        <selectKey keyProperty="id" order="AFTER" resultType="int" databaseId="mysql">
+            select LAST_INSERT_ID()
+        </selectKey>
+        <if test="_databaseId =='dm'">
+            insert into
+            ESTIMATE_SYSTEM(ESTIMATE_NAME,TEMPLATE_ID,EXPER_ID,CREATE_USER,CREATE_DATE,UPDATE_USER,UPDATE_DATE,STATUS)values
+            (#{estimateName},#{templateId},#{experId},#{createUser},now(),#{updateUser},now(),#{status})
+        </if>
+        <if test="_databaseId =='mysql'">
+            insert into
+            estimate_system(id,estimate_name,template_id,exper_id,create_user,create_date,update_user,update_date,status)values
+            (#{id},#{estimateName},#{templateId},#{experId},#{createUser},now(),#{updateUser},now(),#{status})
+        </if>
+    </insert>
+    <update id="updateEstimateSystem" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.EstimateSystem">
+        update ESTIMATE_SYSTEM
+        set UPDATE_DATE=now()
+        <if test="estimateName !=null and estimateName !=''">
+            ,ESTIMATE_NAME=#{estimateName}
+        </if>
+        <if test="experId !=null">
+            ,EXPER_ID=#{experId}
+        </if>
+        <if test="templateId !=null">
+            ,TEMPLATE_ID=#{templateId}
+        </if>
+        <if test="status !=null and status !='' ">
+            ,STATUS=#{status}
+        </if>
+        where ID=#{id}
+    </update>
+    <insert id="insertEstimateSystemResult"
+            parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.EstimateSystemResult">
+        <if test="_databaseId =='dm'">
+            insert into
+            ESTIMATE_SYSTEM_RESULT(ESTIMATE_SYSTEM_ID,TEMPLATE_LINE_ID,EXPER_ID,PLAN_ID,RUN_SEQ_NO,SCORE,WEIGHT,CREATE_USER,CREATE_DATE,UPDATE_USER,UPDATE_DATE)values
+            (#{estimateSystemId},#{templateLineId},#{experId},#{planId},#{runSeqNo},#{score},#{weight},#{createUser},now(),#{updateUser},now())
+        </if>
+        <if test="_databaseId =='mysql'">
+            insert into
+            estimate_system_result(id,estimate_system_id,template_line_id,exper_id,plan_id,run_seq_no,score,weight,create_user,create_date,update_user,update_date)values
+            (#{id},#{estimateSystemId},#{templateLineId},#{experId},#{planId},#{runSeqNo},#{score},#{weight},#{createUser},now(),#{updateUser},now())
+        </if>
+
+    </insert>
+
+    <select id="getEstimateSystemResult" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.EstimateSystemResult"
+            resultType="com.hsfw.dbmodule.entity.efficiencyAnaly.EstimateSystemResult">
+        select ID "id",ESTIMATE_SYSTEM_ID estimateSystemId ,TEMPLATE_LINE_ID "templateLineId",EXPER_ID "experId",PLAN_ID
+        "planId",RUN_SEQ_NO "runSeqNo",SCORE "score",WEIGHT "weight" from
+        ESTIMATE_SYSTEM_RESULT
+        <where>
+            <if test="estimateSystemId !=null and estimateSystemId!=''">
+                and ESTIMATE_SYSTEM_ID = #{estimateSystemId}
+            </if>
+            <if test="templateLineId !=null and templateLineId !=''">
+                and TEMPLATE_LINE_ID=#{templateLineId}
+            </if>
+            <if test="experId!=null and experId!='' ">
+                and EXPER_ID=#{experId}
+            </if>
+            <if test="planId!=null and planId!='' ">
+                and PLAN_ID=#{planId}
+            </if>
+            <if test="runSeqNo!=null and runSeqNo!='' ">
+                and RUN_SEQ_NO=#{runSeqNo}
+            </if>
+            <if test="id !=null and id !=''">
+                and ID=#{id}
+            </if>
+        </where>
+    </select>
+    <update id="updateEstimateSystemResult">
+        update ESTIMATE_SYSTEM_RESULT
+        set ID = #{id}
+        <if test="score">
+            ,SCORE = #{score}
+        </if>
+        where ID = #{id}
+    </update>
+
+    <delete id="deleteEstimateSystemResult">
+        delete from ESTIMATE_SYSTEM_RESULT
+        where 1=1
+        <if test="experId !=null">
+            and EXPER_ID = #{experId}
+        </if>
+        <if test="id !=null">
+            and ESTIMATE_SYSTEM_ID =#{id}
+        </if>
+        <if test="templateId !=null">
+            and TEMPLATE_LINE_ID in (select ID from SYSTEM_INDICATOR_TEMPLATE_LINE where TEMPLATE_ID = #{templateId})
+        </if>
+    </delete>
+
+    <select id="selectExperResultByParams" parameterType="com.hsfw.dbmodule.dto.efficiencyAnaly.EstimateResultParamDto"
+            resultMap="ExperResultExtMap">
+        <if test="_databaseId =='dm'">
+            SELECT /*+ GROUP_OPT_FLAG(1)*/
+            r.EXPER_ID "experId",
+            r.PLAN_ID "planId",
+            r.ESTIMATE_SYSTEM_ID "estimateSystemId",
+            round(avg(r.SCORE) ,3) "score"
+            FROM
+            ESTIMATE_SYSTEM_RESULT r
+            <if test="paramList !=null">
+                <foreach collection="paramList" item="item" index="index">
+                    ,SYSTEM_EXPER_RESULT_PARAM t${index}
+                </foreach>
+            </if>
+            where r.EXPER_ID=#{experId}
+            <if test="templateLineId!=null and templateLineId!=''">
+                and TEMPLATE_LINE_ID =#{templateLineId}
+            </if>
+            <if test="estimateSystemId!=null and estimateSystemId!=''">
+                and ESTIMATE_SYSTEM_ID=#{estimateSystemId}
+            </if>
+            <if test="paramList !=null">
+                <foreach collection="paramList" item="item" index="index">
+                    AND t${index}.EXPER_ID = r.EXPER_ID
+                    AND t${index}.PLAN_ID = r.PLAN_ID
+                    AND t${index}.PARAM_ID = #{item.paramId}
+                </foreach>
+            </if>
+            GROUP BY
+            r.EXPER_ID,
+            r.PLAN_ID
+        </if>
+        <if test="_databaseId =='mysql'">
+            SELECT
+            r.exper_id experId,
+            r.plan_Id planId,
+            r.estimate_System_Id estimateSystemId,
+            round(avg(r.score) ,3) score
+            FROM
+            estimate_system_result r
+            <if test="paramList !=null">
+                <foreach collection="paramList" item="item" index="index">
+                    ,system_exper_result_param t#{index}
+                </foreach>
+            </if>
+            where r.exper_id=#{experId}
+            <if test="templateLineId!=null and templateLineId!=''">
+                and template_Line_Id =#{templateLineId}
+            </if>
+            <if test="estimateSystemId!=null and estimateSystemId!=''">
+                and estimate_System_Id=#{estimateSystemId}
+            </if>
+            <if test="paramList !=null">
+                <foreach collection="paramList" item="item" index="index">
+                    AND t#{index}.exper_id = r.exper_id
+                    AND t#{index}.plan_id = r.plan_id
+                    AND t#{index}.param_id = #{item.paramId}
+                </foreach>
+            </if>
+            GROUP BY
+            r.exper_id,
+            r.plan_Id
+        </if>
+    </select>
+
+    <select id="selectExperResultByParamsCount" parameterType="com.hsfw.dbmodule.dto.efficiencyAnaly.EstimateResultParamDto" resultType="map">
+        <if test="_databaseId =='dm'">
+            SELECT
+             cast(avg(r.SCORE) as float) "avgScore",COUNT(DISTINCT r.PLAN_ID) "planCount",cast(min(r.SCORE)as float) "minScore",cast(MAX(r.SCORE) as float) "maxScore"
+            FROM
+            ESTIMATE_SYSTEM_RESULT r
+            <if test="paramList !=null">
+                <foreach collection="paramList" item="item" index="index">
+                    ,SYSTEM_EXPER_RESULT_PARAM t${index}
+                </foreach>
+            </if>
+            where r.EXPER_ID=#{experId}
+            <if test="templateLineId!=null and templateLineId!=''">
+                and r.TEMPLATE_LINE_ID =#{templateLineId}
+            </if>
+            <if test="estimateSystemId!=null and estimateSystemId!=''">
+                and r.ESTIMATE_SYSTEM_ID=#{estimateSystemId}
+            </if>
+            <if test="paramList !=null">
+                <foreach collection="paramList" item="item" index="index">
+                    AND t${index}.EXPER_ID = r.EXPER_ID
+                    AND t${index}.PLAN_ID = r.PLAN_ID
+                    AND t${index}.PARAM_ID = #{item.paramId}
+                </foreach>
+            </if>
+        </if>
+        <if test="_databaseId =='mysql'">
+            SELECT
+            avg(r.score) avgScore,COUNT(DISTINCT r.plan_id) planCount,min(r.score) minScore,MAX(r.score) maxScore
+            FROM
+            estimate_system_result r
+            <if test="paramList !=null">
+                <foreach collection="paramList" item="item" index="index">
+                    ,system_exper_result_param t#{index}
+                </foreach>
+            </if>
+            where r.exper_id=#{experId}
+            <if test="templateLineId!=null and templateLineId!=''">
+                and r.template_Line_Id =#{templateLineId}
+            </if>
+            <if test="estimateSystemId!=null and estimateSystemId!=''">
+                and r.estimate_System_Id=#{estimateSystemId}
+            </if>
+            <if test="paramList !=null">
+                <foreach collection="paramList" item="item" index="index">
+                    AND t#{index}.exper_id = r.exper_id
+                    AND t#{index}.plan_id = r.plan_id
+                    AND t#{index}.param_id = #{item.paramId}
+                </foreach>
+            </if>
+        </if>
+    </select>
+    <select id="selectParamList" resultType="java.util.HashMap">
+     SELECT
+	    p.PARAM_TYPE "paramType",
+        p.PARAM_NAME "paramName",
+        p.PARAM_ID "paramId",
+        p.PARAM_VALUE "paramValue"
+    FROM
+	  SYSTEM_EXPER_RESULT_PARAM rp,
+	  SYSTEM_EXPER_PARAMS p
+    WHERE
+	  rp.PARAM_ID = p.PARAM_ID
+    AND rp.EXPER_ID = p.EXPER_ID
+    AND rp.EXPER_ID=#{experId}
+    AND rp.PLAN_ID=#{planId}
+ </select>
+    <select id="getEstimateSystem" resultMap="EstimateSystemExtMap">
+        SELECT  ID "id",TEMPLATE_ID "templateId",EXPER_ID "experId",ESTIMATE_NAME "estimateName",STATUS "status" FROM ESTIMATE_SYSTEM
+        where DEL_FLAG=0
+    </select>
+    <update id="deleteEstimateSystem" parameterType="integer">
+        update ESTIMATE_SYSTEM
+        set DEL_FLAG=1
+        where ID=#{id}
+    </update>
+    <insert id="insertEstimateSystemSet"
+            parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.EstimateSystemSet">
+        <selectKey keyProperty="id" order="AFTER" resultType="int" databaseId="dm">
+             select @@IDENTITY
+        </selectKey>
+        <selectKey keyProperty="id" order="AFTER" resultType="int" databaseId="mysql">
+            select LAST_INSERT_ID()
+        </selectKey>
+        <if test="_databaseId =='dm'">
+            insert into
+            ESTIMATE_SYSTEM_SET(ESTIMATE_SYSTEM_ID,UPPER_BOUND,LOWER_BOUND,DESCRIPTION,COLOUR,CREATE_USER,CREATE_DATE,UPDATE_USER,UPDATE_DATE)
+            values
+            (#{estimateSystemId},#{upperBound},#{lowerBound},#{description},#{colour},#{createUser},now(),#{updateUser},now())
+        </if>
+        <if test="_databaseId =='mysql'">
+            insert into
+            estimate_system_set(id,estimate_system_id,upper_bound,lower_bound,description,colour,create_user,create_date,update_user,update_date)
+            values
+            (#{id},#{estimateSystemId},#{upperBound},#{lowerBound},#{description},#{colour},#{createUser},now(),#{updateUser},now())
+        </if>
+    </insert>
+    <update id="updateEstimateSystemSet" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.EstimateSystemSet">
+        update ESTIMATE_SYSTEM_SET
+        set UPDATE_DATE=now()
+        <if test="upperBound !=null">
+            ,UPPER_BOUND=#{upperBound}
+        </if>
+        <if test="lowerBound !=null">
+            ,LOWER_BOUND=#{lowerBound}
+        </if>
+        <if test="description !=null">
+            ,DESCRIPTION=#{description}
+        </if>
+        <if test="colour !=null">
+            ,COLOUR=#{colour}
+        </if>
+        <if test="updateUser !=null">
+            ,UPDATE_USER=#{updateUser}
+        </if>
+        where ID = #{id}
+    </update>
+    <delete id="deleteEstimateSystemSet" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.EstimateSystemSet">
+        delete from ESTIMATE_SYSTEM_SET
+        <where>
+            <if test="id !=null">
+                and ID=#{id}
+            </if>
+            <if test="estimateSystemId !=null">
+                and ESTIMATE_SYSTEM_ID =#{estimateSystemId}
+            </if>
+        </where>
+    </delete>
+    <select id="getEstimateSystemSet" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.EstimateSystemSet"
+            resultType="com.hsfw.dbmodule.entity.efficiencyAnaly.EstimateSystemSet">
+        select ID "id",ESTIMATE_SYSTEM_ID "estimateSystemId",UPPER_BOUND "upperBound",LOWER_BOUND "lowerBound",DESCRIPTION "description",COLOUR "colour"
+        from ESTIMATE_SYSTEM_SET
+        where 1=1
+        <if test="estimateSystemId !=null">
+            and ESTIMATE_SYSTEM_ID =#{estimateSystemId}
+        </if>
+        order by LOWER_BOUND
+    </select>
+    <select id="selectEstimateSystemResultInfo" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.EstimateSystemResult" resultType="map">
+        <if test="_databaseId =='dm'">
+            select WM_CONCAT(SCORE) "score" from ESTIMATE_SYSTEM_RESULT where EXPER_ID = #{experId} and ESTIMATE_SYSTEM_ID = #{estimateSystemId} and TEMPLATE_LINE_ID = #{templateLineId}
+        </if>
+        <if test="_databaseId =='mysql'">
+            select GROUP_CONCAT(score) score from estimate_system_result where exper_id = #{experId} and estimate_system_id = #{estimateSystemId} and template_line_id = #{templateLineId}
+        </if>
+    </select>
+    <select id="selectResultParamList" parameterType="java.lang.String" resultType="map">
+        SELECT
+            rp.PLAN_ID "planId",
+            p.PARAM_TYPE "paramType",
+            p.PARAM_NAME "paramName",
+            p.PARAM_ID "paramId",
+            p.PARAM_VALUE "paramValue"
+        FROM
+            SYSTEM_EXPER_RESULT_PARAM rp,
+            SYSTEM_EXPER_PARAMS p
+        WHERE
+        rp.PARAM_ID = p.PARAM_ID
+        AND rp.EXPER_ID = p.EXPER_ID
+        AND rp.EXPER_ID= #{experId}
+    </select>
+    <select id="selectPlanIdByParam" parameterType="java.lang.String" resultType="map">
+        <if test="_databaseId =='dm'">
+            SELECT
+            WM_CONCAT(PLANID) "planId"
+            FROM
+            (
+            SELECT
+            rp.PLAN_ID planId,
+            WM_CONCAT( p.PARAM_ID ) paramId,
+            WM_CONCAT( p.PARAM_VALUE ) paramValue
+            FROM
+            SYSTEM_EXPER_RESULT_PARAM rp,
+            SYSTEM_EXPER_PARAMS p
+            WHERE
+            rp.PARAM_ID = p.PARAM_ID
+            AND rp.EXPER_ID = p.EXPER_ID
+            AND rp.EXPER_ID = #{experId}
+            GROUP BY
+            rp.PLAN_ID
+            ) t
+            WHERE FIND_IN_SET( #{paramValue1}, t.paramId ) AND FIND_IN_SET( #{paramValue2},t.paramId)
+        </if>
+        <if test="_databaseId =='mysql'">
+            SELECT
+            GROUP_CONCAt(planId) planId
+            FROM
+            (
+            SELECT
+            rp.plan_id planId,
+            GROUP_CONCAt( p.param_id ) paramId,
+            GROUP_CONCAt( p.param_value ) paramValue
+            FROM
+            system_exper_result_param rp,
+            system_exper_params p
+            WHERE
+            rp.param_id = p.param_id
+            AND rp.exper_id = p.exper_id
+            AND rp.exper_id = #{experId}
+            GROUP BY
+            rp.plan_id
+            ) t
+            WHERE FIND_IN_SET( #{paramValue1}, t.paramId ) AND FIND_IN_SET( #{paramValue2},t.paramId)
+        </if>
+    </select>
+
+    <select id="selectResultParamList1" parameterType="java.lang.String" resultType="map">
+        <if test="_databaseId =='dm'">
+            SELECT
+             WM_CONCAT(rp.PLAN_ID) "planId"
+            FROM
+            SYSTEM_EXPER_RESULT_PARAM rp,
+            SYSTEM_EXPER_PARAMS p
+            WHERE
+            rp.PARAM_ID = p.PARAM_ID
+            AND rp.EXPER_ID = p.EXPER_ID
+            AND rp.EXPER_ID= #{experId}
+            <if test="paramValue !=null and paramValue!=''">
+                and p.PARAM_ID= #{paramValue}
+            </if>
+        </if>
+        <if test="_databaseId =='mysql'">
+            SELECT
+            GROUP_CONCAt(rp.plan_id) planId
+            FROM
+            system_exper_result_param rp,
+            system_exper_params p
+            WHERE
+            rp.param_id = p.param_id
+            AND rp.exper_id = p.exper_id
+            AND rp.exper_id= #{experId}
+            <if test="paramValue !=null and paramValue!=''">
+                and p.param_id= #{paramValue}
+            </if>
+        </if>
+    </select>
+
+    <select id="selectParamScoreList" parameterType="String" resultType="map">
+        <if test="_databaseId =='dm'">
+            SELECT
+            cast(round(avg(t.SCORE) ,3)as float) "score"
+            FROM(SELECT
+            round(avg(r.SCORE) ,3)score
+            FROM
+            SYSTEM_SENSITIVE_ANALYSIS_RESULT r
+            where
+            r.EXPER_ID= #{experId}
+            and TEMPLATE_LINE_ID = #{templateLineId}
+            and ESTIMATE_SYSTEM_ID= #{estimateSystemId}
+            and r.PLAN_ID in
+            <foreach
+                    item="item"
+                    index="index"
+                    collection="planId"
+                    open="("
+                    separator=","
+                    close=")">
+                ${item}
+            </foreach> group by r.PLAN_ID ) t
+        </if>
+        <if test="_databaseId =='mysql'">
+            SELECT
+            round(avg(t.score) ,3)score
+            FROM(SELECT
+            round(avg(r.score) ,3)score
+            FROM
+            system_sensitive_analysis_result r
+            where
+            r.exper_id= #{experId}
+            and template_Line_Id = #{templateLineId}
+            and estimate_System_Id= #{estimateSystemId}
+            and r.plan_Id in
+            <foreach
+                    item="item"
+                    index="index"
+                    collection="planId"
+                    open="("
+                    separator=","
+                    close=")">
+                ${item}
+            </foreach> group by r.plan_Id ) t
+        </if>
+    </select>
+    <select id="selectSensitiveAnalysisResultByParams" parameterType="com.hsfw.dbmodule.dto.efficiencyAnaly.EstimateResultParamDto"
+            resultMap="ExperResultExtMap">
+        SELECT
+        r.EXPER_ID "experId",
+        r.PLAN_ID "planId",
+        r.ESTIMATE_SYSTEM_ID "estimateSystemId",
+        round(avg(r.SCORE) ,3) "score"
+        FROM
+        SYSTEM_SENSITIVE_ANALYSIS_RESULT r
+        <if test="paramList !=null">
+            <foreach collection="paramList" item="item" index="index">
+                ,SYSTEM_EXPER_RESULT_PARAM t#{index}
+            </foreach>
+        </if>
+        where r.EXPER_ID=#{experId}
+        <if test="templateLineId!=null and templateLineId!=''">
+            and TEMPLATE_LINE_ID =#{templateLineId}
+        </if>
+        <if test="estimateSystemId!=null and estimateSystemId!=''">
+            and ESTIMATE_SYSTEM_ID=#{estimateSystemId}
+        </if>
+        <if test="paramList !=null">
+            <foreach collection="paramList" item="item" index="index">
+                AND t#{index}.EXPER_ID = r.EXPER_ID
+                AND t#{index}.PLAN_ID = r.PLAN_ID
+                AND t#{index}.PARAM_ID = #{item.paramId}
+            </foreach>
+        </if>
+        GROUP BY
+        r.EXPER_ID,
+        r.PLAN_ID
+    </select>
+    <select id="selectPlanListByexperId" resultType="map">
+        <if test="_databaseId =='dm'">
+            SELECT PLAN_ID "planId", WM_CONCAT(param_id) "paramId" FROM SYSTEM_EXPER_RESULT_PARAM WHERE EXPER_ID = #{experId} group by PLAN_ID
+        </if>
+        <if test="_databaseId =='mysql'">
+            SELECT PLAN_ID "planId", GROUP_CONCAT(param_id) "paramId" FROM SYSTEM_EXPER_RESULT_PARAM WHERE EXPER_ID = #{experId} group by PLAN_ID
+        </if>
+    </select>
+
+</mapper>

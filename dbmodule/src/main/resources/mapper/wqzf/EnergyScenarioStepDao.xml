@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hsfw.dbmodule.dao.wqzf.EnergyScenarioStepDao">
+    
+    <!-- 基础结果映射 -->
+    <resultMap type="com.hsfw.dbmodule.entity.wqzf.EnergyScenarioStep" id="BaseResultMap">
+        <id column="id" property="id"/>
+        <result column="scenario_id" property="scenarioId"/>
+        <result column="step_order" property="stepOrder"/>
+        <result column="step_name" property="stepName"/>
+        <result column="step_desc" property="stepDesc"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+    
+    <!-- 基础列名列表 -->
+    <sql id="Base_Column_List">
+        <if test="_databaseId == 'dm'">
+            ID, SCENARIO_ID, STEP_ORDER, STEP_NAME, STEP_DESC, CREATE_TIME, UPDATE_TIME
+        </if>
+        <if test="_databaseId == 'mysql' or _databaseId == null">
+            id, scenario_id, step_order, step_name, step_desc, create_time, update_time
+        </if>
+    </sql>
+    
+    <!-- 批量添加作战场景步骤 -->
+    <insert id="addBatch" parameterType="java.util.List">
+        <if test="_databaseId == 'dm'">
+            INSERT INTO ENERGY_SCENARIO_STEP (
+                SCENARIO_ID, STEP_ORDER, STEP_NAME, STEP_DESC, CREATE_TIME
+            ) SELECT
+            <foreach collection="list" item="item" separator=" UNION ALL SELECT " open="" close="">
+                #{item.scenarioId,jdbcType=BIGINT}, #{item.stepOrder,jdbcType=INTEGER}, #{item.stepName,jdbcType=VARCHAR}, 
+                #{item.stepDesc,jdbcType=VARCHAR}, #{item.createTime,jdbcType=TIMESTAMP}
+            </foreach>
+        </if>
+        <if test="_databaseId == 'mysql' or _databaseId == null">
+            INSERT INTO energy_scenario_step (
+                scenario_id, step_order, step_name, step_desc, create_time
+            ) VALUES
+            <foreach collection="list" item="item" separator=",">
+                (#{item.scenarioId,jdbcType=BIGINT}, #{item.stepOrder,jdbcType=INTEGER}, #{item.stepName,jdbcType=VARCHAR}, 
+                #{item.stepDesc,jdbcType=VARCHAR}, #{item.createTime,jdbcType=TIMESTAMP})
+            </foreach>
+        </if>
+    </insert>
+    
+    <!-- 新增单个作战场景步骤 -->
+    <insert id="addStep" parameterType="com.hsfw.dbmodule.entity.wqzf.EnergyScenarioStep" useGeneratedKeys="true" keyProperty="id">
+        <if test="_databaseId == 'dm'">
+            INSERT INTO ENERGY_SCENARIO_STEP (
+                SCENARIO_ID, STEP_ORDER, STEP_NAME, STEP_DESC, CREATE_TIME
+            ) VALUES (
+                #{scenarioId,jdbcType=BIGINT}, #{stepOrder,jdbcType=INTEGER}, #{stepName,jdbcType=VARCHAR}, 
+                #{stepDesc,jdbcType=VARCHAR}, #{createTime,jdbcType=TIMESTAMP}
+            )
+        </if>
+        <if test="_databaseId == 'mysql' or _databaseId == null">
+            INSERT INTO energy_scenario_step (
+                scenario_id, step_order, step_name, step_desc, create_time
+            ) VALUES (
+                #{scenarioId,jdbcType=BIGINT}, #{stepOrder,jdbcType=INTEGER}, #{stepName,jdbcType=VARCHAR}, 
+                #{stepDesc,jdbcType=VARCHAR}, #{createTime,jdbcType=TIMESTAMP}
+            )
+        </if>
+    </insert>
+
+    <!-- 根据场景ID查询作战场景步骤 -->
+    <select id="queryByScenarioId" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+        <if test="_databaseId == 'dm'">
+            SELECT <include refid="Base_Column_List"/> FROM ENERGY_SCENARIO_STEP WHERE SCENARIO_ID = #{scenarioId,jdbcType=BIGINT} ORDER BY STEP_ORDER
+        </if>
+        <if test="_databaseId == 'mysql' or _databaseId == null">
+            SELECT <include refid="Base_Column_List"/> FROM energy_scenario_step WHERE scenario_id = #{scenarioId,jdbcType=BIGINT} ORDER BY step_order
+        </if>
+    </select>
+
+    <!-- 更新作战场景步骤 -->
+    <update id="update" parameterType="com.hsfw.dbmodule.entity.wqzf.EnergyScenarioStep">
+        <if test="_databaseId == 'dm'">
+            UPDATE ENERGY_SCENARIO_STEP SET
+                SCENARIO_ID = #{scenarioId,jdbcType=BIGINT},
+                STEP_ORDER = #{stepOrder,jdbcType=INTEGER},
+                STEP_NAME = #{stepName,jdbcType=VARCHAR},
+                STEP_DESC = #{stepDesc,jdbcType=VARCHAR}
+            WHERE ID = #{id,jdbcType=INTEGER}
+        </if>
+        <if test="_databaseId == 'mysql' or _databaseId == null">
+            UPDATE energy_scenario_step SET
+                scenario_id = #{scenarioId,jdbcType=BIGINT},
+                step_order = #{stepOrder,jdbcType=INTEGER},
+                step_name = #{stepName,jdbcType=VARCHAR},
+                step_desc = #{stepDesc,jdbcType=VARCHAR}
+            WHERE id = #{id,jdbcType=INTEGER}
+        </if>
+    </update>
+
+    <!-- 批量删除作战场景步骤 -->
+    <delete id="batchDelById" parameterType="java.util.List">
+        <if test="_databaseId == 'dm'">
+            DELETE FROM ENERGY_SCENARIO_STEP WHERE ID IN
+            <foreach collection="list" item="id" open="(" separator="," close=")">
+                #{id,jdbcType=INTEGER}
+            </foreach>
+        </if>
+        <if test="_databaseId == 'mysql' or _databaseId == null">
+            DELETE FROM energy_scenario_step WHERE id IN
+            <foreach collection="list" item="id" open="(" separator="," close=")">
+                #{id,jdbcType=INTEGER}
+            </foreach>
+        </if>
+    </delete>
+</mapper>

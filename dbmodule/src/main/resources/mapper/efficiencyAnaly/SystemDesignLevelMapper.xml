@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.hsfw.dbmodule.dao.efficiencyAnaly.ExperimentalDesign.SystemDesignLevelDao">
+    <resultMap id="BaseResultMap" type="com.hsfw.dbmodule.entity.efficiencyAnaly.ExperimentalDesign.SystemDesignLevel">
+        <id column="id" jdbcType="INTEGER" property="id"/>
+        <result column="name" jdbcType="VARCHAR" property="name"/>
+        <result column="standard_id" jdbcType="VARCHAR" property="standardId"/>
+        <result column="param_id" jdbcType="INTEGER" property="paramId"/>
+        <result column="create_user" jdbcType="VARCHAR" property="createUser"/>
+        <result column="create_date" jdbcType="TIMESTAMP" property="createDate"/>
+        <result column="update_user" jdbcType="VARCHAR" property="updateUser"/>
+        <result column="update_date" jdbcType="TIMESTAMP" property="updateDate"/>
+    </resultMap>
+    <insert id="insertSystemDesignLevel" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.ExperimentalDesign.SystemDesignLevel">
+        <selectKey keyProperty="id" order="AFTER" resultType="int" databaseId="dm">
+             select @@IDENTITY
+        </selectKey>
+        <selectKey keyProperty="id" order="AFTER" resultType="int" databaseId="mysql">
+            select LAST_INSERT_ID()
+        </selectKey>
+        <if test="_databaseId =='dm'">
+            insert into SYSTEM_DESIGN_LEVEL(NAME,STANDARD_ID,PARAM_ID,CREATE_USER,CREATE_DATE,UPDATE_USER,UPDATE_DATE)
+            values
+            ( #{name,jdbcType=VARCHAR},#{standardId,jdbcType=VARCHAR},#{paramId,jdbcType=INTEGER},#{createUser,jdbcType=VARCHAR},now(),#{updateUser,jdbcType=VARCHAR},now())
+        </if>
+        <if test="_databaseId =='mysql'">
+            insert into system_design_level(name,standard_id,param_id,create_user,create_date,update_user,update_date)
+            values
+            ( #{name,jdbcType=VARCHAR},#{standardId,jdbcType=VARCHAR},#{paramId,jdbcType=INTEGER},#{createUser,jdbcType=VARCHAR},now(),#{updateUser,jdbcType=VARCHAR},now())
+        </if>
+    </insert>
+
+    <select id="selectSystemDesignLevel" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.ExperimentalDesign.SystemDesignLevel" resultType="String">
+        <if test="_databaseId =='dm'">
+            select WM_CONCAT(ID) "id" from SYSTEM_DESIGN_LEVEL where PARAM_ID = #{paramId}
+        </if>
+        <if test="_databaseId =='mysql'">
+            select GROUP_CONCAT(id) id from system_design_level where param_id = #{paramId}
+        </if>
+    </select>
+
+    <select id="querySystemDesignLevelList" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.ExperimentalDesign.SystemDesignLevel" resultType="String">
+        <if test="_databaseId =='dm'">
+            select WM_CONCAT(ID) "id" from SYSTEM_DESIGN_LEVEL where STANDARD_ID = #{standardId} and PARAM_ID = #{paramId}
+        </if>
+        <if test="_databaseId =='mysql'">
+            select GROUP_CONCAT(id) id from system_design_level where standard_id = #{standardId} and param_id = #{paramId}
+        </if>
+    </select>
+
+    <update id="updateSystemDesignLevel" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.ExperimentalDesign.SystemDesignLevel">
+        <if test="_databaseId =='dm'">
+            update SYSTEM_DESIGN_LEVEL set NAME=#{name},STANDARD_ID = #{standardId},PARAM_ID = #{paramId} where ID = #{id}
+        </if>
+        <if test="_databaseId =='mysql'">
+            update system_design_level set name=#{name},standard_id = #{standardId},param_id = #{paramId} where id = #{id}
+        </if>
+    </update>
+    <select id="selectSystemDesignLevelName" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.ExperimentalDesign.SystemDesignLevel" resultType="Map">
+        <if test="_databaseId =='dm'">
+            select ID "id",STANDARD_ID "standardId" from SYSTEM_DESIGN_LEVEL where PARAM_ID = #{paramId}
+        </if>
+        <if test="_databaseId =='mysql'">
+            select id,standard_id standardId from system_design_level where param_id = #{paramId}
+        </if>
+    </select>
+    <delete id="deleteSystemDesignLevelInfo" parameterType="String" >
+        <if test="_databaseId =='dm'">
+            delete from SYSTEM_DESIGN_LEVEL where PARAM_ID in(#{paramsId})
+        </if>
+        <if test="_databaseId =='mysql'">
+            delete from system_design_level where  param_id in(#{paramsId})
+        </if>
+    </delete>
+    <select id="queryLeveIds" parameterType="String" resultType="String">
+    <if test="_databaseId =='dm'">
+        SELECT
+        WM_CONCAT(ID) "id"
+        FROM
+        SYSTEM_DESIGN_LEVEL
+        <where>
+            <if test="paramsId !=null and paramsId !=''">
+                PARAM_ID in(#{paramsId})
+            </if>
+        </where>
+    </if>
+    <if test="_databaseId =='mysql'">
+        SELECT
+        GROUP_CONCAT(id) id
+        FROM
+        system_design_level
+        <where>
+            <if test="paramsId !=null and paramsId !=''">
+                PARAM_ID in(#{paramsId})
+            </if>
+        </where>
+    </if>
+    </select>
+
+    <delete id="deleteSystemDesignLevelById" parameterType="int" >
+        <if test="_databaseId =='dm'">
+            delete from SYSTEM_DESIGN_LEVEL where id = #{id}
+        </if>
+        <if test="_databaseId =='mysql'">
+            delete from system_design_level where id = #{id}
+        </if>
+    </delete>
+</mapper>

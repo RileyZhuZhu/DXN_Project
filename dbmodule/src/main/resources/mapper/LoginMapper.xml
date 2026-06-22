@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.hsfw.dbmodule.dao.LoginDao">
+    <select id="findUserByAccountAllStatus" parameterType="java.lang.String"
+            resultType="com.hsfw.dbmodule.entity.UserDetail" >
+        <if test="_databaseId == 'mysql'">
+            SELECT *,role_id roleId,domain_proficiency domainProficiency FROM user WHERE account=#{userAccount} and flag=1
+        </if>
+        <if test="_databaseId == 'dm'">
+            SELECT *,role_id roleId,domain_proficiency domainProficiency FROM "USER" WHERE ACCOUNT=#{userAccount} and FLAG=1
+        </if>
+    </select>
+    <insert id="saveUserInfo" parameterType="com.hsfw.dbmodule.entity.UserDetail">
+        <if test="_databaseId == 'mysql'">
+            INSERT INTO user (
+            Account,
+            pwd,
+            UserName,
+            Email,
+            RegisterTime,
+            UserJurisdiction,
+            ForbiddenSpeechState,
+            img,
+            birthday,
+            sex,
+            mobile,
+            qianming,
+            lastlogintime,
+            zhuceip,
+            loginip,
+            flag,
+            jifen,
+            onlinetime,
+            cookieid,
+            type
+            )
+            VALUES (#{account},#{pwd},#{userName},#{email},#{registerTime},#{userJurisdiction},
+            #{forbiddenSpeechState},#{img},#{birthday},#{sex},#{mobile},#{qianming},#{lastlogintime},
+            #{zhuceip},#{loginip},#{flag},#{jifen},#{onlinetime},#{cookieid},#{type})
+        </if>
+        <if test="_databaseId == 'dm'">
+            INSERT INTO "USER" (
+                ACCOUNT,
+                PWD,
+                USERNAME,
+                EMAIL,
+                REGISTERTIME,
+                USERJURISDICTION,
+                FORBIDDENSPEECHSTATE,
+                IMG,
+                BIRTHDAY,
+                SEX,
+                MOBILE,
+                QIANMING,
+                LASTLOGINTIME,
+                ZHUCEIP,
+                LOGINIP,
+                FLAG,
+                JIFEN,
+                ONLINETIME,
+                COOKIEID,
+                TYPE
+            )
+            VALUES (#{account},#{pwd},#{userName},#{email},#{registerTime},#{userJurisdiction},
+            #{forbiddenSpeechState},#{img},#{birthday},#{sex},#{mobile},#{qianming},#{lastlogintime},
+            #{zhuceip},#{loginip},#{flag},#{jifen},#{onlinetime},#{cookieid},#{type})
+        </if>
+
+    </insert>
+    <update id="updateUserInfo" parameterType="com.hsfw.dbmodule.entity.UserDetail">
+        <if test="_databaseId == 'mysql'">
+            update user set
+            account=#{account}
+            <if test="pwd!=null and pwd!=''">
+                ,pwd=#{pwd}
+            </if>
+            <if test="userName!=null and userName!=''">
+                ,userName=#{userName}
+            </if>
+            <if test="email!=null and email!=''">
+                ,email=#{email}
+            </if>
+            <if test="registerTime!=null and registerTime!=''">
+                ,registerTime=#{registerTime}
+            </if>
+            <if test="userJurisdiction!=null and userJurisdiction!=''">
+                ,userJurisdiction=#{userJurisdiction}
+            </if>
+            <if test="forbiddenSpeechState!=null and forbiddenSpeechState!=''">
+                ,forbiddenSpeechState=#{forbiddenSpeechState}
+            </if>
+            <if test="img!=null and img!=''">
+                ,img=#{img}
+            </if>
+            <if test="birthday!=null and birthday!=''">
+                ,birthday=#{birthday}
+            </if>
+            <if test="sex!=null and sex!=''">
+                ,sex=#{sex}
+            </if>
+            <if test="mobile!=null and mobile!=''">
+                ,mobile=#{mobile}
+            </if>
+            <if test="qianming!=null and qianming!=''">
+                ,qianming=#{qianming}
+            </if>
+            <if test="lastlogintime!=null and lastlogintime!=''">
+                ,lastlogintime=#{lastlogintime}
+            </if>
+            <if test="zhuceip!=null and zhuceip!=''">
+                ,zhuceip=#{zhuceip}
+            </if>
+            <if test="loginip!=null and loginip!=''">
+                ,loginip=#{loginip}
+            </if>
+            <if test="flag!=null and flag!=''">
+                ,flag=#{flag}
+            </if>
+            <if test="jifen!=null and jifen!=''">
+                ,jifen=#{jifen}
+            </if>
+            <if test="onlinetime!=null and onlinetime!=''">
+                ,onlinetime=#{onlinetime}
+            </if>
+            <if test="cookieid!=null and cookieid!=''">
+                ,cookieid=#{cookieid}
+            </if>
+            <if test="type!=null and type!=''">
+                ,type=#{type}
+            </if>
+            where account=#{account}
+        </if>
+        <if test="_databaseId == 'dm'">
+            UPDATE "USER" SET
+                ACCOUNT=#{account}
+            <if test="pwd!=null and pwd!=''">
+                ,PWD=#{pwd}
+            </if>
+            <if test="userName!=null and userName!=''">
+                ,USERNAME=#{userName}
+            </if>
+            <if test="email!=null and email!=''">
+                ,EMAIL=#{email}
+            </if>
+            <if test="registerTime!=null and registerTime!=''">
+                ,REGISTERTIME=#{registerTime}
+            </if>
+            <if test="userJurisdiction!=null and userJurisdiction!=''">
+                ,USERJURISDICTION=#{userJurisdiction}
+            </if>
+            <if test="forbiddenSpeechState!=null and forbiddenSpeechState!=''">
+                ,FORBIDDENSPEECHSTATE=#{forbiddenSpeechState}
+            </if>
+            <if test="img!=null and img!=''">
+                ,IMG=#{img}
+            </if>
+            <if test="birthday!=null and birthday!=''">
+                ,BIRTHDAY=#{birthday}
+            </if>
+            <if test="sex!=null and sex!=''">
+                ,SEX=#{sex}
+            </if>
+            <if test="mobile!=null and mobile!=''">
+                ,MOBILE=#{mobile}
+            </if>
+            <if test="qianming!=null and qianming!=''">
+                ,QIANMING=#{qianming}
+            </if>
+            <if test="lastlogintime!=null and lastlogintime!=''">
+                ,LASTLOGINTIME=#{lastlogintime}
+            </if>
+            <if test="zhuceip!=null and zhuceip!=''">
+                ,ZHUCEIP=#{zhuceip}
+            </if>
+            <if test="loginip!=null and loginip!=''">
+                ,LOGINIP=#{loginip}
+            </if>
+            <if test="flag!=null and flag!=''">
+                ,FLAG=#{flag}
+            </if>
+            <if test="jifen!=null and jifen!=''">
+                ,JIFEN=#{jifen}
+            </if>
+            <if test="onlinetime!=null and onlinetime!=''">
+                ,ONLINETIME=#{onlinetime}
+            </if>
+            <if test="cookieid!=null and cookieid!=''">
+                ,COOKIEID=#{cookieid}
+            </if>
+            <if test="type!=null and type!=''">
+                ,TYPE=#{type}
+            </if>
+            where ACCOUNT=#{account}
+        </if>
+    </update>
+    <select id="getDbVersion" resultType="integer">
+         SELECT DBVERSION "dbversion" FROM HSDBINFO
+    </select>
+    <select id="getdatadir" resultType="map">
+        <if test="_databaseId == 'dm'">
+            select 1 from DUAL
+        </if>
+        <if test="_databaseId == 'mysql'">
+            show global variables like"%datadir%"
+        </if>
+    </select>
+</mapper>

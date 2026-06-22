@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hsfw.dbmodule.dao.wqzf.EnergyWeaponProjectFileDao">
+    
+    <!-- 定义表名常量 -->
+    <sql id="TABLE_NAME">
+        <if test="_databaseId == 'dm'">
+            ENERGY_WEAPON_PROJECT_FILE
+        </if>
+        <if test="_databaseId == 'mysql'">
+            energy_weapon_project_file
+        </if>
+    </sql>
+    
+    <!-- 基础列名列表 -->
+    <sql id="Base_Column_List">
+        <if test="_databaseId == 'dm'">
+            ID "id", 
+            FILE_NAME "file_name", 
+            TYPE "type", 
+            FILE_URL "file_url", 
+            PROJECT_ID "projectId", 
+            CREATE_UER "createUser", 
+            CREATE_TIME "create_time",
+            FILE_SIZE "fileSize"
+        </if>
+        <if test="_databaseId == 'mysql'">
+            id, 
+            file_name, 
+            type, 
+            file_url, 
+            project_id, 
+            create_uer, 
+            create_time,
+            file_size
+        </if>
+    </sql>
+    
+    <!-- 结果映射 -->
+    <resultMap id="BaseResultMap" type="com.hsfw.dbmodule.entity.wqzf.EnergyWeaponProjectFile">
+        <result column="id" jdbcType="BIGINT" property="id" />
+        <result column="file_name" jdbcType="VARCHAR" property="fileName" />
+        <result column="type" jdbcType="VARCHAR" property="type" />
+        <result column="file_url" jdbcType="VARCHAR" property="fileUrl" />
+        <result column="project_id" jdbcType="BIGINT" property="projectId" />
+        <result column="createUser" jdbcType="VARCHAR" property="createUser" />
+        <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+        <result column="file_size" jdbcType="DOUBLE" property="fileSize" />
+    </resultMap>
+    
+    <!-- 新增项目文件 -->
+    <insert id="insert" parameterType="com.hsfw.dbmodule.entity.wqzf.EnergyWeaponProjectFile" useGeneratedKeys="true" keyProperty="id">
+        <if test="_databaseId == 'dm'">
+            INSERT INTO ENERGY_WEAPON_PROJECT_FILE (
+                FILE_NAME,
+                TYPE,
+                FILE_URL,
+                PROJECT_ID,
+                CREATE_UER,
+                CREATE_TIME,
+                FILE_SIZE
+            ) VALUES (
+                #{fileName,jdbcType=VARCHAR},
+                #{type,jdbcType=VARCHAR},
+                #{fileUrl,jdbcType=VARCHAR},
+                #{projectId,jdbcType=BIGINT},
+                #{createUser,jdbcType=VARCHAR},
+                SYSDATE,
+                #{fileSize,jdbcType=DOUBLE}
+            )
+        </if>
+        <if test="_databaseId == 'mysql'">
+            INSERT INTO energy_weapon_project_file (
+                file_name,
+                type,
+                file_url,
+                project_id,
+                create_uer,
+                create_time,
+                file_size
+            ) VALUES (
+                #{fileName,jdbcType=VARCHAR},
+                #{type,jdbcType=VARCHAR},
+                #{fileUrl,jdbcType=VARCHAR},
+                #{projectId,jdbcType=BIGINT},
+                #{createUser,jdbcType=VARCHAR},
+                NOW(),
+                #{fileSize,jdbcType=DOUBLE}
+            )
+        </if>
+    </insert>
+    
+    <!-- 批量新增项目文件 -->
+    <insert id="batchInsert" parameterType="java.util.List" useGeneratedKeys="true" keyProperty="id">
+        <if test="_databaseId == 'dm'">
+            INSERT INTO ENERGY_WEAPON_PROJECT_FILE (
+                FILE_NAME,
+                TYPE,
+                FILE_URL,
+                PROJECT_ID,
+                CREATE_UER,
+                CREATE_TIME,
+                FILE_SIZE
+            ) VALUES
+            <foreach collection="list" item="file" separator=",">
+                (
+                    #{file.fileName,jdbcType=VARCHAR},
+                    #{file.type,jdbcType=VARCHAR},
+                    #{file.fileUrl,jdbcType=VARCHAR},
+                    #{file.projectId,jdbcType=BIGINT},
+                    #{file.createUser,jdbcType=VARCHAR},
+                    SYSDATE,
+                    #{file.fileSize,jdbcType=DOUBLE}
+                )
+            </foreach>
+        </if>
+        <if test="_databaseId == 'mysql'">
+            INSERT INTO energy_weapon_project_file (
+                file_name,
+                type,
+                file_url,
+                project_id,
+                create_uer,
+                create_time,
+                file_size
+            ) VALUES
+            <foreach collection="list" item="file" separator=",">
+                (
+                    #{file.fileName,jdbcType=VARCHAR},
+                    #{file.type,jdbcType=VARCHAR},
+                    #{file.fileUrl,jdbcType=VARCHAR},
+                    #{file.projectId,jdbcType=BIGINT},
+                    #{file.createUser,jdbcType=VARCHAR},
+                    NOW(),
+                    #{file.fileSize,jdbcType=DOUBLE}
+                )
+            </foreach>
+        </if>
+    </insert>
+    
+    <!-- 更新项目文件 -->
+    <update id="update" parameterType="com.hsfw.dbmodule.entity.wqzf.EnergyWeaponProjectFile">
+        <if test="_databaseId == 'dm'">
+            UPDATE ENERGY_WEAPON_PROJECT_FILE
+            <set>
+                <if test="fileName != null">FILE_NAME = #{fileName,jdbcType=VARCHAR},</if>
+                <if test="type != null">TYPE = #{type,jdbcType=VARCHAR},</if>
+                <if test="fileUrl != null">FILE_URL = #{fileUrl,jdbcType=VARCHAR},</if>
+                <if test="projectId != null">PROJECT_ID = #{projectId,jdbcType=BIGINT},</if>
+                <if test="createUser != null">CREATE_UER = #{createUser,jdbcType=VARCHAR},</if>
+                <if test="fileSize != null">FILE_SIZE = #{fileSize,jdbcType=DOUBLE}</if>
+            </set>
+            WHERE ID = #{id,jdbcType=BIGINT}
+        </if>
+        <if test="_databaseId == 'mysql'">
+            UPDATE energy_weapon_project_file
+            <set>
+                <if test="fileName != null">file_name = #{fileName,jdbcType=VARCHAR},</if>
+                <if test="type != null">type = #{type,jdbcType=VARCHAR},</if>
+                <if test="fileUrl != null">file_url = #{fileUrl,jdbcType=VARCHAR},</if>
+                <if test="projectId != null">project_id = #{projectId,jdbcType=BIGINT},</if>
+                <if test="createUser != null">create_uer = #{createUser,jdbcType=VARCHAR},</if>
+                <if test="fileSize != null">file_size = #{fileSize,jdbcType=DOUBLE}</if>
+            </set>
+            WHERE id = #{id,jdbcType=BIGINT}
+        </if>
+    </update>
+    
+    <!-- 删除项目文件 -->
+    <delete id="delete" parameterType="java.lang.Long">
+        <if test="_databaseId == 'dm'">
+            DELETE FROM ENERGY_WEAPON_PROJECT_FILE
+            WHERE ID = #{id,jdbcType=BIGINT}
+        </if>
+        <if test="_databaseId == 'mysql'">
+            DELETE FROM energy_weapon_project_file
+            WHERE id = #{id,jdbcType=BIGINT}
+        </if>
+    </delete>
+    
+    <!-- 批量删除项目文件 -->
+    <delete id="batchDelete" parameterType="java.util.List">
+        <if test="_databaseId == 'dm'">
+            DELETE FROM ENERGY_WEAPON_PROJECT_FILE
+            WHERE ID IN
+            <foreach collection="list" item="id" open="(" separator="," close=")">
+                #{id,jdbcType=BIGINT}
+            </foreach>
+        </if>
+        <if test="_databaseId == 'mysql'">
+            DELETE FROM energy_weapon_project_file
+            WHERE id IN
+            <foreach collection="list" item="id" open="(" separator="," close=")">
+                #{id,jdbcType=BIGINT}
+            </foreach>
+        </if>
+    </delete>
+    
+    <!-- 根据项目ID查询项目文件 -->
+    <select id="selectByProjectId" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        <if test="_databaseId == 'dm'">
+            SELECT <include refid="Base_Column_List" />
+            FROM ENERGY_WEAPON_PROJECT_FILE
+            WHERE PROJECT_ID = #{id,jdbcType=BIGINT}
+        </if>
+        <if test="_databaseId == 'mysql'">
+            SELECT <include refid="Base_Column_List" />
+            FROM energy_weapon_project_file
+            WHERE project_id = #{id,jdbcType=BIGINT}
+        </if>
+    </select>
+    
+    <!-- 根据项目ID删除项目文件 -->
+    <delete id="deleteByProject" parameterType="java.lang.Integer">
+        <if test="_databaseId == 'dm'">
+            DELETE FROM ENERGY_WEAPON_PROJECT_FILE
+            WHERE PROJECT_ID = #{projectId,jdbcType=INTEGER}
+            <if test="ids !=null">
+                AND ID NOT IN
+                <foreach collection="ids" item="id" open="(" separator="," close=")">
+                    #{id,jdbcType=BIGINT}
+                </foreach>
+            </if>
+
+        </if>
+        <if test="_databaseId == 'mysql'">
+            DELETE FROM energy_weapon_project_file
+            WHERE project_id = #{projectId,jdbcType=INTEGER}
+             <if test="ids !=null">
+                AND id not in
+                <foreach collection="ids" item="id" open="(" separator="," close=")">
+                    #{id,jdbcType=BIGINT}
+                </foreach>
+            </if>
+        </if>
+    </delete>
+
+
+    <!-- 查询所有项目文件 -->
+    <select id="selectAll" resultMap="BaseResultMap">
+        <if test="_databaseId == 'dm'">
+            SELECT <include refid="Base_Column_List" />
+            FROM ENERGY_WEAPON_PROJECT_FILE
+            ORDER BY ID DESC
+        </if>
+        <if test="_databaseId == 'mysql'">
+            SELECT <include refid="Base_Column_List" />
+            FROM energy_weapon_project_file
+            ORDER BY id DESC
+        </if>
+    </select>
+    
+    <!-- 根据文件ID查询项目文件 -->
+    <select id="selectById" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+        <if test="_databaseId == 'dm'">
+            SELECT <include refid="Base_Column_List" />
+            FROM ENERGY_WEAPON_PROJECT_FILE
+            WHERE ID = #{id,jdbcType=INTEGER}
+        </if>
+        <if test="_databaseId == 'mysql'">
+            SELECT <include refid="Base_Column_List" />
+            FROM energy_weapon_project_file
+            WHERE id = #{id,jdbcType=INTEGER}
+        </if>
+    </select>
+</mapper>

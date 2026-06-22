@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.hsfw.dbmodule.dao.sys.SystemLogDao">
+    <select id="getSystemLogInfo"  resultType="java.util.HashMap">
+        <if test="_databaseId =='dm'">
+            SELECT ID "id","ACCOUNT" "account","ROLE" "role","TYPE" "type",TO_CHAR(CREATE_DATE,'YYYY-MM-DD HH24:II:SS')  "create_date" FROM USER_SYSTEM_LOG WHERE 1=1
+            <if test="name != null and name !=''">
+                AND (ACCOUNT LIKE concat('%',#{name},'%') or ROLE LIKE concat('%',#{name},'%')  or TYPE LIKE concat('%',#{name},'%'))
+            </if>
+            <if test="flag == 1 and flag !=''">
+                AND CREATE_DATE &gt;= dateadd(HH,-1,now())
+            </if>
+            <if test="flag == 2 and flag !=''">
+                AND CREATE_DATE &gt;= dateadd(HH,-12,now())
+            </if>
+            <if test="flag == 3 and flag !=''">
+                AND CREATE_DATE &gt;= dateadd(HH,-24,now())
+            </if>
+            <if test="startTime != '' and endTime != ''">
+                AND CREATE_DATE between #{startTime ,jdbcType=TIMESTAMP} and #{endTime,jdbcType=TIMESTAMP}
+            </if>
+            LIMIT ${startPage}, ${pageNum}
+        </if>
+        <if test="_databaseId =='mysql'">
+            select id,account,role,type,DATE_FORMAT(create_date,'%Y-%m-%d %H:%i:%s') create_date from user_system_log where 1=1
+            <if test="name != null and name !=''">
+                AND (account LIKE concat('%',#{name},'%') or role LIKE concat('%',#{name},'%')  or type LIKE concat('%',#{name},'%'))
+            </if>
+            <if test="flag == 1 and flag !=''">
+                AND create_date &gt;= DATE_SUB(now(),Interval 1 hour)
+            </if>
+            <if test="flag == 2 and flag !=''">
+                AND create_date &gt;= DATE_SUB(now(),Interval 12 hour)
+            </if>
+            <if test="flag == 3 and flag !=''">
+                AND create_date &gt;= DATE_SUB(now(),Interval 24 hour)
+            </if>
+            <if test="startTime != '' and endTime != ''">
+                AND create_date between #{startTime ,jdbcType=TIMESTAMP} and #{endTime,jdbcType=TIMESTAMP}
+            </if>
+            LIMIT ${startPage}, ${pageNum}
+        </if>
+    </select>
+
+    <select id="getSystemLogInfoNum"  resultType="java.lang.Integer">
+        <if test="_databaseId =='dm'">
+            SELECT COUNT(1) FROM USER_SYSTEM_LOG WHERE 1=1
+            <if test="name != null and name !=''">
+                AND (ACCOUNT LIKE concat('%',#{name},'%') or ROLE LIKE concat('%',#{name},'%')  or TYPE LIKE concat('%',#{name},'%'))
+            </if>
+            <if test="flag == 1 and flag !=''">
+                AND CREATE_DATE &gt;= dateadd(HH,-1,now())
+            </if>
+            <if test="flag == 2 and flag !=''">
+                AND CREATE_DATE &gt;= dateadd(HH,-12,now())
+            </if>
+            <if test="flag == 3 and flag !=''">
+                AND CREATE_DATE &gt;= dateadd(HH,-24,now())
+            </if>
+            <if test="startTime != '' and endTime != ''">
+                AND CREATE_DATE between #{startTime ,jdbcType=TIMESTAMP} and #{endTime,jdbcType=TIMESTAMP}
+            </if>
+        </if>
+        <if test="_databaseId =='mysql'">
+            select count(1) from user_system_log where 1=1
+            <if test="name != null and name !=''">
+                AND (account LIKE concat('%',#{name},'%')  or role LIKE concat('%',#{name},'%')  or type LIKE concat('%',#{name},'%') )
+            </if>
+            <if test="flag == 1 and flag !=''">
+                AND create_date &gt;= DATE_SUB(now(),Interval 1 hour)
+            </if>
+            <if test="flag == 2 and flag !=''">
+                AND create_date &gt;= DATE_SUB(now(),Interval 12 hour)
+            </if>
+            <if test="flag == 3 and flag !=''">
+                AND create_date &gt;= DATE_SUB(now(),Interval 24 hour)
+            </if>
+            <if test="startTime != '' and endTime != ''">
+                AND create_date between #{startTime,jdbcType=TIMESTAMP} and #{endTime,jdbcType=TIMESTAMP}
+            </if>
+        </if>
+    </select>
+
+    <select id="getSystemLogByDate" parameterType="java.lang.String" resultType="java.util.HashMap">
+        <if test="_databaseId =='dm'">
+            SELECT ID "id",ACCOUNT "account",ROLE "role",TYPE "type",CREATE_DATE "createDate" FROM USER_SYSTEM_LOG WHERE 1=1
+            <if test="dateTime != null">
+                AND CREATE_DATE &lt;= #{dateTime}
+            </if>
+            ORDER BY ID
+        </if>
+        <if test="_databaseId =='mysql'">
+            select id,account,role,type,create_date createDate from user_system_log where 1=1
+            <if test="dateTime != null">
+                AND create_date &lt;= #{dateTime}
+            </if>
+            order by id
+        </if>
+    </select>
+
+    <delete id="delSystemLogInfo" parameterType="java.lang.Integer">
+        <if test="_databaseId =='dm'">
+            DELETE FROM USER_SYSTEM_LOG WHERE 1=1 AND CREATE_DATE &lt;= #{dateTime}
+        </if>
+        <if test="_databaseId =='mysql'">
+            delete from user_system_log where 1=1 AND create_date &lt;= #{dateTime}
+        </if>
+    </delete>
+
+    <insert id="insertSystemLogInfo" parameterType="java.lang.String">
+        <if test="_databaseId =='dm'">
+            INSERT INTO USER_SYSTEM_LOG (ACCOUNT,ROLE,TYPE,CREATE_DATE) values (
+            #{account},#{role},#{type},now()
+            )
+        </if>
+        <if test="_databaseId =='mysql'">
+            insert into user_system_log (account,role,type,create_date) values (
+            #{account},#{role},#{type},now()
+            )
+        </if>
+    </insert>
+
+    <select id="getRoleInfoByAccount" parameterType="java.lang.String" resultType="java.util.HashMap">
+        <if test="_databaseId =='dm'">
+            SELECT B.ROLE_NAME "role_name" FROM "USER" A LEFT JOIN ROLE B ON A.ROLE_ID=B.ID  where A.ACCOUNT = #{account}
+        </if>
+        <if test="_databaseId =='mysql'">
+            select b.role_name from user a LEFT JOIN role b on a.role_id=b.id where a.Account = #{account}
+        </if>
+    </select>
+
+</mapper>

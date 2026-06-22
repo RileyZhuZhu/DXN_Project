@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.hsfw.dbmodule.dao.efficiencyAnaly.FinishOrderBattleDao">
+
+    <select id="selectPlatformDestroyCount" resultType="integer"  parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.csvAnaly.FinishOrderBattle">
+        select count(UNITID) from  FINISHORDERBATTLE_${experId}
+        where 1=1  and UNITCURRENTDP = 0
+        <if test="experId != null ">
+            and EXPERID = #{experId}
+        </if>
+        <if test="UnitID != null and UnitID != '' ">
+            and UNITID in
+            <foreach item="item" index="index" collection="UnitID.split(',')" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        <if test="UnitSide != null and UnitSide != '' ">
+            and UNITSIDE in
+            <foreach item="item" index="index" collection="UnitSide.split(',')" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        <if test="planId != null">
+            and PLANID = #{planId}
+        </if>
+        <if test="runSeqNo != null">
+            and RUNSEQNO = #{runSeqNo}
+        </if>
+    </select>
+
+    <select id="selectSideDestroyCount" resultType="integer"  parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.csvAnaly.FinishOrderBattle">
+        select count(UNITID) from  FINISHORDERBATTLE_${experId}
+        where 1=1  and UNITCURRENTDP = 0
+        <if test="experId != null ">
+            and EXPERID = #{experId}
+        </if>
+        <if test="UnitSide != null and UnitSide != '' ">
+            and UNITSIDE in
+            <foreach item="item" index="index" collection="UnitSide.split(',')" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        <if test="planId != null">
+            and PLANID = #{planId}
+        </if>
+        <if test="runSeqNo != null">
+            and RUNSEQNO = #{runSeqNo}
+        </if>
+    </select>
+    <select id="selectTargetDestroyCount" resultType="integer"  parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.csvAnaly.FinishOrderBattle">
+        select count(UNITID) from  FINISHORDERBATTLE_${experId}
+        where 1=1  and UNITCURRENTDP = 0
+        <if test="experId != null ">
+            and EXPERID = #{experId}
+        </if>
+        <if test="UnitSide != null and UnitSide != '' ">
+            and UNITSIDE in
+            <foreach item="item" index="index" collection="UnitSide.split(',')" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        <if test="planId != null">
+            and PLANID = #{planId}
+        </if>
+        <if test="runSeqNo != null">
+            and RUNSEQNO = #{runSeqNo}
+        </if>
+    </select>
+    <select id="selectDestroyPlatFormCount" resultType="integer"  parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.InitOrderBattle">
+        select count(UNITID) from  FINISHORDERBATTLE_${experId}
+        where 1=1  and UNITCURRENTDP > 0
+        <if test="experId != null ">
+            and EXPERID = #{experId}
+        </if>
+        <if test="unitSide != null and unitSide != '' ">
+            and UNITSIDE in
+            <foreach item="item" index="index" collection="unitSide.split(',')" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        <if test="planId != null">
+            and PLANID = #{planId}
+        </if>
+        <if test="runSeqNo != null">
+            and RUNSEQNO = #{runSeqNo}
+        </if>
+    </select>
+</mapper>

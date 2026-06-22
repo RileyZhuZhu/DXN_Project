@@ -1,0 +1,303 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.hsfw.dbmodule.dao.sys.UserDao">
+    <select id="selectUserDaoInfo" parameterType="java.lang.String" resultType="java.util.HashMap">
+        <if test="_databaseId =='dm'">
+            select a.id "id",a.UserName "UserName",a.Account  as "Account",b.role_name "role_name",a.remark "remark",a.flag "flag",a.pwd "pwd",a.type "type",a.role_id "role_id",a.domain_proficiency "domain_proficiency"
+            from "USER" a
+            LEFT JOIN ROLE b on a.role_id=b.id
+            LIMIT ${startPage}, ${pageNum}
+        </if>
+        <if test="_databaseId =='mysql'">
+            select a.id,a.UserName,a.Account,b.role_name,a.remark,a.flag,a.pwd,a.type,a.role_id,sign,a.domain_proficiency
+            from user a
+            LEFT JOIN role b on a.role_id=b.id
+            LIMIT ${startPage}, ${pageNum}
+        </if>
+    </select>
+
+    <select id="selectUserDaoInfoById" parameterType="java.lang.Integer" resultType="java.util.HashMap">
+        <if test="_databaseId =='dm'">
+            select a.id "id",a.UserName "UserName",a.Account  as "Account",b.role_name "role_name",a.remark "remark",a.flag "flag",a.pwd "pwd",a.type "type",a.role_id "role_id",a.domain_proficiency "domain_proficiency"
+            from "USER" a where a.id=#{id}
+            LEFT JOIN ROLE b on a.role_id=b.id
+            LIMIT ${startPage}, ${pageNum}
+        </if>
+        <if test="_databaseId =='mysql'">
+            select a.id,a.UserName,a.Account,b.role_name,a.remark,a.flag,a.pwd,a.type,a.role_id,sign,a.domain_proficiency
+            from user a where a.id=#{id}
+            LEFT JOIN role b on a.role_id=b.id
+            LIMIT ${startPage}, ${pageNum}
+        </if>
+    </select>
+
+    <select id="selectUserDaoCount" parameterType="java.lang.String" resultType="java.lang.Integer">
+        <if test="_databaseId =='dm'">
+            select count(1) from "USER" a LEFT JOIN ROLE b on a.role_id=b.id
+        </if>
+        <if test="_databaseId =='mysql'">
+            select count(1) from user a
+            LEFT JOIN role b on a.role_id=b.id
+        </if>
+    </select>
+
+    <select id="selectUserByAccount" parameterType="java.lang.String" resultType="java.lang.Integer">
+        <if test="_databaseId =='dm'">
+            select count(1) from "USER" where Account = #{account}
+        </if>
+        <if test="_databaseId =='mysql'">
+            select count(1) from user where Account = #{account}
+        </if>
+    </select>
+
+    <delete id="delUserDaoInfo" parameterType="java.lang.String">
+        <if test="_databaseId =='dm'">
+            delete from "USER" where 1=1 AND id=#{id}
+        </if>
+        <if test="_databaseId =='mysql'">
+            delete from user where 1=1 AND id=#{id}
+        </if>
+    </delete>
+
+    <insert id="insertUserDaoInfo" parameterType="java.lang.String">
+        <if test="_databaseId =='dm'">
+            insert into "USER"
+            <trim prefix="(" suffix=")" suffixOverrides=",">
+                <if test="userName != null">
+                    USERNAME,
+                </if>
+                <if test="account != null">
+                    ACCOUNT,
+                </if>
+                <if test="pwd != null">
+                    PWD,
+                </if>
+                CREATE_DATE,
+                <if test="createUser != null">
+                    CREATE_USER,
+                </if>
+                <if test="remark != null">
+                    REMARK,
+                </if>
+                REGISTERTIME,
+                <if test="flag != null">
+                    FLAG,
+                </if>
+                <if test="roleId != null">
+                    ROLE_ID,
+                </if>
+                <if test="sign != null">
+                    SIGN,
+                </if>
+                <if test="domainProficiency != null and domainProficiency !=''">
+                    DOMAIN_PROFICIENCY,
+                </if>
+                <if test="type != null">
+                    TYPE,
+                </if>
+            </trim>
+            <trim prefix="values (" suffix=")" suffixOverrides=",">
+                <if test="userName != null">
+                    #{userName},
+                </if>
+                <if test="account != null">
+                    #{account},
+                </if>
+                <if test="pwd != null">
+                    #{pwd},
+                </if>
+                now(),
+                <if test="createUser != null">
+                    #{createUser},
+                </if>
+                <if test="remark != null">
+                    #{remark},
+                </if>
+                now(),
+                <if test="flag != null">
+                    #{flag},
+                </if>
+                <if test="roleId != null">
+                    #{roleId},
+                </if>
+                <if test="sign != null">
+                    #{sign},
+                </if>
+                <if test="domainProficiency != null and domainProficiency !=''">
+                    #{domainProficiency},
+                </if>
+                <if test="type != null">
+                    #{type},
+                </if>
+            </trim>
+        </if>
+        <if test="_databaseId =='mysql'">
+            insert into user
+            <trim prefix="(" suffix=")" suffixOverrides=",">
+                <if test="userName != null">
+                    UserName,
+                </if>
+                <if test="account != null">
+                    Account,
+                </if>
+                <if test="pwd != null">
+                    pwd,
+                </if>
+                create_date,
+                <if test="createUser != null">
+                    create_user,
+                </if>
+                <if test="remark != null">
+                    remark,
+                </if>
+                RegisterTime,
+                <if test="flag != null">
+                    flag,
+                </if>
+                <if test="roleId != null">
+                    role_id,
+                </if>
+                <if test="sign != null">
+                    sign,
+                </if>
+                <if test="domainProficiency != null and domainProficiency !=''">
+                    domain_proficiency,
+                </if>
+                <if test="type != null">
+                    type,
+                </if>
+            </trim>
+            <trim prefix="values (" suffix=")" suffixOverrides=",">
+                <if test="userName != null">
+                    #{userName},
+                </if>
+                <if test="account != null">
+                    #{account},
+                </if>
+                <if test="pwd != null">
+                    #{pwd},
+                </if>
+                now(),
+                <if test="createUser != null">
+                    #{createUser},
+                </if>
+                <if test="remark != null">
+                    #{remark},
+                </if>
+                now(),
+                <if test="flag != null">
+                    #{flag},
+                </if>
+                <if test="roleId != null">
+                    #{roleId},
+                </if>
+                <if test="sign != null">
+                    #{sign},
+                </if>
+                <if test="domainProficiency != null and domainProficiency !=''">
+                    #{domainProficiency},
+                </if>
+                <if test="type != null">
+                    #{type},
+                </if>
+            </trim>
+        </if>
+    </insert>
+
+    <update id="updateUserDaoInfo" parameterType="java.lang.String">
+        <if test="_databaseId =='dm'">
+            update "USER" set
+            <if test="userName!=null and userName!=''">
+                username=#{userName},
+            </if>
+            <if test="account!=null and account!=''">
+                ACCOUNT=#{account} ,
+            </if>
+            <if test="type!=null and type!=''">
+                TYPE=#{type},
+            </if>
+            <if test="updateUser!=null and updateUser!=''">
+                UPDATE_USER=#{updateUser},
+            </if>
+            <if test="remark!=null and remark!=''">
+                REMARK=#{remark},
+            </if>
+            <if test="flag!=null and flag!=''">
+                FLAG=#{flag},
+            </if>
+            <if test="roleId!=null and roleId!=''">
+                ROLE_ID=#{roleId},
+            </if>
+            <if test="sign!=null and sign!=''">
+                SIGN=#{sign},
+            </if>
+            <if test="domainProficiency!=null and domainProficiency!=''">
+                DOMAIN_PROFICIENCY=#{domainProficiency},
+            </if>
+            UPDATE_DATE=now()
+            where 1=1 AND ID = #{id}
+        </if>
+        <if test="_databaseId =='mysql'">
+            update user set
+            <if test="userName!=null and userName!=''">
+                UserName=#{userName},
+            </if>
+            <if test="account!=null and account!=''">
+                Account=#{account} ,
+            </if>
+            <if test="type!=null and type!=''">
+                type=#{type},
+            </if>
+            <if test="updateUser!=null and updateUser!=''">
+                update_user=#{updateUser},
+            </if>
+            remark=#{remark},
+            <if test="flag!=null and flag!=''">
+                flag=#{flag},
+            </if>
+            <if test="roleId!=null and roleId!=''">
+                role_Id=#{roleId},
+            </if>
+            <if test="sign!=null and sign!=''">
+                sign=#{sign},
+            </if>
+            <if test="domainProficiency!=null and domainProficiency!=''">
+                domain_proficiency=#{domainProficiency},
+            </if>
+            update_date=now()
+            where 1=1 AND id = #{id}
+        </if>
+    </update>
+
+    <update id="updateUserPassWord" parameterType="java.lang.String">
+        <if test="_databaseId =='dm'">
+            update "USER" set
+            <if test="pwd!=null and pwd!=''">
+                PWD=#{pwd},
+            </if>
+            UPDATE_DATE=now()
+            where 1=1 AND ID = #{id}
+        </if>
+        <if test="_databaseId =='mysql'">
+            update user set
+            <if test="pwd!=null and pwd!=''">
+                pwd=#{pwd},
+            </if>
+            update_date=now()
+            where 1=1 AND id = #{id}
+        </if>
+    </update>
+
+    <select id="selectUserTypeInfo"  resultType="java.util.HashMap">
+       select id "id",role_name "role_name" from ROLE where ID != '1'
+    </select>
+
+    <select id="selectPassWordById" parameterType="java.lang.String" resultType="java.util.HashMap">
+        <if test="_databaseId =='dm'">
+            select ID "id",PWD "pwd" from "USER" where ID = #{id}
+        </if>
+        <if test="_databaseId =='mysql'">
+            select id,pwd from user where id = #{id}
+        </if>
+    </select>
+</mapper>

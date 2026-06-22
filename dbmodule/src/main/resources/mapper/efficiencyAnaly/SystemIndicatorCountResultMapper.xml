@@ -1,0 +1,362 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.hsfw.dbmodule.dao.efficiencyAnaly.SystemIndicatorCountResultDao">
+    <resultMap id="BaseResultMap" type="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemIndicatorCountResult">
+        <id column="id" jdbcType="INTEGER" property="id"/>
+        <result column="exper_id" jdbcType="INTEGER" property="experId"/>
+        <result column="plan_id" jdbcType="INTEGER" property="planId"/>
+        <result column="run_seq_no" jdbcType="INTEGER" property="runSeqNo"/>
+        <result column="indicator_id" jdbcType="INTEGER" property="indicatorId"/>
+        <result column="target" jdbcType="VARCHAR" property="target"/>
+        <result column="target_platform_num" jdbcType="INTEGER" property="targetPlatformNum"/>
+        <result column="target_destroyed_platform_num" jdbcType="INTEGER" property="targetDestroyedPlatformNum"/>
+        <result column="task_complete" jdbcType="VARCHAR" property="taskComplete"/>
+        <result column="platform_name" jdbcType="VARCHAR" property="platformName"/>
+        <result column="enemy_platform" jdbcType="VARCHAR" property="enemyPlatform"/>
+        <result column="side" jdbcType="VARCHAR" property="side"/>
+        <result column="strike_platform" jdbcType="VARCHAR" property="strikePlatform"/>
+        <result column="side_destroyed_platform_num" jdbcType="INTEGER" property="sideDestroyedPlatformNum"/>
+        <result column="target_weapon_num" jdbcType="INTEGER" property="targetWeaponNum"/>
+        <result column="attacked_platform" jdbcType="VARCHAR" property="attackedPlatform"/>
+        <result column="hit_target_weapon_num" jdbcType="INTEGER" property="hitTargetWeaponNum"/>
+        <result column="probability_of_detetion" jdbcType="VARCHAR" property="probabilityOfDetetion"/>
+        <result column="probability_of_destroyed" jdbcType="VARCHAR" property="probabilityOfDestroyed"/>
+        <result column="nodeKey" jdbcType="VARCHAR" property="nodeKey"/>
+        <result column="create_user" jdbcType="VARCHAR" property="createUser"/>
+        <result column="create_date" jdbcType="TIMESTAMP" property="createDate"/>
+        <result column="update_user" jdbcType="VARCHAR" property="updateUser"/>
+        <result column="update_date" jdbcType="TIMESTAMP" property="updateDate"/>
+        <result column="target_weapon_time" jdbcType="VARCHAR" property="targetWeaponTime"/>
+        <result column="side_economic_losses" jdbcType="VARCHAR" property="sideEconomicLosses"/>
+        <result column="target_economic_losses" jdbcType="VARCHAR" property="targetEconomicLosses"/>
+    </resultMap>
+
+    <select id="selectByPrimaryKey" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemIndicatorCountResult" resultMap="BaseResultMap">
+        <if test="_databaseId =='dm'">
+            select
+            ID "id",EXPER_ID "exper_id",PLAN_ID "plan_id",RUN_SEQ_NO "run_seq_no",INDICATOR_ID "indicator_id",TARGET "target",TARGET_PLATFORM_NUM "target_platform_num",
+            TARGET_DESTROYED_PLATFORM_NUM "target_destroyed_platform_num",TASK_COMPLETE "task_complete",PLATFORM_NAME "platform_name",ENEMY_PLATFORM "enemy_platform",
+            SIDE "side",STRIKE_PLATFORM "strike_platform",TARGET_WEAPON_NUM "target_weapon_num",ATTACKED_PLATFORM "attacked_platform",HIT_TARGET_WEAPON_NUM "hit_target_weapon_num",
+            PROBABILITY_OF_DETETION "probability_of_detetion",PROBABILITY_OF_DESTROYED "probability_of_destroyed",SIDE_DESTROYED_PLATFORM_NUM "side_destroyed_platform_num",NODEKEY "nodeKey",
+            TARGET_WEAPON_TIME "target_weapon_time",SIDE_ECONOMIC_LOSSES "side_economic_losses",TARGET_ECONOMIC_LOSSES "target_economic_losses",HIT_TARGET_WEAPON_NUM "hit_target_weapon_num"
+            from SYSTEM_INDICATOR_COUNT_RESULT
+            where EXPER_ID = #{experId}
+            and INDICATOR_ID =  #{indicatorId}
+            and NODEKEY = #{nodeKey}
+        </if>
+        <if test="_databaseId =='mysql'">
+            select
+            id,exper_id,plan_id,run_seq_no,indicator_id,target,target_platform_num,target_destroyed_platform_num,task_complete,platform_name,enemy_platform,
+            side,strike_platform,target_weapon_num,attacked_platform,hit_target_weapon_num,probability_of_detetion,probability_of_destroyed,side_destroyed_platform_num,nodeKey,target_weapon_time
+            ,side_economic_losses,target_economic_losses,hit_target_weapon_num
+            from system_indicator_count_result
+            where exper_id = #{experId}
+            and indicator_id =  #{indicatorId}
+            and nodeKey = #{nodeKey}
+        </if>
+    </select>
+    <insert id="insert" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemIndicatorCountResult">
+        <if test="_databaseId =='dm'">
+            insert into SYSTEM_INDICATOR_COUNT_RESULT
+            <trim prefix="(" suffix=")" suffixOverrides=",">
+                <if test="experId != null">
+                    EXPER_ID,
+                </if>
+                <if test="planId != null">
+                    PLAN_ID,
+                </if>
+                <if test="runSeqNo != null">
+                    RUN_SEQ_NO,
+                </if>
+                <if test="indicatorId != null">
+                    INDICATOR_ID,
+                </if>
+                <if test="target != null and target != ''">
+                    TARGET,
+                </if>
+                <if test="targetPlatformNum != null">
+                    TARGET_PLATFORM_NUM,
+                </if>
+                <if test="targetDestroyedPlatformNum != null">
+                    TARGET_DESTROYED_PLATFORM_NUM,
+                </if>
+                <if test="taskComplete != null and taskComplete !='' ">
+                    TASK_COMPLETE,
+                </if>
+                <if test="platformName != null and platformName !='' ">
+                    PLATFORM_NAME,
+                </if>
+                <if test="enemyPlatform != null and enemyPlatform !='' ">
+                    ENEMY_PLATFORM,
+                </if>
+                <if test="side != null and side !='' ">
+                    SIDE,
+                </if>
+                <if test="sideDestroyedPlatformNum != null">
+                    SIDE_DESTROYED_PLATFORM_NUM,
+                </if>
+                <if test="strikePlatform != null and strikePlatform !='' ">
+                    STRIKE_PLATFORM,
+                </if>
+                <if test="targetWeaponNum != null">
+                    TARGET_WEAPON_NUM,
+                </if>
+                <if test="attackedPlatform != null and attackedPlatform !='' ">
+                    ATTACKED_PLATFORM,
+                </if>
+                <if test="hitTargetWeaponNum != null">
+                    HIT_TARGET_WEAPON_NUM,
+                </if>
+                <if test="probabilityOfDetetion != null and probabilityOfDetetion !=''">
+                    PROBABILITY_OF_DETETION,
+                </if>
+                <if test="probabilityOfDestroyed != null and probabilityOfDestroyed !=''">
+                    PROBABILITY_OF_DESTROYED,
+                </if>
+                <if test="nodeKey != null and nodeKey !=''">
+                    NODEKEY,
+                </if>
+                <if test="targetWeaponTime != null and targetWeaponTime !=''">
+                    TARGET_WEAPON_TIME,
+                </if>
+                <if test="sideEconomicLosses != null and sideEconomicLosses !=''">
+                    SIDE_ECONOMIC_LOSSES,
+                </if>
+                <if test="targetEconomicLosses != null and targetEconomicLosses !=''">
+                    TARGET_ECONOMIC_LOSSES,
+                </if>
+            </trim>
+            <trim prefix="values (" suffix=")" suffixOverrides=",">
+                <if test="experId != null">
+                    #{experId},
+                </if>
+                <if test="planId != null">
+                    #{planId},
+                </if>
+                <if test="runSeqNo != null">
+                    #{runSeqNo},
+                </if>
+                <if test="indicatorId != null">
+                    #{indicatorId},
+                </if>
+                <if test="target != null and target != ''">
+                    #{target},
+                </if>
+                <if test="targetPlatformNum != null">
+                    #{targetPlatformNum},
+                </if>
+                <if test="targetDestroyedPlatformNum != null">
+                    #{targetDestroyedPlatformNum},
+                </if>
+                <if test="taskComplete != null and taskComplete !='' ">
+                    #{taskComplete},
+                </if>
+                <if test="platformName != null and platformName !='' ">
+                    #{platformName},
+                </if>
+                <if test="enemyPlatform != null and enemyPlatform !='' ">
+                    #{enemyPlatform},
+                </if>
+                <if test="side != null and side !='' ">
+                    #{side},
+                </if>
+                <if test="sideDestroyedPlatformNum != null">
+                    #{sideDestroyedPlatformNum},
+                </if>
+                <if test="strikePlatform != null and strikePlatform !='' ">
+                    #{strikePlatform},
+                </if>
+                <if test="targetWeaponNum != null">
+                    #{targetWeaponNum},
+                </if>
+                <if test="attackedPlatform != null and attackedPlatform !='' ">
+                    #{attackedPlatform},
+                </if>
+                <if test="hitTargetWeaponNum != null">
+                    #{hitTargetWeaponNum},
+                </if>
+                <if test="probabilityOfDetetion != null and probabilityOfDetetion !=''">
+                    #{probabilityOfDetetion},
+                </if>
+                <if test="probabilityOfDestroyed != null and probabilityOfDestroyed !=''">
+                    #{probabilityOfDestroyed},
+                </if>
+                <if test="nodeKey != null and nodeKey !=''">
+                    #{nodeKey},
+                </if>
+                <if test="targetWeaponTime != null and targetWeaponTime !=''">
+                    #{targetWeaponTime},
+                </if>
+                <if test="sideEconomicLosses != null and sideEconomicLosses !=''">
+                    #{sideEconomicLosses},
+                </if>
+                <if test="targetEconomicLosses != null and targetEconomicLosses !=''">
+                    #{targetEconomicLosses},
+                </if>
+            </trim>
+        </if>
+        <if test="_databaseId =='mysql'">
+            insert into system_indicator_count_result
+            <trim prefix="(" suffix=")" suffixOverrides=",">
+                <if test="experId != null">
+                    exper_id,
+                </if>
+                <if test="planId != null">
+                    plan_id,
+                </if>
+                <if test="runSeqNo != null">
+                    run_seq_no,
+                </if>
+                <if test="indicatorId != null">
+                    indicator_id,
+                </if>
+                <if test="target != null and target != ''">
+                    target,
+                </if>
+                <if test="targetPlatformNum != null">
+                    target_platform_num,
+                </if>
+                <if test="targetDestroyedPlatformNum != null">
+                    target_destroyed_platform_num,
+                </if>
+                <if test="taskComplete != null and taskComplete !='' ">
+                    task_complete,
+                </if>
+                <if test="platformName != null and platformName !='' ">
+                    platform_name,
+                </if>
+                <if test="enemyPlatform != null and enemyPlatform !='' ">
+                    enemy_platform,
+                </if>
+                <if test="side != null and side !='' ">
+                    side,
+                </if>
+                <if test="sideDestroyedPlatformNum != null">
+                    side_destroyed_platform_num,
+                </if>
+                <if test="strikePlatform != null and strikePlatform !='' ">
+                    strike_platform,
+                </if>
+                <if test="targetWeaponNum != null">
+                    target_weapon_num,
+                </if>
+                <if test="attackedPlatform != null and attackedPlatform !='' ">
+                    attacked_platform,
+                </if>
+                <if test="hitTargetWeaponNum != null">
+                    hit_target_weapon_num,
+                </if>
+                <if test="probabilityOfDetetion != null and probabilityOfDetetion !=''">
+                    probability_of_detetion,
+                </if>
+                <if test="probabilityOfDestroyed != null and probabilityOfDestroyed !=''">
+                    probability_of_destroyed,
+                </if>
+                <if test="nodeKey != null and nodeKey !=''">
+                    nodeKey,
+                </if>
+                <if test="targetWeaponTime != null and targetWeaponTime !=''">
+                    target_weapon_time,
+                </if>
+                <if test="sideEconomicLosses != null and sideEconomicLosses !=''">
+                    side_economic_losses,
+                </if>
+                <if test="targetEconomicLosses != null and targetEconomicLosses !=''">
+                    target_economic_losses,
+                </if>
+            </trim>
+            <trim prefix="values (" suffix=")" suffixOverrides=",">
+                <if test="experId != null">
+                    #{experId},
+                </if>
+                <if test="planId != null">
+                    #{planId},
+                </if>
+                <if test="runSeqNo != null">
+                    #{runSeqNo},
+                </if>
+                <if test="indicatorId != null">
+                    #{indicatorId},
+                </if>
+                <if test="target != null and target != ''">
+                    #{target},
+                </if>
+                <if test="targetPlatformNum != null">
+                    #{targetPlatformNum},
+                </if>
+                <if test="targetDestroyedPlatformNum != null">
+                    #{targetDestroyedPlatformNum},
+                </if>
+                <if test="taskComplete != null and taskComplete !='' ">
+                    #{taskComplete},
+                </if>
+                <if test="platformName != null and platformName !='' ">
+                    #{platformName},
+                </if>
+                <if test="enemyPlatform != null and enemyPlatform !='' ">
+                    #{enemyPlatform},
+                </if>
+                <if test="side != null and side !='' ">
+                    #{side},
+                </if>
+                <if test="sideDestroyedPlatformNum != null">
+                    #{sideDestroyedPlatformNum},
+                </if>
+                <if test="strikePlatform != null and strikePlatform !='' ">
+                    #{strikePlatform},
+                </if>
+                <if test="targetWeaponNum != null">
+                    #{targetWeaponNum},
+                </if>
+                <if test="attackedPlatform != null and attackedPlatform !='' ">
+                    #{attackedPlatform},
+                </if>
+                <if test="hitTargetWeaponNum != null">
+                    #{hitTargetWeaponNum},
+                </if>
+                <if test="probabilityOfDetetion != null and probabilityOfDetetion !=''">
+                    #{probabilityOfDetetion},
+                </if>
+                <if test="probabilityOfDestroyed != null and probabilityOfDestroyed !=''">
+                    #{probabilityOfDestroyed},
+                </if>
+                <if test="nodeKey != null and nodeKey !=''">
+                    #{nodeKey},
+                </if>
+                <if test="targetWeaponTime != null and targetWeaponTime !=''">
+                    #{targetWeaponTime},
+                </if>
+                <if test="sideEconomicLosses != null and sideEconomicLosses !=''">
+                    #{sideEconomicLosses},
+                </if>
+                <if test="targetEconomicLosses != null and targetEconomicLosses !=''">
+                    #{targetEconomicLosses},
+                </if>
+            </trim>
+        </if>
+    </insert>
+
+    <select id="selectSingleIndicatorResultByParams" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemIndicatorCountResult" resultMap="BaseResultMap">
+        <if test="_databaseId =='dm'">
+            select
+            to_char(round(avg(TASK_COMPLETE) ,3)) "task_complete"
+            from SYSTEM_INDICATOR_COUNT_RESULT
+            where EXPER_ID = #{experId}
+            and INDICATOR_ID =  #{indicatorId}
+            and NODEKEY = #{nodeKey}
+        </if>
+        <if test="_databaseId =='mysql'">
+            select
+            round(avg(task_complete) ,3) task_complete
+            from system_indicator_count_result
+            where exper_id = #{experId}
+            and indicator_id =  #{indicatorId}
+            and nodeKey = #{nodeKey}
+        </if>
+
+    </select>
+
+    <delete id="deleteSystemIndicatorCountResultformById"  parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemIndicatorCountResult">
+        delete from SYSTEM_INDICATOR_COUNT_RESULT where INDICATOR_ID = #{indicatorId} and EXPER_ID = #{experId} and NODEKEY = #{nodeKey}
+    </delete>
+</mapper>

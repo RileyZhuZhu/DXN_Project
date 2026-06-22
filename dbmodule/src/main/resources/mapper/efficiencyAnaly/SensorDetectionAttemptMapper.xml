@@ -1,0 +1,564 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.hsfw.dbmodule.dao.efficiencyAnaly.SensorDetectionAttemptDao">
+    <select id="selectFindEnemyPlatform" resultType="int"  parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.csvAnaly.SensorDetectionAttempt">
+       select count(1) from SENSORDETECTIONATTEMPT_${experId} where 1=1
+        <if test="SensorParentID != null and SensorParentID !='' ">
+            and SENSORPARENTID in
+            <foreach item="item" index="index" collection="SensorParentID.split(',')" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        <if test="TargetID != null and TargetID !='' ">
+            and TARGETID in
+            <foreach item="item" index="index" collection="TargetID.split(',')" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        <if test="SensorName != null and SensorName !='' ">
+            and SENSORNAME in
+            <foreach item="item" index="index" collection="SensorName.split(',')" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        <if test="SensorParentSide != null and SensorParentSide !='' ">
+            and SENSORPARENTSIDE in
+            <foreach item="item" index="index" collection="SensorParentSide.split(',')" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        <if test="SensorType != null and SensorType !='' ">
+            and SENSORTYPEVALUE between 5000 and 6000
+        </if>
+        <if test="experId != null ">
+            and EXPERID = #{experId}
+        </if>
+        <if test="planId != null">
+            and PLANID = #{planId}
+        </if>
+        <if test="runSeqNo != null">
+            and RUNSEQNO = #{runSeqNo}
+        </if>
+    </select>
+    <select id="selectFindPlatform" resultType="Integer"  parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.csvAnaly.SensorDetectionAttempt">
+        select count(1) from SENSORDETECTIONATTEMPT_${experId} where 1=1
+        <if test="SensorParentID != null and SensorParentID !='' ">
+            and SENSORPARENTID in
+            <foreach item="item" index="index" collection="SensorParentID.split(',')" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        <if test="TargetID != null and TargetID !='' ">
+            and TARGETID in
+            <foreach item="item" index="index" collection="TargetID.split(',')" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        <if test="SensorName != null and SensorName !='' ">
+            and SENSORNAME in
+            <foreach item="item" index="index" collection="SensorName.split(',')" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        <if test="SensorParentSide != null and SensorParentSide !='' ">
+            and SENSORPARENTSIDE in
+            <foreach item="item" index="index" collection="SensorParentSide.split(',')" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        and SENSORTYPEVALUE not between 5000 and 6000
+        and DETECTIONRESULT ='SUCCESS'
+        <if test="experId != null ">
+            and EXPERID = #{experId}
+        </if>
+        <if test="planId != null">
+            and PLANID = #{planId}
+        </if>
+        <if test="runSeqNo != null">
+            and RUNSEQNO = #{runSeqNo}
+        </if>
+    </select>
+
+
+    <select id="selectFindEnemyPlatformCount" resultType="int"  parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.csvAnaly.SensorDetectionAttempt">
+        select count(1) from SENSORDETECTIONATTEMPT_${experId} where 1=1
+        <if test="SensorName != null and SensorName !='' ">
+         and  SENSORNAME in
+        <foreach item="item" index="index" collection="SensorName.split(',')" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+        </if>
+        <if test="TargetID != null and TargetID !='' ">
+            and TARGETID in
+            <foreach item="item" index="index" collection="TargetID.split(',')" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        <if test="SensorParentSide != null and SensorParentSide !='' ">
+            and SENSORPARENTSIDE in
+            <foreach item="item" index="index" collection="SensorParentSide.split(',')" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        <if test="SensorParentID != null and SensorParentID !='' ">
+            and SENSORPARENTID in
+            <foreach item="item" index="index" collection="SensorParentID.split(',')" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        <if test="SensorType != null and SensorType !='' ">
+            and SENSORTYPEVALUE between 5000 and 6000
+        </if>
+        and DETECTIONRESULT ='SUCCESS'
+        <if test="experId != null ">
+            and EXPERID = #{experId}
+        </if>
+        <if test="planId != null">
+            and PLANID = #{planId}
+        </if>
+        <if test="runSeqNo != null">
+            and RUNSEQNO = #{runSeqNo}
+        </if>
+    </select>
+
+    <select id="selectFindEnemyPlatformCount1" resultType="int"  parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.csvAnaly.SensorDetectionAttempt">
+        select count(DISTINCT TARGETID)  from SENSORDETECTIONATTEMPT_${experId} where 1=1
+        <if test="SensorName != null and SensorName !='' ">
+            and  SENSORNAME in
+            <foreach item="item" index="index" collection="SensorName.split(',')" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        <if test="TargetID != null and TargetID !='' ">
+            and TARGETID in
+            <foreach item="item" index="index" collection="TargetID.split(',')" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        <if test="SensorParentSide != null and SensorParentSide !='' ">
+            and SENSORPARENTSIDE in
+            <foreach item="item" index="index" collection="SensorParentSide.split(',')" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        <if test="SensorParentID != null and SensorParentID !='' ">
+            and SENSORPARENTID in
+            <foreach item="item" index="index" collection="SensorParentID.split(',')" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        and DETECTIONRESULT ='SUCCESS'
+        <if test="experId != null ">
+            and EXPERID = #{experId}
+        </if>
+        <if test="planId != null">
+            and PLANID = #{planId}
+        </if>
+        <if test="runSeqNo != null">
+            and RUNSEQNO = #{runSeqNo}
+        </if>
+    </select>
+
+    <select id="selectMaxDetectionDistance" resultType="String"  parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.csvAnaly.SensorDetectionAttempt">
+        <if test="_databaseId =='dm'">
+            select  MAX(ROUND(TARGETRANGESLANT_KM,4)) "targetRangeSlantKm" from SENSORDETECTIONATTEMPT_${experId}  where 1=1
+            <if test="SensorParentSide != null and SensorParentSide !='' ">
+                and  SENSORPARENTSIDE in
+                <foreach item="item" index="index" collection="SensorParentSide.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="SensorParentID != null and SensorParentID !='' ">
+                and SENSORPARENTID in
+                <foreach item="item" index="index" collection="SensorParentID.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="TargetID != null and TargetID !='' ">
+                and TARGETID in
+                <foreach item="item" index="index" collection="TargetID.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="SensorName != null and SensorName !='' ">
+                and SENSORNAME in
+                <foreach item="item" index="index" collection="SensorName.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="SensorType != null and SensorType !='' ">
+                and SENSORTYPEVALUE between 5000 and 6000
+            </if>
+            and DETECTIONRESULT ='SUCCESS'
+            <if test="experId != null ">
+                and EXPERID = #{experId}
+            </if>
+            <if test="planId != null">
+                and PLANID = #{planId}
+            </if>
+            <if test="runSeqNo != null">
+                and RUNSEQNO = #{runSeqNo}
+            </if>
+        </if>
+        <if test="_databaseId =='mysql'">
+            select  MAX(CONVERT(TargetRangeSlant_km,DECIMAL(10,4))) targetRangeSlantKm from SensorDetectionAttempt_${experId}  where 1=1
+            <if test="SensorParentSide != null and SensorParentSide !='' ">
+                and  SensorParentSide in
+                <foreach item="item" index="index" collection="SensorParentSide.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="SensorParentID != null and SensorParentID !='' ">
+                and SensorParentID in
+                <foreach item="item" index="index" collection="SensorParentID.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="TargetID != null and TargetID !='' ">
+                and TargetID in
+                <foreach item="item" index="index" collection="TargetID.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="SensorName != null and SensorName !='' ">
+                and SensorName in
+                <foreach item="item" index="index" collection="SensorName.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="SensorType != null and SensorType !='' ">
+                and SensorTypeValue between 5000 and 6000
+            </if>
+            and DetectionResult ='SUCCESS'
+            <if test="experId != null ">
+                and ExperId = #{experId}
+            </if>
+            <if test="planId != null">
+                and planId = #{planId}
+            </if>
+            <if test="runSeqNo != null">
+                and runSeqNo = #{runSeqNo}
+            </if>
+        </if>
+    </select>
+
+    <select id="selectMaxDetectionBeDistance" resultType="String"  parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.csvAnaly.SensorDetectionAttempt">
+        <if test="_databaseId =='dm'">
+            select  MAX(ROUND(TARGETRANGESLANT_KM,4)) "targetRangeSlantKm" from SENSORDETECTIONATTEMPT_${experId}  where 1=1
+            <if test="SensorParentSide != null and SensorParentSide !='' ">
+                and  SENSORPARENTSIDE in
+                <foreach item="item" index="index" collection="SensorParentSide.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="SensorParentID != null and SensorParentID !='' ">
+                and SENSORPARENTID in
+                <foreach item="item" index="index" collection="SensorParentID.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="TargetID != null and TargetID !='' ">
+                and TARGETID in
+                <foreach item="item" index="index" collection="TargetID.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="SensorName != null and SensorName !='' ">
+                and SENSORNAME in
+                <foreach item="item" index="index" collection="SensorName.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            and SENSORTYPEVALUE not between 5000 and 6000
+            and DETECTIONRESULT ='SUCCESS'
+            <if test="experId != null ">
+                and EXPERID = #{experId}
+            </if>
+            <if test="planId != null">
+                and PLANID = #{planId}
+            </if>
+            <if test="runSeqNo != null">
+                and RUNSEQNO = #{runSeqNo}
+            </if>
+        </if>
+        <if test="_databaseId =='mysql'">
+            select  MAX(CONVERT(TargetRangeSlant_km,DECIMAL(10,4))) targetRangeSlantKm from SensorDetectionAttempt_${experId}  where 1=1
+            <if test="SensorParentSide != null and SensorParentSide !='' ">
+                and  SensorParentSide in
+                <foreach item="item" index="index" collection="SensorParentSide.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="SensorParentID != null and SensorParentID !='' ">
+                and SensorParentID in
+                <foreach item="item" index="index" collection="SensorParentID.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="TargetID != null and TargetID !='' ">
+                and TargetID in
+                <foreach item="item" index="index" collection="TargetID.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="SensorName != null and SensorName !='' ">
+                and SensorName in
+                <foreach item="item" index="index" collection="SensorName.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            and SensorTypeValue not between 5000 and 6000
+            and DetectionResult ='SUCCESS'
+            <if test="experId != null ">
+                and ExperId = #{experId}
+            </if>
+            <if test="planId != null">
+                and planId = #{planId}
+            </if>
+            <if test="runSeqNo != null">
+                and runSeqNo = #{runSeqNo}
+            </if>
+        </if>
+    </select>
+    <select id="selectMinDetectionDistance" resultType="String"  parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.csvAnaly.SensorDetectionAttempt">
+        <if test="_databaseId =='dm'">
+            select  MAX(ROUND(TARGETRANGESLANT_KM,4)) "targetRangeSlantKm" from SENSORDETECTIONATTEMPT_${experId}  where 1=1
+            <if test="SensorParentSide != null and SensorParentSide !='' ">
+                and  SENSORPARENTSIDE in
+                <foreach item="item" index="index" collection="SensorParentSide.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="SensorParentID != null and SensorParentID !='' ">
+                and SENSORPARENTID in
+                <foreach item="item" index="index" collection="SensorParentID.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="TargetID != null and TargetID !='' ">
+                and TARGETID in
+                <foreach item="item" index="index" collection="TargetID.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="SensorName != null and SensorName !='' ">
+                and SENSORNAME in
+                <foreach item="item" index="index" collection="SensorName.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            and DETECTIONRESULT ='SUCCESS'
+            <if test="experId != null ">
+                and EXPERID = #{experId}
+            </if>
+            <if test="planId != null">
+                and PLANID = #{planId}
+            </if>
+            <if test="runSeqNo != null">
+                and RUNSEQNO = #{runSeqNo}
+            </if>
+        </if>
+        <if test="_databaseId =='mysql'">
+            select  MIN(CONVERT(TargetRangeSlant_km,DECIMAL(10,4))) targetRangeSlantKm from SensorDetectionAttempt_${experId}  where 1=1
+            <if test="SensorParentSide != null and SensorParentSide !='' ">
+                and  SensorParentSide in
+                <foreach item="item" index="index" collection="SensorParentSide.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="SensorParentID != null and SensorParentID !='' ">
+                and SensorParentID in
+                <foreach item="item" index="index" collection="SensorParentID.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="TargetID != null and TargetID !='' ">
+                and TargetID in
+                <foreach item="item" index="index" collection="TargetID.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="SensorName != null and SensorName !='' ">
+                and SensorName in
+                <foreach item="item" index="index" collection="SensorName.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            and DetectionResult ='SUCCESS'
+            <if test="experId != null ">
+                and ExperId = #{experId}
+            </if>
+            <if test="planId != null">
+                and planId = #{planId}
+            </if>
+            <if test="runSeqNo != null">
+                and runSeqNo = #{runSeqNo}
+            </if>
+        </if>
+    </select>
+    <select id="selectDetectionTime" resultType="String"  parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.csvAnaly.SensorDetectionAttempt">
+        <if test="_databaseId =='dm'">
+            select  min(TIME) "time" from SENSORDETECTIONATTEMPT_${experId}  where 1=1
+            <if test="SensorParentSide != null and SensorParentSide !='' ">
+                and  SENSORPARENTSIDE in
+                <foreach item="item" index="index" collection="SensorParentSide.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="SensorParentID != null and SensorParentID !='' ">
+                and SENSORPARENTID in
+                <foreach item="item" index="index" collection="SensorParentID.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="TargetID != null and TargetID !='' ">
+                and TARGETID in
+                <foreach item="item" index="index" collection="TargetID.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="SensorName != null and SensorName !='' ">
+                and SENSORNAME in
+                <foreach item="item" index="index" collection="SensorName.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            and DETECTIONRESULT ='SUCCESS'
+            <if test="experId != null ">
+                and EXPERID = #{experId}
+            </if>
+            <if test="planId != null">
+                and PLANID = #{planId}
+            </if>
+            <if test="runSeqNo != null">
+                and RUNSEQNO = #{runSeqNo}
+            </if>
+        </if>
+        <if test="_databaseId =='mysql'">
+            select  min(time) time from SensorDetectionAttempt_${experId}  where 1=1
+            <if test="SensorParentSide != null and SensorParentSide !='' ">
+                and  SensorParentSide in
+                <foreach item="item" index="index" collection="SensorParentSide.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="SensorParentID != null and SensorParentID !='' ">
+                and SensorParentID in
+                <foreach item="item" index="index" collection="SensorParentID.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="TargetID != null and TargetID !='' ">
+                and TargetID in
+                <foreach item="item" index="index" collection="TargetID.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="SensorName != null and SensorName !='' ">
+                and SensorName in
+                <foreach item="item" index="index" collection="SensorName.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            and DetectionResult ='SUCCESS'
+            <if test="experId != null ">
+                and ExperId = #{experId}
+            </if>
+            <if test="planId != null">
+                and planId = #{planId}
+            </if>
+            <if test="runSeqNo != null">
+                and runSeqNo = #{runSeqNo}
+            </if>
+        </if>
+    </select>
+    <select id="selectMaxDuration" resultType="map" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.csvAnaly.SensorDetectionAttempt">
+        <if test="_databaseId =='dm'">
+            select (substring(TIME, '.', 1 )* 24 * 60
+            + substring(substring(TIME,INSTR(TIME,'.')+1),0,INSTR(substring(TIME,INSTR(TIME,'.')+1),':')-1)* 60 +
+            substring(substring(TIME,INSTR(TIME,':')+1),0,INSTR(substring(TIME,INSTR(TIME,':')+1),':')-1)+
+            substring(substring(TIME,INSTR(TIME,':')+1),INSTR(substring(TIME,INSTR(TIME,':')+1),':')+1)/ 60 )"time",
+            DETECTIONRESULT DetectionResult,SENSORNAME SensorName from SENSORDETECTIONATTEMPT_${experId}
+            where 1=1
+            <if test="experId != null ">
+                and EXPERID = #{experId}
+            </if>
+            <if test="planId != null">
+                and PLANID = #{planId}
+            </if>
+            <if test="runSeqNo != null">
+                and RUNSEQNO = #{runSeqNo}
+            </if>
+            <if test="SensorParentSide != null and SensorParentSide !='' ">
+                and  SENSORPARENTSIDE in
+                <foreach item="item" index="index" collection="SensorParentSide.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="SensorParentID != null and SensorParentID !='' ">
+                and SENSORPARENTID in
+                <foreach item="item" index="index" collection="SensorParentID.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="TargetID != null and TargetID !='' ">
+                and TARGETID in
+                <foreach item="item" index="index" collection="TargetID.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="SensorName != null and SensorName !='' ">
+                and SENSORNAME  = #{SensorName}
+            </if>
+            <if test=" flag !=0 and flag==1">
+                and SENSORTYPEVALUE  between 5000 and 6000
+            </if>
+            <if test=" flag !=0 and flag==2">
+                and SENSORTYPEVALUE not between 5000 and 6000
+            </if>
+        </if>
+        <if test="_databaseId =='mysql'">
+            select SUBSTRING_INDEX( time, '.', 1 ) * 24 * 60 * 60 + SUBSTRING_INDEX(
+            SUBSTRING_INDEX( time, ':', 1 ), '.',- 1 ) * 60 * 60 + SUBSTRING_INDEX(
+            SUBSTRING_INDEX( time, ':', 2 ), ':',- 1 ) * 60 + SUBSTRING_INDEX(time, ':',- 1 ) time,
+            DetectionResult,SensorName from SensorDetectionAttempt_${experId}
+            where 1=1
+            <if test="experId != null ">
+                and ExperId = #{experId}
+            </if>
+            <if test="planId != null">
+                and planId = #{planId}
+            </if>
+            <if test="runSeqNo != null">
+                and runSeqNo = #{runSeqNo}
+            </if>
+            <if test="SensorParentSide != null and SensorParentSide !='' ">
+                and  SensorParentSide in
+                <foreach item="item" index="index" collection="SensorParentSide.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="SensorParentID != null and SensorParentID !='' ">
+                and SensorParentID in
+                <foreach item="item" index="index" collection="SensorParentID.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="TargetID != null and TargetID !='' ">
+                and TargetID in
+                <foreach item="item" index="index" collection="TargetID.split(',')" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="SensorName != null and SensorName !='' ">
+                and SensorName  = #{SensorName}
+            </if>
+            <if test=" flag !=0 and flag==1">
+                and SensorTypeValue  between 5000 and 6000
+            </if>
+            <if test=" flag !=0 and flag==2">
+                and SensorTypeValue not between 5000 and 6000
+            </if>
+        </if>
+    </select>
+</mapper>

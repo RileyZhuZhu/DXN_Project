@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hsfw.dbmodule.dao.deploy.DbHostedrecordsMapper">
+  <resultMap id="BaseResultMap" type="com.hsfw.dbmodule.entity.deploy.DbHostedrecords" >
+    <result column="id" property="id" jdbcType="INTEGER" />
+      <result column="GUID" property="guid" jdbcType="VARCHAR" />
+    <result column="Member_DBID" property="member_dbid" jdbcType="VARCHAR" />
+      <result column="Member_DBGUID" property="member_dbguid" jdbcType="VARCHAR" />
+    <result column="Member_GUID" property="member_guid" jdbcType="VARCHAR" />
+    <result column="MemberType" property="membertype" jdbcType="VARCHAR" />
+    <result column="MemberName" property="membername" jdbcType="VARCHAR" />
+    <result column="ParentGroupName" property="parentgroupname" jdbcType="VARCHAR" />
+    <result column="Longitude" property="longitude" jdbcType="VARCHAR" />
+    <result column="Latitude" property="latitude" jdbcType="VARCHAR" />
+    <result column="Altitude" property="altitude" jdbcType="VARCHAR" />
+    <result column="LoadoutID" property="loadoutid" jdbcType="VARCHAR" />
+      <result column="LoadoutGUID" property="loadoutGuid" jdbcType="VARCHAR" />
+    <result column="Orientation" property="orientation" jdbcType="VARCHAR" />
+    <result column="parentid" property="parentid" jdbcType="INTEGER" />
+      <result column="ParentGUID" property="parentguid" jdbcType="VARCHAR" />
+    <result column="isshow" property="isshow" jdbcType="INTEGER" />
+    <result column="parentgroupid" property="parentgroupid" jdbcType="INTEGER" />
+  </resultMap>
+    <resultMap id="NodeResultMap" type="com.hsfw.dbmodule.dao.common.BattleEtreeNode">
+        <result column="GUID" property="id" jdbcType="INTEGER" />
+        <result column="MemberName" property="text" jdbcType="VARCHAR" />
+        <result column="ParentGUID" property="pid" jdbcType="INTEGER" />
+        <result column="state" property="state" jdbcType="VARCHAR" />
+        <result column="ParentGroupName" property="attributes" jdbcType="VARCHAR" />
+    </resultMap>
+    <sql id="Base_Column_List" >
+        ID "id",GUID,MEMBER_DBID "Member_DBID",MEMBER_DBGUID "Member_DBGUID",MEMBER_GUID "Member_GUID",MEMBERTYPE "MemberType",
+        MEMBERNAME "MemberName",PARENTGROUPNAME "ParentGroupName",LONGITUDE "Longitude",LATITUDE "Latitude",ALTITUDE "Altitude",
+        LOADOUTID "LoadoutID",LOADOUTGUID "LoadoutGUID",ORIENTATION "Orientation",PARENTID "parentid",PARENTGUID "ParentGUID",ISSHOW "isshow",PARENTGROUPID "parentgroupid"
+    </sql>
+    <sql id="Example_Where_Clause" >
+        <where >
+            <foreach collection="oredCriteria" item="criteria" separator="or" >
+                <if test="criteria.valid" >
+                    <trim prefix="(" suffix=")" prefixOverrides="and" >
+                        <foreach collection="criteria.criteria" item="criterion" >
+                            <choose >
+                                <when test="criterion.noValue" >
+                                    and ${criterion.condition}
+                                </when>
+                                <when test="criterion.singleValue" >
+                                    and ${criterion.condition} #{criterion.value}
+                                </when>
+                                <when test="criterion.betweenValue" >
+                                    and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                                </when>
+                                <when test="criterion.listValue" >
+                                    and ${criterion.condition}
+                                    <foreach collection="criterion.value" item="listItem" open="(" close=")" separator="," >
+                                        #{listItem}
+                                    </foreach>
+                                </when>
+                            </choose>
+                        </foreach>
+                    </trim>
+                </if>
+            </foreach>
+        </where>
+    </sql>
+    <select id="getFileIsShowValue" parameterType="string" resultType="Integer">
+        select ISSHOW "isshow" from DB_HOSTEDRECORDS where GUID=#{guid}
+    </select>
+    <update id="updateChildFileIsshowValue">
+        UPDATE DB_HOSTEDRECORDS SET ISSHOW=#{value},UPDATE_USER= #{userId},UPDATE_DATE = now() WHERE ParentGUID in
+        <trim prefix="(" suffix=")" >
+            <foreach collection="dirIdList" item="eachId" separator=",">
+                #{eachId}
+            </foreach>
+        </trim>
+    </update>
+    <update id="updateFileIsshowValue">
+        UPDATE DB_HOSTEDRECORDS SET ISSHOW=#{value},UPDATE_USER = #{userId}, UPDATE_DATE = now() WHERE GUID=#{guid}
+    </update>
+    <select id="selectByExample" resultMap="BaseResultMap" parameterType="com.hsfw.dbmodule.entity.deploy.DbHostedrecordsExample" >
+        select
+        <if test="distinct" >
+            distinct
+        </if>
+        <include refid="Base_Column_List" />
+        from DB_HOSTEDRECORDS
+        <if test="_parameter != null" >
+            <include refid="Example_Where_Clause" />
+        </if>
+        <if test="orderByClause != null" >
+            order by ${orderByClause}
+        </if>
+    </select>
+    <delete id="deleteByExample" parameterType="com.hsfw.dbmodule.entity.deploy.DbHostedrecordsExample" >
+        delete from DB_HOSTEDRECORDS
+        <if test="_parameter != null" >
+            <include refid="Example_Where_Clause" />
+        </if>
+    </delete>
+
+    <!--2019/8/22 邓康欣 取文件的信息-->
+    <select id="getFileInfoById" parameterType="string" resultType="hashmap">
+      SELECT dh.ID "id",dh.GUID "guid",dh.MEMBER_DBID "Member_DBID",dh.MEMBER_DBGUID "Member_DBGUID",dh.MEMBER_GUID "Member_GUID",dh.MEMBERTYPE "MemberType",
+        dh.MEMBERNAME "MemberName",dh.PARENTGROUPNAME "ParentGroupName",dh.LONGITUDE "Longitude",dh.LATITUDE "Latitude",dh.ALTITUDE "Altitude",
+        dh.LOADOUTID "LoadoutID",dh.LOADOUTGUID "LoadoutGUID",dh.ORIENTATION "Orientation",dh.PARENTID "parentid",dh.PARENTGUID "ParentGUID",dh.ISSHOW "isshow",dh.PARENTGROUPID "parentgroupid",
+        tablecode.TRANSLATE "translate"    FROM DB_HOSTEDRECORDS dh,DBTOOL_TABLECODE tablecode WHERE dh.MEMBERTYPE=tablecode.TYPECODE AND dh.GUID = #{guid, jdbcType=VARCHAR}
+    </select>
+    <!-- 获取树节点 -->
+    <select id="selectTreeNodes" resultMap="NodeResultMap" parameterType="string">
+    select GUID,MEMBERNAME "MemberName",PARENTGUID "ParentGUID",PARENTGROUPNAME "ParentGroupName",CONCAT('open') AS "state" from DB_HOSTEDRECORDS where PARENTGUID=#{pid,jdbcType=VARCHAR};
+  </select>
+    <update id="updateByPrimaryKeySelective" parameterType="com.hsfw.dbmodule.entity.deploy.DbHostedrecords">
+        update DB_HOSTEDRECORDS
+        <set >
+            <if test="id != null" >
+                ID = #{id,jdbcType=INTEGER},
+            </if>
+            <if test="member_dbid != null" >
+                MEMBER_DBID = #{member_dbid,jdbcType=VARCHAR},
+            </if>
+            <if test="member_dbguid != null" >
+                MEMBER_DBGUID = #{member_dbguid,jdbcType=VARCHAR},
+            </if>
+            <if test="member_guid != null" >
+                MEMBER_GUID = #{member_guid,jdbcType=VARCHAR},
+            </if>
+            <if test="membertype != null" >
+                MEMBERTYPE = #{membertype,jdbcType=VARCHAR},
+            </if>
+            <if test="membername != null" >
+                MEMBERNAME = #{membername,jdbcType=VARCHAR},
+            </if>
+            <if test="parentgroupname != null" >
+                PARENTGROUPNAME = #{parentgroupname,jdbcType=VARCHAR},
+            </if>
+            <if test="longitude != null" >
+                LONGITUDE = #{longitude,jdbcType=VARCHAR},
+            </if>
+            <if test="latitude != null" >
+                LATITUDE = #{latitude,jdbcType=VARCHAR},
+            </if>
+            <if test="altitude != null" >
+                ALTITUDE = #{altitude,jdbcType=VARCHAR},
+            </if>
+            <if test="loadoutid != null" >
+                LOADOUTID = #{loadoutid,jdbcType=VARCHAR},
+            </if>
+            <if test="loadoutGuid != null" >
+                LOADOUTGUID = #{loadoutGuid,jdbcType=VARCHAR},
+            </if>
+            <if test="orientation != null" >
+                ORIENTATION = #{orientation,jdbcType=VARCHAR},
+            </if>
+            <if test="parentid != null" >
+                PARENTID = #{parentid,jdbcType=INTEGER},
+            </if>
+            <if test="parentguid != null" >
+                PARENTGUID = #{parentguid,jdbcType=VARCHAR},
+            </if>
+            <if test="isshow != null" >
+                ISSHOW = #{isshow,jdbcType=INTEGER},
+            </if>
+            <if test="parentgroupid != null" >
+                PARENTGROUPID = #{parentgroupid,jdbcType=INTEGER},
+            </if>
+            <if test="updateUser != null" >
+                UPDATE_USER = #{updateUser,jdbcType=VARCHAR},
+            </if>
+                UPDATE_DATE = now()
+        </set>
+        where GUID = #{guid,jdbcType=VARCHAR}
+    </update>
+    <insert id="insertSelective" parameterType="com.hsfw.dbmodule.entity.deploy.DbHostedrecords" useGeneratedKeys="true" keyProperty="id" >
+        insert into DB_HOSTEDRECORDS
+        <trim prefix="(" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                ID,
+            </if>
+            <if test="guid != null" >
+                GUID,
+            </if>
+            <if test="member_dbid != null" >
+                MEMBER_DBID,
+            </if>
+            <if test="member_dbguid != null" >
+                MEMBER_DBGUID,
+            </if>
+            <if test="member_guid != null" >
+                MEMBER_GUID,
+            </if>
+            <if test="membertype != null" >
+                MEMBERTYPE,
+            </if>
+            <if test="membername != null" >
+                MEMBERNAME,
+            </if>
+            <if test="parentgroupname != null" >
+                PARENTGROUPNAME,
+            </if>
+            <if test="longitude != null" >
+                LONGITUDE,
+            </if>
+            <if test="latitude != null" >
+                LATITUDE,
+            </if>
+            <if test="altitude != null" >
+                ALTITUDE,
+            </if>
+            <if test="loadoutid != null" >
+                LOADOUTID,
+            </if>
+            <if test="loadoutGuid != null" >
+                LOADOUTGUID,
+            </if>
+            <if test="orientation != null" >
+                ORIENTATION,
+            </if>
+            <if test="parentid != null" >
+                PARENTID,
+            </if>
+            <if test="parentguid != null" >
+                PARENTGUID,
+            </if>
+            <if test="isshow != null" >
+                ISSHOW,
+            </if>
+            <if test="parentgroupid != null" >
+                PARENTGROUPID,
+            </if>
+            <if test="createUser != null" >
+                CREATE_USER,
+            </if>
+                CREATE_DATE
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides="," >
+            <if test="id != null" >
+                #{id,jdbcType=INTEGER},
+            </if>
+            <if test="guid != null" >
+                #{guid,jdbcType=VARCHAR},
+            </if>
+            <if test="member_dbid != null" >
+                #{member_dbid,jdbcType=VARCHAR},
+            </if>
+            <if test="member_dbguid != null" >
+                #{member_dbguid,jdbcType=VARCHAR},
+            </if>
+            <if test="member_guid != null" >
+                #{member_guid,jdbcType=VARCHAR},
+            </if>
+            <if test="membertype != null" >
+                #{membertype,jdbcType=VARCHAR},
+            </if>
+            <if test="membername != null" >
+                #{membername,jdbcType=VARCHAR},
+            </if>
+            <if test="parentgroupname != null" >
+                #{parentgroupname,jdbcType=VARCHAR},
+            </if>
+            <if test="longitude != null" >
+                #{longitude,jdbcType=VARCHAR},
+            </if>
+            <if test="latitude != null" >
+                #{latitude,jdbcType=VARCHAR},
+            </if>
+            <if test="altitude != null" >
+                #{altitude,jdbcType=VARCHAR},
+            </if>
+            <if test="loadoutid != null" >
+                #{loadoutid,jdbcType=VARCHAR},
+            </if>
+            <if test="loadoutGuid != null" >
+                #{loadoutGuid,jdbcType=VARCHAR},
+            </if>
+            <if test="orientation != null" >
+                #{orientation,jdbcType=VARCHAR},
+            </if>
+            <if test="parentid != null" >
+                #{parentid,jdbcType=INTEGER},
+            </if>
+            <if test="parentguid != null" >
+                #{parentguid,jdbcType=VARCHAR},
+            </if>
+            <if test="isshow != null" >
+                #{isshow,jdbcType=INTEGER},
+            </if>
+            <if test="parentgroupid != null" >
+                #{parentgroupid,jdbcType=INTEGER},
+            </if>
+            <if test="createUser != null" >
+                #{createUser,jdbcType=VARCHAR},
+            </if>
+            now()
+        </trim>
+    </insert>
+    <select id="selectByPrimaryKey" resultType="map" parameterType="string" >
+        select
+        MEMBER_DBID "Member_DBID",
+        MEMBER_GUID "Member_GUID",
+        MEMBERTYPE "MemberType",
+        MEMBERNAME "MemberName",
+        PARENTGROUPNAME "ParentGroupName",
+        LONGITUDE "Longitude",
+        LATITUDE "Latitude",
+        ALTITUDE "Altitude",
+        CASE WHEN LOADOUTID is null THEN
+        0
+        ELSE
+        LOADOUTID
+        END "LoadoutID",
+        LOADOUTGUID "LoadoutDBGUID",
+        ORIENTATION "Orientation"
+        from DB_HOSTEDRECORDS
+        where MEMBER_GUID =#{memberDBGUID,jdbcType=VARCHAR}
+    </select>
+    <select id="selectMaxId" resultType="int">
+        select max(ID) "id" from DB_HOSTEDRECORDS
+    </select>
+</mapper>

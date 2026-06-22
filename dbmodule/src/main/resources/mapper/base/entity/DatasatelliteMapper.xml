@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hsfw.dbmodule.dao.base.entity.DatasatelliteMapper">
+  <resultMap id="BaseResultMap" type="com.hsfw.dbmodule.entity.base.entitymodel.Datasatellite" >
+    <result column="ID" property="id" jdbcType="INTEGER" />
+    <result column="GUID" property="guid" jdbcType="VARCHAR" />
+    <result column="Category" property="category" jdbcType="INTEGER" />
+    <result column="Type" property="type" jdbcType="INTEGER" />
+    <result column="Name" property="name" jdbcType="VARCHAR" />
+    <result column="Comments" property="comments" jdbcType="VARCHAR" />
+    <result column="OperatorCountry" property="operatorcountry" jdbcType="INTEGER" />
+    <result column="OperatorService" property="operatorservice" jdbcType="INTEGER" />
+    <result column="YearCommissioned" property="yearcommissioned" jdbcType="INTEGER" />
+    <result column="YearDecommissioned" property="yeardecommissioned" jdbcType="INTEGER" />
+    <result column="Length" property="length" jdbcType="DOUBLE" />
+    <result column="Span" property="span" jdbcType="DOUBLE" />
+    <result column="Height" property="height" jdbcType="DOUBLE" />
+    <result column="WeightEmpty" property="weightempty" jdbcType="INTEGER" />
+    <result column="WeightMax" property="weightmax" jdbcType="INTEGER" />
+    <result column="WeightPayload" property="weightpayload" jdbcType="INTEGER" />
+    <result column="Armor" property="armor" jdbcType="INTEGER" />
+    <result column="DamagePoints" property="damagepoints" jdbcType="INTEGER" />
+    <result column="OODADetectionCycle" property="oodadetectioncycle" jdbcType="INTEGER" />
+    <result column="OODATargetingCycle" property="oodatargetingcycle" jdbcType="INTEGER" />
+    <result column="OODAEvasiveCycle" property="oodaevasivecycle" jdbcType="INTEGER" />
+    <result column="Hypothetical" property="hypothetical" jdbcType="INTEGER" />
+    <result column="Cost" property="cost" jdbcType="DOUBLE" />
+    <result column="Model3D" property="model3d" jdbcType="VARCHAR" />
+    <result column="Description" property="description" jdbcType="VARCHAR" />
+    <result column="IconType" property="icontype" jdbcType="VARCHAR" />
+    <result column="ParentDirId" property="parentdirid" jdbcType="INTEGER" />
+    <result column="CommonIconType" property="commonicontype" jdbcType="VARCHAR" />
+    <result column="Deprecated" property="deprecated" jdbcType="VARCHAR" />
+    <result column="tacviewname" property="tacviewname" jdbcType="VARCHAR" />
+  </resultMap>
+
+    <sql id="Base_Column_List" >
+        ID,GUID,CATEGORY "Category",
+        <choose>
+            <when test="_databaseId == 'dm'">
+                "TYPE" as "Type",
+                "SPAN" as "span",
+            </when>
+            <otherwise >
+                Type,
+                Span,
+            </otherwise>
+        </choose>
+        NAME "name",
+        COMMENTS "comments",
+        OPERATORCOUNTRY "operatorcountry",
+        OPERATORSERVICE "operatorservice",
+        YEARCOMMISSIONED "yearcommissioned",
+        YEARDECOMMISSIONED "yeardecommissioned",
+        LENGTH "length",
+        HEIGHT "height",
+        WEIGHTEMPTY "weightempty",
+        WEIGHTMAX "weightmax",
+        WEIGHTPAYLOAD "weightpayload",
+        ARMOR "armor",
+        DAMAGEPOINTS "damagepoints",
+        OODADETECTIONCYCLE "oodadetectioncycle",
+        OODATARGETINGCYCLE "oodatargetingcycle",
+        OODAEVASIVECYCLE "oodaevasivecycle",
+        HYPOTHETICAL "hypothetical",
+        COST "cost",
+        MODEL3D model3d,
+        DESCRIPTION "description",
+        ICONTYPE "icontype",
+        PARENTDIRID "parentdirid",
+        COMMONICONTYPE "commonicontype",
+        DEPRECATED "deprecated",
+        TACVIEWNAME "tacviewname"
+    </sql>
+
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="string" >
+    select 
+    <include refid="Base_Column_List" />
+    from DATASATELLITE
+    where GUID = #{guid,jdbcType=VARCHAR}
+  </select>
+    <select id="selectByGuid" resultType="map" parameterType="string">
+        SELECT
+            ID "id",
+            GUID "guid",
+            CATEGORY "category",
+            "TYPE" "type",
+            NAME "name",
+            COMMENTS "comments",
+            OPERATORCOUNTRY "operatorcountry",
+            OPERATORSERVICE "operatorservice",
+            YEARCOMMISSIONED "yearcommissioned",
+            YEARDECOMMISSIONED "yeardecommissioned",
+            LENGTH "length",
+            "SPAN" as "span",
+            HEIGHT "height",
+            WEIGHTEMPTY "weightempty",
+            WEIGHTMAX "weightmax",
+            WEIGHTPAYLOAD "weightpayload",
+            ARMOR "armor",
+            DAMAGEPOINTS "damagepoints",
+            OODADETECTIONCYCLE "oodadetectioncycle",
+            OODATARGETINGCYCLE "oodatargetingcycle",
+            OODAEVASIVECYCLE "oodaevasivecycle",
+            HYPOTHETICAL "hypothetical",
+            COST "cost",
+            MODEL3D "model3d",
+            DESCRIPTION "description",
+            ICONTYPE "icontype",
+            PARENTDIRID "parentdirid",
+            COMMONICONTYPE "commonicontype",
+            DEPRECATED "deprecated",
+            TACVIEWNAME "tacviewname",
+            CREATE_USER "createUser"
+        FROM DATASATELLITE WHERE GUID = #{guid,jdbcType=VARCHAR}
+    </select>
+    <select id="selectDatasatelliteByParentDirId" resultType="map" >
+        select ID "id",GUID "guid",NAME "name" from DATASATELLITE where PARENTDIRID = #{parentId} and NAME = #{name}
+    </select>
+    <select id="getDatasatelliteByParentDirId" resultType="map" >
+        select max(id) "id",GUID "guid" from DATASATELLITE where PARENTDIRID = #{parentId} and NAME = #{name}
+    </select>
+    <select id="selectdatasatelliteInfo" resultMap="BaseResultMap" parameterType="string" >
+        select
+        <include refid="Base_Column_List" />
+        from DATASATELLITE
+        where GUID = #{guid,jdbcType=VARCHAR}
+    </select>
+    <select id="selectDataSatelliteInfo1" resultType="map" >
+        <if test="_databaseId =='dm'">
+            Select DataSatellite.ID, DataSatellite.GUID, NAME "Name","TYPE" "Type",PARENTDIRID "ParentDirId", CONCAT(NAME, '--', EOC.DESCRIPTION, '(', EOS.DESCRIPTION, ')' ,
+            CASE WHEN YEARCOMMISSIONED = '0' AND YEARDECOMMISSIONED = '0' THEN '' ELSE ', ' END, CASE WHEN YEARCOMMISSIONED = '0' THEN '' ELSE YearCommissioned END,
+            CASE WHEN YEARDECOMMISSIONED = '0' THEN '' ELSE '-' END,  CASE WHEN YEARDECOMMISSIONED = '' THEN '' ELSE YearDecommissioned END,
+            CASE WHEN COMMENTS = '' THEN '-' ELSE ', ' END, IFNULL(COMMENTS,'')) as "LongName", EnumSatelliteType.DESCRIPTION as "TypeString",
+            OPERATORCOUNTRY "OperatorCountry", EOC.DESCRIPTION as "CountryString", YEARCOMMISSIONED "YearCommissioned", YEARDECOMMISSIONED "YearDecommissioned", HYPOTHETICAL "Hypothetical"
+            from DATASATELLITE, ENUMSATELLITETYPE, ENUMOPERATORCOUNTRY as EOC, ENUMOPERATORSERVICE as EOS
+            where ENUMSATELLITETYPE.ID = DATASATELLITE.TYPE and EOC.ID = DATASATELLITE.OPERATORCOUNTRY
+            and EOS.ID = DATASATELLITE.OPERATORSERVICE ORDER BY   to_char(NAME),   to_char(EOC.DESCRIPTION),   to_char(EOS.DESCRIPTION),   to_char(YEARCOMMISSIONED)
+        </if>
+        <if test="_databaseId =='mysql'">
+            Select DataSatellite.ID, DataSatellite.GUID, NAME Name, Type,PARENTDIRID ParentDirId, CONCAT(NAME, '--', EOC.DESCRIPTION, '(', EOS.DESCRIPTION, ')',
+            CASE WHEN YEARCOMMISSIONED = '0' AND YEARDECOMMISSIONED = '0' THEN '' ELSE ', ' END, CASE WHEN YEARCOMMISSIONED = '0' THEN '' ELSE YearCommissioned END,
+            CASE WHEN YEARDECOMMISSIONED = '0' THEN '' ELSE '-' END,  CASE WHEN YEARDECOMMISSIONED = '' THEN '' ELSE YearDecommissioned END,
+            CASE WHEN COMMENTS = '' THEN '-' ELSE ', ' END, IFNULL(COMMENTS,'')) as LongName, EnumSatelliteType.DESCRIPTION as TypeString,
+            OPERATORCOUNTRY OperatorCountry, EOC.DESCRIPTION as CountryString, YEARCOMMISSIONED YearCommissioned, YEARDECOMMISSIONED YearDecommissioned, HYPOTHETICAL Hypothetical
+            from DATASATELLITE, ENUMSATELLITETYPE, ENUMOPERATORCOUNTRY as EOC, ENUMOPERATORSERVICE as EOS
+            where ENUMSATELLITETYPE.ID = DATASATELLITE.TYPE and EOC.ID = DATASATELLITE.OPERATORCOUNTRY
+            and EOS.ID = DATASATELLITE.OPERATORSERVICE ORDER BY NAME, EOC.DESCRIPTION, EOS.DESCRIPTION, YEARCOMMISSIONED
+        </if>
+  </select>
+    <select id="selectOperatorCountry" resultType="map" >
+        <if test="_databaseId =='dm'">
+            select DataSatellite.OPERATORCOUNTRY "OperatorCountry" ,EOC.DESCRIPTION AS "name" from DATASATELLITE LEFT JOIN ENUMOPERATORCOUNTRY AS EOC
+            ON EOC.ID = DATASATELLITE.OPERATORCOUNTRY  GROUP BY DataSatellite.OPERATORCOUNTRY
+        </if>
+        <if test="_databaseId =='mysql'">
+            select DataSatellite.OPERATORCOUNTRY "OperatorCountry" ,EOC.DESCRIPTION AS "name" from DATASATELLITE LEFT JOIN ENUMOPERATORCOUNTRY AS EOC
+            ON EOC.ID = DATASATELLITE.OPERATORCOUNTRY  GROUP BY DataSatellite.OPERATORCOUNTRY
+        </if>
+
+  </select>
+    <select id="selectTypeInfo" resultType="map" parameterType="string" >
+        <if test="_databaseId =='dm'">
+            SELECT
+            DataSatellite.TYPE "type" ,
+            DataSatellite.OPERATORCOUNTRY "operatorCountry",
+            EnumSatelliteType.DESCRIPTION AS "name"
+            FROM
+            DATASATELLITE
+            LEFT JOIN ENUMSATELLITETYPE ON ENUMSATELLITETYPE.ID = DATASATELLITE.TYPE
+            WHERE
+            DATASATELLITE.OPERATORCOUNTRY = #{operatorCountry} GROUP BY DATASATELLITE.TYPE
+        </if>
+        <if test="_databaseId =='mysql'">
+            SELECT
+            DataSatellite.TYPE type ,
+            DataSatellite.OPERATORCOUNTRY operatorCountry,
+            EnumSatelliteType.DESCRIPTION AS name
+            FROM
+            DATASATELLITE
+            LEFT JOIN ENUMSATELLITETYPE ON ENUMSATELLITETYPE.ID = DATASATELLITE.TYPE
+            WHERE
+            DATASATELLITE.OPERATORCOUNTRY = #{operatorCountry} GROUP BY DATASATELLITE.TYPE
+        </if>
+
+  </select>
+    <select id="selectNameInfo" resultType="map" parameterType="string" >
+        <if test="_databaseId =='dm'">
+            SELECT
+            GUID "guid",NAME "name","TYPE" "type",OPERATORCOUNTRY "operatorCountry"
+            FROM
+            DATASATELLITE
+            WHERE
+            OPERATORCOUNTRY = #{operatorCountry} and TYPE = #{type}
+        </if>
+        <if test="_databaseId =='mysql'">
+            SELECT
+            guid,name,type,operatorCountry
+            FROM
+            DataSatellite
+            WHERE
+            OperatorCountry = #{operatorCountry} and type = #{type}
+        </if>
+  </select>
+    <select id="selectdatasatelliteorbitsInfo" resultType="map" parameterType="string" >
+    SELECT
+     GUID "guid",MISSONNAME as "name",DATE_FORMAT(LAUNCHDATE,'%Y-%m-%d %H:%i:%s') "launchDate",DATE_FORMAT(DEORBITINGDATE,'%Y-%m-%d %H:%i:%s') "deOrbitingDate"
+    FROM
+     DATASATELLITEORBITS
+    WHERE
+     GUID = #{guid}
+  </select>
+
+</mapper>

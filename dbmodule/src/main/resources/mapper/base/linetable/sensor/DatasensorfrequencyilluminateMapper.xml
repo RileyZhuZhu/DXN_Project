@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hsfw.dbmodule.dao.base.linetable.sensor.DatasensorfrequencyilluminateMapper">
+  <resultMap id="BaseResultMap" type="com.hsfw.dbmodule.entity.base.linetable.sensor.Datasensorfrequencyilluminate" >
+    <result column="ID" property="id" jdbcType="INTEGER" />
+    <result column="GUID" property="guid" jdbcType="VARCHAR" />
+    <result column="Frequency" property="frequency" jdbcType="INTEGER" />
+  </resultMap>
+
+  <sql id="Base_Column_List" >
+      ID,GUID,FREQUENCY "Frequency"
+  </sql>
+
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="string" >
+    select 
+    <include refid="Base_Column_List" />
+    from DATASENSORFREQUENCYILLUMINATE
+    where GUID = #{guid,jdbcType=VARCHAR}
+  </select>
+
+  <select id="selectByGuid" resultType="map" parameterType="string">
+        SELECT ID "id",GUID "guid",FREQUENCY "frequency",CREATE_USER "createUser" FROM DATASENSORFREQUENCYILLUMINATE WHERE GUID  = #{guid,jdbcType=VARCHAR}
+   </select>
+
+</mapper>

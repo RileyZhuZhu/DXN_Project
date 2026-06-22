@@ -1,0 +1,642 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hsfw.dbmodule.dao.base.component.DatasensorMapper">
+    <resultMap id="BaseResultMap" type="com.hsfw.dbmodule.entity.base.component.Datasensor">
+        <result column="ID" property="id" jdbcType="INTEGER"/>
+        <result column="GUID" property="guid" jdbcType="VARCHAR"/>
+        <result column="Name" property="name" jdbcType="VARCHAR"/>
+        <result column="Comments" property="comments" jdbcType="VARCHAR"/>
+        <result column="Type" property="type" jdbcType="INTEGER"/>
+        <result column="Role" property="role" jdbcType="INTEGER"/>
+        <result column="Generation" property="generation" jdbcType="INTEGER"/>
+        <result column="MasqueradeAs" property="masqueradeas" jdbcType="INTEGER"/>
+        <result column="MasqueradeAsGUID" property="masqueradeasguid" jdbcType="VARCHAR"/>
+        <result column="RangeMin" property="rangemin" jdbcType="DOUBLE"/>
+        <result column="RangeMax" property="rangemax" jdbcType="DOUBLE"/>
+        <result column="AltitudeMin" property="altitudemin" jdbcType="INTEGER"/>
+        <result column="AltitudeMax" property="altitudemax" jdbcType="INTEGER"/>
+        <result column="AltitudeMin_ASL" property="altitudemin_asl" jdbcType="INTEGER"/>
+        <result column="AltitudeMax_ASL" property="altitudemax_asl" jdbcType="INTEGER"/>
+        <result column="ScanInterval" property="scaninterval" jdbcType="INTEGER"/>
+        <result column="ResolutionRange" property="resolutionrange" jdbcType="DOUBLE"/>
+        <result column="ResolutionHeight" property="resolutionheight" jdbcType="INTEGER"/>
+        <result column="ResolutionAngle" property="resolutionangle" jdbcType="DOUBLE"/>
+        <result column="DirectionFindingAccuracy" property="directionfindingaccuracy" jdbcType="DOUBLE"/>
+        <result column="MaxContactsAir" property="maxcontactsair" jdbcType="INTEGER"/>
+        <result column="MaxContactsSurface" property="maxcontactssurface" jdbcType="INTEGER"/>
+        <result column="MaxContactsSubmarine" property="maxcontactssubmarine" jdbcType="INTEGER"/>
+        <result column="MaxContactsIlluminate" property="maxcontactsilluminate" jdbcType="INTEGER"/>
+        <result column="Availability" property="availability" jdbcType="INTEGER"/>
+        <result column="FrequencyUpper" property="frequencyupper" jdbcType="DOUBLE"/>
+        <result column="FrequencyLower" property="frequencylower" jdbcType="DOUBLE"/>
+        <result column="FrequencyLowerIlluminate" property="frequencylowerilluminate" jdbcType="DOUBLE"/>
+        <result column="FrequencyUpperIlluminate" property="frequencyupperilluminate" jdbcType="DOUBLE"/>
+        <result column="RadarHorizontalBeamwidth" property="radarhorizontalbeamwidth" jdbcType="DOUBLE"/>
+        <result column="RadarVerticalBeamwidth" property="radarverticalbeamwidth" jdbcType="DOUBLE"/>
+        <result column="RadarSystemNoiseLevel" property="radarsystemnoiselevel" jdbcType="DOUBLE"/>
+        <result column="RadarProcessingGainLoss" property="radarprocessinggainloss" jdbcType="DOUBLE"/>
+        <result column="RadarPeakPower" property="radarpeakpower" jdbcType="DOUBLE"/>
+        <result column="RadarPulseWidth" property="radarpulsewidth" jdbcType="DOUBLE"/>
+        <result column="RadarBlindTime" property="radarblindtime" jdbcType="DOUBLE"/>
+        <result column="RadarPRF" property="radarprf" jdbcType="INTEGER"/>
+        <result column="RadarHorizontalBeamwidthIlluminate" property="radarhorizontalbeamwidthilluminate"
+                jdbcType="DOUBLE"/>
+        <result column="RadarVerticalBeamwidthIlluminate" property="radarverticalbeamwidthilluminate"
+                jdbcType="DOUBLE"/>
+        <result column="RadarSystemNoiseLevelIlluminate" property="radarsystemnoiselevelilluminate" jdbcType="DOUBLE"/>
+        <result column="RadarProcessingGainLossIlluminate" property="radarprocessinggainlossilluminate"
+                jdbcType="DOUBLE"/>
+        <result column="RadarPeakPowerIlluminate" property="radarpeakpowerilluminate" jdbcType="DOUBLE"/>
+        <result column="RadarPulseWidthIlluminate" property="radarpulsewidthilluminate" jdbcType="DOUBLE"/>
+        <result column="RadarBlindTimeIlluminate" property="radarblindtimeilluminate" jdbcType="DOUBLE"/>
+        <result column="RadarPRFIlluminate" property="radarprfilluminate" jdbcType="INTEGER"/>
+        <result column="ESMSensitivity" property="esmsensitivity" jdbcType="DOUBLE"/>
+        <result column="ESMSystemLoss" property="esmsystemloss" jdbcType="DOUBLE"/>
+        <result column="ESMNumberOfChannels" property="esmnumberofchannels" jdbcType="DOUBLE"/>
+        <result column="ESMPreciseEmitterID" property="esmpreciseemitterid" jdbcType="INTEGER"/>
+        <result column="ECMGain" property="ecmgain" jdbcType="DOUBLE"/>
+        <result column="ECMPeakPower" property="ecmpeakpower" jdbcType="DOUBLE"/>
+        <result column="ECMBandwidth" property="ecmbandwidth" jdbcType="DOUBLE"/>
+        <result column="ECMNumberOfTargets" property="ecmnumberoftargets" jdbcType="INTEGER"/>
+        <result column="ECMPoKReduction" property="ecmpokreduction" jdbcType="DOUBLE"/>
+        <result column="SonarSourceLevel" property="sonarsourcelevel" jdbcType="DOUBLE"/>
+        <result column="SonarPulseLength" property="sonarpulselength" jdbcType="DOUBLE"/>
+        <result column="SonarDirectivityIndex" property="sonardirectivityindex" jdbcType="DOUBLE"/>
+        <result column="SonarRecognitionDifferentialActive" property="sonarrecognitiondifferentialactive"
+                jdbcType="DOUBLE"/>
+        <result column="SonarRecognitionDifferentialPassive" property="sonarrecognitiondifferentialpassive"
+                jdbcType="DOUBLE"/>
+        <result column="SonarSensorToMachineryDistance" property="sonarsensortomachinerydistance" jdbcType="DOUBLE"/>
+        <result column="SonarTowLength" property="sonartowlength" jdbcType="DOUBLE"/>
+        <result column="SonarMinimumDeploymentDepth" property="sonarminimumdeploymentdepth" jdbcType="DOUBLE"/>
+        <result column="SonarMaximumDeploymentDepth" property="sonarmaximumdeploymentdepth" jdbcType="DOUBLE"/>
+        <result column="SonarCZNumber" property="sonarcznumber" jdbcType="INTEGER"/>
+        <result column="VisualDetectionZoomLevel" property="visualdetectionzoomlevel" jdbcType="DOUBLE"/>
+        <result column="VisualClassificationZoomLevel" property="visualclassificationzoomlevel" jdbcType="DOUBLE"/>
+        <result column="IRDetectionZoomLevel" property="irdetectionzoomlevel" jdbcType="DOUBLE"/>
+        <result column="IRClassificationZoomLevel" property="irclassificationzoomlevel" jdbcType="DOUBLE"/>
+        <result column="MineSweepWidth" property="minesweepwidth" jdbcType="INTEGER"/>
+        <result column="MineSweepMinimumDepth" property="minesweepminimumdepth" jdbcType="INTEGER"/>
+        <result column="MineSweepMaximumDepth" property="minesweepmaximumdepth" jdbcType="INTEGER"/>
+        <result column="MineSweepMaximumSpeed" property="minesweepmaximumspeed" jdbcType="INTEGER"/>
+        <result column="Hypothetical" property="hypothetical" jdbcType="INTEGER"/>
+        <result column="MinimumSignature_Radar" property="minimumsignature_radar" jdbcType="DOUBLE"/>
+        <result column="MinimumSignature_Visual" property="minimumsignature_visual" jdbcType="DOUBLE"/>
+        <result column="MinimumSignature_IR" property="minimumsignature_ir" jdbcType="DOUBLE"/>
+        <result column="MinimumSignature_ESM" property="minimumsignature_esm" jdbcType="DOUBLE"/>
+        <result column="MinimumSignature_ActiveSonar" property="minimumsignature_activesonar" jdbcType="DOUBLE"/>
+        <result column="MinimumSignature_PassiveSonar" property="minimumsignature_passivesonar" jdbcType="DOUBLE"/>
+        <result column="ParentDirId" property="parentdirid" jdbcType="INTEGER"/>
+        <result column="ContinueTime" property="continuetime" jdbcType="INTEGER"/>
+        <result column="ReusingCount" property="reusingcount" jdbcType="INTEGER"/>
+        <result column="MinDeployDistance" property="mindeploydistance" jdbcType="DOUBLE"/>
+        <result column="blockingzoncoefficient" property="blockingzoncoefficient" jdbcType="DOUBLE"/>
+        <result column="strongblockingareacoefficient" property="strongblockingareacoefficient" jdbcType="DOUBLE"/>
+        <result column="weakblockingareacoefficient" property="weakblockingareacoefficient" jdbcType="DOUBLE"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        ID,GUID,NAME "Name",COMMENTS "Comments",
+        <choose>
+            <when test="_databaseId == 'dm'">
+                "TYPE" "Type",
+            </when>
+            <otherwise >
+                Type,
+            </otherwise>
+        </choose>
+        ROLE "Role",GENERATION "Generation",MASQUERADEAS "MasqueradeAs",MASQUERADEASGUID "MasqueradeAsGUID",RANGEMIN *1.852 as "RangeMin",RANGEMAX*1.852 as "RangeMax",ALTITUDEMIN "AltitudeMin",
+        ALTITUDEMAX "AltitudeMax",ALTITUDEMIN_ASL "AltitudeMin_ASL",ALTITUDEMAX_ASL "AltitudeMax_ASL",SCANINTERVAL "ScanInterval",RESOLUTIONRANGE*1.852 as "ResolutionRange",RESOLUTIONHEIGHT "ResolutionHeight",
+        RESOLUTIONANGLE "ResolutionAngle",DIRECTIONFINDINGACCURACY "DirectionFindingAccuracy",MAXCONTACTSAIR "MaxContactsAir",MAXCONTACTSSURFACE "MaxContactsSurface",
+        MAXCONTACTSSUBMARINE "MaxContactsSubmarine",MAXCONTACTSILLUMINATE "MaxContactsIlluminate",
+        AVAILABILITY "Availability",FREQUENCYUPPER "FrequencyUpper",FREQUENCYLOWER "FrequencyLower",FREQUENCYLOWERILLUMINATE "FrequencyLowerIlluminate",
+        FREQUENCYUPPERILLUMINATE "FrequencyUpperIlluminate",RADARHORIZONTALBEAMWIDTH "RadarHorizontalBeamwidth",
+        RADARVERTICALBEAMWIDTH "RadarVerticalBeamwidth",RADARSYSTEMNOISELEVEL "RadarSystemNoiseLevel",RADARPROCESSINGGAINLOSS "RadarProcessingGainLoss",
+        RADARPEAKPOWER "RadarPeakPower",RADARPULSEWIDTH "RadarPulseWidth",RADARBLINDTIME "RadarBlindTime",
+        RADARPRF "RadarPRF",RADARHORIZONTALBEAMWIDTHILLUMINATE "RadarHorizontalBeamwidthIlluminate",RADARVERTICALBEAMWIDTHILLUMINATE "RadarVerticalBeamwidthIlluminate",
+        RADARSYSTEMNOISELEVELILLUMINATE "RadarSystemNoiseLevelIlluminate",
+        RADARPROCESSINGGAINLOSSILLUMINATE "RadarProcessingGainLossIlluminate",RADARPEAKPOWERILLUMINATE "RadarPeakPowerIlluminate",RADARPULSEWIDTHILLUMINATE "RadarPulseWidthIlluminate",
+        RADARBLINDTIMEILLUMINATE "RadarBlindTimeIlluminate",
+        RADARPRFILLUMINATE "RadarPRFIlluminate",ESMSENSITIVITY "ESMSensitivity",ESMSYSTEMLOSS "ESMSystemLoss",ESMNUMBEROFCHANNELS "ESMNumberOfChannels",
+        ESMPRECISEEMITTERID "ESMPreciseEmitterID",ECMGAIN "ECMGain",ECMPEAKPOWER "ECMPeakPower",
+        ECMBANDWIDTH "ECMBandwidth",ECMNUMBEROFTARGETS "ECMNumberOfTargets",ECMPOKREDUCTION "ECMPoKReduction",SONARSOURCELEVEL "SonarSourceLevel",
+        SONARPULSELENGTH "SonarPulseLength",SONARDIRECTIVITYINDEX "SonarDirectivityIndex",
+        SONARRECOGNITIONDIFFERENTIALACTIVE "SonarRecognitionDifferentialActive",SONARRECOGNITIONDIFFERENTIALPASSIVE "SonarRecognitionDifferentialPassive",
+        SONARSENSORTOMACHINERYDISTANCE "SonarSensorToMachineryDistance",SONARTOWLENGTH "SonarTowLength",
+        SONARMINIMUMDEPLOYMENTDEPTH "SonarMinimumDeploymentDepth",SONARMAXIMUMDEPLOYMENTDEPTH "SonarMaximumDeploymentDepth",SONARCZNUMBER "SonarCZNumber",
+        VISUALDETECTIONZOOMLEVEL*1.852 as "VisualDetectionZoomLevel",
+        VISUALCLASSIFICATIONZOOMLEVEL*1.852 as "VisualClassificationZoomLevel",IRDETECTIONZOOMLEVEL*1.852 as "IRDetectionZoomLevel",
+        IRCLASSIFICATIONZOOMLEVEL*1.852 as "IRClassificationZoomLevel",MINESWEEPWIDTH "MineSweepWidth",MINESWEEPMINIMUMDEPTH "MineSweepMinimumDepth",
+        MINESWEEPMAXIMUMDEPTH "MineSweepMaximumDepth",
+        MINESWEEPMAXIMUMSPEED "MineSweepMaximumSpeed",HYPOTHETICAL "Hypothetical",MINIMUMSIGNATURE_RADAR "MinimumSignature_Radar",
+        MINIMUMSIGNATURE_VISUAL "MinimumSignature_Visual",MINIMUMSIGNATURE_IR "MinimumSignature_IR",MINIMUMSIGNATURE_ESM "MinimumSignature_ESM",
+        MINIMUMSIGNATURE_ACTIVESONAR "MinimumSignature_ActiveSonar",MINIMUMSIGNATURE_PASSIVESONAR "MinimumSignature_PassiveSonar",
+        PARENTDIRID "ParentDirId",CONTINUETIME "ContinueTime",REUSINGCOUNT "ReusingCount",MINDEPLOYDISTANCE "MinDeployDistance",BLOCKINGZONCOEFFICIENT "blockingzoncoefficient",
+        STRONGBLOCKINGAREACOEFFICIENT "strongblockingareacoefficient",WEAKBLOCKINGAREACOEFFICIENT "weakblockingareacoefficient"
+    </sql>
+
+    <select id="selectRawByPrimaryKey" resultMap="BaseResultMap" parameterType="Integer" >
+        select
+        ID,GUID,NAME "Name",COMMENTS "Comments",
+        <choose>
+            <when test="_databaseId == 'dm'">
+                "TYPE" "Type",
+            </when>
+            <otherwise >
+                Type,
+            </otherwise>
+        </choose>
+        ROLE "Role",GENERATION "Generation",MASQUERADEAS "MasqueradeAs",MASQUERADEASGUID "MasqueradeAsGUID",RANGEMIN *1.852 as "RangeMin",RANGEMAX*1.852 as "RangeMax",ALTITUDEMIN "AltitudeMin",
+        ALTITUDEMAX "AltitudeMax",ALTITUDEMIN_ASL "AltitudeMin_ASL",ALTITUDEMAX_ASL "AltitudeMax_ASL",SCANINTERVAL "ScanInterval",RESOLUTIONRANGE*1.852 as "ResolutionRange",RESOLUTIONHEIGHT "ResolutionHeight",
+        RESOLUTIONANGLE "ResolutionAngle",DIRECTIONFINDINGACCURACY "DirectionFindingAccuracy",MAXCONTACTSAIR "MaxContactsAir",MAXCONTACTSSURFACE "MaxContactsSurface",
+        MAXCONTACTSSUBMARINE "MaxContactsSubmarine",MAXCONTACTSILLUMINATE "MaxContactsIlluminate",
+        AVAILABILITY "Availability",FREQUENCYUPPER "FrequencyUpper",FREQUENCYLOWER "FrequencyLower",FREQUENCYLOWERILLUMINATE "FrequencyLowerIlluminate",
+        FREQUENCYUPPERILLUMINATE "FrequencyUpperIlluminate",RADARHORIZONTALBEAMWIDTH "RadarHorizontalBeamwidth",
+        RADARVERTICALBEAMWIDTH "RadarVerticalBeamwidth",RADARSYSTEMNOISELEVEL "RadarSystemNoiseLevel",RADARPROCESSINGGAINLOSS "RadarProcessingGainLoss",
+        RADARPEAKPOWER "RadarPeakPower",RADARPULSEWIDTH "RadarPulseWidth",RADARBLINDTIME "RadarBlindTime",
+        RADARPRF "RadarPRF",RADARHORIZONTALBEAMWIDTHILLUMINATE "RadarHorizontalBeamwidthIlluminate",RADARVERTICALBEAMWIDTHILLUMINATE "RadarVerticalBeamwidthIlluminate",
+        RADARSYSTEMNOISELEVELILLUMINATE "RadarSystemNoiseLevelIlluminate",
+        RADARPROCESSINGGAINLOSSILLUMINATE "RadarProcessingGainLossIlluminate",RADARPEAKPOWERILLUMINATE "RadarPeakPowerIlluminate",RADARPULSEWIDTHILLUMINATE "RadarPulseWidthIlluminate",
+        RADARBLINDTIMEILLUMINATE "RadarBlindTimeIlluminate",
+        RADARPRFILLUMINATE "RadarPRFIlluminate",ESMSENSITIVITY "ESMSensitivity",ESMSYSTEMLOSS "ESMSystemLoss",ESMNUMBEROFCHANNELS "ESMNumberOfChannels",
+        ESMPRECISEEMITTERID "ESMPreciseEmitterID",ECMGAIN "ECMGain",ECMPEAKPOWER "ECMPeakPower",
+        ECMBANDWIDTH "ECMBandwidth",ECMNUMBEROFTARGETS "ECMNumberOfTargets",ECMPOKREDUCTION "ECMPoKReduction",SONARSOURCELEVEL "SonarSourceLevel",
+        SONARPULSELENGTH "SonarPulseLength",SONARDIRECTIVITYINDEX "SonarDirectivityIndex",
+        SONARRECOGNITIONDIFFERENTIALACTIVE "SonarRecognitionDifferentialActive",SONARRECOGNITIONDIFFERENTIALPASSIVE "SonarRecognitionDifferentialPassive",
+        SONARSENSORTOMACHINERYDISTANCE "SonarSensorToMachineryDistance",SONARTOWLENGTH "SonarTowLength",
+        SONARMINIMUMDEPLOYMENTDEPTH "SonarMinimumDeploymentDepth",SONARMAXIMUMDEPLOYMENTDEPTH "SonarMaximumDeploymentDepth",SONARCZNUMBER "SonarCZNumber",
+        VISUALDETECTIONZOOMLEVEL*1.852 as "VisualDetectionZoomLevel",
+        VISUALCLASSIFICATIONZOOMLEVEL*1.852 as "VisualClassificationZoomLevel",IRDETECTIONZOOMLEVEL*1.852 as "IRDetectionZoomLevel",
+        IRCLASSIFICATIONZOOMLEVEL*1.852 as "IRClassificationZoomLevel",MINESWEEPWIDTH "MineSweepWidth",MINESWEEPMINIMUMDEPTH "MineSweepMinimumDepth",
+        MINESWEEPMAXIMUMDEPTH "MineSweepMaximumDepth",
+        MINESWEEPMAXIMUMSPEED "MineSweepMaximumSpeed",HYPOTHETICAL "Hypothetical",MINIMUMSIGNATURE_RADAR "MinimumSignature_Radar",
+        MINIMUMSIGNATURE_VISUAL "MinimumSignature_Visual",MINIMUMSIGNATURE_IR "MinimumSignature_IR",MINIMUMSIGNATURE_ESM "MinimumSignature_ESM",
+        MINIMUMSIGNATURE_ACTIVESONAR "MinimumSignature_ActiveSonar",MINIMUMSIGNATURE_PASSIVESONAR "MinimumSignature_PassiveSonar",
+        PARENTDIRID "ParentDirId",CONTINUETIME "ContinueTime",REUSINGCOUNT "ReusingCount",MINDEPLOYDISTANCE "MinDeployDistance",BLOCKINGZONCOEFFICIENT "blockingzoncoefficient",
+        STRONGBLOCKINGAREACOEFFICIENT "strongblockingareacoefficient",WEAKBLOCKINGAREACOEFFICIENT "weakblockingareacoefficient"
+        from DATASENSOR
+        where GUID = #{guid,jdbcType=VARCHAR}
+    </select>
+
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="string">
+        <if test="_databaseId =='dm'">
+            select
+            ID "id",
+            GUID "guid",
+            NAME "NAME",
+            COMMENTS "comments",
+            "TYPE" "type",
+            CREATE_USER "createUser",
+            ROLE "role",
+            GENERATION "generation",
+            MASQUERADEAS "masqueradeas",
+            MASQUERADEASGUID "masqueradeasguid",
+            RANGEMIN "rangemin",
+            RANGEMAX "rangemax",
+            ALTITUDEMIN "altitudemin",
+            ALTITUDEMAX "altitudemax",
+            ALTITUDEMIN_ASL "altitudemin_asl",
+            ALTITUDEMAX_ASL "altitudemax_asl",
+            SCANINTERVAL "scaninterval",
+            RESOLUTIONRANGE "resolutionrange",
+            RESOLUTIONHEIGHT "resolutionheight",
+            RESOLUTIONANGLE "resolutionangle",
+            DIRECTIONFINDINGACCURACY "directionfindingaccuracy",
+            MAXCONTACTSAIR "maxcontactsair",
+            MAXCONTACTSSURFACE "maxcontactssurface",
+            MAXCONTACTSSUBMARINE "maxcontactssubmarine",
+            MAXCONTACTSILLUMINATE "maxcontactsilluminate",
+            AVAILABILITY "availability",
+            FREQUENCYUPPER "frequencyupper",
+            FREQUENCYLOWER "frequencylower",
+            FREQUENCYLOWERILLUMINATE "frequencylowerilluminate",
+            FREQUENCYUPPERILLUMINATE "frequencyupperilluminate",
+            RADARHORIZONTALBEAMWIDTH "radarhorizontalbeamwidth",
+            RADARVERTICALBEAMWIDTH "radarverticalbeamwidth",
+            RADARSYSTEMNOISELEVEL "radarsystemnoiselevel",
+            RADARPROCESSINGGAINLOSS "radarprocessinggainloss",
+            RADARPEAKPOWER "radarpeakpower",
+            RADARPULSEWIDTH "radarpulsewidth",
+            RADARBLINDTIME "radarblindtime",
+            RADARPRF "radarprf",
+            RADARHORIZONTALBEAMWIDTHILLUMINATE "radarhorizontalbeamwidthilluminate",
+            RADARVERTICALBEAMWIDTHILLUMINATE "radarverticalbeamwidthilluminate",
+            RADARSYSTEMNOISELEVELILLUMINATE "radarsystemnoiselevelilluminate",
+            RADARPROCESSINGGAINLOSSILLUMINATE "radarprocessinggainlossilluminate",
+            RADARPEAKPOWERILLUMINATE "radarpeakpowerilluminate",
+            RADARPULSEWIDTHILLUMINATE "radarpulsewidthilluminate",
+            RADARBLINDTIMEILLUMINATE "radarblindtimeilluminate",
+            RADARPRFILLUMINATE "radarprfilluminate",
+            ESMSENSITIVITY "esmsensitivity",
+            ESMSYSTEMLOSS "esmsystemloss",
+            ESMNUMBEROFCHANNELS "esmnumberofchannels",
+            ESMPRECISEEMITTERID "esmpreciseemitterid",
+            ECMGAIN "ecmgain",
+            ECMPEAKPOWER "ecmpeakpower",
+            ECMBANDWIDTH "ecmbandwidth",
+            ECMNUMBEROFTARGETS "ecmnumberoftargets",
+            ECMPOKREDUCTION "ecmpokreduction",
+            SONARSOURCELEVEL "sonarsourcelevel",
+            SONARPULSELENGTH "sonarpulselength",
+            SONARDIRECTIVITYINDEX "sonardirectivityindex",
+            SONARRECOGNITIONDIFFERENTIALACTIVE "sonarrecognitiondifferentialactive",
+            SONARRECOGNITIONDIFFERENTIALPASSIVE "sonarrecognitiondifferentialpassive",
+            SONARSENSORTOMACHINERYDISTANCE "sonarsensortomachinerydistance",
+            SONARTOWLENGTH "sonartowlength",
+            SONARMINIMUMDEPLOYMENTDEPTH "sonarminimumdeploymentdepth",
+            SONARMAXIMUMDEPLOYMENTDEPTH "sonarmaximumdeploymentdepth",
+            SONARCZNUMBER "sonarcznumber",
+            VISUALDETECTIONZOOMLEVEL "visualdetectionzoomlevel",
+            VISUALCLASSIFICATIONZOOMLEVEL "visualclassificationzoomlevel",
+            IRDETECTIONZOOMLEVEL "irdetectionzoomlevel",
+            IRCLASSIFICATIONZOOMLEVEL "irclassificationzoomlevel",
+            MINESWEEPWIDTH "minesweepwidth",
+            MINESWEEPMINIMUMDEPTH "minesweepminimumdepth",
+            MINESWEEPMAXIMUMDEPTH "minesweepmaximumdepth",
+            MINESWEEPMAXIMUMSPEED "minesweepmaximumspeed",
+            HYPOTHETICAL "hypothetical",
+            MINIMUMSIGNATURE_RADAR "minimumsignature_radar",
+            MINIMUMSIGNATURE_VISUAL "minimumsignature_visual",
+            MINIMUMSIGNATURE_IR "minimumsignature_ir",
+            MINIMUMSIGNATURE_ESM "minimumsignature_esm",
+            MINIMUMSIGNATURE_ACTIVESONAR "minimumsignature_activesonar",
+            MINIMUMSIGNATURE_PASSIVESONAR "minimumsignature_passivesonar",
+            PARENTDIRID "parentdirid",
+            CONTINUETIME "continuetime",
+            REUSINGCOUNT "reusingcount",
+            MINDEPLOYDISTANCE "mindeploydistance",
+            BLOCKINGZONCOEFFICIENT "blockingzoncoefficient",
+            STRONGBLOCKINGAREACOEFFICIENT "strongblockingareacoefficient",
+            WEAKBLOCKINGAREACOEFFICIENT "weakblockingareacoefficient"
+            from DATASENSOR
+            where GUID = #{guid,jdbcType=VARCHAR}
+        </if>
+        <if test="_databaseId =='mysql'">
+            select
+            ID id,
+            GUID guid,
+            NAME NAME,
+            COMMENTS comments,
+            TYPE type,
+            CREATE_USER createUser,
+            ROLE role,
+            GENERATION generation,
+            MASQUERADEAS masqueradeas,
+            MASQUERADEASGUID masqueradeasguid,
+            RANGEMIN rangemin,
+            RANGEMAX rangemax,
+            ALTITUDEMIN altitudemin,
+            ALTITUDEMAX altitudemax,
+            ALTITUDEMIN_ASL altitudemin_asl,
+            ALTITUDEMAX_ASL altitudemax_asl,
+            SCANINTERVAL scaninterval,
+            RESOLUTIONRANGE resolutionrange,
+            RESOLUTIONHEIGHT resolutionheight,
+            RESOLUTIONANGLE resolutionangle,
+            DIRECTIONFINDINGACCURACY directionfindingaccuracy,
+            MAXCONTACTSAIR maxcontactsair,
+            MAXCONTACTSSURFACE maxcontactssurface,
+            MAXCONTACTSSUBMARINE maxcontactssubmarine,
+            MAXCONTACTSILLUMINATE maxcontactsilluminate,
+            AVAILABILITY availability,
+            FREQUENCYUPPER frequencyupper,
+            FREQUENCYLOWER frequencylower,
+            FREQUENCYLOWERILLUMINATE frequencylowerilluminate,
+            FREQUENCYUPPERILLUMINATE frequencyupperilluminate,
+            RADARHORIZONTALBEAMWIDTH radarhorizontalbeamwidth,
+            RADARVERTICALBEAMWIDTH radarverticalbeamwidth,
+            RADARSYSTEMNOISELEVEL radarsystemnoiselevel,
+            RADARPROCESSINGGAINLOSS radarprocessinggainloss,
+            RADARPEAKPOWER radarpeakpower,
+            RADARPULSEWIDTH radarpulsewidth,
+            RADARBLINDTIME radarblindtime,
+            RADARPRF radarprf,
+            RADARHORIZONTALBEAMWIDTHILLUMINATE radarhorizontalbeamwidthilluminate,
+            RADARVERTICALBEAMWIDTHILLUMINATE radarverticalbeamwidthilluminate,
+            RADARSYSTEMNOISELEVELILLUMINATE radarsystemnoiselevelilluminate,
+            RADARPROCESSINGGAINLOSSILLUMINATE radarprocessinggainlossilluminate,
+            RADARPEAKPOWERILLUMINATE radarpeakpowerilluminate,
+            RADARPULSEWIDTHILLUMINATE radarpulsewidthilluminate,
+            RADARBLINDTIMEILLUMINATE radarblindtimeilluminate,
+            RADARPRFILLUMINATE radarprfilluminate,
+            ESMSENSITIVITY esmsensitivity,
+            ESMSYSTEMLOSS esmsystemloss,
+            ESMNUMBEROFCHANNELS esmnumberofchannels,
+            ESMPRECISEEMITTERID esmpreciseemitterid,
+            ECMGAIN ecmgain,
+            ECMPEAKPOWER ecmpeakpower,
+            ECMBANDWIDTH ecmbandwidth,
+            ECMNUMBEROFTARGETS ecmnumberoftargets,
+            ECMPOKREDUCTION ecmpokreduction,
+            SONARSOURCELEVEL sonarsourcelevel,
+            SONARPULSELENGTH sonarpulselength,
+            SONARDIRECTIVITYINDEX sonardirectivityindex,
+            SONARRECOGNITIONDIFFERENTIALACTIVE sonarrecognitiondifferentialactive,
+            SONARRECOGNITIONDIFFERENTIALPASSIVE sonarrecognitiondifferentialpassive,
+            SONARSENSORTOMACHINERYDISTANCE sonarsensortomachinerydistance,
+            SONARTOWLENGTH sonartowlength,
+            SONARMINIMUMDEPLOYMENTDEPTH sonarminimumdeploymentdepth,
+            SONARMAXIMUMDEPLOYMENTDEPTH sonarmaximumdeploymentdepth,
+            SONARCZNUMBER sonarcznumber,
+            VISUALDETECTIONZOOMLEVEL visualdetectionzoomlevel,
+            VISUALCLASSIFICATIONZOOMLEVEL visualclassificationzoomlevel,
+            IRDETECTIONZOOMLEVEL irdetectionzoomlevel,
+            IRCLASSIFICATIONZOOMLEVEL irclassificationzoomlevel,
+            MINESWEEPWIDTH minesweepwidth,
+            MINESWEEPMINIMUMDEPTH minesweepminimumdepth,
+            MINESWEEPMAXIMUMDEPTH minesweepmaximumdepth,
+            MINESWEEPMAXIMUMSPEED minesweepmaximumspeed,
+            HYPOTHETICAL hypothetical,
+            MINIMUMSIGNATURE_RADAR minimumsignature_radar,
+            MINIMUMSIGNATURE_VISUAL minimumsignature_visual,
+            MINIMUMSIGNATURE_IR minimumsignature_ir,
+            MINIMUMSIGNATURE_ESM minimumsignature_esm,
+            MINIMUMSIGNATURE_ACTIVESONAR minimumsignature_activesonar,
+            MINIMUMSIGNATURE_PASSIVESONAR minimumsignature_passivesonar,
+            PARENTDIRID parentdirid,
+            CONTINUETIME continuetime,
+            REUSINGCOUNT reusingcount,
+            MINDEPLOYDISTANCE mindeploydistance,
+            BLOCKINGZONCOEFFICIENT blockingzoncoefficient,
+            STRONGBLOCKINGAREACOEFFICIENT strongblockingareacoefficient,
+            WEAKBLOCKINGAREACOEFFICIENT weakblockingareacoefficient
+            from DATASENSOR
+            where GUID = #{guid,jdbcType=VARCHAR}
+        </if>
+    </select>
+
+    <select id="selectByGuid" resultType="map" parameterType="string">
+        <if test="_databaseId =='dm'">
+            SELECT
+            ID "id",
+            GUID "guid",
+            NAME "NAME",
+            COMMENTS "comments",
+            "TYPE" "type",
+            CREATE_USER "createUser",
+            ROLE "role",
+            GENERATION "generation",
+            MASQUERADEAS "masqueradeas",
+            MASQUERADEASGUID "masqueradeasguid",
+            RANGEMIN "rangemin",
+            RANGEMAX "rangemax",
+            ALTITUDEMIN "altitudemin",
+            ALTITUDEMAX "altitudemax",
+            ALTITUDEMIN_ASL "altitudemin_asl",
+            ALTITUDEMAX_ASL "altitudemax_asl",
+            SCANINTERVAL "scaninterval",
+            RESOLUTIONRANGE "resolutionrange",
+            RESOLUTIONHEIGHT "resolutionheight",
+            RESOLUTIONANGLE "resolutionangle",
+            DIRECTIONFINDINGACCURACY "directionfindingaccuracy",
+            MAXCONTACTSAIR "maxcontactsair",
+            MAXCONTACTSSURFACE "maxcontactssurface",
+            MAXCONTACTSSUBMARINE "maxcontactssubmarine",
+            MAXCONTACTSILLUMINATE "maxcontactsilluminate",
+            AVAILABILITY "availability",
+            FREQUENCYUPPER "frequencyupper",
+            FREQUENCYLOWER "frequencylower",
+            FREQUENCYLOWERILLUMINATE "frequencylowerilluminate",
+            FREQUENCYUPPERILLUMINATE "frequencyupperilluminate",
+            RADARHORIZONTALBEAMWIDTH "radarhorizontalbeamwidth",
+            RADARVERTICALBEAMWIDTH "radarverticalbeamwidth",
+            RADARSYSTEMNOISELEVEL "radarsystemnoiselevel",
+            RADARPROCESSINGGAINLOSS "radarprocessinggainloss",
+            RADARPEAKPOWER "radarpeakpower",
+            RADARPULSEWIDTH "radarpulsewidth",
+            RADARBLINDTIME "radarblindtime",
+            RADARPRF "radarprf",
+            RADARHORIZONTALBEAMWIDTHILLUMINATE "radarhorizontalbeamwidthilluminate",
+            RADARVERTICALBEAMWIDTHILLUMINATE "radarverticalbeamwidthilluminate",
+            RADARSYSTEMNOISELEVELILLUMINATE "radarsystemnoiselevelilluminate",
+            RADARPROCESSINGGAINLOSSILLUMINATE "radarprocessinggainlossilluminate",
+            RADARPEAKPOWERILLUMINATE "radarpeakpowerilluminate",
+            RADARPULSEWIDTHILLUMINATE "radarpulsewidthilluminate",
+            RADARBLINDTIMEILLUMINATE "radarblindtimeilluminate",
+            RADARPRFILLUMINATE "radarprfilluminate",
+            ESMSENSITIVITY "esmsensitivity",
+            ESMSYSTEMLOSS "esmsystemloss",
+            ESMNUMBEROFCHANNELS "esmnumberofchannels",
+            ESMPRECISEEMITTERID "esmpreciseemitterid",
+            ECMGAIN "ecmgain",
+            ECMPEAKPOWER "ecmpeakpower",
+            ECMBANDWIDTH "ecmbandwidth",
+            ECMNUMBEROFTARGETS "ecmnumberoftargets",
+            ECMPOKREDUCTION "ecmpokreduction",
+            SONARSOURCELEVEL "sonarsourcelevel",
+            SONARPULSELENGTH "sonarpulselength",
+            SONARDIRECTIVITYINDEX "sonardirectivityindex",
+            SONARRECOGNITIONDIFFERENTIALACTIVE "sonarrecognitiondifferentialactive",
+            SONARRECOGNITIONDIFFERENTIALPASSIVE "sonarrecognitiondifferentialpassive",
+            SONARSENSORTOMACHINERYDISTANCE "sonarsensortomachinerydistance",
+            SONARTOWLENGTH "sonartowlength",
+            SONARMINIMUMDEPLOYMENTDEPTH "sonarminimumdeploymentdepth",
+            SONARMAXIMUMDEPLOYMENTDEPTH "sonarmaximumdeploymentdepth",
+            SONARCZNUMBER "sonarcznumber",
+            VISUALDETECTIONZOOMLEVEL "visualdetectionzoomlevel",
+            VISUALCLASSIFICATIONZOOMLEVEL "visualclassificationzoomlevel",
+            IRDETECTIONZOOMLEVEL "irdetectionzoomlevel",
+            IRCLASSIFICATIONZOOMLEVEL "irclassificationzoomlevel",
+            MINESWEEPWIDTH "minesweepwidth",
+            MINESWEEPMINIMUMDEPTH "minesweepminimumdepth",
+            MINESWEEPMAXIMUMDEPTH "minesweepmaximumdepth",
+            MINESWEEPMAXIMUMSPEED "minesweepmaximumspeed",
+            HYPOTHETICAL "hypothetical",
+            MINIMUMSIGNATURE_RADAR "minimumsignature_radar",
+            MINIMUMSIGNATURE_VISUAL "minimumsignature_visual",
+            MINIMUMSIGNATURE_IR "minimumsignature_ir",
+            MINIMUMSIGNATURE_ESM "minimumsignature_esm",
+            MINIMUMSIGNATURE_ACTIVESONAR "minimumsignature_activesonar",
+            MINIMUMSIGNATURE_PASSIVESONAR "minimumsignature_passivesonar",
+            PARENTDIRID "parentdirid",
+            CONTINUETIME "continuetime",
+            REUSINGCOUNT "reusingcount",
+            MINDEPLOYDISTANCE "mindeploydistance",
+            BLOCKINGZONCOEFFICIENT "blockingzoncoefficient",
+            STRONGBLOCKINGAREACOEFFICIENT "strongblockingareacoefficient",
+            WEAKBLOCKINGAREACOEFFICIENT "weakblockingareacoefficient"
+            FROM
+            DATASENSOR
+            where GUID = #{guid,jdbcType=VARCHAR}
+        </if>
+        <if test="_databaseId =='mysql'">
+            SELECT
+            ID id,
+            GUID guid,
+            NAME NAME,
+            COMMENTS comments,
+            TYPE type,
+            CREATE_USER createUser,
+            ROLE role,
+            GENERATION generation,
+            MASQUERADEAS masqueradeas,
+            MASQUERADEASGUID masqueradeasguid,
+            RANGEMIN rangemin,
+            RANGEMAX rangemax,
+            ALTITUDEMIN altitudemin,
+            ALTITUDEMAX altitudemax,
+            ALTITUDEMIN_ASL altitudemin_asl,
+            ALTITUDEMAX_ASL altitudemax_asl,
+            SCANINTERVAL scaninterval,
+            RESOLUTIONRANGE resolutionrange,
+            RESOLUTIONHEIGHT resolutionheight,
+            RESOLUTIONANGLE resolutionangle,
+            DIRECTIONFINDINGACCURACY directionfindingaccuracy,
+            MAXCONTACTSAIR maxcontactsair,
+            MAXCONTACTSSURFACE maxcontactssurface,
+            MAXCONTACTSSUBMARINE maxcontactssubmarine,
+            MAXCONTACTSILLUMINATE maxcontactsilluminate,
+            AVAILABILITY availability,
+            FREQUENCYUPPER frequencyupper,
+            FREQUENCYLOWER frequencylower,
+            FREQUENCYLOWERILLUMINATE frequencylowerilluminate,
+            FREQUENCYUPPERILLUMINATE frequencyupperilluminate,
+            RADARHORIZONTALBEAMWIDTH radarhorizontalbeamwidth,
+            RADARVERTICALBEAMWIDTH radarverticalbeamwidth,
+            RADARSYSTEMNOISELEVEL radarsystemnoiselevel,
+            RADARPROCESSINGGAINLOSS radarprocessinggainloss,
+            RADARPEAKPOWER radarpeakpower,
+            RADARPULSEWIDTH radarpulsewidth,
+            RADARBLINDTIME radarblindtime,
+            RADARPRF radarprf,
+            RADARHORIZONTALBEAMWIDTHILLUMINATE radarhorizontalbeamwidthilluminate,
+            RADARVERTICALBEAMWIDTHILLUMINATE radarverticalbeamwidthilluminate,
+            RADARSYSTEMNOISELEVELILLUMINATE radarsystemnoiselevelilluminate,
+            RADARPROCESSINGGAINLOSSILLUMINATE radarprocessinggainlossilluminate,
+            RADARPEAKPOWERILLUMINATE radarpeakpowerilluminate,
+            RADARPULSEWIDTHILLUMINATE radarpulsewidthilluminate,
+            RADARBLINDTIMEILLUMINATE radarblindtimeilluminate,
+            RADARPRFILLUMINATE radarprfilluminate,
+            ESMSENSITIVITY esmsensitivity,
+            ESMSYSTEMLOSS esmsystemloss,
+            ESMNUMBEROFCHANNELS esmnumberofchannels,
+            ESMPRECISEEMITTERID esmpreciseemitterid,
+            ECMGAIN ecmgain,
+            ECMPEAKPOWER ecmpeakpower,
+            ECMBANDWIDTH ecmbandwidth,
+            ECMNUMBEROFTARGETS ecmnumberoftargets,
+            ECMPOKREDUCTION ecmpokreduction,
+            SONARSOURCELEVEL sonarsourcelevel,
+            SONARPULSELENGTH sonarpulselength,
+            SONARDIRECTIVITYINDEX sonardirectivityindex,
+            SONARRECOGNITIONDIFFERENTIALACTIVE sonarrecognitiondifferentialactive,
+            SONARRECOGNITIONDIFFERENTIALPASSIVE sonarrecognitiondifferentialpassive,
+            SONARSENSORTOMACHINERYDISTANCE sonarsensortomachinerydistance,
+            SONARTOWLENGTH sonartowlength,
+            SONARMINIMUMDEPLOYMENTDEPTH sonarminimumdeploymentdepth,
+            SONARMAXIMUMDEPLOYMENTDEPTH sonarmaximumdeploymentdepth,
+            SONARCZNUMBER sonarcznumber,
+            VISUALDETECTIONZOOMLEVEL visualdetectionzoomlevel,
+            VISUALCLASSIFICATIONZOOMLEVEL visualclassificationzoomlevel,
+            IRDETECTIONZOOMLEVEL irdetectionzoomlevel,
+            IRCLASSIFICATIONZOOMLEVEL irclassificationzoomlevel,
+            MINESWEEPWIDTH minesweepwidth,
+            MINESWEEPMINIMUMDEPTH minesweepminimumdepth,
+            MINESWEEPMAXIMUMDEPTH minesweepmaximumdepth,
+            MINESWEEPMAXIMUMSPEED minesweepmaximumspeed,
+            HYPOTHETICAL hypothetical,
+            MINIMUMSIGNATURE_RADAR minimumsignature_radar,
+            MINIMUMSIGNATURE_VISUAL minimumsignature_visual,
+            MINIMUMSIGNATURE_IR minimumsignature_ir,
+            MINIMUMSIGNATURE_ESM minimumsignature_esm,
+            MINIMUMSIGNATURE_ACTIVESONAR minimumsignature_activesonar,
+            MINIMUMSIGNATURE_PASSIVESONAR minimumsignature_passivesonar,
+            PARENTDIRID parentdirid,
+            CONTINUETIME continuetime,
+            REUSINGCOUNT reusingcount,
+            MINDEPLOYDISTANCE mindeploydistance,
+            BLOCKINGZONCOEFFICIENT blockingzoncoefficient,
+            STRONGBLOCKINGAREACOEFFICIENT strongblockingareacoefficient,
+            WEAKBLOCKINGAREACOEFFICIENT weakblockingareacoefficient
+            FROM
+            DATASENSOR
+            where GUID = #{guid,jdbcType=VARCHAR}
+        </if>
+    </select>
+
+<!--    <delete id="deleteByListId" parameterType="java.lang.String" >-->
+<!--        delete from   DataSensor where GUID IN-->
+<!--        <foreach collection="ids" item="idString" open="(" close=")" separator="," >-->
+<!--            #{idString}-->
+<!--        </foreach>-->
+<!--         and create_user = #{userId};-->
+<!--        delete from   DataSensorCodes where GUID IN-->
+<!--        <foreach collection="ids" item="idString" open="(" close=")" separator="," >-->
+<!--            #{idString}-->
+<!--        </foreach>-->
+<!--         and create_user = #{userId};-->
+<!--        delete from   DataSensorCapabilities where GUID IN-->
+<!--        <foreach collection="ids" item="idString" open="(" close=")" separator="," >-->
+<!--            #{idString}-->
+<!--        </foreach>-->
+<!--         and create_user = #{userId};-->
+<!--        delete from   DataSensorFrequencyIlluminate where GUID IN-->
+<!--        <foreach collection="ids" item="idString" open="(" close=")" separator="," >-->
+<!--            #{idString}-->
+<!--        </foreach>-->
+<!--         and create_user = #{userId};-->
+<!--        delete from   DataSensorFrequencySearchAndTrack where GUID IN-->
+<!--        <foreach collection="ids" item="idString" open="(" close=")" separator="," >-->
+<!--            #{idString}-->
+<!--        </foreach>-->
+<!--         and create_user = #{userId};-->
+<!--        delete from   datasensordetectability where GUID IN-->
+<!--        <foreach collection="ids" item="idString" open="(" close=")" separator="," >-->
+<!--            #{idString}-->
+<!--        </foreach>-->
+<!--         and create_user = #{userId};-->
+<!--        delete from   datasensorelectronicreconnaissancerability where GUID IN-->
+<!--        <foreach collection="ids" item="idString" open="(" close=")" separator="," >-->
+<!--            #{idString}-->
+<!--        </foreach>-->
+<!--         and create_user = #{userId};-->
+<!--        delete from   dataradarradiateopmodefeature where GUID IN-->
+<!--        <foreach collection="ids" item="idString" open="(" close=")" separator="," >-->
+<!--            #{idString}-->
+<!--        </foreach>-->
+<!--         and create_user = #{userId};-->
+<!--        delete from   datasensorsensorgroups where GUID IN-->
+<!--        <foreach collection="ids" item="idString" open="(" close=")" separator="," >-->
+<!--            #{idString}-->
+<!--        </foreach>-->
+<!--        and create_user = #{userId};-->
+<!--    </delete>-->
+    <delete id="deleteByListId" parameterType="java.lang.String" >
+        delete from   DATASENSOR where GUID IN
+        <foreach collection="ids" item="idString" open="(" close=")" separator="," >
+            #{idString}
+        </foreach>;
+        delete from   DATASENSORCODES where GUID IN
+        <foreach collection="ids" item="idString" open="(" close=")" separator="," >
+            #{idString}
+        </foreach>;
+        delete from   DATASENSORCAPABILITIES where GUID IN
+        <foreach collection="ids" item="idString" open="(" close=")" separator="," >
+            #{idString}
+        </foreach>;
+        delete from   DATASENSORFREQUENCYILLUMINATE where GUID IN
+        <foreach collection="ids" item="idString" open="(" close=")" separator="," >
+            #{idString}
+        </foreach>;
+        delete from   DATASENSORFREQUENCYSEARCHANDTRACK where GUID IN
+        <foreach collection="ids" item="idString" open="(" close=")" separator="," >
+            #{idString}
+        </foreach>;
+        delete from   DATASENSORDETECTABILITY where GUID IN
+        <foreach collection="ids" item="idString" open="(" close=")" separator="," >
+            #{idString}
+        </foreach>;
+        delete from   DATASENSORELECTRONICRECONNAISSANCERABILITY where GUID IN
+        <foreach collection="ids" item="idString" open="(" close=")" separator="," >
+            #{idString}
+        </foreach>;
+        delete from   DATARADARRADIATEOPMODEFEATURE where GUID IN
+        <foreach collection="ids" item="idString" open="(" close=")" separator="," >
+            #{idString}
+        </foreach>;
+        delete from   DATASENSORSENSORGROUPS where GUID IN
+        <foreach collection="ids" item="idString" open="(" close=")" separator="," >
+            #{idString}
+        </foreach>;
+    </delete>
+</mapper>

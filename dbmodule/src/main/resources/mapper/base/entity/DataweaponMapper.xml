@@ -1,0 +1,795 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hsfw.dbmodule.dao.base.entity.DataweaponMapper">
+  <resultMap id="BaseResultMap" type="com.hsfw.dbmodule.entity.base.entitymodel.Dataweapon" >
+    <result column="ID" property="id" jdbcType="INTEGER" />
+    <result column="GUID" property="guid" jdbcType="VARCHAR" />
+    <result column="Name" property="name" jdbcType="VARCHAR" />
+    <result column="Comments" property="comments" jdbcType="VARCHAR" />
+    <result column="Type" property="type" jdbcType="INTEGER" />
+    <result column="Generation" property="generation" jdbcType="INTEGER" />
+    <result column="Length" property="length" jdbcType="DOUBLE" />
+    <result column="Span" property="span" jdbcType="DOUBLE" />
+    <result column="Diameter" property="diameter" jdbcType="DOUBLE" />
+    <result column="Weight" property="weight" jdbcType="INTEGER" />
+    <result column="BurnoutWeight" property="burnoutweight" jdbcType="INTEGER" />
+    <result column="CruiseAltitude" property="cruisealtitude" jdbcType="DOUBLE" />
+    <result column="CruiseAltitude_ASL" property="cruisealtitude_asl" jdbcType="DOUBLE" />
+    <result column="WaypointNumber" property="waypointnumber" jdbcType="INTEGER" />
+    <result column="IlluminationTime" property="illuminationtime" jdbcType="INTEGER" />
+    <result column="CEP" property="cep" jdbcType="INTEGER" />
+    <result column="CEPSurface" property="cepsurface" jdbcType="INTEGER" />
+    <result column="AirPoK" property="airpok" jdbcType="DOUBLE" />
+    <result column="SurfacePoK" property="surfacepok" jdbcType="DOUBLE" />
+    <result column="LandPoK" property="landpok" jdbcType="DOUBLE" />
+    <result column="SubsurfacePoK" property="subsurfacepok" jdbcType="DOUBLE" />
+    <result column="ClimbRate" property="climbrate" jdbcType="DOUBLE" />
+    <result column="AirRangeMax" property="airrangemax" jdbcType="DOUBLE" />
+    <result column="AirRangeMin" property="airrangemin" jdbcType="DOUBLE" />
+    <result column="SurfaceRangeMax" property="surfacerangemax" jdbcType="DOUBLE" />
+    <result column="SurfaceRangeMin" property="surfacerangemin" jdbcType="DOUBLE" />
+    <result column="LandRangeMax" property="landrangemax" jdbcType="DOUBLE" />
+    <result column="LandRangeMin" property="landrangemin" jdbcType="DOUBLE" />
+    <result column="SubsurfaceRangeMax" property="subsurfacerangemax" jdbcType="DOUBLE" />
+    <result column="SubsurfaceRangeMin" property="subsurfacerangemin" jdbcType="DOUBLE" />
+    <result column="LaunchSpeedMax" property="launchspeedmax" jdbcType="INTEGER" />
+    <result column="LaunchSpeedMin" property="launchspeedmin" jdbcType="INTEGER" />
+    <result column="LaunchAltitudeMax" property="launchaltitudemax" jdbcType="DOUBLE" />
+    <result column="LaunchAltitudeMin" property="launchaltitudemin" jdbcType="DOUBLE" />
+    <result column="LaunchAltitudeMax_ASL" property="launchaltitudemax_asl" jdbcType="DOUBLE" />
+    <result column="LaunchAltitudeMin_ASL" property="launchaltitudemin_asl" jdbcType="DOUBLE" />
+    <result column="TargetSpeedMax" property="targetspeedmax" jdbcType="INTEGER" />
+    <result column="TargetSpeedMin" property="targetspeedmin" jdbcType="INTEGER" />
+    <result column="TargetAltitudeMax" property="targetaltitudemax" jdbcType="DOUBLE" />
+    <result column="TargetAltitudeMin" property="targetaltitudemin" jdbcType="DOUBLE" />
+    <result column="TargetAltitudeMax_ASL" property="targetaltitudemax_asl" jdbcType="DOUBLE" />
+    <result column="TargetAltitudeMin_ASL" property="targetaltitudemin_asl" jdbcType="DOUBLE" />
+    <result column="SnapUpDownAltitude" property="snapupdownaltitude" jdbcType="DOUBLE" />
+    <result column="CanActAsSensor" property="canactassensor" jdbcType="INTEGER" />
+    <result column="MaxFlightTime" property="maxflighttime" jdbcType="INTEGER" />
+    <result column="DetonationDelay" property="detonationdelay" jdbcType="INTEGER" />
+    <result column="TorpedoSpeedCruise" property="torpedospeedcruise" jdbcType="INTEGER" />
+    <result column="TorpedoRangeCruise" property="torpedorangecruise" jdbcType="DOUBLE" />
+    <result column="TorpedoSpeedFull" property="torpedospeedfull" jdbcType="INTEGER" />
+    <result column="TorpedoRangeFull" property="torpedorangefull" jdbcType="DOUBLE" />
+    <result column="Hypothetical" property="hypothetical" jdbcType="INTEGER" />
+    <result column="BuddyIlluminationForCEC" property="buddyilluminationforcec" jdbcType="INTEGER" />
+    <result column="Cargo_Type" property="cargo_type" jdbcType="INTEGER" />
+    <result column="Cargo_Mass" property="cargo_mass" jdbcType="DOUBLE" />
+    <result column="Cargo_Area" property="cargo_area" jdbcType="DOUBLE" />
+    <result column="Cargo_Crew" property="cargo_crew" jdbcType="DOUBLE" />
+    <result column="Cargo_Volume" property="cargo_volume" jdbcType="INTEGER" />
+    <result column="Cargo_ParadropCapable" property="cargo_paradropcapable" jdbcType="INTEGER" />
+    <result column="Cost" property="cost" jdbcType="DOUBLE" />
+    <result column="Model3D" property="model3d" jdbcType="VARCHAR" />
+    <result column="Description" property="description" jdbcType="VARCHAR" />
+    <result column="IconType" property="icontype" jdbcType="VARCHAR" />
+    <result column="OperatorCountry" property="operatorcountry" jdbcType="VARCHAR" />
+    <result column="ParentDirId" property="parentdirid" jdbcType="INTEGER" />
+    <result column="CommonIconType" property="commonicontype" jdbcType="VARCHAR" />
+    <result column="Deprecated" property="deprecated" jdbcType="VARCHAR" />
+    <result column="tacviewname" property="tacviewname" jdbcType="VARCHAR" />
+    <result column="sensorthermaldefenseprobability" property="sensorthermaldefenseprobability" jdbcType="DOUBLE" />
+    <result column="thermaleffectheldtime" property="thermaleffectheldtime" jdbcType="INTEGER" />
+    <result column="thermaleffectoutflowrate" property="thermaleffectoutflowrate" jdbcType="DOUBLE" />
+    <result column="laserintermittentlaunchwaitingtime" property="laserintermittentlaunchwaitingtime" jdbcType="INTEGER" />
+    <result column="laseronceexposureduration" property="laseronceexposureduration" jdbcType="INTEGER" />
+    <result column="quiltirradiationinterruptionmaxtime" property="quiltirradiationinterruptionmaxtime" jdbcType="INTEGER" />
+    <result column="microwavetrackingacceleration" property="microwavetrackingacceleration" jdbcType="DOUBLE" />
+    <result column="angleofillumination" property="angleofillumination" jdbcType="DOUBLE" />
+    <result column="commdevicedamagedistance" property="commdevicedamagedistance" jdbcType="DOUBLE" />
+    <result column="commdevicedamageprobality" property="commdevicedamageprobality" jdbcType="DOUBLE" />
+    <result column="microwavedistanceattenuationindex" property="microwavedistanceattenuationindex" jdbcType="DOUBLE" />
+    <result column="lowerfrequencylimmit" property="lowerfrequencylimmit" jdbcType="DOUBLE" />
+    <result column="upperfrequencylimmit" property="upperfrequencylimmit" jdbcType="DOUBLE" />
+    <result column="microwavepathattenuationdistancecoefficient" property="microwavepathattenuationdistancecoefficient" jdbcType="DOUBLE" />
+    <result column="sensoedamagedistance" property="sensoedamagedistance" jdbcType="DOUBLE" />
+    <result column="sersondamageprobality" property="sersondamageprobality" jdbcType="DOUBLE" />
+    <result column="microwaveunitdamagedistance" property="microwaveunitdamagedistance" jdbcType="DOUBLE" />
+    <result column="beamtype" property="beamtype" jdbcType="INTEGER" />
+    <result column="microwaveweaponpower" property="microwaveweaponpower" jdbcType="DOUBLE" />
+    <result column="ratioofmicrowaveweaponpowertodamage" property="ratioofmicrowaveweaponpowertodamage" jdbcType="DOUBLE" />
+    <result column="electromagneticaccumulationpercentage" property="electromagneticaccumulationpercentage" jdbcType="DOUBLE" />
+    <result column="retentiontimeofelectromagneticeffect" property="retentiontimeofelectromagneticeffect" jdbcType="INTEGER" />
+    <result column="lossrateofelectromagneticeffect" property="lossrateofelectromagneticeffect" jdbcType="DOUBLE" />
+    <result column="microwaveweaponmaxdurationofrecovery" property="microwaveweaponmaxdurationofrecovery" jdbcType="INTEGER" />
+    <result column="microwaveweapononceexposureduration" property="microwaveweapononceexposureduration" jdbcType="INTEGER" />
+    <result column="pulseemissionrate" property="pulseemissionrate" jdbcType="INTEGER" />
+    <result column="dbinertialnaverrordistance" property="dbinertialnaverrordistance" jdbcType="FLOAT" />
+    <result column="dbinertialnaverrorangle" property="dbinertialnaverrorangle" jdbcType="FLOAT" />
+    <result column="errorinertialnavangle" property="errorinertialnavangle" jdbcType="DOUBLE" />
+  </resultMap>
+  <sql id="Base_Column_List" >
+	ID,GUID,NAME "Name",COMMENTS "Comments",
+      <choose>
+          <when test="_databaseId == 'dm'">
+              "Type" "Type",
+              "SPAN" "Span",
+          </when>
+          <otherwise >
+              Type,
+          </otherwise>
+      </choose>
+      Generation "Generation",LENGTH "Length",DIAMETER "Diameter",WEIGHT "Weight",BURNOUTWEIGHT "BurnoutWeight",CRUISEALTITUDE "CruiseAltitude",CRUISEALTITUDE_ASL "CruiseAltitude_ASL",WAYPOINTNUMBER "WaypointNumber",
+      ILLUMINATIONTIME "IlluminationTime",CEP,CEPSURFACE "CEPSurface",AIRPOK "AirPoK",SURFACEPOK "SurfacePoK",LANDPOK "LandPoK",SUBSURFACEPOK "SubsurfacePoK",
+      CLIMBRATE "ClimbRate",AIRRANGEMAX*1.852 as "AirRangeMax",AIRRANGEMIN*1.852 as "AirRangeMin",SURFACERANGEMAX*1.852 as "SurfaceRangeMax",
+      SURFACERANGEMIN*1.852 as "SurfaceRangeMin",LANDRANGEMAX*1.852 as "LandRangeMax",LANDRANGEMIN*1.852 as "LandRangeMin",
+      SUBSURFACERANGEMAX*1.852 as "SubsurfaceRangeMax",SUBSURFACERANGEMIN*1.852 as "SubsurfaceRangeMin",LAUNCHSPEEDMAX "LaunchSpeedMax",LAUNCHSPEEDMIN "LaunchSpeedMin",LAUNCHALTITUDEMAX "LaunchAltitudeMax",
+      LAUNCHALTITUDEMIN "LaunchAltitudeMin",LAUNCHALTITUDEMAX_ASL "LaunchAltitudeMax_ASL",LAUNCHALTITUDEMIN_ASL "LaunchAltitudeMin_ASL",TARGETSPEEDMAX "TargetSpeedMax",TARGETSPEEDMIN "TargetSpeedMin",TARGETALTITUDEMAX "TargetAltitudeMax",
+      TARGETALTITUDEMIN "TargetAltitudeMin",TARGETALTITUDEMAX_ASL "TargetAltitudeMax_ASL",TARGETALTITUDEMIN_ASL "TargetAltitudeMin_ASL",SNAPUPDOWNALTITUDE "SnapUpDownAltitude",CANACTASSENSOR "CanActAsSensor",MAXFLIGHTTIME "MaxFlightTime",DETONATIONDELAY "DetonationDelay",
+      TORPEDOSPEEDCRUISE "TorpedoSpeedCruise",TORPEDORANGECRUISE*1.852 as "TorpedoRangeCruise",TORPEDOSPEEDFULL "TorpedoSpeedFull",TORPEDORANGEFULL*1.852 as "TorpedoRangeFull",HYPOTHETICAL "Hypothetical",BUDDYILLUMINATIONFORCEC "BuddyIlluminationForCEC",CARGO_TYPE "Cargo_Type",
+      CARGO_MASS "Cargo_Mass",CARGO_AREA "Cargo_Area",CARGO_CREW "Cargo_Crew",CARGO_VOLUME "Cargo_Volume",CARGO_PARADROPCAPABLE "Cargo_ParadropCapable",COST "Cost",MODEL3D "Model3D",DESCRIPTION "Description",ICONTYPE "IconType",OPERATORCOUNTRY "OperatorCountry",
+      PARENTDIRID "ParentDirId",COMMONICONTYPE "CommonIconType",DEPRECATED "Deprecated",TACVIEWNAME "tacviewname",SENSORTHERMALDEFENSEPROBABILITY "sensorthermaldefenseprobability",
+      THERMALEFFECTHELDTIME "thermaleffectheldtime",THERMALEFFECTOUTFLOWRATE "thermaleffectoutflowrate",LASERINTERMITTENTLAUNCHWAITINGTIME "laserintermittentlaunchwaitingtime",LASERONCEEXPOSUREDURATION "laseronceexposureduration",
+      QUILTIRRADIATIONINTERRUPTIONMAXTIME "quiltirradiationinterruptionmaxtime",MICROWAVETRACKINGACCELERATION "microwavetrackingacceleration",
+      ANGLEOFILLUMINATION "angleofillumination",COMMDEVICEDAMAGEDISTANCE "commdevicedamagedistance",COMMDEVICEDAMAGEPROBALITY "commdevicedamageprobality",MICROWAVEDISTANCEATTENUATIONINDEX "microwavedistanceattenuationindex",
+      LOWERFREQUENCYLIMMIT "lowerfrequencylimmit",UPPERFREQUENCYLIMMIT "upperfrequencylimmit",MICROWAVEPATHATTENUATIONDISTANCECOEFFICIENT "microwavepathattenuationdistancecoefficient",
+      SENSOEDAMAGEDISTANCE "sensoedamagedistance",SERSONDAMAGEPROBALITY "sersondamageprobality",MICROWAVEUNITDAMAGEDISTANCE "microwaveunitdamagedistance",BEAMTYPE "beamtype",MICROWAVEWEAPONPOWER "microwaveweaponpower",
+      RATIOOFMICROWAVEWEAPONPOWERTODAMAGE "ratioofmicrowaveweaponpowertodamage",ELECTROMAGNETICACCUMULATIONPERCENTAGE "electromagneticaccumulationpercentage",
+      RETENTIONTIMEOFELECTROMAGNETICEFFECT "retentiontimeofelectromagneticeffect",LOSSRATEOFELECTROMAGNETICEFFECT "lossrateofelectromagneticeffect",MICROWAVEWEAPONMAXDURATIONOFRECOVERY "microwaveweaponmaxdurationofrecovery",
+      MICROWAVEWEAPONONCEEXPOSUREDURATION "microwaveweapononceexposureduration",PULSEEMISSIONRATE "pulseemissionrate",
+      DBINERTIALNAVERRORDISTANCE "dbinertialnaverrordistance",DBINERTIALNAVERRORANGLE "dbinertialnaverrorangle",ERRORINERTIALNAVANGLE "errorinertialnavangle"
+</sql>
+    <select id="selectRawByPrimaryKey" resultType="com.hsfw.dbmodule.entity.base.entitymodel.Dataweapon">
+        <if test="_databaseId =='dm'">
+            SELECT
+            ID "id",
+            GUID "guid",
+            NAME "name",
+            COMMENTS "comments",
+            "TYPE" "type",
+            GENERATION "generation",
+            LENGTH "length",
+            SPAN "span",
+            DIAMETER "diameter",
+            WEIGHT "weight",
+            BURNOUTWEIGHT "burnoutweight",
+            CRUISEALTITUDE "cruisealtitude",
+            CRUISEALTITUDE_ASL "cruisealtitude_asl",
+            WAYPOINTNUMBER "waypointnumber",
+            ILLUMINATIONTIME "illuminationtime",
+            CEP "cep",
+            CEPSURFACE "cepsurface",
+            AIRPOK "airpok",
+            SURFACEPOK "surfacepok",
+            LANDPOK "landpok",
+            SUBSURFACEPOK "subsurfacepok",
+            CLIMBRATE "climbrate",
+            AIRRANGEMAX "airrangemax",
+            AIRRANGEMIN "airrangemin",
+            SURFACERANGEMAX "surfacerangemax",
+            SURFACERANGEMIN "surfacerangemin",
+            LANDRANGEMAX "landrangemax",
+            LANDRANGEMIN "landrangemin",
+            SUBSURFACERANGEMAX "subsurfacerangemax",
+            SUBSURFACERANGEMIN "subsurfacerangemin",
+            LAUNCHSPEEDMAX "launchspeedmax",
+            LAUNCHSPEEDMIN "launchspeedmin",
+            LAUNCHALTITUDEMAX "launchaltitudemax",
+            LAUNCHALTITUDEMIN "launchaltitudemin",
+            LAUNCHALTITUDEMAX_ASL "launchaltitudemax_asl",
+            LAUNCHALTITUDEMIN_ASL "launchaltitudemin_asl",
+            TARGETSPEEDMAX "targetspeedmax",
+            TARGETSPEEDMIN "targetspeedmin",
+            TARGETALTITUDEMAX "targetaltitudemax",
+            TARGETALTITUDEMIN "targetaltitudemin",
+            TARGETALTITUDEMAX_ASL "targetaltitudemax_asl",
+            TARGETALTITUDEMIN_ASL "targetaltitudemin_asl",
+            SNAPUPDOWNALTITUDE "snapupdownaltitude",
+            CANACTASSENSOR "canactassensor",
+            MAXFLIGHTTIME "maxflighttime",
+            DETONATIONDELAY "detonationdelay",
+            TORPEDOSPEEDCRUISE "torpedospeedcruise",
+            TORPEDORANGECRUISE "torpedorangecruise",
+            TORPEDOSPEEDFULL "torpedospeedfull",
+            TORPEDORANGEFULL "torpedorangefull",
+            HYPOTHETICAL "hypothetical",
+            BUDDYILLUMINATIONFORCEC "buddyilluminationforcec",
+            CARGO_TYPE "cargo_type",
+            CARGO_MASS "cargo_mass",
+            CARGO_VOLUME "cargo_volume",
+            CARGO_AREA "cargo_area",
+            CARGO_CREW "cargo_crew",
+            CARGO_PARADROPCAPABLE "cargo_paradropcapable",
+            COST "cost",
+            MODEL3D "model3d",
+            DESCRIPTION "description",
+            ICONTYPE "icontype",
+            OPERATORCOUNTRY "operatorcountry",
+            PARENTDIRID "parentdirid",
+            COMMONICONTYPE "commonicontype",
+            DEPRECATED "deprecated",
+            TACVIEWNAME "tacviewname",
+            SENSORTHERMALDEFENSEPROBABILITY "sensorthermaldefenseprobability",
+            THERMALEFFECTHELDTIME "thermaleffectheldtime",
+            THERMALEFFECTOUTFLOWRATE "thermaleffectoutflowrate",
+            LASERINTERMITTENTLAUNCHWAITINGTIME "laserintermittentlaunchwaitingtime",
+            LASERONCEEXPOSUREDURATION "laseronceexposureduration",
+            QUILTIRRADIATIONINTERRUPTIONMAXTIME "quiltirradiationinterruptionmaxtime",
+            MICROWAVETRACKINGACCELERATION "microwavetrackingacceleration",
+            ANGLEOFILLUMINATION "angleofillumination",
+            COMMDEVICEDAMAGEDISTANCE "commdevicedamagedistance",
+            COMMDEVICEDAMAGEPROBALITY "commdevicedamageprobality",
+            MICROWAVEDISTANCEATTENUATIONINDEX "microwavedistanceattenuationindex",
+            LOWERFREQUENCYLIMMIT "lowerfrequencylimmit",
+            UPPERFREQUENCYLIMMIT "upperfrequencylimmit",
+            MICROWAVEPATHATTENUATIONDISTANCECOEFFICIENT "microwavepathattenuationdistancecoefficient",
+            SENSOEDAMAGEDISTANCE "sensoedamagedistance",
+            SERSONDAMAGEPROBALITY "sersondamageprobality",
+            MICROWAVEUNITDAMAGEDISTANCE "microwaveunitdamagedistance",
+            BEAMTYPE "beamtype",
+            MICROWAVEWEAPONPOWER "microwaveweaponpower",
+            RATIOOFMICROWAVEWEAPONPOWERTODAMAGE "ratioofmicrowaveweaponpowertodamage",
+            ELECTROMAGNETICACCUMULATIONPERCENTAGE "electromagneticaccumulationpercentage",
+            RETENTIONTIMEOFELECTROMAGNETICEFFECT "retentiontimeofelectromagneticeffect",
+            LOSSRATEOFELECTROMAGNETICEFFECT "lossrateofelectromagneticeffect",
+            MICROWAVEWEAPONMAXDURATIONOFRECOVERY "microwaveweaponmaxdurationofrecovery",
+            MICROWAVEWEAPONONCEEXPOSUREDURATION "microwaveweapononceexposureduration",
+            PULSEEMISSIONRATE "pulseemissionrate",
+            DBINERTIALNAVERRORDISTANCE "dbinertialnaverrordistance",
+            DBINERTIALNAVERRORANGLE "dbinertialnaverrorangle",
+            ERRORINERTIALNAVANGLE "errorinertialnavangle"
+            FROM
+            DATAWEAPON
+            where GUID = #{guid,jdbcType=VARCHAR}
+        </if>
+        <if test="_databaseId =='mysql'">
+            SELECT
+            ID id,
+            GUID guid,
+            NAME name,
+            COMMENTS comments,
+            TYPE type,
+            GENERATION generation,
+            LENGTH length,
+            SPAN span,
+            DIAMETER diameter,
+            WEIGHT weight,
+            BURNOUTWEIGHT burnoutweight,
+            CRUISEALTITUDE cruisealtitude,
+            CRUISEALTITUDE_ASL cruisealtitude_asl,
+            WAYPOINTNUMBER waypointnumber,
+            ILLUMINATIONTIME illuminationtime,
+            CEP cep,
+            CEPSURFACE cepsurface,
+            AIRPOK airpok,
+            SURFACEPOK surfacepok,
+            LANDPOK landpok,
+            SUBSURFACEPOK subsurfacepok,
+            CLIMBRATE climbrate,
+            AIRRANGEMAX airrangemax,
+            AIRRANGEMIN airrangemin,
+            SURFACERANGEMAX surfacerangemax,
+            SURFACERANGEMIN surfacerangemin,
+            LANDRANGEMAX landrangemax,
+            LANDRANGEMIN landrangemin,
+            SUBSURFACERANGEMAX subsurfacerangemax,
+            SUBSURFACERANGEMIN subsurfacerangemin,
+            LAUNCHSPEEDMAX launchspeedmax,
+            LAUNCHSPEEDMIN launchspeedmin,
+            LAUNCHALTITUDEMAX launchaltitudemax,
+            LAUNCHALTITUDEMIN launchaltitudemin,
+            LAUNCHALTITUDEMAX_ASL launchaltitudemax_asl,
+            LAUNCHALTITUDEMIN_ASL launchaltitudemin_asl,
+            TARGETSPEEDMAX targetspeedmax,
+            TARGETSPEEDMIN targetspeedmin,
+            TARGETALTITUDEMAX targetaltitudemax,
+            TARGETALTITUDEMIN targetaltitudemin,
+            TARGETALTITUDEMAX_ASL targetaltitudemax_asl,
+            TARGETALTITUDEMIN_ASL targetaltitudemin_asl,
+            SNAPUPDOWNALTITUDE snapupdownaltitude,
+            CANACTASSENSOR canactassensor,
+            MAXFLIGHTTIME maxflighttime,
+            DETONATIONDELAY detonationdelay,
+            TORPEDOSPEEDCRUISE torpedospeedcruise,
+            TORPEDORANGECRUISE torpedorangecruise,
+            TORPEDOSPEEDFULL torpedospeedfull,
+            TORPEDORANGEFULL torpedorangefull,
+            HYPOTHETICAL hypothetical,
+            BUDDYILLUMINATIONFORCEC buddyilluminationforcec,
+            CARGO_TYPE cargo_type,
+            CARGO_MASS cargo_mass,
+            CARGO_VOLUME cargo_volume,
+            CARGO_AREA cargo_area,
+            CARGO_CREW cargo_crew,
+            CARGO_PARADROPCAPABLE cargo_paradropcapable,
+            COST cost,
+            MODEL3D model3d,
+            DESCRIPTION description,
+            ICONTYPE icontype,
+            OPERATORCOUNTRY operatorcountry,
+            PARENTDIRID parentdirid,
+            COMMONICONTYPE commonicontype,
+            DEPRECATED deprecated,
+            TACVIEWNAME tacviewname,
+            SENSORTHERMALDEFENSEPROBABILITY sensorthermaldefenseprobability,
+            THERMALEFFECTHELDTIME thermaleffectheldtime,
+            THERMALEFFECTOUTFLOWRATE thermaleffectoutflowrate,
+            LASERINTERMITTENTLAUNCHWAITINGTIME laserintermittentlaunchwaitingtime,
+            LASERONCEEXPOSUREDURATION laseronceexposureduration,
+            QUILTIRRADIATIONINTERRUPTIONMAXTIME quiltirradiationinterruptionmaxtime,
+            MICROWAVETRACKINGACCELERATION microwavetrackingacceleration,
+            ANGLEOFILLUMINATION angleofillumination,
+            COMMDEVICEDAMAGEDISTANCE commdevicedamagedistance,
+            COMMDEVICEDAMAGEPROBALITY commdevicedamageprobality,
+            MICROWAVEDISTANCEATTENUATIONINDEX microwavedistanceattenuationindex,
+            LOWERFREQUENCYLIMMIT lowerfrequencylimmit,
+            UPPERFREQUENCYLIMMIT upperfrequencylimmit,
+            MICROWAVEPATHATTENUATIONDISTANCECOEFFICIENT microwavepathattenuationdistancecoefficient,
+            SENSOEDAMAGEDISTANCE sensoedamagedistance,
+            SERSONDAMAGEPROBALITY sersondamageprobality,
+            MICROWAVEUNITDAMAGEDISTANCE microwaveunitdamagedistance,
+            BEAMTYPE beamtype,
+            MICROWAVEWEAPONPOWER microwaveweaponpower,
+            RATIOOFMICROWAVEWEAPONPOWERTODAMAGE ratioofmicrowaveweaponpowertodamage,
+            ELECTROMAGNETICACCUMULATIONPERCENTAGE electromagneticaccumulationpercentage,
+            RETENTIONTIMEOFELECTROMAGNETICEFFECT retentiontimeofelectromagneticeffect,
+            LOSSRATEOFELECTROMAGNETICEFFECT lossrateofelectromagneticeffect,
+            MICROWAVEWEAPONMAXDURATIONOFRECOVERY microwaveweaponmaxdurationofrecovery,
+            MICROWAVEWEAPONONCEEXPOSUREDURATION microwaveweapononceexposureduration,
+            PULSEEMISSIONRATE pulseemissionrate,
+            DBINERTIALNAVERRORDISTANCE dbinertialnaverrordistance,
+            DBINERTIALNAVERRORANGLE dbinertialnaverrorangle,
+            ERRORINERTIALNAVANGLE errorinertialnavangle
+            FROM
+            DATAWEAPON
+            where GUID = #{guid,jdbcType=VARCHAR}
+        </if>
+    </select>
+
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="string" >
+      <if test="_databaseId =='dm'">
+          SELECT
+          ID "id",
+          GUID "guid",
+          NAME "name",
+          COMMENTS "comments",
+          "TYPE" "type",
+          GENERATION "generation",
+          LENGTH "length",
+          "SPAN" "span",
+          DIAMETER "diameter",
+          WEIGHT "weight",
+          BURNOUTWEIGHT "burnoutweight",
+          CRUISEALTITUDE "cruisealtitude",
+          CRUISEALTITUDE_ASL "cruisealtitude_asl",
+          WAYPOINTNUMBER "waypointnumber",
+          ILLUMINATIONTIME "illuminationtime",
+          CEP "cep",
+          CEPSURFACE "cepsurface",
+          AIRPOK "airpok",
+          SURFACEPOK "surfacepok",
+          LANDPOK "landpok",
+          SUBSURFACEPOK "subsurfacepok",
+          CLIMBRATE "climbrate",
+          AIRRANGEMAX "airrangemax",
+          AIRRANGEMIN "airrangemin",
+          SURFACERANGEMAX "surfacerangemax",
+          SURFACERANGEMIN "surfacerangemin",
+          LANDRANGEMAX "landrangemax",
+          LANDRANGEMIN "landrangemin",
+          SUBSURFACERANGEMAX "subsurfacerangemax",
+          SUBSURFACERANGEMIN "subsurfacerangemin",
+          LAUNCHSPEEDMAX "launchspeedmax",
+          LAUNCHSPEEDMIN "launchspeedmin",
+          LAUNCHALTITUDEMAX "launchaltitudemax",
+          LAUNCHALTITUDEMIN "launchaltitudemin",
+          LAUNCHALTITUDEMAX_ASL "launchaltitudemax_asl",
+          LAUNCHALTITUDEMIN_ASL "launchaltitudemin_asl",
+          TARGETSPEEDMAX "targetspeedmax",
+          TARGETSPEEDMIN "targetspeedmin",
+          TARGETALTITUDEMAX "targetaltitudemax",
+          TARGETALTITUDEMIN "targetaltitudemin",
+          TARGETALTITUDEMAX_ASL "targetaltitudemax_asl",
+          TARGETALTITUDEMIN_ASL "targetaltitudemin_asl",
+          SNAPUPDOWNALTITUDE "snapupdownaltitude",
+          CANACTASSENSOR "canactassensor",
+          MAXFLIGHTTIME "maxflighttime",
+          DETONATIONDELAY "detonationdelay",
+          TORPEDOSPEEDCRUISE "torpedospeedcruise",
+          TORPEDORANGECRUISE "torpedorangecruise",
+          TORPEDOSPEEDFULL "torpedospeedfull",
+          TORPEDORANGEFULL "torpedorangefull",
+          HYPOTHETICAL "hypothetical",
+          BUDDYILLUMINATIONFORCEC "buddyilluminationforcec",
+          CARGO_TYPE "cargo_type",
+          CARGO_MASS "cargo_mass",
+          CARGO_VOLUME "cargo_volume",
+          CARGO_AREA "cargo_area",
+          CARGO_CREW "cargo_crew",
+          CARGO_PARADROPCAPABLE "cargo_paradropcapable",
+          COST "cost",
+          MODEL3D "model3d",
+          DESCRIPTION "description",
+          ICONTYPE "icontype",
+          OPERATORCOUNTRY "operatorcountry",
+          PARENTDIRID "parentdirid",
+          COMMONICONTYPE "commonicontype",
+          DEPRECATED "deprecated",
+          TACVIEWNAME "tacviewname",
+          CREATE_USER "createUser",
+          CREATE_DATE "create_date"
+          FROM
+          DATAWEAPON  where GUID = #{guid,jdbcType=VARCHAR}
+      </if>
+      <if test="_databaseId =='mysql'">
+          SELECT
+          ID id,
+          GUID guid,
+          NAME NAME,
+          COMMENTS comments,
+          TYPE type,
+          GENERATION generation,
+          LENGTH length,
+          SPAN span,
+          DIAMETER diameter,
+          WEIGHT weight,
+          BURNOUTWEIGHT burnoutweight,
+          CRUISEALTITUDE cruisealtitude,
+          CRUISEALTITUDE_ASL cruisealtitude_asl,
+          WAYPOINTNUMBER waypointnumber,
+          ILLUMINATIONTIME illuminationtime,
+          CEP cep,
+          CEPSURFACE cepsurface,
+          AIRPOK airpok,
+          SURFACEPOK surfacepok,
+          LANDPOK landpok,
+          SUBSURFACEPOK subsurfacepok,
+          CLIMBRATE climbrate,
+          AIRRANGEMAX airrangemax,
+          AIRRANGEMIN airrangemin,
+          SURFACERANGEMAX surfacerangemax,
+          SURFACERANGEMIN surfacerangemin,
+          LANDRANGEMAX landrangemax,
+          LANDRANGEMIN landrangemin,
+          SUBSURFACERANGEMAX subsurfacerangemax,
+          SUBSURFACERANGEMIN subsurfacerangemin,
+          LAUNCHSPEEDMAX launchspeedmax,
+          LAUNCHSPEEDMIN launchspeedmin,
+          LAUNCHALTITUDEMAX launchaltitudemax,
+          LAUNCHALTITUDEMIN launchaltitudemin,
+          LAUNCHALTITUDEMAX_ASL launchaltitudemax_asl,
+          LAUNCHALTITUDEMIN_ASL launchaltitudemin_asl,
+          TARGETSPEEDMAX targetspeedmax,
+          TARGETSPEEDMIN targetspeedmin,
+          TARGETALTITUDEMAX targetaltitudemax,
+          TARGETALTITUDEMIN targetaltitudemin,
+          TARGETALTITUDEMAX_ASL targetaltitudemax_asl,
+          TARGETALTITUDEMIN_ASL targetaltitudemin_asl,
+          SNAPUPDOWNALTITUDE snapupdownaltitude,
+          CANACTASSENSOR canactassensor,
+          MAXFLIGHTTIME maxflighttime,
+          DETONATIONDELAY detonationdelay,
+          TORPEDOSPEEDCRUISE torpedospeedcruise,
+          TORPEDORANGECRUISE torpedorangecruise,
+          TORPEDOSPEEDFULL torpedospeedfull,
+          TORPEDORANGEFULL torpedorangefull,
+          HYPOTHETICAL hypothetical,
+          BUDDYILLUMINATIONFORCEC buddyilluminationforcec,
+          CARGO_TYPE cargo_type,
+          CARGO_MASS cargo_mass,
+          CARGO_VOLUME cargo_volume,
+          CARGO_AREA cargo_area,
+          CARGO_CREW cargo_crew,
+          CARGO_PARADROPCAPABLE cargo_paradropcapable,
+          COST cost,
+          MODEL3D model3d,
+          DESCRIPTION description,
+          ICONTYPE icontype,
+          OPERATORCOUNTRY operatorcountry,
+          PARENTDIRID parentdirid,
+          COMMONICONTYPE commonicontype,
+          DEPRECATED deprecated,
+          TACVIEWNAME tacviewname,
+          CREATE_USER createUser,
+          CREATE_DATE create_date
+          FROM
+          DATAWEAPON where GUID = #{guid,jdbcType=VARCHAR}
+      </if>
+  </select>
+
+    <select id="selectByGuid" resultType="map" parameterType="string">
+        <if test="_databaseId =='dm'">
+            SELECT
+            ID "id",
+            GUID "guid",
+            NAME "NAME",
+            COMMENTS "comments",
+            "TYPE" "type",
+            GENERATION "generation",
+            LENGTH "length",
+            SPAN "span",
+            DIAMETER "diameter",
+            WEIGHT "weight",
+            BURNOUTWEIGHT "burnoutweight",
+            CRUISEALTITUDE "cruisealtitude",
+            CRUISEALTITUDE_ASL "cruisealtitude_asl",
+            WAYPOINTNUMBER "waypointnumber",
+            ILLUMINATIONTIME "illuminationtime",
+            CEP "cep",
+            CEPSURFACE "cepsurface",
+            AIRPOK "airpok",
+            SURFACEPOK "surfacepok",
+            LANDPOK "landpok",
+            SUBSURFACEPOK "subsurfacepok",
+            CLIMBRATE "climbrate",
+            AIRRANGEMAX "airrangemax",
+            AIRRANGEMIN "airrangemin",
+            SURFACERANGEMAX "surfacerangemax",
+            SURFACERANGEMIN "surfacerangemin",
+            LANDRANGEMAX "landrangemax",
+            LANDRANGEMIN "landrangemin",
+            SUBSURFACERANGEMAX "subsurfacerangemax",
+            SUBSURFACERANGEMIN "subsurfacerangemin",
+            LAUNCHSPEEDMAX "launchspeedmax",
+            LAUNCHSPEEDMIN "launchspeedmin",
+            LAUNCHALTITUDEMAX "launchaltitudemax",
+            LAUNCHALTITUDEMIN "launchaltitudemin",
+            LAUNCHALTITUDEMAX_ASL "launchaltitudemax_asl",
+            LAUNCHALTITUDEMIN_ASL "launchaltitudemin_asl",
+            TARGETSPEEDMAX "targetspeedmax",
+            TARGETSPEEDMIN "targetspeedmin",
+            TARGETALTITUDEMAX "targetaltitudemax",
+            TARGETALTITUDEMIN "targetaltitudemin",
+            TARGETALTITUDEMAX_ASL "targetaltitudemax_asl",
+            TARGETALTITUDEMIN_ASL "targetaltitudemin_asl",
+            SNAPUPDOWNALTITUDE "snapupdownaltitude",
+            CANACTASSENSOR "canactassensor",
+            MAXFLIGHTTIME "maxflighttime",
+            DETONATIONDELAY "detonationdelay",
+            TORPEDOSPEEDCRUISE "torpedospeedcruise",
+            TORPEDORANGECRUISE "torpedorangecruise",
+            TORPEDOSPEEDFULL "torpedospeedfull",
+            TORPEDORANGEFULL "torpedorangefull",
+            HYPOTHETICAL "hypothetical",
+            BUDDYILLUMINATIONFORCEC "buddyilluminationforcec",
+            CARGO_TYPE "cargo_type",
+            CARGO_MASS "cargo_mass",
+            CARGO_VOLUME "cargo_volume",
+            CARGO_AREA "cargo_area",
+            CARGO_CREW "cargo_crew",
+            CARGO_PARADROPCAPABLE "cargo_paradropcapable",
+            COST "cost",
+            MODEL3D "model3d",
+            DESCRIPTION "description",
+            ICONTYPE "icontype",
+            OPERATORCOUNTRY "operatorcountry",
+            PARENTDIRID "parentdirid",
+            COMMONICONTYPE "commonicontype",
+            DEPRECATED "deprecated",
+            TACVIEWNAME "tacviewname",
+            CREATE_USER "createUser",
+            CREATE_DATE "create_date"
+            FROM
+            DATAWEAPON where GUID = #{guid,jdbcType=VARCHAR}
+        </if>
+        <if test="_databaseId =='mysql'">
+            SELECT
+            ID id,
+            GUID guid,
+            NAME NAME,
+            COMMENTS comments,
+            TYPE type,
+            GENERATION generation,
+            LENGTH length,
+            SPAN span,
+            DIAMETER diameter,
+            WEIGHT weight,
+            BURNOUTWEIGHT burnoutweight,
+            CRUISEALTITUDE cruisealtitude,
+            CRUISEALTITUDE_ASL cruisealtitude_asl,
+            WAYPOINTNUMBER waypointnumber,
+            ILLUMINATIONTIME illuminationtime,
+            CEP cep,
+            CEPSURFACE cepsurface,
+            AIRPOK airpok,
+            SURFACEPOK surfacepok,
+            LANDPOK landpok,
+            SUBSURFACEPOK subsurfacepok,
+            CLIMBRATE climbrate,
+            AIRRANGEMAX airrangemax,
+            AIRRANGEMIN airrangemin,
+            SURFACERANGEMAX surfacerangemax,
+            SURFACERANGEMIN surfacerangemin,
+            LANDRANGEMAX landrangemax,
+            LANDRANGEMIN landrangemin,
+            SUBSURFACERANGEMAX subsurfacerangemax,
+            SUBSURFACERANGEMIN subsurfacerangemin,
+            LAUNCHSPEEDMAX launchspeedmax,
+            LAUNCHSPEEDMIN launchspeedmin,
+            LAUNCHALTITUDEMAX launchaltitudemax,
+            LAUNCHALTITUDEMIN launchaltitudemin,
+            LAUNCHALTITUDEMAX_ASL launchaltitudemax_asl,
+            LAUNCHALTITUDEMIN_ASL launchaltitudemin_asl,
+            TARGETSPEEDMAX targetspeedmax,
+            TARGETSPEEDMIN targetspeedmin,
+            TARGETALTITUDEMAX targetaltitudemax,
+            TARGETALTITUDEMIN targetaltitudemin,
+            TARGETALTITUDEMAX_ASL targetaltitudemax_asl,
+            TARGETALTITUDEMIN_ASL targetaltitudemin_asl,
+            SNAPUPDOWNALTITUDE snapupdownaltitude,
+            CANACTASSENSOR canactassensor,
+            MAXFLIGHTTIME maxflighttime,
+            DETONATIONDELAY detonationdelay,
+            TORPEDOSPEEDCRUISE torpedospeedcruise,
+            TORPEDORANGECRUISE torpedorangecruise,
+            TORPEDOSPEEDFULL torpedospeedfull,
+            TORPEDORANGEFULL torpedorangefull,
+            HYPOTHETICAL hypothetical,
+            BUDDYILLUMINATIONFORCEC buddyilluminationforcec,
+            CARGO_TYPE cargo_type,
+            CARGO_MASS cargo_mass,
+            CARGO_VOLUME cargo_volume,
+            CARGO_AREA cargo_area,
+            CARGO_CREW cargo_crew,
+            CARGO_PARADROPCAPABLE cargo_paradropcapable,
+            COST cost,
+            MODEL3D model3d,
+            DESCRIPTION description,
+            ICONTYPE icontype,
+            OPERATORCOUNTRY operatorcountry,
+            PARENTDIRID parentdirid,
+            COMMONICONTYPE commonicontype,
+            DEPRECATED deprecated,
+            TACVIEWNAME tacviewname,
+            CREATE_USER createUser,
+            CREATE_DATE create_date
+            FROM
+            DATAWEAPON where GUID = #{guid,jdbcType=VARCHAR}
+        </if>
+    </select>
+
+    <select id="selectByIdAndType" resultMap="BaseResultMap" parameterType="string" >
+        <if test="_databaseId =='dm'">
+            SELECT
+            ID "id",
+            GUID "guid",
+            NAME "name",
+            COMMENTS "comments",
+            "TYPE" "type",
+            GENERATION "generation",
+            LENGTH "length",
+            "SPAN" "span",
+            DIAMETER "diameter",
+            WEIGHT "weight",
+            BURNOUTWEIGHT "burnoutweight",
+            CRUISEALTITUDE "cruisealtitude",
+            CRUISEALTITUDE_ASL "cruisealtitude_asl",
+            WAYPOINTNUMBER "waypointnumber",
+            ILLUMINATIONTIME "illuminationtime",
+            CEP "cep",
+            CEPSURFACE "cepsurface",
+            AIRPOK "airpok",
+            SURFACEPOK "surfacepok",
+            LANDPOK "landpok",
+            SUBSURFACEPOK "subsurfacepok",
+            CLIMBRATE "climbrate",
+            AIRRANGEMAX "airrangemax",
+            AIRRANGEMIN "airrangemin",
+            SURFACERANGEMAX "surfacerangemax",
+            SURFACERANGEMIN "surfacerangemin",
+            LANDRANGEMAX "landrangemax",
+            LANDRANGEMIN "landrangemin",
+            SUBSURFACERANGEMAX "subsurfacerangemax",
+            SUBSURFACERANGEMIN "subsurfacerangemin",
+            LAUNCHSPEEDMAX "launchspeedmax",
+            LAUNCHSPEEDMIN "launchspeedmin",
+            LAUNCHALTITUDEMAX "launchaltitudemax",
+            LAUNCHALTITUDEMIN "launchaltitudemin",
+            LAUNCHALTITUDEMAX_ASL "launchaltitudemax_asl",
+            LAUNCHALTITUDEMIN_ASL "launchaltitudemin_asl",
+            TARGETSPEEDMAX "targetspeedmax",
+            TARGETSPEEDMIN "targetspeedmin",
+            TARGETALTITUDEMAX "targetaltitudemax",
+            TARGETALTITUDEMIN "targetaltitudemin",
+            TARGETALTITUDEMAX_ASL "targetaltitudemax_asl",
+            TARGETALTITUDEMIN_ASL "targetaltitudemin_asl",
+            SNAPUPDOWNALTITUDE "snapupdownaltitude",
+            CANACTASSENSOR "canactassensor",
+            MAXFLIGHTTIME "maxflighttime",
+            DETONATIONDELAY "detonationdelay",
+            TORPEDOSPEEDCRUISE "torpedospeedcruise",
+            TORPEDORANGECRUISE "torpedorangecruise",
+            TORPEDOSPEEDFULL "torpedospeedfull",
+            TORPEDORANGEFULL "torpedorangefull",
+            HYPOTHETICAL "hypothetical",
+            BUDDYILLUMINATIONFORCEC "buddyilluminationforcec",
+            CARGO_TYPE "cargo_type",
+            CARGO_MASS "cargo_mass",
+            CARGO_VOLUME "cargo_volume",
+            CARGO_AREA "cargo_area",
+            CARGO_CREW "cargo_crew",
+            CARGO_PARADROPCAPABLE "cargo_paradropcapable",
+            COST "cost",
+            MODEL3D "model3d",
+            DESCRIPTION "description",
+            ICONTYPE "icontype",
+            OPERATORCOUNTRY "operatorcountry",
+            PARENTDIRID "parentdirid",
+            COMMONICONTYPE "commonicontype",
+            DEPRECATED "deprecated",
+            TACVIEWNAME "tacviewname",
+            CREATE_USER "createUser",
+            CREATE_DATE "create_date"
+            FROM
+            DATAWEAPON  where GUID = #{guid,jdbcType=VARCHAR} and TYPE not in(1001,2005,2006,2007,2008,3001,3002,3003,3004,4003,4101,9001,9002,9003)
+        </if>
+        <if test="_databaseId =='mysql'">
+            SELECT
+            ID id,
+            GUID guid,
+            NAME NAME,
+            COMMENTS comments,
+            TYPE type,
+            GENERATION generation,
+            LENGTH length,
+            SPAN span,
+            DIAMETER diameter,
+            WEIGHT weight,
+            BURNOUTWEIGHT burnoutweight,
+            CRUISEALTITUDE cruisealtitude,
+            CRUISEALTITUDE_ASL cruisealtitude_asl,
+            WAYPOINTNUMBER waypointnumber,
+            ILLUMINATIONTIME illuminationtime,
+            CEP cep,
+            CEPSURFACE cepsurface,
+            AIRPOK airpok,
+            SURFACEPOK surfacepok,
+            LANDPOK landpok,
+            SUBSURFACEPOK subsurfacepok,
+            CLIMBRATE climbrate,
+            AIRRANGEMAX airrangemax,
+            AIRRANGEMIN airrangemin,
+            SURFACERANGEMAX surfacerangemax,
+            SURFACERANGEMIN surfacerangemin,
+            LANDRANGEMAX landrangemax,
+            LANDRANGEMIN landrangemin,
+            SUBSURFACERANGEMAX subsurfacerangemax,
+            SUBSURFACERANGEMIN subsurfacerangemin,
+            LAUNCHSPEEDMAX launchspeedmax,
+            LAUNCHSPEEDMIN launchspeedmin,
+            LAUNCHALTITUDEMAX launchaltitudemax,
+            LAUNCHALTITUDEMIN launchaltitudemin,
+            LAUNCHALTITUDEMAX_ASL launchaltitudemax_asl,
+            LAUNCHALTITUDEMIN_ASL launchaltitudemin_asl,
+            TARGETSPEEDMAX targetspeedmax,
+            TARGETSPEEDMIN targetspeedmin,
+            TARGETALTITUDEMAX targetaltitudemax,
+            TARGETALTITUDEMIN targetaltitudemin,
+            TARGETALTITUDEMAX_ASL targetaltitudemax_asl,
+            TARGETALTITUDEMIN_ASL targetaltitudemin_asl,
+            SNAPUPDOWNALTITUDE snapupdownaltitude,
+            CANACTASSENSOR canactassensor,
+            MAXFLIGHTTIME maxflighttime,
+            DETONATIONDELAY detonationdelay,
+            TORPEDOSPEEDCRUISE torpedospeedcruise,
+            TORPEDORANGECRUISE torpedorangecruise,
+            TORPEDOSPEEDFULL torpedospeedfull,
+            TORPEDORANGEFULL torpedorangefull,
+            HYPOTHETICAL hypothetical,
+            BUDDYILLUMINATIONFORCEC buddyilluminationforcec,
+            CARGO_TYPE cargo_type,
+            CARGO_MASS cargo_mass,
+            CARGO_VOLUME cargo_volume,
+            CARGO_AREA cargo_area,
+            CARGO_CREW cargo_crew,
+            CARGO_PARADROPCAPABLE cargo_paradropcapable,
+            COST cost,
+            MODEL3D model3d,
+            DESCRIPTION description,
+            ICONTYPE icontype,
+            OPERATORCOUNTRY operatorcountry,
+            PARENTDIRID parentdirid,
+            COMMONICONTYPE commonicontype,
+            DEPRECATED deprecated,
+            TACVIEWNAME tacviewname,
+            CREATE_USER createUser,
+            CREATE_DATE create_date
+            FROM
+            DATAWEAPON where GUID = #{guid,jdbcType=VARCHAR} and TYPE not in(1001,2005,2006,2007,2008,3001,3002,3003,3004,4003,4101,9001,9002,9003)
+        </if>
+    </select>
+
+    <select id="selectAutoFireRange" resultMap="BaseResultMap" parameterType="string">
+    </select>
+</mapper>

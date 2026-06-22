@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.hsfw.dbmodule.dao.base.BaseEntityDirDao">
+    <resultMap id="entityDirExtMap" type="com.hsfw.dbmodule.entityext.base.BaseEntitydirExt">
+        <result column="id" jdbcType="INTEGER" property="id"/>
+        <collection property="children" column="id"
+                    select="getByParentId"/>
+    </resultMap>
+    <select id="getEntityDir" resultMap="entityDirExtMap">
+        SELECT ID "id",DIRNAME "dirname",PARENTID "parentid",ORDERNUM "orderNum" FROM BASEENTITYDIR
+        <where>
+            <if test="dirname !=null and dirname!=''">
+                and DIRNAME =#{dirname}
+            </if>
+            <if test="id !=null and id !=''">
+                and ID =#{id}
+            </if>
+            <if test="parentid !=null and parentid !=''">
+                and PARENTID =#{parentid}
+            </if>
+        </where>
+        ORDER BY ORDERNUM
+    </select>
+
+    <select id="getByParentId" resultMap="entityDirExtMap">
+        SELECT ID "id",DIRNAME "dirname",PARENTID "parentid",ORDERNUM "orderNum" FROM BASEENTITYDIR WHERE PARENTID=#{id} ORDER BY ORDERNUM
+    </select>
+
+    <select id="getBaseentitydirInfo" resultType="map">
+        <if test="_databaseId == 'dm'">
+            SELECT ID "id",DIRNAME "dirname",PARENTID "parentid",ORDERNUM "orderNum",DEFAULTCATEGORY "defaultCategory",DEFAULTTYPE "defaultType" FROM BASEENTITYDIR WHERE  TO_CHAR(DIRNAME) =#{dirname}  and TO_CHAR(PARENTID) =#{parentid} ORDER BY ORDERNUM
+        </if>
+        <if test="_databaseId == 'mysql'">
+            select id,dirname,parentid,orderNum,defaultCategory,defaultType from baseentitydir where  dirname =#{dirname}  and parentid=#{parentid} order by orderNum
+        </if>
+    </select>
+    <select id="getBaseentitydirdetail" resultType="map">
+        SELECT ID "id",DIRNAME "dirname",PARENTID "parentid",ORDERNUM "orderNum",DEFAULTCATEGORY "defaultCategory",DEFAULTTYPE "defaultType"  FROM BASEENTITYDIR WHERE  ID =#{guid} ORDER BY ORDERNUM
+    </select>
+</mapper>

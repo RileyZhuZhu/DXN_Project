@@ -1,0 +1,522 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.hsfw.dbmodule.dao.base.DataweaponprofileDao">
+    <insert id="insertWeaponProfiles" parameterType="map">
+        <selectKey keyProperty="scenarioid" order="AFTER" resultType="int" databaseId="dm">
+            select @@IDENTITY
+        </selectKey>
+        <selectKey keyProperty="id" order="AFTER" resultType="int" databaseId="mysql">
+            select LAST_INSERT_ID()
+        </selectKey>
+        <if test="_databaseId =='dm'">
+            INSERT INTO DATAWEAPONPROFILE (
+            GUID,
+            DESCRIPTION,
+            "COMMENT",
+            FORMUPRANGEVALUE,
+            FORMUPRANGEPERCENT,
+            FORMUPALTITUDE,
+            FORMUPSPEED,
+            FORMUPALTITUDETERRAINFOLLOWING,
+            CRUISEFIRSTRANGEVALUE,
+            CRUISEEFIRSTRANGEPERCENT,
+            CRUISEEFIRSTALTITUDETERRAINFOLLOWING,
+            CRUISEEFIRSTALTITUDE,
+            CRUISEEFIRSTSPEED,
+            CRUISEMIDDLERANGEVALUE,
+            CRUISEMIDDLERANGEPERCENT,
+            CRUISEMIDDLEALTITUDETERRAINFOLLOWING,
+            CRUISEMIDDLEALTITUDE,
+            CRUISEMIDDLESPEED,
+            CRUISELASTRANGEPERCENT,
+            CRUISELASTALTITUDETERRAINFOLLOWING,
+            CRUISELASTALTITUDE,
+            CRUISELASTSPEED,
+            CRUISELASTRANGEVALUE,
+            ATTACKRANGEVALUE,
+            ATTACKRANGEPERCENT,
+            ATTACKALTITUDETERRAINFOLLOWING,
+            ATTACKDEFAULTALTITUDE,
+            ATTACKDEFAULTSPEED,
+            CREATE_DATE,
+            CREATE_USER,
+            REMARK
+            )
+            VALUES (
+            #{guid},
+            #{description},
+            #{comment},
+            #{formUpRangeValue},
+            #{formUpRangepercent},
+            #{formUpAltitude},
+            #{formUpSpeed},
+            #{formUpAltitudeTerrainFollowing},
+            #{cruiseFirstRangeValue},
+            #{cruiseeFirstRangePercent},
+            #{cruiseeFirstAltitudeTerrainFollowing},
+            #{cruiseeFirstAltitude},
+            #{cruiseeFirstSpeed},
+            #{cruiseMiddleRangeValue},
+            #{cruiseMiddleRangePercent},
+            #{cruiseMiddleAltitudeTerrainFollowing},
+            #{cruiseMiddleAltitude},
+            #{cruiseMiddleSpeed},
+            #{cruiseLastRangePercent},
+            #{cruiseLastAltitudeTerrainFollowing},
+            #{cruiseLastAltitude},
+            #{cruiseLastSpeed},
+            #{cruiseLastRangeValue},
+            #{attackRangeValue},
+            #{attackRangePercent},
+            #{attackAltitudeTerrainFollowing},
+            #{attackDefaultAltitude},
+            #{attackDefaultSpeed},
+            now(),
+            #{createUser},
+            #{remark}
+            )
+        </if>
+        <if test="_databaseId =='mysql'">
+            INSERT INTO dataweaponprofile (
+            GUID,
+            Description,
+            Comment,
+            FormUpRangeValue,
+            FormUpRangepercent,
+            FormUpAltitude,
+            FormUpSpeed,
+            FormUpAltitudeTerrainFollowing,
+            CruiseFirstRangeValue,
+            CruiseeFirstRangePercent,
+            CruiseeFirstAltitudeTerrainFollowing,
+            CruiseeFirstAltitude,
+            CruiseeFirstSpeed,
+            CruiseMiddleRangeValue,
+            CruiseMiddleRangePercent,
+            CruiseMiddleAltitudeTerrainFollowing,
+            CruiseMiddleAltitude,
+            CruiseMiddleSpeed,
+            CruiseLastRangePercent,
+            CruiseLastAltitudeTerrainFollowing,
+            CruiseLastAltitude,
+            CruiseLastSpeed,
+            CruiseLastRangeValue,
+            AttackRangeValue,
+            AttackRangePercent,
+            AttackAltitudeTerrainFollowing,
+            AttackDefaultAltitude,
+            AttackDefaultSpeed,
+            create_date,
+            create_user,
+            remark
+            )
+            VALUES (
+            #{guid},
+            #{description},
+            #{comment},
+            #{formUpRangeValue},
+            #{formUpRangepercent},
+            #{formUpAltitude},
+            #{formUpSpeed},
+            #{formUpAltitudeTerrainFollowing},
+            #{cruiseFirstRangeValue},
+            #{cruiseeFirstRangePercent},
+            #{cruiseeFirstAltitudeTerrainFollowing},
+            #{cruiseeFirstAltitude},
+            #{cruiseeFirstSpeed},
+            #{cruiseMiddleRangeValue},
+            #{cruiseMiddleRangePercent},
+            #{cruiseMiddleAltitudeTerrainFollowing},
+            #{cruiseMiddleAltitude},
+            #{cruiseMiddleSpeed},
+            #{cruiseLastRangePercent},
+            #{cruiseLastAltitudeTerrainFollowing},
+            #{cruiseLastAltitude},
+            #{cruiseLastSpeed},
+            #{cruiseLastRangeValue},
+            #{attackRangeValue},
+            #{attackRangePercent},
+            #{attackAltitudeTerrainFollowing},
+            #{attackDefaultAltitude},
+            #{attackDefaultSpeed},
+            now(),
+            #{createUser},
+            #{remark}
+            )
+        </if>
+    </insert>
+
+    <select id="getWeaponProfilesTable" resultType="map" parameterType="map">
+        <if test="_databaseId =='dm'">
+            SELECT
+            DATAWEAPONPROFILE.GUID "guid",
+            DATAWEAPONPROFILE.DESCRIPTION "description",
+            DATAWEAPONPROFILE."COMMENT" "comment",
+            DATAWEAPONPROFILE.FORMUPRANGEVALUE "formUpRangeValue",
+            DATAWEAPONPROFILE.FORMUPRANGEPERCENT "formUpRangepercent",
+            DATAWEAPONPROFILE.FORMUPALTITUDE "formUpAltitude",
+            DATAWEAPONPROFILE.FORMUPSPEED "formUpSpeed",
+            IFNULL(DATAWEAPONPROFILE.FORMUPALTITUDETERRAINFOLLOWING,0) AS "formUpAltitudeTerrainFollowing",
+            DATAWEAPONPROFILE.CRUISEFIRSTRANGEVALUE "cruiseFirstRangeValue",
+            DATAWEAPONPROFILE.CRUISEEFIRSTRANGEPERCENT "cruiseeFirstRangePercent",
+            IFNULL(DATAWEAPONPROFILE.CRUISEEFIRSTALTITUDETERRAINFOLLOWING,0) AS "cruiseeFirstAltitudeTerrainFollowing",
+            DATAWEAPONPROFILE.CRUISEEFIRSTALTITUDE "cruiseeFirstAltitude",
+            DATAWEAPONPROFILE.CRUISEEFIRSTSPEED "cruiseeFirstSpeed",
+            DATAWEAPONPROFILE.CRUISEMIDDLERANGEVALUE "cruiseMiddleRangeValue",
+            DATAWEAPONPROFILE.CRUISEMIDDLERANGEPERCENT "cruiseMiddleRangePercent",
+            IFNULL(DATAWEAPONPROFILE.CRUISEMIDDLEALTITUDETERRAINFOLLOWING,0) AS "cruiseMiddleAltitudeTerrainFollowing",
+            DATAWEAPONPROFILE.CRUISEMIDDLEALTITUDE "cruiseMiddleAltitude",
+            DATAWEAPONPROFILE.CRUISEMIDDLESPEED "cruiseMiddleSpeed",
+            DATAWEAPONPROFILE.CRUISELASTRANGEVALUE "cruiseLastRangeValue",
+            DATAWEAPONPROFILE.CRUISELASTRANGEPERCENT "cruiseLastRangePercent",
+            IFNULL(DATAWEAPONPROFILE.CRUISELASTALTITUDETERRAINFOLLOWING,0) AS "cruiseLastAltitudeTerrainFollowing",
+            DATAWEAPONPROFILE.CRUISELASTALTITUDE "cruiseLastAltitude",
+            DATAWEAPONPROFILE.CRUISELASTSPEED "cruiseLastSpeed",
+            DATAWEAPONPROFILE.ATTACKRANGEVALUE "attackRangeValue",
+            DATAWEAPONPROFILE.ATTACKRANGEPERCENT "attackRangePercent",
+            IFNULL(DATAWEAPONPROFILE.ATTACKALTITUDETERRAINFOLLOWING,0) AS "attackAltitudeTerrainFollowing",
+            DATAWEAPONPROFILE.ATTACKDEFAULTALTITUDE "attackDefaultAltitude",
+            DATAWEAPONPROFILE.ATTACKDEFAULTSPEED "attackDefaultSpeed",
+            DATAWEAPONPROFILE.CREATE_USER "createUser",
+            DATAPROCESS."STATUS" "status",
+            DATAPROCESS.NEXT_STATUS "nextStatus",
+            DATAPROCESS.LAST_STATUS "lastStatus",
+            DATAWEAPONPROFILE.REMARK "remark"
+            FROM DATAWEAPONPROFILE
+            LEFT JOIN DATAPROCESS ON DATAWEAPONPROFILE.GUID = DATAPROCESS.GUID
+            WHERE 1=1
+            <if test="describe != null &amp;&amp; describe != ''">
+                AND DATAWEAPONPROFILE.DESCRIPTION like '%${describe}%'
+            </if>
+            <if test="guid != null &amp;&amp; guid != ''">
+                AND DATAWEAPONPROFILE.GUID = #{guid}
+            </if>
+            <if test="userId !='admin'">
+                AND (DATAWEAPONPROFILE.CREATE_USER ='admin' OR DATAWEAPONPROFILE.CREATE_USER =#{userId})
+            </if>
+            ORDER BY DATAWEAPONPROFILE.CREATE_DATE
+            LIMIT ${currentPage}, ${pageSize}
+        </if>
+        <if test="_databaseId =='mysql'">
+            select
+            dataweaponprofile.GUID guid,
+            dataweaponprofile.Description description,
+            dataweaponprofile.comment,
+            dataweaponprofile.formUpRangeValue,
+            dataweaponprofile.formUpRangepercent,
+            dataweaponprofile.formUpAltitude,
+            dataweaponprofile.formUpSpeed,
+            ifnull(dataweaponprofile.formUpAltitudeTerrainFollowing,0) as formUpAltitudeTerrainFollowing,
+            dataweaponprofile.cruiseFirstRangeValue,
+            dataweaponprofile.cruiseeFirstRangePercent,
+            ifnull(dataweaponprofile.cruiseeFirstAltitudeTerrainFollowing,0) as cruiseeFirstAltitudeTerrainFollowing,
+            dataweaponprofile.cruiseeFirstAltitude,
+            dataweaponprofile.cruiseeFirstSpeed,
+            dataweaponprofile.cruiseMiddleRangeValue,
+            dataweaponprofile.cruiseMiddleRangePercent,
+            ifnull(dataweaponprofile.cruiseMiddleAltitudeTerrainFollowing,0) as cruiseMiddleAltitudeTerrainFollowing,
+            dataweaponprofile.cruiseMiddleAltitude,
+            dataweaponprofile.cruiseMiddleSpeed,
+            dataweaponprofile.cruiseLastRangeValue,
+            dataweaponprofile.cruiseLastRangePercent,
+            ifnull(dataweaponprofile.cruiseLastAltitudeTerrainFollowing,0) as cruiseLastAltitudeTerrainFollowing,
+            dataweaponprofile.cruiseLastAltitude,
+            dataweaponprofile.cruiseLastSpeed,
+            dataweaponprofile.attackRangeValue,
+            dataweaponprofile.attackRangePercent,
+            ifnull(dataweaponprofile.attackAltitudeTerrainFollowing,0) as attackAltitudeTerrainFollowing,
+            dataweaponprofile.attackDefaultAltitude,
+            dataweaponprofile.attackDefaultSpeed,
+            dataweaponprofile.create_user createUser,
+            dataprocess.status status,
+            dataprocess.next_status nextStatus,
+            dataprocess.last_status lastStatus,
+            dataweaponprofile.remark
+            from dataweaponprofile
+            LEFT JOIN dataprocess ON dataweaponprofile.GUID = dataprocess.GUID
+            where 1=1
+            <if test="describe != null &amp;&amp; describe != ''">
+                and dataweaponprofile.Description like '%${describe}%'
+            </if>
+            <if test="guid != null &amp;&amp; guid != ''">
+                and dataweaponprofile.guid = #{guid}
+            </if>
+            <if test="userId !='admin'">
+                and (dataweaponprofile.create_user ='admin' or dataweaponprofile.create_user =#{userId})
+            </if>
+            ORDER BY dataweaponprofile.create_date
+            LIMIT ${currentPage}, ${pageSize}
+        </if>
+    </select>
+
+    <select id="getWeaponProfilesCount" resultType="java.lang.Integer" parameterType="map">
+        SELECT COUNT(1)
+        FROM DATAWEAPONPROFILE
+        LEFT JOIN DATAPROCESS ON DATAWEAPONPROFILE.GUID = DATAPROCESS.GUID
+        WHERE 1=1
+        <if test="describe != null &amp;&amp; describe != ''">
+            AND DATAWEAPONPROFILE.DESCRIPTION like '%${describe}%'
+        </if>
+        <if test="guid != null &amp;&amp; guid != ''">
+            AND DATAWEAPONPROFILE.GUID = #{guid}
+        </if>
+        <if test="userId !='admin'">
+            AND (DATAWEAPONPROFILE.CREATE_USER ='admin' OR DATAWEAPONPROFILE.CREATE_USER =#{userId})
+        </if>
+    </select>
+
+    <update id="updateWeaponProfilesTable" parameterType="map">
+        <if test="_databaseId =='dm'">
+            UPDATE DATAWEAPONPROFILE
+            <set>
+                <if test="description!= null">
+                    DESCRIPTION = #{description},
+                </if>
+                <if test="comment!= null">
+                    "COMMENT" = #{comment},
+                </if>
+                <if test="formUpRangeValue!= null">
+                    FORMUPRANGEVALUE = #{formUpRangeValue},
+                </if>
+                <if test="formUpRangepercent!= null">
+                    FORMUPRANGEPERCENT = #{formUpRangepercent},
+                </if>
+                <if test="formUpAltitude!= null">
+                    FORMUPALTITUDE = #{formUpAltitude},
+                </if>
+                <if test="formUpSpeed!= null">
+                    FORMUPSPEED = #{formUpSpeed},
+                </if>
+                <if test="formUpAltitudeTerrainFollowing!= null">
+                    FORMUPALTITUDETERRAINFOLLOWING = #{formUpAltitudeTerrainFollowing},
+                </if>
+                <if test="cruiseFirstRangeValue!= null">
+                    CRUISEFIRSTRANGEVALUE = #{cruiseFirstRangeValue},
+                </if>
+                <if test="cruiseeFirstRangePercent!= null">
+                    CRUISEEFIRSTRANGEPERCENT = #{cruiseeFirstRangePercent},
+                </if>
+                <if test="cruiseeFirstAltitudeTerrainFollowing!= null">
+                    CRUISEEFIRSTALTITUDETERRAINFOLLOWING = #{cruiseeFirstAltitudeTerrainFollowing},
+                </if>
+                <if test="cruiseeFirstAltitude!= null">
+                    CRUISEEFIRSTALTITUDE = #{cruiseeFirstAltitude},
+                </if>
+                <if test="cruiseeFirstSpeed!= null">
+                    CRUISEEFIRSTSPEED = #{cruiseeFirstSpeed},
+                </if>
+                <if test="cruiseMiddleRangeValue!= null">
+                    CRUISEMIDDLERANGEVALUE = #{cruiseMiddleRangeValue},
+                </if>
+                <if test="cruiseMiddleRangePercent!= null">
+                    CRUISEMIDDLERANGEPERCENT = #{cruiseMiddleRangePercent},
+                </if>
+                <if test="cruiseMiddleAltitudeTerrainFollowing!= null">
+                    CRUISEMIDDLEALTITUDETERRAINFOLLOWING = #{cruiseMiddleAltitudeTerrainFollowing},
+                </if>
+                <if test="cruiseMiddleAltitude!= null">
+                    CRUISEMIDDLEALTITUDE = #{cruiseMiddleAltitude},
+                </if>
+                <if test="cruiseMiddleSpeed!= null">
+                    CRUISEMIDDLESPEED = #{cruiseMiddleSpeed},
+                </if>
+                <if test="cruiseLastRangePercent!= null">
+                    CRUISELASTRANGEPERCENT = #{cruiseLastRangePercent},
+                </if>
+                <if test="cruiseLastAltitudeTerrainFollowing!= null">
+                    CRUISELASTALTITUDETERRAINFOLLOWING = #{cruiseLastAltitudeTerrainFollowing},
+                </if>
+                <if test="cruiseLastAltitude!= null">
+                    CRUISELASTALTITUDE = #{cruiseLastAltitude},
+                </if>
+                <if test="cruiseLastSpeed!= null">
+                    CRUISELASTSPEED = #{cruiseLastSpeed},
+                </if>
+                <if test="cruiseLastRangeValue!= null">
+                    CRUISELASTRANGEVALUE = #{cruiseLastRangeValue},
+                </if>
+                <if test="attackRangeValue!= null">
+                    ATTACKRANGEVALUE = #{attackRangeValue},
+                </if>
+                <if test="attackRangePercent!= null">
+                    ATTACKRANGEPERCENT = #{attackRangePercent},
+                </if>
+                <if test="attackAltitudeTerrainFollowing!= null">
+                    ATTACKALTITUDETERRAINFOLLOWING = #{attackAltitudeTerrainFollowing},
+                </if>
+                <if test="attackDefaultAltitude!= null">
+                    ATTACKDEFAULTALTITUDE = #{attackDefaultAltitude},
+                </if>
+                <if test="attackDefaultSpeed!= null">
+                    ATTACKDEFAULTSPEED = #{attackDefaultSpeed},
+                </if>
+                <if test="updateUser!= null and updateUser !=''">
+                    UPDATE_USER = #{updateUser},
+                </if>
+                UPDATE_DATE = now()
+            </set>
+            WHERE GUID = #{guid}
+        </if>
+        <if test="_databaseId =='mysql'">
+            update dataweaponprofile
+            <set>
+                <if test="description!= null">
+                    Description = #{description},
+                </if>
+                <if test="comment!= null">
+                    Comment = #{comment},
+                </if>
+                <if test="formUpRangeValue!= null">
+                    FormUpRangeValue = #{formUpRangeValue},
+                </if>
+                <if test="formUpRangepercent!= null">
+                    FormUpRangepercent = #{formUpRangepercent},
+                </if>
+                <if test="formUpAltitude!= null">
+                    FormUpAltitude = #{formUpAltitude},
+                </if>
+                <if test="formUpSpeed!= null">
+                    FormUpSpeed = #{formUpSpeed},
+                </if>
+                <if test="formUpAltitudeTerrainFollowing!= null">
+                    FormUpAltitudeTerrainFollowing = #{formUpAltitudeTerrainFollowing},
+                </if>
+                <if test="cruiseFirstRangeValue!= null">
+                    CruiseFirstRangeValue = #{cruiseFirstRangeValue},
+                </if>
+                <if test="cruiseeFirstRangePercent!= null">
+                    CruiseeFirstRangePercent = #{cruiseeFirstRangePercent},
+                </if>
+                <if test="cruiseeFirstAltitudeTerrainFollowing!= null">
+                    CruiseeFirstAltitudeTerrainFollowing = #{cruiseeFirstAltitudeTerrainFollowing},
+                </if>
+                <if test="cruiseeFirstAltitude!= null">
+                    CruiseeFirstAltitude = #{cruiseeFirstAltitude},
+                </if>
+                <if test="cruiseeFirstSpeed!= null">
+                    CruiseeFirstSpeed = #{cruiseeFirstSpeed},
+                </if>
+                <if test="cruiseMiddleRangeValue!= null">
+                    CruiseMiddleRangeValue = #{cruiseMiddleRangeValue},
+                </if>
+                <if test="cruiseMiddleRangePercent!= null">
+                    CruiseMiddleRangePercent = #{cruiseMiddleRangePercent},
+                </if>
+                <if test="cruiseMiddleAltitudeTerrainFollowing!= null">
+                    CruiseMiddleAltitudeTerrainFollowing = #{cruiseMiddleAltitudeTerrainFollowing},
+                </if>
+                <if test="cruiseMiddleAltitude!= null">
+                    CruiseMiddleAltitude = #{cruiseMiddleAltitude},
+                </if>
+                <if test="cruiseMiddleSpeed!= null">
+                    CruiseMiddleSpeed = #{cruiseMiddleSpeed},
+                </if>
+                <if test="cruiseLastRangePercent!= null">
+                    CruiseLastRangePercent = #{cruiseLastRangePercent},
+                </if>
+                <if test="cruiseLastAltitudeTerrainFollowing!= null">
+                    CruiseLastAltitudeTerrainFollowing = #{cruiseLastAltitudeTerrainFollowing},
+                </if>
+                <if test="cruiseLastAltitude!= null">
+                    CruiseLastAltitude = #{cruiseLastAltitude},
+                </if>
+                <if test="cruiseLastSpeed!= null">
+                    CruiseLastSpeed = #{cruiseLastSpeed},
+                </if>
+                <if test="cruiseLastRangeValue!= null">
+                    CruiseLastRangeValue = #{cruiseLastRangeValue},
+                </if>
+                <if test="attackRangeValue!= null">
+                    AttackRangeValue = #{attackRangeValue},
+                </if>
+                <if test="attackRangePercent!= null">
+                    AttackRangePercent = #{attackRangePercent},
+                </if>
+                <if test="attackAltitudeTerrainFollowing!= null">
+                    AttackAltitudeTerrainFollowing = #{attackAltitudeTerrainFollowing},
+                </if>
+                <if test="attackDefaultAltitude!= null">
+                    AttackDefaultAltitude = #{attackDefaultAltitude},
+                </if>
+                <if test="attackDefaultSpeed!= null">
+                    AttackDefaultSpeed = #{attackDefaultSpeed},
+                </if>
+                <if test="updateUser!= null and updateUser !=''">
+                    update_user = #{updateUser},
+                </if>
+                update_date = now()
+            </set>
+            where guid = #{guid}
+        </if>
+    </update>
+    <delete id="deleteWeaponProfilesByGuid" parameterType="map">
+        DELETE FROM DATAWEAPONPROFILE WHERE GUID = #{guid};
+        DELETE FROM DATAWEAPONTOWEAPONPROFILE WHERE COMPONENTGUID = #{guid};
+    </delete>
+
+    <select id="selectByGuid" resultType="map" parameterType="map">
+        <if test="_databaseId =='dm'">
+            select GUID "guid", DESCRIPTION "description",
+            "COMMENT" "comment",
+            FORMUPRANGEVALUE "formUpRangeValue",
+            FORMUPRANGEPERCENT "formUpRangepercent",
+            FORMUPALTITUDE "formUpAltitude",
+            FORMUPSPEED "formUpSpeed",
+            IFNULL(FORMUPALTITUDETERRAINFOLLOWING,0) AS "formUpAltitudeTerrainFollowing",
+            CRUISEFIRSTRANGEVALUE "cruiseFirstRangeValue",
+            CRUISEEFIRSTRANGEPERCENT "cruiseeFirstRangePercent",
+            IFNULL(CRUISEEFIRSTALTITUDETERRAINFOLLOWING,0) AS "cruiseeFirstAltitudeTerrainFollowing",
+            CRUISEEFIRSTALTITUDE "cruiseeFirstAltitude",
+            CRUISEEFIRSTSPEED "cruiseeFirstSpeed",
+            CRUISEMIDDLERANGEVALUE "cruiseMiddleRangeValue",
+            CRUISEMIDDLERANGEPERCENT "cruiseMiddleRangePercent",
+            IFNULL(CRUISEMIDDLEALTITUDETERRAINFOLLOWING,0) AS "cruiseMiddleAltitudeTerrainFollowing",
+            CRUISEMIDDLEALTITUDE "cruiseMiddleAltitude",
+            CRUISEMIDDLESPEED "cruiseMiddleSpeed",
+            CRUISELASTRANGEVALUE "cruiseLastRangeValue",
+            CRUISELASTRANGEPERCENT "cruiseLastRangePercent",
+            IFNULL(CRUISELASTALTITUDETERRAINFOLLOWING,0) AS "cruiseLastAltitudeTerrainFollowing",
+            CRUISELASTALTITUDE "cruiseLastAltitude",
+            CRUISELASTSPEED "cruiseLastSpeed",
+            ATTACKRANGEVALUE "attackRangeValue",
+            ATTACKRANGEPERCENT "attackRangePercent",
+            IFNULL(ATTACKALTITUDETERRAINFOLLOWING,0) AS "attackAltitudeTerrainFollowing",
+            ATTACKDEFAULTALTITUDE "attackDefaultAltitude",
+            ATTACKDEFAULTSPEED "attackDefaultSpeed",
+            CREATE_USER "createUser"
+            FROM DATAWEAPONPROFILE
+            WHERE GUID = #{guid,jdbcType=VARCHAR}
+        </if>
+        <if test="_databaseId =='mysql'">
+            select GUID guid, Description description,
+            comment,
+            formUpRangeValue,
+            formUpRangepercent,
+            formUpAltitude,
+            formUpSpeed,
+            ifnull(formUpAltitudeTerrainFollowing,0) as formUpAltitudeTerrainFollowing,
+            cruiseFirstRangeValue,
+            cruiseeFirstRangePercent,
+            ifnull(cruiseeFirstAltitudeTerrainFollowing,0) as cruiseeFirstAltitudeTerrainFollowing,
+            cruiseeFirstAltitude,
+            cruiseeFirstSpeed,
+            cruiseMiddleRangeValue,
+            cruiseMiddleRangePercent,
+            ifnull(cruiseMiddleAltitudeTerrainFollowing,0) as cruiseMiddleAltitudeTerrainFollowing,
+            cruiseMiddleAltitude,
+            cruiseMiddleSpeed,
+            cruiseLastRangeValue,
+            cruiseLastRangePercent,
+            ifnull(cruiseLastAltitudeTerrainFollowing,0) as cruiseLastAltitudeTerrainFollowing,
+            cruiseLastAltitude,
+            cruiseLastSpeed,
+            attackRangeValue,
+            attackRangePercent,
+            ifnull(attackAltitudeTerrainFollowing,0) as attackAltitudeTerrainFollowing,
+            attackDefaultAltitude,
+            attackDefaultSpeed,create_user createUser
+            from dataweaponprofile
+            where GUID = #{guid,jdbcType=VARCHAR}
+        </if>
+    </select>
+</mapper>

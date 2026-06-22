@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.hsfw.dbmodule.dao.base.SensorTypeRoleRelationDao">
+    <select id="selectByPrimaryKey" parameterType="com.hsfw.dbmodule.entity.base.SensorTypeRoleRelationDO" resultType="java.util.HashMap">
+        SELECT b.ID "value",b.DESCRIPTION "label"
+        FROM SENSOR_TYPE_ROLE_RELATION a
+        LEFT JOIN ENUMSENSORROLE b ON a.SENSOR_ROLE_ID = b.ID
+        WHERE a.SENSOR_TYPE_ID = #{sensorTypeId}
+    </select>
+    <insert id="insert" parameterType="com.hsfw.dbmodule.entity.base.SensorTypeRoleRelationDO">
+        insert into SENSOR_TYPE_ROLE_RELATION(SENSOR_TYPE_ID,SENSOR_ROLE_ID,CREATE_USER,CREATE_DATE) values (#{sensorTypeId},#{sensorRoleId},#{createUser},now())
+    </insert>
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+        delete from SENSOR_TYPE_ROLE_RELATION where id = #{id}
+    </delete>
+    <update id="updateByPrimaryKey" parameterType="com.hsfw.dbmodule.entity.base.SensorTypeRoleRelationDO">
+        update  SENSOR_TYPE_ROLE_RELATION set SENSOR_TYPE_ID = #{sensorTypeId},SENSOR_ROLE_ID = #{sensorRoleId},UPDATE_USER = #{updateUser},UPDATE_DATE = now() where ID = #{id}
+    </update>
+    <select id="getSensorTypeRoleRelationCount" parameterType="com.hsfw.dbmodule.entity.base.SensorTypeRoleRelationDO" resultType="java.lang.Integer">
+        SELECT count(1)
+        FROM SENSOR_TYPE_ROLE_RELATION
+        WHERE SENSOR_TYPE_ID = #{sensorTypeId} and SENSOR_ROLE_ID = #{sensorRoleId}
+    </select>
+</mapper>

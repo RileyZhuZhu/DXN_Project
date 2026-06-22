@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.hsfw.dbmodule.dao.efficiencyAnaly.SystemIndicatorRangeValueDao">
+    <resultMap id="BaseResultMap" type="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemIndicatorRangeValue">
+        <id column="id" jdbcType="INTEGER" property="id"/>
+        <result column="exper_id" jdbcType="INTEGER" property="experId"/>
+        <result column="estimate_system_id" jdbcType="INTEGER" property="estimateSystemId"/>
+        <result column="indicator_id" jdbcType="INTEGER" property="indicatorId"/>
+        <result column="param_name" jdbcType="VARCHAR" property="paramName"/>
+        <result column="node_key" jdbcType="VARCHAR" property="nodeKey"/>
+        <result column="range_value" jdbcType="VARCHAR" property="rangeValue"/>
+        <result column="create_user" jdbcType="VARCHAR" property="createUser"/>
+        <result column="create_date" jdbcType="TIMESTAMP" property="createDate"/>
+        <result column="update_user" jdbcType="VARCHAR" property="updateUser"/>
+        <result column="update_date" jdbcType="TIMESTAMP" property="updateDate"/>
+    </resultMap>
+    <insert id="insert" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemIndicatorRangeValue">
+        <if test="_databaseId =='dm'">
+            insert into SYSTEM_INDICATOR_RANGE_VALUE
+            <trim prefix="(" suffix=")" suffixOverrides=",">
+                <if test="experId != null">
+                    EXPER_ID,
+                </if>
+                <if test="estimateSystemId != null">
+                    ESTIMATE_SYSTEM_ID,
+                </if>
+                <if test="indicatorId != null">
+                    INDICATOR_ID,
+                </if>
+                <if test="paramName != null and paramName != ''">
+                    PARAM_NAME,
+                </if>
+                <if test="nodeKey != null and nodeKey != ''">
+                    NODE_KEY,
+                </if>
+                <if test="rangeValue != null and rangeValue !=''">
+                    RANGE_VALUE,
+                </if>
+            </trim>
+            <trim prefix="values (" suffix=")" suffixOverrides=",">
+                <if test="experId != null">
+                    #{experId},
+                </if>
+                <if test="estimateSystemId != null">
+                    #{estimateSystemId},
+                </if>
+                <if test="indicatorId != null">
+                    #{indicatorId},
+                </if>
+                <if test="paramName != null and paramName != ''">
+                    #{paramName},
+                </if>
+                <if test="nodeKey != null and nodeKey != ''">
+                    #{nodeKey},
+                </if>
+                <if test="rangeValue != null and rangeValue !=''">
+                    #{rangeValue},
+                </if>
+            </trim>
+        </if>
+        <if test="_databaseId =='mysql'">
+            insert into system_indicator_range_value
+            <trim prefix="(" suffix=")" suffixOverrides=",">
+                <if test="experId != null">
+                    exper_id,
+                </if>
+                <if test="estimateSystemId != null">
+                    estimate_system_id,
+                </if>
+                <if test="indicatorId != null">
+                    indicator_id,
+                </if>
+                <if test="paramName != null and paramName != ''">
+                    param_name,
+                </if>
+                <if test="nodeKey != null and nodeKey != ''">
+                    node_key,
+                </if>
+                <if test="rangeValue != null and rangeValue !=''">
+                    range_value,
+                </if>
+            </trim>
+            <trim prefix="values (" suffix=")" suffixOverrides=",">
+                <if test="experId != null">
+                    #{experId},
+                </if>
+                <if test="estimateSystemId != null">
+                    #{estimateSystemId},
+                </if>
+                <if test="indicatorId != null">
+                    #{indicatorId},
+                </if>
+                <if test="paramName != null and paramName != ''">
+                    #{paramName},
+                </if>
+                <if test="nodeKey != null and nodeKey != ''">
+                    #{nodeKey},
+                </if>
+                <if test="rangeValue != null and rangeValue !=''">
+                    #{rangeValue},
+                </if>
+            </trim>
+        </if>
+    </insert>
+
+    <select id="selectByPrimaryKey" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemIndicatorRangeValue" resultMap="BaseResultMap">
+        <if test="_databaseId =='dm'">
+            select ID "id",EXPER_ID "exper_id",PARAM_NAME "param_name",RANGE_VALUE "range_value"
+            from SYSTEM_INDICATOR_RANGE_VALUE where 1=1
+            <if test="paramName != null and paramName !=''">
+                and PARAM_NAME = #{paramName}
+            </if>
+            and EXPER_ID = #{experId}
+            and INDICATOR_ID = #{indicatorId}
+            and ESTIMATE_SYSTEM_ID = #{estimateSystemId}
+            and NODE_KEY = #{nodeKey}
+        </if>
+        <if test="_databaseId =='mysql'">
+            select id,exper_id,param_name,range_value
+            from system_indicator_range_value where 1=1
+            <if test="paramName != null and paramName !=''">
+                and param_name = #{paramName}
+            </if>
+            and exper_id = #{experId}
+            and indicator_id = #{indicatorId}
+            and estimate_system_id = #{estimateSystemId}
+            and node_key = #{nodeKey}
+        </if>
+    </select>
+    <update id="update" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemIndicatorRangeValue">
+        <if test="_databaseId =='dm'">
+            update SYSTEM_INDICATOR_RANGE_VALUE
+            set UPDATE_DATE=now()
+            <if test="rangeValue != null and rangeValue !=''">
+                ,RANGE_VALUE = #{rangeValue}
+            </if>
+            where PARAM_NAME = #{paramName}
+            and EXPER_ID = #{experId}
+            and INDICATOR_ID = #{indicatorId}
+            and ESTIMATE_SYSTEM_ID = #{estimateSystemId}
+            and NODE_KEY = #{nodeKey}
+        </if>
+        <if test="_databaseId =='mysql'">
+            update system_indicator_range_value
+            set update_date=now()
+            <if test="rangeValue != null and rangeValue !=''">
+                ,range_value = #{rangeValue}
+            </if>
+            where param_name = #{paramName}
+            and exper_id = #{experId}
+            and indicator_id = #{indicatorId}
+            and estimate_system_id = #{estimateSystemId}
+            and node_key = #{nodeKey}
+        </if>
+    </update>
+</mapper>

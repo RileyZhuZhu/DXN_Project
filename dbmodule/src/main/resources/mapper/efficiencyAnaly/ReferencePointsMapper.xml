@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.hsfw.dbmodule.dao.efficiencyAnaly.ExperimentalDesign.ReferencePointsDao">
+    <insert id="insertReferencePoints" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.ExperimentalDesign.RPoint">
+        <if test="_databaseId =='dm'">
+            INSERT INTO REFERENCEPOINTS(SIDE,
+            NAME,
+            GUID,
+            LON,
+            LAT,
+            ALT,
+            IH,
+            BT,
+            ISHOW,
+            AREAGUID,
+            SCENARIOID)
+            VALUES
+            (#{side},
+            #{name},
+            #{guid},
+            #{lon},
+            #{lat},
+            #{ih},
+            #{bt},
+            #{ishow},
+            #{areaguid},
+            #{scenarioId}
+            )
+        </if>
+        <if test="_databaseId =='mysql'">
+            insert into referencepoints(side,
+            name,
+            guid,
+            lon,
+            lat,
+            alt,
+            ih,
+            bt,
+            isShow,
+            areaGuid,
+            scenarioId)
+            values
+            (#{side},
+            #{name},
+            #{guid},
+            #{lon},
+            #{lat},
+            #{alt},
+            #{ih},
+            #{bt},
+            #{isShow},
+            #{areaGuid},
+            #{scenarioId}
+            )
+        </if>
+    </insert>
+    <select id="queryReferencePoints" parameterType="String"
+            resultType="map">
+        <if test="_databaseId =='dm'">
+            select side,name,guid,lon,lat,alt,ih,bt,isShow,areaGuid,scenarioId
+            from referencepoints
+            where 1=1
+            <if test="scenarioId != null and scenarioId != ''">
+                and scenarioId = #{scenarioId}
+            </if>
+            and areaGuid = #{areaGuid}
+        </if>
+        <if test="_databaseId =='mysql'">
+            select side,name,guid,lon,lat,alt,ih,bt,isShow,areaGuid,scenarioId
+            from referencepoints
+            <where>
+                <if test="scenarioId != null and scenarioId != ''">
+                    and scenarioId = #{scenarioId}
+                </if>
+                <if test="side != null and side != ''">
+                    and side = #{side}
+                </if>
+                <if test="guids !=null ">
+                    and guid in <foreach
+                        item="item"
+                        index="index"
+                        collection="guids"
+                        open="("
+                        separator=","
+                        close=")">
+                    #{item}
+                </foreach>
+                </if>
+                and areaGuid = #{areaGuid}
+            </where>
+        </if>
+    </select>
+</mapper>

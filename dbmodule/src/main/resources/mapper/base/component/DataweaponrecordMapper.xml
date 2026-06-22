@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hsfw.dbmodule.dao.base.component.DataweaponrecordMapper">
+    <resultMap id="BaseResultMap" type="com.hsfw.dbmodule.entity.base.component.Dataweaponrecord">
+        <result column="ID" property="id" jdbcType="INTEGER"/>
+        <result column="GUID" property="guid" jdbcType="VARCHAR"/>
+        <result column="ComponentID" property="componentid" jdbcType="INTEGER"/>
+        <result column="ComponentGUID" property="componentguid" jdbcType="VARCHAR"/>
+        <result column="DefaultLoad" property="defaultload" jdbcType="INTEGER"/>
+        <result column="MaxLoad" property="maxload" jdbcType="INTEGER"/>
+        <result column="ROF" property="rof" jdbcType="INTEGER"/>
+        <result column="Multiple" property="multiple" jdbcType="INTEGER"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+      ID,GUID,COMPONENTID "ComponentID",COMPONENTGUID "ComponentGUID",DEFAULTLOAD "DefaultLoad",MAXLOAD "MaxLoad",ROF,MULTIPLE "Multiple"
+  </sql>
+
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="string">
+        select
+        <include refid="Base_Column_List"/>
+        from DATAWEAPONRECORD
+        where GUID = #{guid,jdbcType=VARCHAR}
+    </select>
+    <delete id="deleteByListId" parameterType="java.lang.String">
+        delete from DATAWEAPONRECORD where GUID IN
+        <foreach collection="ids" item="idString" open="(" close=")" separator=",">
+            #{idString}
+        </foreach>
+    </delete>
+    <select id="selectByGuid" resultType="map" parameterType="string">
+       SELECT
+             ID "id",
+            GUID "guid",
+            COMPONENTID "componentid",
+            COMPONENTGUID "componentguid",
+            DEFAULTLOAD "defaultload",
+            MAXLOAD "maxload",
+            ROF "rof",
+            MULTIPLE "multiple",
+            CREATE_USER "createUser",
+            CREATE_DATE  "create_date"
+        FROM
+            DATAWEAPONRECORD
+        WHERE
+            GUID = #{guid,jdbcType=VARCHAR}
+  </select>
+</mapper>

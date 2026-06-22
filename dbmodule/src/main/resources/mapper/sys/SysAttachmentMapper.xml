@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.hsfw.dbmodule.dao.sys.SysAttachmentDao">
+    <resultMap id="BaseMap" type="com.hsfw.dbmodule.entity.sys.SysAttachmentDO">
+        <result column="id" jdbcType="VARCHAR" property="id"/>
+        <result column="file_name" jdbcType="VARCHAR" property="fileName"/>
+        <result column="file_extend" jdbcType="VARCHAR" property="fileExtend"/>
+        <result column="file_path" jdbcType="VARCHAR" property="filePath"/>
+        <result column="source_table" jdbcType="VARCHAR" property="sourceTable"/>
+        <result column="source_id" jdbcType="VARCHAR" property="sourceId"/>
+        <result column="create_user" jdbcType="VARCHAR" property="createUser"/>
+        <result column="update_user" jdbcType="VARCHAR" property="updateUser"/>
+        <result column="create_date" jdbcType="TIMESTAMP" property="createDate"/>
+        <result column="update_date" jdbcType="TIMESTAMP" property="updateDate"/>
+    </resultMap>
+
+
+    <insert id="insertAttachment" parameterType="com.hsfw.dbmodule.entity.base.RoleDO">
+        insert into SYS_ATTACHMENT
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">
+                ID,
+            </if>
+            <if test="fileName != null">
+                FILE_NAME,
+            </if>
+            <if test="fileExtend != null">
+                FILE_EXTEND,
+            </if>
+            <if test="filePath != null">
+                FILE_PATH,
+            </if>
+            <if test="sourceTable != null">
+                SOURCE_TABLE,
+            </if>
+            <if test="sourceId != null">
+                SOURCE_ID,
+            </if>
+            <if test="planId != null">
+                PLAN_ID,
+            </if>
+            <if test="createUser != null">
+                CREATE_USER,
+            </if>
+            <if test="updateUser != null">
+                UPDATE_USER,
+            </if>
+            <if test="createDate != null">
+                CREATE_DATE,
+            </if>
+            <if test="updateDate != null">
+                UPDATE_DATE,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">
+                #{id,jdbcType=VARCHAR},
+            </if>
+            <if test="fileName != null">
+                #{fileName,jdbcType=VARCHAR},
+            </if>
+            <if test="fileExtend != null">
+                #{fileExtend,jdbcType=VARCHAR},
+            </if>
+            <if test="filePath != null">
+                #{filePath,jdbcType=VARCHAR},
+            </if>
+            <if test="sourceTable != null">
+                #{sourceTable,jdbcType=VARCHAR},
+            </if>
+            <if test="sourceId != null">
+                #{sourceId,jdbcType=VARCHAR},
+            </if>
+            <if test="planId != null">
+                #{planId},
+            </if>
+            <if test="createUser != null">
+                #{createUser,jdbcType=VARCHAR},
+            </if>
+            <if test="updateUser != null">
+                #{updateUser,jdbcType=VARCHAR},
+            </if>
+            <if test="createDate != null">
+                #{createDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="updateDate != null">
+                #{updateDate,jdbcType=TIMESTAMP},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="updateAttachment" parameterType="com.hsfw.dbmodule.entity.sys.SysAttachmentDO">
+        update SYS_ATTACHMENT
+        <set>
+            <if test="record.fileName !=null">
+                FILE_NAME = #{record.fileName,jdbcType=VARCHAR},
+            </if>
+            <if test="record.fileExtend !=null">
+                FILE_EXTEND = #{record.fileExtend,jdbcType=VARCHAR},
+            </if>
+            <if test="record.filePath !=null">
+                FILE_PATH = #{record.filePath,jdbcType=VARCHAR},
+            </if>
+            <if test="record.sourceTable !=null">
+                SOURCE_TABLE = #{record.sourceTable,jdbcType=VARCHAR},
+            </if>
+            <if test="record.sourceId !=null">
+                SOURCE_ID = #{record.sourceId,jdbcType=VARCHAR},
+            </if>
+            <if test="record.updateUser !=null">
+                UPDATE_USER = #{record.updateUser,jdbcType=VARCHAR},
+            </if>
+            <if test="record.updateDate !=null">
+                UPDATE_DATE = #{record.updateDate,jdbcType=TIMESTAMP},
+            </if>
+        </set>
+        where ID = #{record.id,jdbcType=VARCHAR}
+    </update>
+    <select id="selectAttachmentById" parameterType="java.lang.String" resultMap="BaseMap">
+        select ID "id",FILE_NAME "file_name",FILE_EXTEND "file_extend", FILE_PATH "file_path",SOURCE_TABLE "source_table",
+            SOURCE_ID "source_id",CREATE_USER "create_user",UPDATE_USER "update_user",CREATE_DATE "create_date",UPDATE_DATE "update_date"
+           from SYS_ATTACHMENT where ID=#{id}
+    </select>
+    <select id="selectAttachmentBySourceId" parameterType="java.lang.String" resultMap="BaseMap">
+        select ID "id",FILE_NAME "file_name",FILE_EXTEND "file_extend", FILE_PATH "file_path",SOURCE_TABLE "source_table",
+            SOURCE_ID "source_id",CREATE_USER "create_user",UPDATE_USER "update_user",CREATE_DATE "create_date",UPDATE_DATE "update_date"
+        from SYS_ATTACHMENT where SOURCE_ID=#{sourceId}
+        and SOURCE_TABLE=#{sourceTable}
+    </select>
+    <delete id="deleteAttachmentBySourceId" parameterType="java.lang.String">
+        delete from SYS_ATTACHMENT where SOURCE_ID=#{sourceId}
+        and SOURCE_TABLE=#{sourceTable}
+    </delete>
+</mapper>

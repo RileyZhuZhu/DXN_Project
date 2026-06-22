@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hsfw.dbmodule.dao.base.component.DatacommMapper">
+  <resultMap id="BaseResultMap" type="com.hsfw.dbmodule.entity.base.component.Datacomm" >
+    <result column="ID" property="id" jdbcType="INTEGER" />
+    <result column="GUID" property="guid" jdbcType="VARCHAR" />
+    <result column="Name" property="name" jdbcType="VARCHAR" />
+    <result column="Comments" property="comments" jdbcType="VARCHAR" />
+    <result column="Type" property="type" jdbcType="INTEGER" />
+    <result column="Range" property="range" jdbcType="DOUBLE" />
+    <result column="Channels" property="channels" jdbcType="INTEGER" />
+    <result column="IsOptional" property="isoptional" jdbcType="INTEGER" />
+    <result column="WeaponLinkRequiresSensor" property="weaponlinkrequiressensor" jdbcType="INTEGER" />
+    <result column="Hypothetical" property="hypothetical" jdbcType="INTEGER" />
+    <result column="ParentDirId" property="parentdirid" jdbcType="INTEGER" />
+  </resultMap>
+
+    <sql id="Base_Column_List">
+        ID,GUID,Name "Name",COMMENTS "Comments",
+        <choose>
+            <when test="_databaseId == 'dm'">
+                "TYPE" "Type",
+                "RANGE" * 1.852 as "Range",
+            </when>
+            <otherwise>
+                Type,
+                `Range` * 1.852 as `Range`,
+            </otherwise>
+        </choose>
+        CHANNELS "Channels",ISOPTIONAL "IsOptional",WEAPONLINKREQUIRESSENSOR "WeaponLinkRequiresSensor",HYPOTHETICAL "Hypothetical",PARENTDIRID "ParentDirId"
+    </sql>
+
+    <select id="selectRawByPrimaryKey" resultMap="BaseResultMap" parameterType="Integer" >
+        select
+        GUID,ID,NAME "Name",COMMENTS "Comments",CHANNELS "Channels",ISOPTIONAL "IsOptional",WEAPONLINKREQUIRESSENSOR "WeaponLinkRequiresSensor",HYPOTHETICAL "Hypothetical",PARENTDIRID "ParentDirId",
+        <choose>
+            <when test="_databaseId == 'dm'">
+                "TYPE" "Type",
+                RANGE "Range"
+            </when>
+            <otherwise>
+                Type,
+                `Range`
+            </otherwise>
+        </choose>
+        from DATACOMM
+        where GUID = #{guid,jdbcType=VARCHAR}
+    </select>
+
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="string" >
+        select
+        <include refid="Base_Column_List" />
+        from DATACOMM
+        where GUID = #{guid,jdbcType=VARCHAR}
+    </select>
+
+<!--    <delete id="deleteByListId" parameterType="java.lang.String" >-->
+<!--        delete from   DataComm where GUID IN-->
+<!--        <foreach collection="ids" item="idString" open="(" close=")" separator="," >-->
+<!--            #{idString}-->
+<!--        </foreach>-->
+<!--         and create_user = #{userId};-->
+<!--        delete from   DataCommCapabilities where GUID IN-->
+<!--        <foreach collection="ids" item="idString" open="(" close=")" separator="," >-->
+<!--            #{idString}-->
+<!--        </foreach>-->
+<!--        and create_user = #{userId};-->
+<!--        delete from   DataCommDirectors where GUID IN-->
+<!--        <foreach collection="ids" item="idString" open="(" close=")" separator="," >-->
+<!--            #{idString}-->
+<!--        </foreach>-->
+<!--         and create_user = #{userId};-->
+<!--        delete from datacommradiateopmodefeature-->
+<!--        where GUID IN-->
+<!--        <foreach collection="ids" item="idString" open="(" close=")" separator="," >-->
+<!--            #{idString}-->
+<!--        </foreach>  and create_user = #{userId};-->
+<!--    </delete>-->
+    <delete id="deleteByListId" parameterType="java.lang.String" >
+        delete from   DATACOMM where GUID IN
+        <foreach collection="ids" item="idString" open="(" close=")" separator="," >
+            #{idString}
+        </foreach>;
+        delete from   DATACOMMCAPABILITIES where GUID IN
+        <foreach collection="ids" item="idString" open="(" close=")" separator="," >
+            #{idString}
+        </foreach>;
+        delete from   DATACOMMDIRECTORS where GUID IN
+        <foreach collection="ids" item="idString" open="(" close=")" separator="," >
+            #{idString}
+        </foreach>;
+        delete from DATACOMMRADIATEOPMODEFEATURE
+        where GUID IN
+        <foreach collection="ids" item="idString" open="(" close=")" separator="," >
+            #{idString}
+        </foreach>;
+    </delete>
+    <select id="selectByGuid" resultType="map" parameterType="string">
+        <if test="_databaseId =='dm'">
+            SELECT  ID "id",
+            GUID "guid",
+            NAME "name",
+            COMMENTS "comments",
+            "TYPE" "type",
+            "RANGE" "Range",
+            CHANNELS "channels",
+            ISOPTIONAL "isoptional",
+            WEAPONLINKREQUIRESSENSOR "weaponlinkrequiressensor",
+            HYPOTHETICAL "hypothetical",
+            PARENTDIRID "parentdirid",
+            DEPRECATED "deprecated",
+            HALFRANGEBER "halfrangeber",
+            "3QUARTERRANGEBER" "3quarterrangeber",
+            HALFRANGEPLR "halfrangeplr",
+            "3QUARTERRANGEPLR" "3quarterrangeplr",
+            BANDWIDTH "bandwidth",
+            CREATE_USER "createUser",
+            CREATE_DATE "create_date",
+            REMARK "remark" FROM DATACOMM where GUID = #{guid,jdbcType=VARCHAR}
+        </if>
+        <if test="_databaseId =='mysql'">
+            SELECT  ID id,
+            GUID guid,
+            NAME name,
+            COMMENTS comments,
+            TYPE type,
+            `RANGE` Range,
+            CHANNELS channels,
+            ISOPTIONAL isoptional,
+            WEAPONLINKREQUIRESSENSOR weaponlinkrequiressensor,
+            HYPOTHETICAL hypothetical,
+            PARENTDIRID parentdirid,
+            DEPRECATED deprecated,
+            HALFRANGEBER halfrangeber,
+            3QUARTERRANGEBER 3quarterrangeber,
+            HALFRANGEPLR halfrangeplr,
+            3QUARTERRANGEPLR 3quarterrangeplr,
+            BANDWIDTH bandwidth,
+            CREATE_USER createUser,
+            CREATE_DATE create_date,
+            REMARK remark FROM DATACOMM where GUID = #{guid,jdbcType=VARCHAR}
+        </if>
+    </select>
+</mapper>

@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.hsfw.dbmodule.dao.efficiencyAnaly.SystemIndicatorMeanValueDao">
+    <resultMap id="BaseResultMap" type="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemIndicatorMeanValue">
+        <id column="id" jdbcType="INTEGER" property="id"/>
+        <result column="exper_id" jdbcType="INTEGER" property="experId"/>
+        <result column="estimate_system_id" jdbcType="INTEGER" property="estimateSystemId"/>
+        <result column="indicator_id" jdbcType="INTEGER" property="indicatorId"/>
+        <result column="param_id" jdbcType="VARCHAR" property="paramId"/>
+        <result column="node_key" jdbcType="VARCHAR" property="nodeKey"/>
+        <result column="mean_value" jdbcType="VARCHAR" property="meanValue"/>
+        <result column="create_user" jdbcType="VARCHAR" property="createUser"/>
+        <result column="create_date" jdbcType="TIMESTAMP" property="createDate"/>
+        <result column="update_user" jdbcType="VARCHAR" property="updateUser"/>
+        <result column="update_date" jdbcType="TIMESTAMP" property="updateDate"/>
+    </resultMap>
+    <insert id="insert" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemIndicatorMeanValue">
+        <if test="_databaseId =='dm'">
+            insert into SYSTEM_INDICATOR_MEAN_VALUE
+            <trim prefix="(" suffix=")" suffixOverrides=",">
+                <if test="experId != null">
+                    EXPER_ID,
+                </if>
+                <if test="estimateSystemId != null">
+                    ESTIMATE_SYSTEM_ID,
+                </if>
+                <if test="indicatorId != null">
+                    INDICATOR_ID,
+                </if>
+                <if test="paramId != null and paramId != ''">
+                    PARAM_ID,
+                </if>
+                <if test="nodeKey != null and nodeKey != ''">
+                    NODE_KEY,
+                </if>
+                <if test="meanValue != null and meanValue !=''">
+                    MEAN_VALUE,
+                </if>
+            </trim>
+            <trim prefix="values (" suffix=")" suffixOverrides=",">
+                <if test="experId != null">
+                    #{experId},
+                </if>
+                <if test="estimateSystemId != null">
+                    #{estimateSystemId},
+                </if>
+                <if test="indicatorId != null">
+                    #{indicatorId},
+                </if>
+                <if test="paramId != null and paramId != ''">
+                    #{paramId},
+                </if>
+                <if test="nodeKey != null and nodeKey != ''">
+                    #{nodeKey},
+                </if>
+                <if test="meanValue != null and meanValue !=''">
+                    #{meanValue},
+                </if>
+            </trim>
+        </if>
+        <if test="_databaseId =='mysql'">
+            insert into system_indicator_mean_value
+            <trim prefix="(" suffix=")" suffixOverrides=",">
+                <if test="experId != null">
+                    exper_id,
+                </if>
+                <if test="estimateSystemId != null">
+                    estimate_system_id,
+                </if>
+                <if test="indicatorId != null">
+                    indicator_id,
+                </if>
+                <if test="paramId != null and paramId != ''">
+                    param_id,
+                </if>
+                <if test="nodeKey != null and nodeKey != ''">
+                    node_key,
+                </if>
+                <if test="meanValue != null and meanValue !=''">
+                    mean_value,
+                </if>
+            </trim>
+            <trim prefix="values (" suffix=")" suffixOverrides=",">
+                <if test="experId != null">
+                    #{experId},
+                </if>
+                <if test="estimateSystemId != null">
+                    #{estimateSystemId},
+                </if>
+                <if test="indicatorId != null">
+                    #{indicatorId},
+                </if>
+                <if test="paramId != null and paramId != ''">
+                    #{paramId},
+                </if>
+                <if test="nodeKey != null and nodeKey != ''">
+                    #{nodeKey},
+                </if>
+                <if test="meanValue != null and meanValue !=''">
+                    #{meanValue},
+                </if>
+            </trim>
+        </if>
+    </insert>
+
+    <select id="selectByPrimaryKey" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemIndicatorMeanValue" resultMap="BaseResultMap">
+        <if test="_databaseId =='dm'">
+            select ID "id",EXPER_ID "exper_id"
+            from SYSTEM_INDICATOR_MEAN_VALUE
+            where PARAM_ID = #{paramId}
+            and EXPER_ID = #{experId}
+            and INDICATOR_ID = #{indicatorId}
+            and ESTIMATE_SYSTEM_ID = #{estimateSystemId}
+            and NODE_KEY = #{nodeKey}
+        </if>
+        <if test="_databaseId =='mysql'">
+            select id,exper_id
+            from system_indicator_mean_value
+            where param_id = #{paramId}
+            and exper_id = #{experId}
+            and indicator_id = #{indicatorId}
+            and estimate_system_id = #{estimateSystemId}
+            and node_key = #{nodeKey}
+        </if>
+    </select>
+    <update id="update" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemIndicatorMeanValue">
+        <if test="_databaseId =='dm'">
+            update SYSTEM_INDICATOR_MEAN_VALUE
+            set UPDATE_DATE = now()
+            <if test="meanValue != null and meanValue !=''">
+                ,MEAN_VALUE = #{meanValue}
+            </if>
+            where PARAM_ID = #{paramId}
+            and EXPER_ID = #{experId}
+            and INDICATOR_ID = #{indicatorId}
+            and ESTIMATE_SYSTEM_ID = #{estimateSystemId}
+            and NODE_KEY = #{nodeKey}
+        </if>
+        <if test="_databaseId =='mysql'">
+            update system_indicator_mean_value
+            set update_date=now()
+            <if test="meanValue != null and meanValue !=''">
+                ,mean_value = #{meanValue}
+            </if>
+            where param_id = #{paramId}
+            and exper_id = #{experId}
+            and indicator_id = #{indicatorId}
+            and estimate_system_id = #{estimateSystemId}
+            and node_key = #{nodeKey}
+        </if>
+    </update>
+    <select id="selectMaxAndMinValue" parameterType="String" resultType="map">
+        <if test="_databaseId =='dm'">
+            SELECT
+            max(a.MEAN_VALUE) "mValue",	min(a.MEAN_VALUE) "sValue",
+            b.PARAM_NAME "paramName"
+            FROM
+            SYSTEM_INDICATOR_MEAN_VALUE a
+            LEFT JOIN SYSTEM_EXPER_PARAMS b ON a.PARAM_ID = b.PARAM_ID
+            WHERE b.EXPER_ID = #{experId}
+            and INDICATOR_ID = #{templateLineId}
+            and ESTIMATE_SYSTEM_ID = #{estimateSystemId}
+            and NODE_KEY = #{nodeKey}
+            GROUP BY b.PARAM_NAME
+        </if>
+        <if test="_databaseId =='mysql'">
+            SELECT
+            max(a.mean_value) mValue,	min(a.mean_value) sValue,
+            b.param_name paramName
+            FROM
+            system_indicator_mean_value a
+            LEFT JOIN system_exper_params b ON a.param_id = b.param_id
+            WHERE b.exper_id = #{experId}
+            and indicator_id =#{templateLineId}
+            and estimate_system_id =#{estimateSystemId}
+            and node_key = #{nodeKey}
+            GROUP BY b.param_name
+        </if>
+    </select>
+
+</mapper>

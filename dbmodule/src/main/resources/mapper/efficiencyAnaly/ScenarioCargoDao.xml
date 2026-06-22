@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.hsfw.dbmodule.dao.efficiencyAnaly.ScenarioCargoDao">
+    <insert id="insertScenarioCargo" parameterType="com.hsfw.dbmodule.entity.base.ScenarioCargo">
+        <selectKey keyProperty="id" order="AFTER" resultType="int" databaseId="dm">
+            select @@IDENTITY
+        </selectKey>
+        <selectKey keyProperty="id" order="AFTER" resultType="int" databaseId="mysql">
+            select LAST_INSERT_ID()
+        </selectKey>
+        <if test="_databaseId =='dm'">
+            INSERT INTO SCENARIO_CARGO
+            <trim prefix="(" suffix=")" suffixOverrides="," >
+                <if test="scenarioId != null" >
+                    SCENARIO_ID,
+                </if>
+                <if test="side != null" >
+                    SIDE,
+                </if>
+                <if test="cargoName != null" >
+                    CARGO_NAME,
+                </if>
+                <if test="cargoGuid != null" >
+                    CARGO_GUID,
+                </if>
+                <if test="unitId != null" >
+                    UNIT_ID,
+                </if>
+            </trim>
+            <trim prefix="values (" suffix=")" suffixOverrides="," >
+                <if test="scenarioId != null" >
+                    #{scenarioId},
+                </if>
+                <if test="side != null" >
+                    #{side},
+                </if>
+                <if test="cargoName != null" >
+                    #{cargoName},
+                </if>
+                <if test="cargoGuid != null" >
+                    #{cargoGuid},
+                </if>
+                <if test="unitId != null" >
+                    #{unitId},
+                </if>
+            </trim>
+        </if>
+        <if test="_databaseId =='mysql'">
+            INSERT INTO scenario_cargo
+            <trim prefix="(" suffix=")" suffixOverrides="," >
+                <if test="scenarioId != null" >
+                    scenario_id,
+                </if>
+                <if test="side != null" >
+                    side,
+                </if>
+                <if test="cargoName != null" >
+                    cargo_name,
+                </if>
+                <if test="cargoGuid != null" >
+                    cargo_guid,
+                </if>
+                <if test="unitId != null" >
+                    unit_id,
+                </if>
+            </trim>
+            <trim prefix="values (" suffix=")" suffixOverrides="," >
+                <if test="scenarioId != null" >
+                    #{scenarioId},
+                </if>
+                <if test="side != null" >
+                    #{side},
+                </if>
+                <if test="cargoName != null" >
+                    #{cargoName},
+                </if>
+                <if test="cargoGuid != null" >
+                    #{cargoGuid},
+                </if>
+                <if test="unitId != null" >
+                    #{unitId},
+                </if>
+            </trim>
+        </if>
+    </insert>
+    <select id="selectScenarioCargoList" parameterType="com.hsfw.dbmodule.entity.base.ScenarioCargo" resultType="map">
+        <if test="_databaseId =='dm'">
+          select  ID "id",SCENARIO_ID "scenarioId",SIDE "side",TASK_ID "taskId",UNIT_ID "unitId",MOTHER_SHIP_ID "motherShipId",MOTHER_SHIP_NAME "motherShipName",CARGO_GUID "cargoGuid",ALLOCATED_AMOUNT "allocatedAmount"
+            from SCENARIO_CARGO_DETAIL
+            where SCENARIO_ID = #{scenarioId}
+            <if test="side !=null and side !=''">
+                and SIDE = #{side}
+            </if>
+            <if test="unitIds !=null ">
+                and unit_id in <foreach
+                    item="item"
+                    index="index"
+                    collection="unitIds"
+                    open="("
+                    separator=","
+                    close=")">
+                  #{item}
+                </foreach>
+            </if>
+        </if>
+        <if test="_databaseId =='mysql'">
+            select  id,scenario_id scenarioId,side,task_id taskId,unit_id unitId,mother_ship_id motherShipId,mother_ship_name motherShipName,cargo_guid cargoGuid,allocated_amount allocatedAmount
+            from scenario_cargo_detail
+            where scenario_id = #{scenarioId}
+            <if test="side !=null and side !=''">
+                and side = #{side}
+            </if>
+            <if test="unitIds !=null ">
+                and unit_id in <foreach
+                    item="item"
+                    index="index"
+                    collection="unitIds"
+                    open="("
+                    separator=","
+                    close=")">
+                #{item}
+                </foreach>
+            </if>
+        </if>
+    </select>
+    <select id="selectScenarioCargoCount" parameterType="com.hsfw.dbmodule.entity.base.ScenarioCargo" resultType="int">
+        <if test="_databaseId =='dm'">
+            select  count(1)
+            from scenario_cargo
+            where scenario_id = #{scenarioId} and side = #{side} and cargo_guid = #{cargoGuid} and unit_id = #{unitId}
+        </if>
+        <if test="_databaseId =='mysql'">
+            select  count(1)
+            from scenario_cargo
+             where scenario_id = #{scenarioId} and side = #{side} and cargo_guid = #{cargoGuid} and unit_id = #{unitId}
+        </if>
+    </select>
+    <delete id="deleteScenarioCargo" parameterType="com.hsfw.dbmodule.entity.base.ScenarioCargo">
+    </delete>
+    <update id="updateScenarioCargo" parameterType="com.hsfw.dbmodule.entity.base.ScenarioCargo">
+    </update>
+</mapper>

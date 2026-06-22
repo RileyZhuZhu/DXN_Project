@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hsfw.dbmodule.dao.deploy.DeployfileMapper">
+    <resultMap id="BaseResultMap" type="com.hsfw.dbmodule.entity.deploy.Deployfile" >
+        <result column="id" property="id" jdbcType="INTEGER" />
+        <result column="GUID" property="guid" jdbcType="VARCHAR" />
+        <result column="parentdirid" property="parentdirid" jdbcType="INTEGER" />
+        <result column="ParentDirGUID" property="parentdirguid" jdbcType="VARCHAR" />
+        <result column="deployfilename" property="deployfilename" jdbcType="VARCHAR" />
+        <result column="FormatVersion" property="formatversion" jdbcType="VARCHAR" />
+        <result column="ValidFrom" property="validfrom" jdbcType="VARCHAR" />
+        <result column="ValidUntil" property="validuntil" jdbcType="VARCHAR" />
+        <result column="allName" property="allname" jdbcType="VARCHAR" />
+        <result column="Comments" property="comments" jdbcType="VARCHAR" />
+        <result column="isshow" property="isshow" jdbcType="INTEGER" />
+    </resultMap>
+
+    <sql id="Base_Column_List" >
+        ID "id",PARENTDIRID "parentdirid",DEPLOYFILENAME "deployfilename",FORMATVERSION "FormatVersion",VALIDFROM "ValidFrom",
+        VALIDUNTIL "ValidUntil",ALLNAME "allName",COMMENTS "Comments",ISSHOW "isshow",GUID "guid"
+    </sql>
+    <sql id="Example_Where_Clause" >
+        <where >
+            <foreach collection="oredCriteria" item="criteria" separator="or" >
+                <if test="criteria.valid" >
+                    <trim prefix="(" suffix=")" prefixOverrides="and" >
+                        <foreach collection="criteria.criteria" item="criterion" >
+                            <choose >
+                                <when test="criterion.noValue" >
+                                    and ${criterion.condition}
+                                </when>
+                                <when test="criterion.singleValue" >
+                                    and ${criterion.condition} #{criterion.value}
+                                </when>
+                                <when test="criterion.betweenValue" >
+                                    and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                                </when>
+                                <when test="criterion.listValue" >
+                                    and ${criterion.condition}
+                                    <foreach collection="criterion.value" item="listItem" open="(" close=")" separator="," >
+                                        #{listItem}
+                                    </foreach>
+                                </when>
+                            </choose>
+                        </foreach>
+                    </trim>
+                </if>
+            </foreach>
+        </where>
+    </sql>
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="string" >
+        select
+        <include refid="Base_Column_List" />
+        from DB_DEPLOYFILE
+        where GUID = #{guid,jdbcType=VARCHAR}
+    </select>
+    <insert id="addDir" useGeneratedKeys="true" keyProperty="id" parameterType="com.hsfw.dbmodule.entity.deploy.Deployfile">
+      insert into DB_DEPLOYFILE(GUID, DEPLOYFILENAME,PARENTDIRID, PARENTDIRGUID,VALIDFROM,VALIDUNTIL,ALLNAME,COMMENTS,CREATE_USER,CREATE_DATE)
+      values(#{guid}, #{deployfilename}, #{parentdirid},#{parentdirguid},#{validfrom},#{validuntil}, #{deployfilename}, #{comments},#{createUser},now() );
+    </insert>
+
+    <update id="updateByPrimaryKeySelective" parameterType="com.hsfw.dbmodule.entity.deploy.Deployfile" >
+        update DB_DEPLOYFILE
+        <set >
+            <if test="id != null" >
+                ID = #{id,jdbcType=INTEGER},
+            </if>
+            <if test="parentdirid != null" >
+                PARENTDIRID = #{parentdirid,jdbcType=INTEGER},
+            </if>
+            <if test="parentdirguid != null" >
+                PARENTDIRGUID = #{parentdirguid,jdbcType=VARCHAR},
+            </if>
+            <if test="deployfilename != null" >
+                DEPLOYFILENAME = #{deployfilename,jdbcType=VARCHAR},
+            </if>
+            <if test="formatversion != null" >
+                FORMATVERSION = #{formatversion,jdbcType=VARCHAR},
+            </if>
+            <if test="validfrom != null" >
+                VALIDFROM = #{validfrom,jdbcType=VARCHAR},
+            </if>
+            <if test="validuntil != null" >
+                VALIDUNTIL = #{validuntil,jdbcType=VARCHAR},
+            </if>
+            <if test="allname != null" >
+                ALLNAME = #{allname,jdbcType=VARCHAR},
+            </if>
+            <if test="comments != null" >
+                COMMENTS = #{comments,jdbcType=VARCHAR},
+            </if>
+            <if test="isshow != null" >
+                ISSHOW = #{isshow,jdbcType=INTEGER},
+            </if>
+            <if test="updateUser != null" >
+               UPDATE_USER = #{updateUser,jdbcType=VARCHAR},
+            </if>
+            UPDATE_DATE = now()
+        </set>
+        where GUID = #{guid,jdbcType=VARCHAR}
+    </update>
+
+    <select id="getDirIsShowValue" resultType="Integer" parameterType="string">
+        select ISSHOW "isshow"  from DB_DEPLOYFILE where GUID=#{guid}
+    </select>
+
+    <select id="getChildrenCatalogIdsById" parameterType="string" resultType="string">
+        select GUID "guid" from DB_DEPLOYFILE where PARENTDIRGUID=#{guid}
+    </select>
+
+    <update id="updateDirIsshowValue">
+        update DB_DEPLOYFILE set ISSHOW=#{value},UPDATE_USER = #{userId},UPDATE_DATE = now() where GUID in
+        <trim prefix="(" suffix=")" >
+            <foreach collection="idList" item="eachId" separator=",">
+                #{eachId}
+            </foreach>
+        </trim>
+    </update>
+
+    <delete id="deleteByExample" parameterType="com.hsfw.dbmodule.entity.deploy.DbDeployfileExample" >
+        delete from DB_DEPLOYFILE
+        <if test="_parameter != null" >
+            <include refid="Example_Where_Clause" />
+        </if>
+    </delete>
+    <select id="getCountryList" resultType="hashmap">
+        <if test="_databaseId =='dm'">
+            select ID as "id",DESCRIPTION as "text" from ENUMOPERATORCOUNTRY where 1=1 order by ORDERINDEX
+        </if>
+        <if test="_databaseId =='mysql'">
+            select ID as id,Description as text from EnumOperatorCountry where 1=1 order by OrderIndex
+        </if>
+    </select>
+    <select id="getDirInfoById" parameterType="string" resultType="hashmap">
+      SELECT ID "id",PARENTDIRID "parentdirid",PARENTDIRGUID "ParentDirGUID", DEPLOYFILENAME "deployfilename",FORMATVERSION "FormatVersion",
+      VALIDFROM "ValidFrom",VALIDUNTIL "ValidUntil",ALLNAME "allName",COMMENTS "Comments",ISSHOW "isshow",GUID "guid" FROM DB_DEPLOYFILE where GUID = #{guid, jdbcType=VARCHAR}
+    </select>
+    <select id="getDirEditInfoById" parameterType="string" resultType="hashmap">
+        select DEPLOYFILENAME "deployfilename",VALIDFROM "ValidFrom",VALIDUNTIL "ValidUntil",COMMENTS "Comments" from DB_DEPLOYFILE where GUID=#{guid}
+    </select>
+    <select id="getTableName" parameterType="string" resultType="string">
+        SELECT TABLENAME "tablename" FROM DBTOOL_TABLECODE WHERE TYPECODE=#{type}
+    </select>
+    <select id="getDatagridDataList" resultType="hashmap">
+        <if test="_databaseId =='dm'">
+            SELECT dt.ID , dt.GUID,dt.NAME "Name", ENUMOPERATORCOUNTRY.DESCRIPTION AS "OperatorCountry",
+            dt.YEARCOMMISSIONED "YearCommissioned",dt.YEARDECOMMISSIONED "YearDecommissioned", dt.HYPOTHETICAL "Hypothetical" FROM
+            ${tablename} as dt,
+            ENUMOPERATORCOUNTRY WHERE dt.OPERATORCOUNTRY = ENUMOPERATORCOUNTRY.ID
+            <if test="isJX != -1" >
+                and HYPOTHETICAL = #{isJX,jdbcType=INTEGER}
+            </if>
+            <if test="searchName != ''" >
+                and dt.NAME like '%${searchName}%'
+            </if>
+            <if test="countryId != 1001">
+                and OPERATORCOUNTRY = #{countryId,jdbcType=INTEGER}
+            </if>
+            <if test="userId !='admin'">
+                and (dt.CREATE_USER ='admin' or dt.CREATE_USER =#{userId})
+            </if>
+            LIMIT #{fromRecord}, #{pageSize}
+        </if>
+        <if test="_databaseId =='mysql'">
+            SELECT dt.ID, dt.GUID,dt.Name, EnumOperatorCountry.Description AS OperatorCountry,
+            dt.YearCommissioned,dt.YearDecommissioned, dt.Hypothetical FROM
+            ${tablename} as dt,
+            EnumOperatorCountry WHERE dt.OperatorCountry = EnumOperatorCountry.ID
+            <if test="isJX != -1" >
+                and Hypothetical = #{isJX,jdbcType=INTEGER}
+            </if>
+            <if test="searchName != ''" >
+                and dt.Name like '%${searchName}%'
+            </if>
+            <if test="countryId != 1001">
+                and OperatorCountry = #{countryId,jdbcType=INTEGER}
+            </if>
+            <if test="userId !='admin'">
+                and (dt.create_user ='admin' or dt.create_user =#{userId})
+            </if>
+            LIMIT #{fromRecord}, #{pageSize}
+        </if>
+    </select>
+
+    <select id="getDatagridDataCount" resultType="java.lang.Integer">
+        <if test="_databaseId =='dm'">
+            SELECT count(1) FROM
+            ${tablename} as dt,
+            ENUMOPERATORCOUNTRY WHERE dt.OPERATORCOUNTRY = ENUMOPERATORCOUNTRY.ID
+            <if test="isJX != -1" >
+                and HYPOTHETICAL = #{isJX,jdbcType=INTEGER}
+            </if>
+            <if test="searchName != ''" >
+                and NAME like '%${searchName}%'
+            </if>
+            <if test="countryId != 1001">
+                and OPERATORCOUNTRY = #{countryId,jdbcType=INTEGER}
+            </if>
+            <if test="userId !='admin'">
+                and (dt.CREATE_USER ='admin' or dt.CREATE_USER =#{userId})
+            </if>
+        </if>
+        <if test="_databaseId =='mysql'">
+            SELECT count(1) FROM
+            ${tablename} as dt,
+            enumoperatorcountry WHERE dt.OperatorCountry = EnumOperatorCountry.ID
+            <if test="isJX != -1" >
+                and Hypothetical = #{isJX,jdbcType=INTEGER}
+            </if>
+            <if test="searchName != ''" >
+                and Name like '%${searchName}%'
+            </if>
+            <if test="countryId != 1001">
+                and OperatorCountry = #{countryId,jdbcType=INTEGER}
+            </if>
+            <if test="userId !='admin'">
+                and (dt.create_user ='admin' or dt.create_user =#{userId})
+            </if>
+        </if>
+    </select>
+</mapper>

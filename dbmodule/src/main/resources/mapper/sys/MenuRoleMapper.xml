@@ -1,0 +1,331 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.hsfw.dbmodule.dao.sys.MenuRoleDao">
+    <select id="selectRoleInfo"  parameterType="java.lang.String" resultType="java.util.HashMap">
+        <if test="_databaseId =='dm'">
+            select a.ID "roleId",b.ID "meunId",c.ID "typeId",c.NAME "name",count(a.TYPE_ID) "count", d.REMARK "remark",a.FLAG "flag",
+            b.COMPILE_OP "compile_op",b.DELETE_OP "delete_Op", b.ADD_OP "add_Op", b.EXPORT_OP "export_Op", b.CONTROL_OP "control_Op",
+            b.NODE_OP "node_Op", b.IMPORT_OP "import_Op",b.COPY_OP "copy_Op"
+            from  USER_AUTHORITY a
+            LEFT JOIN USER_MENU b on a.ID=b.AUTH_ID
+            LEFT JOIN ROLE c on a.TYPE_ID=c.ID
+            LEFT JOIN "USER" d on a.TYPE_ID=d.TYPE
+            GROUP BY a.TYPE_ID
+            LIMIT ${startPage}, ${pagesize}
+        </if>
+        <if test="_databaseId =='mysql'">
+            select a.id roleId,b.id meunId,c.id typeId,c.name,count(a.type_id) count, d.remark,a.flag,
+            b.compile_op,b.delete_Op, b.add_Op, b.export_Op, b.control_Op, b.node_Op, b.import_Op,b.copy_Op
+            from  user_authority a
+            LEFT JOIN user_menu b on a.id=b.auth_id
+            LEFT JOIN role c on a.type_id=c.id
+            LEFT JOIN user d on a.type_id=d.type
+            GROUP BY a.type_id
+            LIMIT ${startPage}, ${pagesize}
+        </if>
+
+    </select>
+
+    <select id="selectRoleCount"   resultType="java.lang.Integer">
+        <if test="_databaseId =='dm'">
+            select count(1) from ( select a.ID roleId,b.ID meunId,c.NAME name,count(a.TYPE_ID) count, d.REMARK remark
+            from  USER_AUTHORITY a
+            LEFT JOIN USER_MENU b on a.ID=b.AUTH_ID
+            LEFT JOIN ROLE c on a.TYPE_ID=c.ID
+            LEFT JOIN "USER" d on a.TYPE_ID=d.TYPE
+            GROUP BY a.TYPE_ID ) t
+        </if>
+        <if test="_databaseId =='mysql'">
+            select count(1) from ( select a.id roleId,b.id meunId,c.name,count(a.type_id) count, d.remark
+            from  user_authority a
+            LEFT JOIN user_menu b on a.id=b.auth_id
+            LEFT JOIN role c on a.type_id=c.id
+            LEFT JOIN user d on a.type_id=d.type
+            GROUP BY a.type_id ) t
+        </if>
+    </select>
+
+    <insert id="insertRoleInfo" parameterType="java.lang.String">
+        <if test="_databaseId =='dm'">
+            insert into USER_AUTHORITY (
+            MEUN_ID,
+            FLAG,
+            CHILDRED_ID,
+            CREATE_DATE,
+            CAREATE_USER
+            )values (
+            #{meunId},
+            #{flag},
+            #{childrenId},
+            now(),
+            #{createUser}
+            )
+        </if>
+        <if test="_databaseId =='mysql'">
+            insert into user_Authority (
+            meun_id,
+            flag,
+            childred_id,
+            create_date,
+            careate_user
+            )values (
+            #{meunId},
+            #{flag},
+            #{childrenId},
+            now(),
+            #{createUser}
+            )
+        </if>
+
+    </insert>
+
+    <select id="selectRoleId"  parameterType="java.lang.String" resultType="java.util.HashMap">
+        <if test="_databaseId =='dm'">
+            select ID "id" from USER_AUTHORITY where MEUN_ID = #{meunId} and FLAG = #{flag} and CHILDRED_ID = #{childrenId} and CAREATE_USER = #{createUser}
+        </if>
+        <if test="_databaseId =='mysql'">
+            select id from user_authority where meun_id = #{meunId} and flag = #{flag} and childred_id = #{childrenId} and careate_user = #{createUser}
+        </if>
+    </select>
+
+    <update id="updateRoleInfo" parameterType="java.lang.String">
+        <if test="_databaseId =='dm'">
+            update USER_AUTHORITY set
+            <if test="meunId!=null and meunId!=''">
+                MEUN_ID = #{meunId},
+            </if>
+            <if test="flag!=null and flag!=''">
+                FLAG = #{flag},
+            </if>
+            <if test="childerId!=null and childerId!=''">
+                CHILDRED_ID = #{childrenId},
+            </if>
+            <if test="updateUser!=null and updateUser!=''">
+                UPDATE_USER = #{updateUser},
+            </if>
+            UPDATE_DATE = now()
+            where ID=#{id}
+        </if>
+        <if test="_databaseId =='mysql'">
+            update user_Authority set
+            <if test="meunId!=null and meunId!=''">
+                meun_id = #{meunId},
+            </if>
+            <if test="flag!=null and flag!=''">
+                flag = #{flag},
+            </if>
+            <if test="childerId!=null and childerId!=''">
+                childred_id = #{childrenId},
+            </if>
+            <if test="updateUser!=null and updateUser!=''">
+                update_user = #{updateUser},
+            </if>
+            update_date = now()
+            where id=#{id}
+        </if>
+    </update>
+
+    <insert id="insertUserTypeInfo"  parameterType="java.lang.String">
+        <if test="_databaseId =='dm'">
+            insert into ROLE (
+            NAME,
+            CREATE_DATE,
+            CREATE_USER
+            )values (
+            #{name},
+            now(),
+            #{createUser}
+            )
+        </if>
+        <if test="_databaseId =='mysql'">
+            insert into role (
+            name,
+            create_date,
+            create_user
+            )values (
+            #{name},
+            now(),
+            #{createUser}
+            )
+        </if>
+    </insert>
+
+    <update id="updateUserTypeInfo"  parameterType="java.lang.String">
+        <if test="_databaseId =='dm'">
+            update ROLE set NAME = #{name},UPDATE_DATE = now(),UPDATE_USER = #{update_user} where ID = #{id}
+        </if>
+        <if test="_databaseId =='mysql'">
+            update role set name = #{name},update_date = now(),update_user = #{update_user} where id = #{id}
+        </if>
+    </update>
+
+    <select id="selectUserTypeInfo"  parameterType="java.lang.String">
+        <if test="_databaseId =='dm'">
+            select count(1) from ROLE where NAME = #{name}
+        </if>
+        <if test="_databaseId =='mysql'">
+            select count(1) from role where name = #{name}
+        </if>
+    </select>
+
+    <delete id="deleteUserTypeInfo"  parameterType="java.lang.String">
+        <if test="_databaseId =='dm'">
+            delete from ROLE where 1=1 AND ID=#{typeId}
+        </if>
+        <if test="_databaseId =='mysql'">
+            delete from role where 1=1 AND id=#{typeId}
+        </if>
+    </delete>
+
+    <insert id="insertMenuInfo"  parameterType="java.lang.String">
+        <if test="_databaseId =='dm'">
+            insert into USER_MENU (
+            AUTH_ID,
+            CHILDER_ID,
+            COMPILE_OP,
+            DELETE_OP,
+            ADD_OP,
+            EXPORT_OP,
+            CONTROL_OP,
+            NODE_OP,
+            IMPORT_OP,
+            COPY_OP,
+            CREATE_USER,
+            CREATE_DATE
+            )values (
+            #{authId},
+            #{childrenId},
+            #{compileOp},
+            #{deleteOp},
+            #{addOp},
+            #{exportOp},
+            #{controlOp},
+            #{nodeOp},
+            #{importOp},
+            #{copyOp},
+            #{createUser},
+            now()
+            )
+        </if>
+        <if test="_databaseId =='mysql'">
+            insert into user_menu (
+            auth_id,
+            childer_id,
+            compile_op,
+            delete_op,
+            add_op,
+            export_op,
+            control_op,
+            node_op,
+            import_op,
+            copy_op,
+            create_user,
+            create_date
+            )values (
+            #{authId},
+            #{childrenId},
+            #{compileOp},
+            #{deleteOp},
+            #{addOp},
+            #{exportOp},
+            #{controlOp},
+            #{nodeOp},
+            #{importOp},
+            #{copyOp},
+            #{createUser},
+            now()
+            )
+        </if>
+
+    </insert>
+
+    <update id="updateMenuInfo"  parameterType="java.lang.String">
+        <if test="_databaseId =='dm'">
+            update USER_MENU  set
+            <if test="childerId!=null and childerId!=''">
+                CHILDER_ID = #{childrenId},
+            </if>
+            <if test="compileOp!=null and compileOp!=''">
+                COMPILE_OP = #{compileOp},
+            </if>
+            <if test="deleteOp!=null and deleteOp!=''">
+                DELETE_OP = #{deleteOp},
+            </if>
+            <if test="addOp!=null and addOp!=''">
+                ADD_OP = #{addOp},
+            </if>
+            <if test="exportOp!=null and exportOp!=''">
+                EXPORT_OP =  #{exportOp},
+            </if>
+            <if test="controlOp!=null and controlOp!=''">
+                CONTROL_OP = #{controlOp},
+            </if>
+            <if test="nodeOp!=null and nodeOp!=''">
+                NODE_OP = #{nodeOp},
+            </if>
+            <if test="importOp!=null and importOp!=''">
+                IMPORT_OP = #{importOp},
+            </if>
+            <if test="copyOp!=null and copyOp!=''">
+                COPY_OP = #{copyOp},
+            </if>
+            <if test="updateUser!=null and updateUser!=''">
+                UPDATE_USER = #{updateUser},
+            </if>
+            UPDATE_DATE = now()
+            where ID = #{menuId}
+        </if>
+        <if test="_databaseId =='mysql'">
+            update user_menu  set
+            <if test="childerId!=null and childerId!=''">
+                childer_id = #{childrenId},
+            </if>
+            <if test="compileOp!=null and compileOp!=''">
+                compile_op = #{compileOp},
+            </if>
+            <if test="deleteOp!=null and deleteOp!=''">
+                delete_op = #{deleteOp},
+            </if>
+            <if test="addOp!=null and addOp!=''">
+                add_op = #{addOp},
+            </if>
+            <if test="exportOp!=null and exportOp!=''">
+                export_op =  #{exportOp},
+            </if>
+            <if test="controlOp!=null and controlOp!=''">
+                control_op = #{controlOp},
+            </if>
+            <if test="nodeOp!=null and nodeOp!=''">
+                node_op = #{nodeOp},
+            </if>
+            <if test="importOp!=null and importOp!=''">
+                import_op = #{importOp},
+            </if>
+            <if test="copyOp!=null and copyOp!=''">
+                copy_op = #{copyOp},
+            </if>
+            <if test="updateUser!=null and updateUser!=''">
+                update_user = #{updateUser},
+            </if>
+            update_date = now()
+            where id = #{menuId}
+        </if>
+
+    </update>
+    <delete id="delMenuInfo" parameterType="java.lang.String">
+        <if test="_databaseId =='dm'">
+            delete from USER_MENU where 1=1 AND ID=#{id}
+        </if>
+        <if test="_databaseId =='mysql'">
+            delete from user_menu where 1=1 AND id=#{id}
+        </if>
+    </delete>
+    <delete id="delAuthorityInfo" parameterType="java.lang.String">
+        <if test="_databaseId =='dm'">
+            delete from USER_AUTHORITY where 1=1 AND ID=#{id}
+        </if>
+        <if test="_databaseId =='mysql'">
+            delete from user_Authority where 1=1 AND id=#{id}
+        </if>
+    </delete>
+</mapper>

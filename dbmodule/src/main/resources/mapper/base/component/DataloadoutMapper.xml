@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hsfw.dbmodule.dao.base.component.DataloadoutMapper">
+  <resultMap id="BaseResultMap" type="com.hsfw.dbmodule.entity.base.component.Dataloadout" >
+    <result column="ID" property="id" jdbcType="INTEGER" />
+    <result column="GUID" property="guid" jdbcType="VARCHAR" />
+    <result column="Name" property="name" jdbcType="VARCHAR" />
+    <result column="Comments" property="comments" jdbcType="VARCHAR" />
+    <result column="ROF" property="rof" jdbcType="INTEGER" />
+    <result column="Capacity" property="capacity" jdbcType="INTEGER" />
+    <result column="ReadyTime" property="readytime" jdbcType="INTEGER" />
+    <result column="ReadyTime_Sustained" property="readytime_sustained" jdbcType="INTEGER" />
+    <result column="LoadoutRole" property="loadoutrole" jdbcType="INTEGER" />
+    <result column="TimeofDay" property="timeofday" jdbcType="INTEGER" />
+    <result column="Weather" property="weather" jdbcType="INTEGER" />
+    <result column="PayloadWeightDragModifier" property="payloadweightdragmodifier" jdbcType="DOUBLE" />
+    <result column="DefaultCombatRadius" property="defaultcombatradius" jdbcType="DOUBLE" />
+    <result column="DefaultTimeOnStation" property="defaulttimeonstation" jdbcType="INTEGER" />
+    <result column="DefaultMissionProfile" property="defaultmissionprofile" jdbcType="INTEGER" />
+    <result column="RequiresBuddyIllumination" property="requiresbuddyillumination" jdbcType="INTEGER" />
+    <result column="Hypothetical" property="hypothetical" jdbcType="INTEGER" />
+    <result column="QuickTurnaround" property="quickturnaround" jdbcType="INTEGER" />
+    <result column="QuickTurnaround_ReadyTime" property="quickturnaround_readytime" jdbcType="INTEGER" />
+    <result column="QuickTurnaround_MaxSorties" property="quickturnaround_maxsorties" jdbcType="INTEGER" />
+    <result column="QuickTurnaround_AdditionalTimePenalty" property="quickturnaround_additionaltimepenalty" jdbcType="INTEGER" />
+    <result column="QuickTurnaround_AirborneTime" property="quickturnaround_airbornetime" jdbcType="INTEGER" />
+    <result column="QuickTurnaround_TimeofDay" property="quickturnaround_timeofday" jdbcType="INTEGER" />
+    <result column="WinchesterShotgun" property="winchestershotgun" jdbcType="INTEGER" />
+    <result column="Cargo_Type" property="cargo_type" jdbcType="INTEGER" />
+    <result column="Cargo_Mass" property="cargo_mass" jdbcType="DOUBLE" />
+    <result column="Cargo_Area" property="cargo_area" jdbcType="DOUBLE" />
+    <result column="Cargo_Crew" property="cargo_crew" jdbcType="DOUBLE" />
+    <result column="Cargo_ParadropCapable" property="cargo_paradropcapable" jdbcType="INTEGER" />
+    <result column="Cargo_Volume" property="cargo_volume" jdbcType="INTEGER"/>
+    <result column="ParentDirId" property="parentdirid" jdbcType="INTEGER" />
+    <result column="DefaultMissionProfileGUID" property="defaultMissionProfileGUID" jdbcType="VARCHAR" />
+  </resultMap>
+
+  <sql id="Base_Column_List" >
+         ID "id",
+        GUID "guid",
+        NAME "name",
+        COMMENTS "comments",
+        ROF "rof",
+        CAPACITY "capacity",
+        READYTIME "readytime",
+        READYTIME_SUSTAINED "readytime_sustained",
+        LOADOUTROLE "loadoutrole",
+        TIMEOFDAY "timeofday",
+        WEATHER "weather",
+        PAYLOADWEIGHTDRAGMODIFIER "payloadweightdragmodifier",
+        DEFAULTCOMBATRADIUS * 1.852 AS "defaultcombatradius",
+        DEFAULTTIMEONSTATION "defaulttimeonstation",
+        DEFAULTMISSIONPROFILE "defaultmissionprofile",
+        DEFAULTMISSIONPROFILEGUID "defaultmissionprofileguid",
+        REQUIRESBUDDYILLUMINATION "requiresbuddyillumination",
+        HYPOTHETICAL "hypothetical",
+        QUICKTURNAROUND "quickturnaround",
+        QUICKTURNAROUND_READYTIME "quickturnaround_readytime",
+        QUICKTURNAROUND_MAXSORTIES "quickturnaround_maxsorties",
+        QUICKTURNAROUND_ADDITIONALTIMEPENALTY "quickturnaround_additionaltimepenalty",
+        QUICKTURNAROUND_AIRBORNETIME "quickturnaround_airbornetime",
+        QUICKTURNAROUND_TIMEOFDAY "quickturnaround_timeofday",
+        WINCHESTERSHOTGUN "winchestershotgun",
+        CARGO_TYPE "cargo_type",
+        CARGO_MASS "cargo_mass",
+        CARGO_AREA "cargo_area",
+        CARGO_CREW "cargo_crew",
+        CARGO_PARADROPCAPABLE "cargo_paradropcapable",
+        CARGO_VOLUME "cargo_volume",
+        PARENTDIRID "parentdirid",
+        CREATE_USER "createUser"
+  </sql>
+
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="string" >
+    select 
+    <include refid="Base_Column_List" />
+    from DATALOADOUT
+    where GUID = #{guid,jdbcType=VARCHAR}
+  </select>
+    <select id="selectRawByPrimaryKey" resultMap="BaseResultMap" parameterType="string" >
+	select
+	    ID "id",
+        GUID "guid",
+        NAME "name",
+        COMMENTS "comments",
+        ROF "rof",
+        CAPACITY "capacity",
+        READYTIME "readytime",
+        READYTIME_SUSTAINED "readytime_sustained",
+        LOADOUTROLE "loadoutrole",
+        TIMEOFDAY "timeofday",
+        WEATHER "weather",
+        PAYLOADWEIGHTDRAGMODIFIER "payloadweightdragmodifier",
+        DEFAULTCOMBATRADIUS * 1.852 AS "defaultcombatradius",
+        DEFAULTTIMEONSTATION "defaulttimeonstation",
+        DEFAULTMISSIONPROFILE "defaultmissionprofile",
+        DEFAULTMISSIONPROFILEGUID "defaultmissionprofileguid",
+        REQUIRESBUDDYILLUMINATION "requiresbuddyillumination",
+        HYPOTHETICAL "hypothetical",
+        QUICKTURNAROUND "quickturnaround",
+        QUICKTURNAROUND_READYTIME "quickturnaround_readytime",
+        QUICKTURNAROUND_MAXSORTIES "quickturnaround_maxsorties",
+        QUICKTURNAROUND_ADDITIONALTIMEPENALTY "quickturnaround_additionaltimepenalty",
+        QUICKTURNAROUND_AIRBORNETIME "quickturnaround_airbornetime",
+        QUICKTURNAROUND_TIMEOFDAY "quickturnaround_timeofday",
+        WINCHESTERSHOTGUN "winchestershotgun",
+        CARGO_TYPE "cargo_type",
+        CARGO_MASS "cargo_mass",
+        CARGO_AREA "cargo_area",
+        CARGO_CREW "cargo_crew",
+        CARGO_PARADROPCAPABLE "cargo_paradropcapable",
+        CARGO_VOLUME "cargo_volume",
+        PARENTDIRID "parentdirid",
+        CREATE_USER "createUser"
+	from DATALOADOUT
+	where GUID = #{guid,jdbcType=VARCHAR}
+   </select>
+
+  <delete id="deleteByListId" parameterType="java.lang.String" >
+    delete from   DATALOADOUT where GUID IN
+    <foreach collection="ids" item="idString" open="(" close=")" separator="," >
+      #{idString}
+    </foreach>
+    ;
+    delete from   DATALOADOUTWEAPONS where GUID IN
+    <foreach collection="ids" item="idString" open="(" close=")" separator="," >
+      #{idString}
+    </foreach>
+    ;
+  </delete>
+  <select id="selectByGuid" resultType="map" parameterType="string">
+       SELECT
+        ID "id",
+        GUID "guid",
+        NAME "name",
+        COMMENTS "comments",
+        ROF "rof",
+        CAPACITY "capacity",
+        READYTIME "readytime",
+        READYTIME_SUSTAINED "readytime_sustained",
+        LOADOUTROLE "loadoutrole",
+        TIMEOFDAY "timeofday",
+        WEATHER "weather",
+        PAYLOADWEIGHTDRAGMODIFIER "payloadweightdragmodifier",
+        DEFAULTCOMBATRADIUS * 1.852 AS "defaultcombatradius",
+        DEFAULTTIMEONSTATION "defaulttimeonstation",
+        DEFAULTMISSIONPROFILE "defaultmissionprofile",
+        DEFAULTMISSIONPROFILEGUID "defaultmissionprofileguid",
+        REQUIRESBUDDYILLUMINATION "requiresbuddyillumination",
+        HYPOTHETICAL "hypothetical",
+        QUICKTURNAROUND "quickturnaround",
+        QUICKTURNAROUND_READYTIME "quickturnaround_readytime",
+        QUICKTURNAROUND_MAXSORTIES "quickturnaround_maxsorties",
+        QUICKTURNAROUND_ADDITIONALTIMEPENALTY "quickturnaround_additionaltimepenalty",
+        QUICKTURNAROUND_AIRBORNETIME "quickturnaround_airbornetime",
+        QUICKTURNAROUND_TIMEOFDAY "quickturnaround_timeofday",
+        WINCHESTERSHOTGUN "winchestershotgun",
+        CARGO_TYPE "cargo_type",
+        CARGO_MASS "cargo_mass",
+        CARGO_AREA "cargo_area",
+        CARGO_CREW "cargo_crew",
+        CARGO_PARADROPCAPABLE "cargo_paradropcapable",
+        CARGO_VOLUME "cargo_volume",
+        PARENTDIRID "parentdirid",
+        CREATE_USER "createUser"
+    FROM
+	DATALOADOUT where GUID = #{guid,jdbcType=VARCHAR}
+    </select>
+
+   </mapper>

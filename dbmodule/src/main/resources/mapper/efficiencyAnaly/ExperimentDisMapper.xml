@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.hsfw.dbmodule.dao.efficiencyAnaly.ExperimentDisDao">
+    <select id="selectSystemRuns" resultType="java.util.HashMap">
+      select sum(max_runs) "sumMaxRuns",sum(now_runs) "sumNowRuns" from SYSTEM_MACHINE where status_code=1
+    </select>
+
+    <select id="selectNeedDis" resultType="java.lang.Integer">
+        select sum(IF(plan_sum=0,1,plan_sum)*runs) needSums from SYSTEM_EXPERIMENT_EXPER_INFO t where t.id in
+        <foreach
+                item="item"
+                index="index"
+                collection="idList"
+                open="("
+                separator=","
+                close=")">
+            #{item}
+        </foreach>
+    </select>
+
+    <select id="selectEnableMachine" resultType="java.util.HashMap">
+      select ID "id", MACHINE_NAME "machineName",MAX_RUNS "maxRuns",NOW_RUNS "nowRuns" from SYSTEM_MACHINE where STATUS_CODE=1
+    </select>
+
+    <update id="updateExperById" parameterType="java.lang.String">
+        update SYSTEM_EXPERIMENT_EXPER_INFO set
+        <if test="runs !=null">
+            RUNS = #{runs},
+        </if>
+        <if test="status !=null">
+            STATUS = #{status},
+        </if>
+            UPDATE_DATE = now()
+        where ID = #{experId}
+    </update>
+
+
+    <insert id="insertExperDis">
+        insert into SYSTEM_EXPERIMENT_EXPER_DIS (
+            EXPER_ID,
+            EXPER_PLAN_ID,
+            EXPER_NAME,
+            PLAN_ID,
+            RUN_SEQ_NO,
+            STATUS,
+            CREATE_USER,
+            CREATE_DATE
+        )values
+        <foreach collection="list" item="dis" separator=",">
+        (
+            #{dis.experId},
+            #{dis.experPlanId},
+            #{dis.experName},
+            #{dis.planId},
+            #{dis.runSeqNo},
+            0,
+            #{dis.createUser},
+            now()
+        )
+        </foreach>
+    </insert>
+
+    <select id="getInitDisData" parameterType="java.lang.String" resultType="java.util.HashMap">
+        select t1.ID "experId",t1.EXPER_NAME "experName",t1.RUNS "runs" ,t2.ID "experPlanId",t2.PLAN_ID "planId" from SYSTEM_EXPERIMENT_EXPER_INFO t1 left join SYSTEM_EXPERIMENT_PLAN_INFO t2 on t1.ID=t2.EXPER_ID
+        where t1.ID=#{experId}
+    </select>
+    <select id="getSendDisCount" resultType="java.lang.Integer" parameterType="java.lang.String">
+       select count(*) from SYSTEM_EXPERIMENT_EXPER_DIS where START_FLAG=1 and EXPER_ID=#{experId}
+   </select>
+    <select id="selectExperDisByexperId" resultType="java.util.HashMap" parameterType="java.lang.String">
+        SELECT
+            ID "id",
+            EXPER_ID "experId",
+            EXPER_PLAN_ID "experPlanId",
+            MACHINE_NAME "machineName",
+            EXPER_NAME "experName",
+            PLAN_ID "planId",
+            STATUS "STATUS",
+            RUN_SEQ_NO "runSeqNo"
+        FROM
+            SYSTEM_EXPERIMENT_EXPER_DIS
+        WHERE
+            EXPER_ID = #{experId}
+    </select>
+    <delete id="deleteExperDisByexperId" parameterType="java.lang.String">
+        delete from SYSTEM_EXPERIMENT_EXPER_DIS where EXPER_ID=#{experId}
+    </delete>
+
+    <update id="updateExperDis" parameterType="java.lang.String">
+        update SYSTEM_EXPERIMENT_EXPER_DIS set
+        <if test="machineName!=null and machineName!=''">
+            MACHINE_NAME = #{machineName},
+        </if>
+        <if test="status!=null and status!=''">
+            STATUS = #{status},
+        </if>
+        <if test="startFlag!=null and startFlag!=''">
+            START_FLAG = #{startFlag},
+        </if>
+            UPDATE_DATE = now()
+        where ID = #{disId}
+    </update>
+
+
+    <select id="getIsNoSendById" resultType="java.lang.Integer">
+        select count(1) from SYSTEM_EXPERIMENT_EXPER_INFO where STATUS=0 and ID =#{experId}
+    </select>
+
+
+    <select id="selectDis" resultType="java.util.HashMap" parameterType="java.lang.String">
+        <if test="_databaseId =='dm'">
+            select ID "id",EXPER_ID "experId",EXPER_PLAN_ID "experPlanId",MACHINE_NAME "machineName",EXPER_NAME "experName",PLAN_ID
+            "planId",STATUS "status",RUN_SEQ_NO "runSeqNo" from SYSTEM_EXPERIMENT_EXPER_DIS
+            WHERE
+            1=1
+            <if test="experId !=null">
+                and EXPER_ID=#{experId,jdbcType=VARCHAR}
+            </if>
+            <if test="createUser !=null">
+                and CREATE_USER=#{createUser,jdbcType=VARCHAR}
+            </if>
+            <if test="startFlag !=null">
+                and START_FLAG=#{startFlag,jdbcType=VARCHAR}
+            </if>
+            <if test="status !=null">
+                and STATUS=#{status,jdbcType=VARCHAR}
+            </if>
+            <if test="id !=null">
+                and ID=#{id,jdbcType=VARCHAR}
+            </if>
+            <if test="id == null">
+                and  (MACHINE_NAME is null or UPDATE_DATE is null or UPDATE_DATE &lt; dateadd(MINUTE,-5,NOW()) or(START_FLAG=0 and CREATE_USER=#{createUser}) )
+            </if>
+            ORDER BY  MACHINE_NAME
+        </if>
+        <if test="_databaseId =='mysql'">
+            select id,exper_id experId,exper_plan_id experPlanId,machine_name machineName,exper_name experName,plan_id
+            planId,status,run_seq_no runSeqNo from system_experiment_exper_dis
+            WHERE
+            1=1
+            <if test="experId !=null">
+                and exper_id=#{experId,jdbcType=VARCHAR}
+            </if>
+            <if test="createUser !=null">
+                and create_user=#{createUser,jdbcType=VARCHAR}
+            </if>
+            <if test="startFlag !=null">
+                and start_flag=#{startFlag,jdbcType=VARCHAR}
+            </if>
+            <if test="status !=null">
+                and status=#{status,jdbcType=VARCHAR}
+            </if>
+            <if test="id !=null">
+                and id=#{id,jdbcType=VARCHAR}
+            </if>
+            <if test="id == null">
+                and  (machine_name is null or update_date is null or update_date &lt; date_sub(NOW(),INTERVAL 5 MINUTE) or(start_flag=0 and create_user=#{createUser}) )
+            </if>
+            ORDER BY  machine_name
+        </if>
+    </select>
+    <select id="selectDisStatus" resultType="java.util.HashMap" parameterType="java.lang.String">
+        <if test="_databaseId =='dm'">
+            select ID "id",EXPER_ID "experId",EXPER_PLAN_ID "experPlanId",MACHINE_NAME "machineName",EXPER_NAME "experName",PLAN_ID
+            "planId",STATUS "status",RUN_SEQ_NO "runSeqNo" from SYSTEM_EXPERIMENT_EXPER_DIS
+            WHERE 1=1
+            <if test="experId !=null">
+                and EXPER_ID=#{experId,jdbcType=VARCHAR}
+            </if>
+            <if test="createUser !=null">
+                and CREATE_USER=#{createUser,jdbcType=VARCHAR}
+            </if>
+            <if test="startFlag !=null">
+                and START_FLAG=#{startFlag,jdbcType=VARCHAR}
+            </if>
+            <if test="status !=null">
+                and STATUS=#{status,jdbcType=VARCHAR}
+            </if>
+            ORDER BY MACHINE_NAME
+        </if>
+        <if test="_databaseId =='mysql'">
+            select id,exper_id experId,exper_plan_id experPlanId,machine_name machineName,exper_name experName,plan_id
+            planId,status,run_seq_no runSeqNo from system_experiment_exper_dis
+            WHERE
+            1=1
+            <if test="experId !=null">
+                and exper_id=#{experId,jdbcType=VARCHAR}
+            </if>
+            <if test="createUser !=null">
+                and create_user=#{createUser,jdbcType=VARCHAR}
+            </if>
+            <if test="startFlag !=null">
+                and start_flag=#{startFlag,jdbcType=VARCHAR}
+            </if>
+            <if test="status !=null">
+                and status=#{status,jdbcType=VARCHAR}
+            </if>
+            ORDER BY  machine_name
+        </if>
+    </select>
+    <select id="selectExperStatuById" resultType="java.util.HashMap" parameterType="java.lang.String">
+        select STATUS "status",EXPER_NAME "experName" from SYSTEM_EXPERIMENT_EXPER_INFO where ID =#{experId}
+    </select>
+    <delete id="deleteExperById" parameterType="java.lang.String">
+        delete from SYSTEM_EXPERIMENT_EXPER_INFO where ID=#{experId}
+    </delete>
+    <delete id="deletePlanByExperId" parameterType="java.lang.String">
+        delete from SYSTEM_EXPERIMENT_PLAN_INFO where EXPER_ID=#{experId}
+    </delete>
+
+    <select id="getUnCompleteCount" resultType="java.lang.Integer">
+        select count(1) from SYSTEM_EXPERIMENT_EXPER_DIS
+        where STATUS<![CDATA[<>]]>4
+        and EXPER_ID=#{experId}
+    </select>
+    <select id="selectDisId" resultType="string" parameterType="java.lang.String">
+        <if test="_databaseId =='dm'">
+            select WM_CONCAT(ID) "id"  from SYSTEM_EXPERIMENT_EXPER_DIS
+            WHERE
+            1=1
+            <if test="experId !=null">
+                and EXPER_ID=#{experId,jdbcType=VARCHAR}
+            </if>
+            <if test="createUser !=null">
+                and CREATE_USER=#{createUser,jdbcType=VARCHAR}
+            </if>
+            <if test="startFlag !=null">
+                and START_FLAG=#{startFlag,jdbcType=VARCHAR}
+            </if>
+            <if test="status !=null">
+                and STATUS=#{status,jdbcType=VARCHAR}
+            </if>
+            ORDER BY  MACHINE_NAME
+        </if>
+        <if test="_databaseId =='mysql'">
+            select GROUP_CONCAT(id) id from system_experiment_exper_dis
+            WHERE
+            1=1
+            <if test="experId !=null">
+                and exper_id=#{experId,jdbcType=VARCHAR}
+            </if>
+            <if test="createUser !=null">
+                and create_user=#{createUser,jdbcType=VARCHAR}
+            </if>
+            <if test="startFlag !=null">
+                and start_flag=#{startFlag,jdbcType=VARCHAR}
+            </if>
+            <if test="status !=null">
+                and status=#{status,jdbcType=VARCHAR}
+            </if>
+            ORDER BY  machine_name
+        </if>
+    </select>
+    <delete id="deleteExperDisById" parameterType="int">
+        delete from SYSTEM_EXPERIMENT_EXPER_DIS where ID=#{id}
+    </delete>
+</mapper>

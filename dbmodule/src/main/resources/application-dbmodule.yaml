@@ -1,0 +1,25 @@
+spring:
+  profiles:
+    active: mysql
+    data:
+    # mongodb:
+    #   uri: mongodb://admin:HsfwAdmin@27.128.226.126:27017/file
+    mongodb:
+      literature:
+        #uri: mongodb://superadmin:SuperAdmin123@localhost:27017/literature_db?authSource=admin
+        uri: mongodb://root:123456@localhost:27017/literature_db?authSource=admin
+      patent:
+        #uri: mongodb://superadmin:SuperAdmin123@localhost:27017/patent_db?authSource=admin
+        uri: mongodb://root:123456@localhost:27017/patent_db?authSource=admin
+JWT:
+  #token信息在header中key值
+  header: Authorization
+  #token加密密钥
+  secret: glodonSoftware
+  #token有效期一天
+  expiration: 86400
+  #token文件开始标识符
+  tokenHead: "hsfw "
+jasypt:
+  encryptor:
+    password: hsfw

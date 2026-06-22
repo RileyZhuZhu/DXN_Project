@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hsfw.dbmodule.dao.base.component.DatafuelMapper">
+  <resultMap id="BaseResultMap" type="com.hsfw.dbmodule.entity.base.component.Datafuel" >
+    <result column="ID" property="id" jdbcType="INTEGER" />
+    <result column="GUID" property="guid" jdbcType="VARCHAR" />
+    <result column="Type" property="type" jdbcType="INTEGER" />
+    <result column="Capacity" property="capacity" jdbcType="INTEGER" />
+  </resultMap>
+
+  <sql id="Base_Column_List" >
+      <choose>
+          <when test="_databaseId == 'dm'">
+              ID,GUID,"TYPE" "Type",CAPACITY "Capacity"
+          </when>
+          <otherwise>
+              ID,GUID,Type,Capacity
+          </otherwise>
+      </choose>
+  </sql>
+
+
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="string" >
+    select
+    <include refid="Base_Column_List" />
+    from DATAFUEL
+    where GUID = #{guid,jdbcType=VARCHAR}
+    </select>
+    <delete id="deleteByListId" parameterType="java.lang.String" >
+        delete from   DATAFUEL where GUID IN
+        <foreach collection="ids" item="idString" open="(" close=")" separator="," >
+            #{idString}
+        </foreach>
+        ;
+    </delete>
+
+    <select id="selectByType" resultType="map" parameterType="string" >
+        SELECT
+            a.ID "id",
+            b.DESCRIPTION "description",
+            a.CAPACITY "capacity"
+        FROM
+            DATAFUEL a,
+            ENUMFUELTYPE b
+        WHERE
+            a.TYPE = b.ID
+            <if test="id !=null and id !=''">
+                and a.ID=#{id}
+            </if>
+            <if test="type !=null and type !=''">
+                and a.TYPE=#{type}
+            </if>
+        LIMIT ${startNum}, ${pageNum}
+    </select>
+    <select id="selectByTypeCount" resultType="int" parameterType="string" >
+        SELECT
+            count(1)
+        FROM
+            DATAFUEL a,
+            ENUMFUELTYPE b
+        WHERE
+            a.TYPE = b.ID
+            <if test="id !=null and id !=''">
+                and a.ID=#{id}
+            </if>
+            <if test="type !=null and type !=''">
+                and a.TYPE=#{type}
+            </if>
+    </select>
+    <insert id="insertFuel" parameterType="string">
+        insert into DATAFUEL (GUID,TYPE,CAPACITY)values (#{guid},#{type},#{apacity})
+    </insert>
+   </mapper>

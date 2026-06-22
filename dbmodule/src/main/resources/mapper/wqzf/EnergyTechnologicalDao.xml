@@ -1,0 +1,524 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hsfw.dbmodule.dao.wqzf.EnergyTechnologicalDao">
+    
+    <!-- 定义表名常量 -->
+    <sql id="TABLE_NAME">
+        <if test="_databaseId == 'dm'">
+            ENERGY_TECHNOLOGICAL
+        </if>
+        <if test="_databaseId == 'mysql'">
+            energy_technological
+        </if>
+    </sql>
+    
+    <!-- 定义适配性分析表名常量 -->
+    <sql id="ANALYSIS_TABLE_NAME">
+        <if test="_databaseId == 'dm'">
+            ENERGY_ADAPTABILITY_ANALYSIS
+        </if>
+        <if test="_databaseId == 'mysql'">
+            energy_adaptability_analysis
+        </if>
+    </sql>
+    
+    <!-- 基础列名列表 -->
+    <sql id="Base_Column_List">
+        <if test="_databaseId == 'dm'">
+            ID "id", 
+            NAME "name", 
+            IS_IMPORTANT "is_important", 
+            INNOVATION "innovation", 
+            MATURITY "maturity", 
+            ENHANCE "enhance", 
+            CREATE_TIME "create_time", 
+            UPDATE_TIME "update_time",
+            NET_VALUE "net_value"
+        </if>
+        <if test="_databaseId == 'mysql'">
+            id, 
+            name, 
+            is_important, 
+            innovation, 
+            maturity, 
+            enhance, 
+            create_time, 
+            update_time,
+            net_value
+        </if>
+    </sql>
+    <!-- 结果映射 -->
+    <resultMap id="BaseResultMap" type="com.hsfw.dbmodule.entity.wqzf.EnergyTechnological">
+        <result column="id" jdbcType="BIGINT" property="id" />
+        <result column="name" jdbcType="VARCHAR" property="name" />
+        <result column="is_important" jdbcType="TINYINT" property="isImportant" />
+        <result column="innovation" jdbcType="DOUBLE" property="innovation" />
+        <result column="maturity" jdbcType="DOUBLE" property="maturity" />
+        <result column="enhance" jdbcType="DOUBLE" property="enhance" />
+        <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+        <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+        <result column="analysis_id" jdbcType="INTEGER" property="analysisId" />
+        <result column="net_value" jdbcType="VARCHAR" property="netValue"/>
+        <result column="score" jdbcType="DOUBLE" property="score"/>
+    </resultMap>
+    
+    <!-- 新增技术点 -->
+    <insert id="insert" parameterType="com.hsfw.dbmodule.entity.wqzf.EnergyTechnological" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO <include refid="TABLE_NAME" />
+        <if test="_databaseId == 'dm'">
+            <trim prefix="(" suffix=")" suffixOverrides=",">
+                <if test="name != null">NAME,</if>
+                <if test="isImportant != null">IS_IMPORTANT,</if>
+                <if test="innovation != null">INNOVATION,</if>
+                <if test="maturity != null">MATURITY,</if>
+                <if test="enhance != null">ENHANCE,</if>
+                <if test="netValue != null">NET_VALUE,</if> 
+                CREATE_TIME,
+                UPDATE_TIME
+           </trim>
+        </if>
+        <if test="_databaseId == 'mysql'">
+            <trim prefix="(" suffix=")" suffixOverrides=",">
+                <if test="name != null">name,</if>
+                <if test="isImportant != null">is_important,</if>
+                <if test="innovation != null">innovation,</if>
+                <if test="maturity != null">maturity,</if>
+                <if test="enhance != null">enhance,</if>
+                <if test="netValue != null">netValue,</if> 
+                create_time,
+                update_time
+           </trim>
+        </if>
+        <trim prefix="VALUES (" suffix=")" suffixOverrides=",">
+            <if test="name != null">#{name,jdbcType=VARCHAR},</if>
+            <if test="isImportant != null">#{isImportant,jdbcType=TINYINT},</if>
+            <if test="innovation != null">#{innovation,jdbcType=DOUBLE},</if>
+            <if test="maturity != null">#{maturity,jdbcType=DOUBLE},</if>
+            <if test="enhance != null">#{enhance,jdbcType=DOUBLE},</if>
+            <if test="netValue != null">#{netValue},</if> 
+            NOW(),
+            NOW()
+        </trim>
+    </insert>
+    
+    <!-- 更新技术点 -->
+    <update id="update" parameterType="com.hsfw.dbmodule.entity.wqzf.EnergyTechnological">
+        <if test="_databaseId == 'dm'">
+            UPDATE <include refid="TABLE_NAME" />
+            <set>
+                <if test="name != null">NAME = #{name,jdbcType=VARCHAR},</if>
+                <if test="isImportant != null">IS_IMPORTANT = #{isImportant,jdbcType=TINYINT},</if>
+                <if test="innovation != null">INNOVATION = #{innovation,jdbcType=DOUBLE},</if>
+                <if test="maturity != null">MATURITY = #{maturity,jdbcType=DOUBLE},</if>
+                <if test="enhance != null">ENHANCE = #{enhance,jdbcType=DOUBLE},</if>
+                <if test="netValue != null">NET_VALUE = #{netValue},</if>
+                UPDATE_TIME = NOW()
+            </set>
+            <where>
+                <if test="id != null">
+                    ID = #{id,jdbcType=BIGINT}
+                </if>
+                <if test="name != null">
+                    AND NAME = #{name,jdbcType=VARCHAR}
+                </if>
+            </where>
+        </if>
+        <if test="_databaseId == 'mysql'">
+            UPDATE <include refid="TABLE_NAME" />
+            <set>
+                <if test="name != null">name = #{name,jdbcType=VARCHAR},</if>
+                <if test="isImportant != null">is_important = #{isImportant,jdbcType=TINYINT},</if>
+                <if test="innovation != null">innovation = #{innovation,jdbcType=DOUBLE},</if>
+                <if test="maturity != null">maturity = #{maturity,jdbcType=DOUBLE},</if>
+                <if test="enhance != null">enhance = #{enhance,jdbcType=DOUBLE},</if>
+                 <if test="netValue != null">net_value = #{netValue},</if>
+                update_time = NOW()
+            </set>
+           <where>
+                <if test="id != null">
+                    id = #{id,jdbcType=BIGINT}
+                </if>
+                <if test="name != null">
+                    AND name = #{name,jdbcType=VARCHAR}
+                </if>
+            </where>
+        </if>
+    </update>
+    
+    <!-- 删除技术点 -->
+    <delete id="delete" parameterType="java.lang.Long">
+        <if test="_databaseId == 'dm'">
+            DELETE FROM <include refid="TABLE_NAME" />
+            WHERE ID = #{id,jdbcType=BIGINT}
+        </if>
+        <if test="_databaseId == 'mysql'">
+            DELETE FROM <include refid="TABLE_NAME" />
+            WHERE id = #{id,jdbcType=BIGINT}
+        </if>
+    </delete>
+    
+    <!-- 批量删除技术点 -->
+    <delete id="batchDelete" parameterType="java.util.List">
+        <if test="_databaseId == 'dm'">
+            DELETE FROM <include refid="TABLE_NAME" />
+            WHERE ID IN
+            <foreach collection="list" item="id" open="(" separator="," close=")">
+                #{id,jdbcType=BIGINT}
+            </foreach>
+        </if>
+        <if test="_databaseId == 'mysql'">
+            DELETE FROM <include refid="TABLE_NAME" />
+            WHERE id IN
+            <foreach collection="list" item="id" open="(" separator="," close=")">
+                #{id,jdbcType=BIGINT}
+            </foreach>
+        </if>
+    </delete>
+    
+    <!-- 根据ID查询技术点 -->
+    <select id="selectByIdAndName" parameterType="java.lang.String" resultMap="BaseResultMap">
+        <if test="_databaseId == 'dm'">
+            SELECT <include refid="Base_Column_List" />
+            FROM <include refid="TABLE_NAME" />
+            WHERE ID = #{id,jdbcType=INTEGER}
+            AND NAME = #{name,jdbcType=VARCHAR}
+        </if>
+        <if test="_databaseId == 'mysql'">
+            SELECT <include refid="Base_Column_List" />
+            FROM <include refid="TABLE_NAME" />
+            WHERE id = #{id,jdbcType=INTEGER}
+            AND name = #{name,jdbcType=VARCHAR}
+        </if>
+    </select>
+
+    <!-- 批量查询技术点 -->
+    <select id="queryByIds" parameterType="java.util.List" resultMap="BaseResultMap">
+        <if test="_databaseId == 'dm'">
+            SELECT <include refid="Base_Column_List" />
+            FROM <include refid="TABLE_NAME" />
+            WHERE ID IN
+            <foreach collection="list" item="id" open="(" separator="," close=")">
+                #{id,jdbcType=BIGINT}
+            </foreach>
+        </if>
+        <if test="_databaseId == 'mysql'">
+            SELECT <include refid="Base_Column_List" />
+            FROM <include refid="TABLE_NAME" />
+            WHERE id IN
+            <foreach collection="list" item="id" open="(" separator="," close=")">
+                #{id,jdbcType=BIGINT}
+            </foreach>
+        </if>
+    </select>
+
+
+    <!-- 查询所有技术点 -->
+    <select id="selectAll" resultMap="BaseResultMap">
+        <if test="_databaseId == 'dm'">
+            SELECT <include refid="Base_Column_List" />
+            FROM <include refid="TABLE_NAME" />
+            ORDER BY ID DESC
+        </if>
+        <if test="_databaseId == 'mysql'">
+            SELECT <include refid="Base_Column_List" />
+            FROM <include refid="TABLE_NAME" />
+            ORDER BY id DESC
+        </if>
+    </select>
+
+    <!-- 查询关键技术点列表 -->
+    <select id="selectKeyList" resultMap="BaseResultMap">
+        <if test="_databaseId == 'dm'">
+            SELECT <include refid="Base_Column_List" />
+            FROM <include refid="TABLE_NAME" />
+            WHERE IS_IMPORTANT = 1
+            ORDER BY ID DESC
+        </if>
+        <if test="_databaseId == 'mysql'">
+            SELECT <include refid="Base_Column_List" />
+            FROM <include refid="TABLE_NAME" />
+            WHERE is_important = 1
+            ORDER BY id DESC
+        </if>
+    </select>
+
+    <!-- 查询技术点总数 -->
+    <select id="selectCount" resultType="java.lang.Integer">
+        <if test="_databaseId == 'dm'">
+            SELECT COUNT(*)
+            FROM <include refid="TABLE_NAME" />
+        </if>
+        <if test="_databaseId == 'mysql'">
+            SELECT COUNT(*)
+            FROM <include refid="TABLE_NAME" />
+        </if>
+    </select>
+
+    <!-- 根据评判标准查询前五名技术点 -->
+    <select id="selectTopFiveByCriteria" parameterType="java.lang.String" resultMap="BaseResultMap">
+        <if test="_databaseId == 'dm'">
+            SELECT * FROM (
+                SELECT <include refid="Base_Column_List" />,
+                       ROWNUM rn
+                FROM <include refid="TABLE_NAME" />
+                <choose>
+                    <when test="_parameter == 'innovation'">
+                        ORDER BY INNOVATION DESC
+                    </when>
+                    <when test="_parameter == 'maturity'">
+                        ORDER BY MATURITY DESC
+                    </when>
+                    <when test="_parameter == 'enhance'">
+                        ORDER BY ENHANCE DESC
+                    </when>
+                    <otherwise>
+                        ORDER BY ID DESC
+                    </otherwise>
+                </choose>
+            ) WHERE rn <![CDATA[<=]]> 5
+        </if>
+        <if test="_databaseId == 'mysql'">
+            SELECT <include refid="Base_Column_List" />
+            FROM <include refid="TABLE_NAME" />
+            <choose>
+                <when test="_parameter == 'innovation'">
+                    ORDER BY innovation DESC
+                </when>
+                <when test="_parameter == 'maturity'">
+                    ORDER BY maturity DESC
+                </when>
+                <when test="_parameter == 'enhance'">
+                    ORDER BY enhance DESC
+                </when>
+                <otherwise>
+                    ORDER BY id DESC
+                </otherwise>
+            </choose>
+            LIMIT 5
+        </if>
+    </select>
+
+    <!-- 根据评判标准计算所有技术点的总值 -->
+    <select id="calculateTotalValueByCriteria" parameterType="java.lang.String" resultType="java.lang.Double">
+        <if test="_databaseId == 'dm'">
+            SELECT SUM(
+                <choose>
+                    <when test="_parameter == 'innovation'">
+                        INNOVATION
+                    </when>
+                    <when test="_parameter == 'maturity'">
+                        MATURITY
+                    </when>
+                    <when test="_parameter == 'enhance'">
+                        ENHANCE
+                    </when>
+                    <otherwise>
+                        0
+                    </otherwise>
+                </choose>
+            ) AS total_value
+            FROM <include refid="TABLE_NAME" />
+        </if>
+        <if test="_databaseId == 'mysql'">
+            SELECT SUM(
+                <choose>
+                    <when test="_parameter == 'innovation'">
+                        innovation
+                    </when>
+                    <when test="_parameter == 'maturity'">
+                        maturity
+                    </when>
+                    <when test="_parameter == 'enhance'">
+                        enhance
+                    </when>
+                    <otherwise>
+                        0
+                    </otherwise>
+                </choose>
+            ) AS total_value
+            FROM <include refid="TABLE_NAME" />
+        </if>
+    </select>
+    
+    <!-- 根据名称查询技术点 -->
+    <select id="selectByName" parameterType="java.lang.String" resultMap="BaseResultMap">
+        <if test="_databaseId == 'dm'">
+            SELECT <include refid="Base_Column_List" />
+            FROM <include refid="TABLE_NAME" />
+            WHERE NAME = #{name,jdbcType=VARCHAR}
+        </if>
+        <if test="_databaseId == 'mysql'">
+            SELECT <include refid="Base_Column_List" />
+            FROM <include refid="TABLE_NAME" />
+            WHERE name = #{name,jdbcType=VARCHAR}
+        </if>
+    </select>
+
+
+    <select id="queryTechnologicalByAnalysisId" parameterType="java.util.List" resultMap="BaseResultMap">
+        <if test="_databaseId == 'dm'">
+            ET.SELECT ID "id", 
+            ET.NAME "name", 
+            ET.IS_IMPORTANT "is_important", 
+            ET.INNOVATION "innovation", 
+            ET.MATURITY "maturity", 
+            ET.ENHANCE "enhance", 
+            ET.CREATE_TIME "create_time", 
+            ET.UPDATE_TIME "update_time",
+            EAA.ID "analysis_id"
+            FROM <include refid="TABLE_NAME" /> ET 
+            LEFT JOIN ENERGY_ADAPTABILITY_ANALYSIS eaa ON eaa.TECHNOLOGICAL_ID = et.ID
+            WHERE eaa.ID IN
+            <foreach collection="list" item="id" open="(" separator="," close=")">
+                #{id,jdbcType=INTEGER}
+            </foreach>
+        </if>
+        <if test="_databaseId == 'mysql'">
+            SELECT
+            et.id, 
+            et.name, 
+            et.is_important, 
+            et.innovation, 
+            et.maturity, 
+            et.enhance, 
+            et.create_time, 
+            et.update_time,
+            eaa.id "analysis_id"
+            FROM <include refid="TABLE_NAME" /> et 
+            LEFT JOIN energy_adaptability_analysis eaa ON eaa.technological_id = et.id
+            WHERE eaa.id IN
+            <foreach collection="list" item="id" open="(" separator="," close=")">
+                #{id,jdbcType=INTEGER}
+            </foreach>
+        </if>
+    </select>
+
+    <select id="selectArticleList" resultType="Map">
+        <if test="_databaseId == 'dm'">
+            SELECT * FROM TECHNICAL_POINT WHERE ENTITY_TEXT = #{name,jdbcType=VARCHAR}
+        </if>
+        <if test="_databaseId == 'mysql'">
+            SELECT * FROM technical_point where entity_text = #{name,jdbcType=VARCHAR}
+        </if>
+    </select>
+
+    <select id="selectProportion" resultType="map">
+        <if test="_databaseId == 'dm'">
+            SELECT 
+            temp1.ID "id", 
+            temp1.NAME "name", 
+            temp1.IS_IMPORTANT "is_important", 
+            temp1.INNOVATION "innovation", 
+            temp1.MATURITY "maturity", 
+            temp1.ENHANCE "enhance", 
+            temp1.CREATE_TIME "create_time", 
+            temp1.UPDATE_TIME "update_time",
+            temp1.NET_VALUE "net_value",
+            temp2.total from energy_technological temp1
+            LEFT JOIN (SELECT entity_text as name,COUNT(1) as total from technical_point  GROUP BY entity_text) temp2 ON temp2.name = temp1.name
+            ORDER BY total DESC LIMIT 10
+        </if>
+        <if test="_databaseId == 'mysql'">
+            SELECT 
+            temp1.id , 
+            temp1.name, 
+            temp1.is_important, 
+            temp1.innovation, 
+            temp1.maturity, 
+            temp1.enhance, 
+            temp1.create_time, 
+            temp1.update_time,
+            temp1.net_value,
+            temp2.total from energy_technological temp1
+            LEFT JOIN (SELECT entity_text as name,COUNT(1) as total from technical_point  GROUP BY entity_text) temp2 ON temp2.name = temp1.name
+            ORDER BY total DESC LIMIT 10
+        </if>
+    </select>
+
+
+    <select id="selectProportionNew" resultMap="BaseResultMap">
+        <if test="_databaseId == 'dm'">
+            SELECT 
+            temp1.ID "id", 
+            temp1.NAME "name", 
+            temp1.IS_IMPORTANT "is_important", 
+            temp1.INNOVATION "innovation", 
+            temp1.MATURITY "maturity", 
+            temp1.ENHANCE "enhance", 
+            temp1.CREATE_TIME "create_time", 
+            temp1.UPDATE_TIME "update_time",
+            (#{enhance}*if(enhance,enhance,0) - #{maturity}*if(maturity,maturity,0) + #{total}*if(total,total,0)) as "score",
+            temp2.total from energy_technological temp1
+            LEFT JOIN (SELECT entity_text as name,COUNT(1) as total from technical_point  GROUP BY entity_text) temp2 ON temp2.name = temp1.name
+            ORDER BY (#{enhance}*if(enhance,enhance,0) - #{maturity}*if(maturity,maturity,0) + #{total}*if(total,total,0)) DESC
+        </if>
+        <if test="_databaseId == 'mysql'">
+            SELECT 
+            temp1.id , 
+            temp1.name, 
+            temp1.is_important, 
+            temp1.innovation, 
+            temp1.maturity, 
+            temp1.enhance, 
+            temp1.create_time, 
+            temp1.update_time,
+            (#{enhance}*if(enhance,enhance,0) - #{maturity}*if(maturity,maturity,0) + #{total}*if(total,total,0)) as "score",
+            temp2.total from energy_technological temp1
+            LEFT JOIN (SELECT entity_text as name,COUNT(1) as total from technical_point  GROUP BY entity_text) temp2 ON temp2.name = temp1.name
+            ORDER BY (#{enhance}*if(enhance,enhance,0) - #{maturity}*if(maturity,maturity,0) + #{total}*if(total,total,0)) DESC
+        </if>
+    </select>
+
+
+
+    <!-- 查询需要更新分析数据的技术点 -->
+    <select id="selectNeedUpdateTechnological" resultMap="BaseResultMap">
+        <if test="_databaseId == 'dm'">
+            SELECT 
+                et.ID "id",
+                et.NAME "name",
+                et.IS_IMPORTANT "is_important",
+                et.INNOVATION "innovation",
+                et.MATURITY "maturity",
+                et.ENHANCE "enhance",
+                et.CREATE_TIME "create_time",
+                et.UPDATE_TIME "update_time",
+                et.NET_VALUE "net_value"
+            FROM ENERGY_TECHNOLOGICAL et
+            WHERE (
+                et.INNOVATION IS NULL 
+                OR et.MATURITY IS NULL 
+                OR et.ENHANCE IS NULL
+                OR et.UPDATE_TIME <![CDATA[>]]> (
+                    SELECT MAX(tp.CREATED_AT)
+                    FROM TECHNICAL_POINT tp
+                    WHERE tp.ENTITY_TEXT = et.NAME
+                )
+            )
+        </if>
+        <if test="_databaseId == 'mysql'">
+            SELECT 
+                et.id,
+                et.name,
+                et.is_important,
+                et.innovation,
+                et.maturity,
+                et.enhance,
+                et.create_time,
+                et.update_time,
+                et.net_value
+            FROM energy_technological et
+            WHERE (
+                et.innovation IS NULL 
+                OR et.maturity IS NULL 
+                OR et.enhance IS NULL
+                OR et.update_time <![CDATA[>]]> (
+                    SELECT MAX(tp.created_at)
+                    FROM technical_point tp
+                    WHERE tp.entity_text = et.name
+                )
+            )
+        </if>
+    </select>
+    
+</mapper>

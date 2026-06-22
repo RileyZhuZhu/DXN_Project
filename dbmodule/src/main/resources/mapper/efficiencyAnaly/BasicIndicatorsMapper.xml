@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.hsfw.dbmodule.dao.efficiencyAnaly.BasicIndicatorsDao">
+    <select id="runSqlStatement" statementType="CALLABLE" resultType="cn.hutool.core.map.CaseInsensitiveMap">
+        <if test="_databaseId =='dm'">
+             CALL RUN_SQL_STATEMENT (#{sqlStatement,mode=IN,jdbcType=BLOB})
+        </if>
+        <if test="_databaseId =='mysql'">
+            { CALL run_sql_statement (#{sqlStatement,mode=IN,jdbcType=BLOB}) }
+        </if>
+    </select>
+    <insert id="insertIndicator" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemIndicator">
+        <if test="_databaseId =='dm'">
+            insert into SYSTEM_INDICATOR(INDICATOR_NAME,
+            INDICATOR_GROUP,
+            EXPRESSION,
+            INDICATOR_DESC,
+            ENABLE_FLAG,
+            ENABLE_DEL,
+            CREATE_USER,
+            CREATE_DATE,
+            UPDATE_USER,
+            UPDATE_DATE,
+            INDICATOR_TYPE)
+            values
+            ( #{indicatorName,jdbcType=VARCHAR},
+            #{indicatorGroup,jdbcType=VARCHAR},
+            #{expression,jdbcType=CLOB},
+            #{indicatorDesc,jdbcType=VARCHAR},
+            #{enableFlag,jdbcType=INTEGER},
+            1,
+            #{createUser,jdbcType=VARCHAR},
+            now(),
+            #{updateUser,jdbcType=VARCHAR},
+            now(),
+            #{indicatorType,jdbcType=VARCHAR})
+        </if>
+        <if test="_databaseId =='mysql'">
+            insert into system_indicator(indicator_name,
+            indicator_group,
+            expression,
+            indicator_desc,
+            enable_flag,
+            enable_del,
+            create_user,
+            create_date,
+            update_user,
+            update_date,
+            indicator_type)
+            values
+            ( #{indicatorName,jdbcType=VARCHAR},
+            #{indicatorGroup,jdbcType=VARCHAR},
+            #{expression,jdbcType=BLOB},
+            #{indicatorDesc,jdbcType=VARCHAR},
+            #{enableFlag,jdbcType=INTEGER},
+            1,
+            #{createUser,jdbcType=VARCHAR},
+            now(),
+            #{updateUser,jdbcType=VARCHAR},
+            now(),
+            #{indicatorType,jdbcType=VARCHAR})
+        </if>
+
+    </insert>
+    <update id="updateIndicator" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemIndicator">
+        update SYSTEM_INDICATOR
+        set
+        <if test="indicatorName != null and indicatorName != ''">
+            INDICATOR_NAME = #{indicatorName,jdbcType=VARCHAR},
+        </if>
+        <if test="indicatorDesc !=null">
+            INDICATOR_DESC=#{indicatorDesc,jdbcType=VARCHAR},
+        </if>
+        <if test="indicatorGroup !=null and indicatorGroup !=''">
+            INDICATOR_GROUP= #{indicatorGroup,jdbcType=VARCHAR},
+        </if>
+        <if test="expression !=null and expression!='' ">
+            EXPRESSION = #{expression,jdbcType=CLOB},
+        </if>
+        <if test="updateUser !=null and updateUser!='' ">
+            UPDATE_USER = #{updateUser,jdbcType=VARCHAR},
+        </if>
+        <if test="indicatorType !=null and indicatorType !=''">
+            indicator_type=#{indicatorType,jdbcType=VARCHAR},
+        </if>
+            ENABLE_FLAG = #{enableFlag,jdbcType=INTEGER},
+            UPDATE_DATE =now()
+        where ID = #{id,jdbcType=INTEGER}
+    </update>
+    <select id="selectIndicator" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemIndicator"
+            resultType="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemIndicator">
+        <if test="_databaseId =='dm'">
+            select ID "id",INDICATOR_NAME "indicatorName", utl_raw.cast_to_varchar2(dbms_lob.substr(EXPRESSION,'3000',1)) "expression",INDICATOR_DESC "indicatorDesc",
+            INDICATOR_GROUP "indicatorGroup",ENABLE_DEL "enableDel",ENABLE_FLAG "enableFlag",INDICATOR_TYPE "indicatorType"
+            from SYSTEM_INDICATOR
+            where 1=1 and INDICATOR_CATEGORY =1
+            <if test="id!=null and id!=''">
+                and ID=#{id}
+            </if>
+            <if test="indicatorName != null and indicatorName != ''">
+                and INDICATOR_NAME = #{indicatorName,jdbcType=VARCHAR}
+            </if>
+            <if test="indicatorGroup !=null and indicatorGroup !=''">
+                and INDICATOR_GROUP= #{indicatorGroup,jdbcType=VARCHAR}
+            </if>
+            <if test="expression !=null and expression !=''">
+                and EXPRESSION = #{expression,jdbcType=BLOB}
+            </if>
+            <if test="enableFlag !=null"  >
+                and ENABLE_FLAG=#{enableFlag}
+            </if>
+        </if>
+        <if test="_databaseId =='mysql'">
+            select id,indicator_name indicatorName,convert(expression using utf8) expression,indicator_desc indicatorDesc,
+            indicator_group indicatorGroup,enable_del enableDel,enable_flag enableFlag,indicator_type indicatorType
+            from system_indicator
+            where 1=1 and indicator_category =1
+            <if test="id!=null and id!=''">
+                and id=#{id}
+            </if>
+            <if test="indicatorName != null and indicatorName != ''">
+                and indicator_name = #{indicatorName,jdbcType=VARCHAR}
+            </if>
+            <if test="indicatorGroup !=null and indicatorGroup !=''">
+                and indicator_group= #{indicatorGroup,jdbcType=VARCHAR}
+            </if>
+            <if test="expression !=null and expression !=''">
+                and expression = #{expression,jdbcType=BLOB}
+            </if>
+            <if test="enableFlag !=null"  >
+                and enable_flag=#{enableFlag}
+            </if>
+        </if>
+
+    </select>
+    <select id="selectFixedIndicator" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemIndicator"
+            resultType="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemIndicator">
+        <if test="_databaseId =='dm'">
+            select ID "id",INDICATOR_NAME "indicatorName",EXPRESSION "expression",INDICATOR_DESC "indicatorDesc",
+            INDICATOR_GROUP "indicatorGroup",ENABLE_DEL "enableDel",ENABLE_FLAG "enableFlag",INDICATOR_TYPE "indicatorType",INDICATOR_CATEGORY "indicatorCategory"
+            from SYSTEM_INDICATOR
+            where 1=1 and INDICATOR_CATEGORY =2
+            <if test="id!=null and id!=''">
+                and ID=#{id}
+            </if>
+            <if test="indicatorName != null and indicatorName != ''">
+                and INDICATOR_NAME = #{indicatorName,jdbcType=VARCHAR}
+            </if>
+            <if test="indicatorGroup !=null and indicatorGroup !=''">
+                and INDICATOR_GROUP= #{indicatorGroup,jdbcType=VARCHAR}
+            </if>
+            <if test="expression !=null and expression !=''">
+                and EXPRESSION = #{expression,jdbcType=BLOB}
+            </if>
+            <if test="enableFlag !=null"  >
+                and ENABLE_FLAG=#{enableFlag}
+            </if>
+        </if>
+        <if test="_databaseId =='mysql'">
+            select id,indicator_name indicatorName,convert(expression using utf8) expression,indicator_desc indicatorDesc,
+            indicator_group indicatorGroup,enable_del enableDel,enable_flag enableFlag,indicator_type indicatorType,indicator_category indicatorCategory
+            from system_indicator
+            where 1=1 and indicator_category =2
+            <if test="id!=null and id!=''">
+                and id=#{id}
+            </if>
+            <if test="indicatorName != null and indicatorName != ''">
+                and indicator_name = #{indicatorName,jdbcType=VARCHAR}
+            </if>
+            <if test="indicatorGroup !=null and indicatorGroup !=''">
+                and indicator_group= #{indicatorGroup,jdbcType=VARCHAR}
+            </if>
+            <if test="expression !=null and expression !=''">
+                and expression = #{expression,jdbcType=BLOB}
+            </if>
+            <if test="enableFlag !=null"  >
+                and enable_flag=#{enableFlag}
+            </if>
+        </if>
+
+    </select>
+
+    <delete id="deleteIndicator">
+        delete from SYSTEM_INDICATOR where ID=#{id}
+    </delete>
+
+    <delete id="deleteIndicatorBygroup">
+        delete from SYSTEM_INDICATOR where INDICATOR_GROUP=#{id}
+    </delete>
+</mapper>

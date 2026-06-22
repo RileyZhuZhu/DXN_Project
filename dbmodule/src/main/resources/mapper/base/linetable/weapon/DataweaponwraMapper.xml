@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hsfw.dbmodule.dao.base.linetable.weapon.DataweaponwraMapper">
+  <resultMap id="BaseResultMap" type="com.hsfw.dbmodule.entity.base.linetable.weapon.Dataweaponwra" >
+    <result column="ID" property="id" jdbcType="INTEGER" />
+    <result column="GUID" property="guid" jdbcType="VARCHAR" />
+    <result column="CodeID" property="codeid" jdbcType="INTEGER" />
+    <result column="WeaponQty" property="weaponqty" jdbcType="INTEGER" />
+    <result column="ShooterQty" property="shooterqty" jdbcType="INTEGER" />
+    <result column="SelfDefenceRange" property="selfdefencerange" jdbcType="INTEGER" />
+  </resultMap>
+
+  <sql id="Base_Column_List" >
+      ID,GUID,CODEID "CodeID",WEAPONQTY "WeaponQty",SHOOTERQTY "ShooterQty",SELFDEFENCERANGE "SelfDefenceRange"
+  </sql>
+
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="string" >
+    select 
+    <include refid="Base_Column_List" />
+    from DATAWEAPONWRA
+    where GUID = #{guid,jdbcType=VARCHAR}
+  </select>
+  <select id="selectDataweaponwraList" resultType="map" parameterType="string" >
+     select ID "id",GUID "guid",CODEID "codeid",WEAPONQTY "weaponqty",SHOOTERQTY "shooterqty",
+     SELFDEFENCERANGE "selfdefencerange",CREATE_USER "createUser",CREATE_DATE "create_date" from DATAWEAPONWRA where GUID = #{guid,jdbcType=VARCHAR}
+  </select>
+  <select id="selectDataweaponwras" resultType="map" parameterType="string" >
+    <if test="_databaseId =='dm'">
+      SELECT
+      A.ID "id", A.GUID "guid",
+      A.CODEID "codeidid",
+      A.WEAPONQTY "weaponqtyid",
+      A.SHOOTERQTY "shooterqtyid",
+      A.SELFDEFENCERANGE "selfdefencerangeid",
+      ENUMWEAPONWRA.DESCRIPTION "codeid",
+      ENUMWEAPONWRA."COMMENT" "codeidtip",
+      ENUMWEAPONWRAWEAPONQTY.DESCRIPTION "weaponqty",
+      ENUMWEAPONWRAWEAPONQTY."COMMENT" "weaponqtytip",
+      ENUMWEAPONWRASHOOTERQTY.DESCRIPTION "shooterqty",
+      ENUMWEAPONWRASHOOTERQTY."COMMENT" "shooterqtytip",
+      ENUMWEAPONWRASELFDEFENCERANGE.DESCRIPTION "selfdefencerange",
+      ENUMWEAPONWRASELFDEFENCERANGE."COMMENT" "selfdefencerangetip"
+      FROM DATAWEAPONWRA A,ENUMWEAPONWRA,ENUMWEAPONWRAWEAPONQTY,ENUMWEAPONWRASHOOTERQTY,ENUMWEAPONWRASELFDEFENCERANGE
+      WHERE
+      A.CODEID = ENUMWEAPONWRA.ID
+      AND A.WEAPONQTY = ENUMWEAPONWRAWEAPONQTY.ID
+      AND A.SHOOTERQTY = ENUMWEAPONWRASHOOTERQTY.ID
+      AND A.SELFDEFENCERANGE = ENUMWEAPONWRASELFDEFENCERANGE.ID
+      AND A.GUID = #{guid}
+    </if>
+    <if test="_databaseId =='mysql'">
+      select
+      a.ID id, a.GUID guid,
+      a.CodeID codeidid,
+      a.WeaponQty weaponqtyid,
+      a.ShooterQty shooterqtyid,
+      a.SelfDefenceRange selfdefencerangeid,
+      enumweaponwra.Description codeid,
+      enumweaponwra.Comment codeidtip,
+      enumweaponwraweaponqty.Description weaponqty,
+      enumweaponwraweaponqty.Comment weaponqtytip,
+      enumweaponwrashooterqty.Description shooterqty,
+      enumweaponwrashooterqty.Comment shooterqtytip,
+      enumweaponwraselfdefencerange.Description selfdefencerange,
+      enumweaponwraselfdefencerange.Comment selfdefencerangetip
+      from dataweaponwra a,enumweaponwra,enumweaponwraweaponqty,enumweaponwrashooterqty,enumweaponwraselfdefencerange
+      where
+      a.CodeID = enumweaponwra.ID
+      AND a.WeaponQty = enumweaponwraweaponqty.ID
+      and a.ShooterQty = enumweaponwrashooterqty.ID
+      and a.SelfDefenceRange = enumweaponwraselfdefencerange.ID
+      AND a.GUID = #{guid}
+    </if>
+  </select>
+</mapper>

@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.hsfw.dbmodule.dao.efficiencyAnaly.ExperimentalDesign.SystemDesignLevelDetailDao">
+    <resultMap id="BaseResultMap" type="com.hsfw.dbmodule.entity.efficiencyAnaly.ExperimentalDesign.SystemDesignLevelDetail">
+        <id column="id" jdbcType="INTEGER" property="id"/>
+        <result column="name" jdbcType="VARCHAR" property="name"/>
+        <result column="modify" jdbcType="VARCHAR" property="modify"/>
+        <result column="side" jdbcType="VARCHAR" property="side"/>
+        <result column="side_id" jdbcType="VARCHAR" property="sideId"/>
+        <result column="level_id" jdbcType="INTEGER" property="levelId"/>
+        <result column="create_user" jdbcType="VARCHAR" property="createUser"/>
+        <result column="create_date" jdbcType="TIMESTAMP" property="createDate"/>
+        <result column="update_user" jdbcType="VARCHAR" property="updateUser"/>
+        <result column="update_date" jdbcType="TIMESTAMP" property="updateDate"/>
+    </resultMap>
+    <insert id="insertSystemDesignLevelDetail" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.ExperimentalDesign.SystemDesignLevelDetail">
+        <selectKey keyProperty="id" order="AFTER" resultType="int" databaseId="dm">
+             select @@IDENTITY
+        </selectKey>
+        <selectKey keyProperty="id" order="AFTER" resultType="int" databaseId="mysql">
+            select LAST_INSERT_ID()
+        </selectKey>
+        <if test="_databaseId =='dm'">
+            insert into SYSTEM_DESIGN_LEVEL_DETAIL(NAME,LEVEL_ID,CREATE_USER,CREATE_DATE,UPDATE_USER,UPDATE_DATE)
+            values
+            ( #{name,jdbcType=VARCHAR},#{levelId}#{createUser,jdbcType=VARCHAR},now(),#{updateUser,jdbcType=VARCHAR},now())
+        </if>
+        <if test="_databaseId =='mysql'">
+            insert into system_design_level_detail(name,level_id,create_user,create_date,update_user,update_date)
+            values
+            ( #{name,jdbcType=VARCHAR},#{levelId},#{createUser,jdbcType=VARCHAR},now(),#{updateUser,jdbcType=VARCHAR},now())
+        </if>
+    </insert>
+
+    <select id="selectSystemDesignLevelDetail" parameterType="String" resultType="map">
+        <if test="_databaseId =='dm'">
+            select a.ID "levelId",a.STANDARD_ID "standardId",b.ID "detailId",b.NAME "name" from SYSTEM_DESIGN_LEVEL a
+            LEFT JOIN  SYSTEM_DESIGN_LEVEL_DETAIL b ON a.ID=b.LEVEL_ID
+            where PARAM_ID in (${paramId})
+            <if test="levelIds.size &gt; 0 ">
+                and a.standard_id in
+                <foreach
+                        item="item"
+                        index="index"
+                        collection="levelIds"
+                        open="("
+                        separator=","
+                        close=")">
+                    #{item}
+                </foreach>
+            </if>
+        </if>
+        <if test="_databaseId =='mysql'">
+            select a.id levelId,a.standard_id standardId,b.id detailId,b.name from system_design_level a
+            LEFT JOIN  system_design_level_detail b ON a.id=b.level_id
+            where a.param_id in (${paramId})
+            <if test="levelIds.size &gt; 0 ">
+                and a.standard_id in
+                <foreach
+                        item="item"
+                        index="index"
+                        collection="levelIds"
+                        open="("
+                        separator=","
+                        close=")">
+                    #{item}
+                </foreach>
+            </if>
+        </if>
+    </select>
+    <select id="selectSystemDesignLevelDetail1" parameterType="String" resultType="map">
+        <if test="_databaseId =='dm'">
+            select a.ID "levelId",a.STANDARD_ID "standardId",b.ID "detailId",b.NAME "name" from SYSTEM_DESIGN_LEVEL a
+            LEFT JOIN  SYSTEM_DESIGN_LEVEL_DETAIL b ON a.ID=b.LEVEL_ID
+            where a.ID in (${paramId})
+        </if>
+        <if test="_databaseId =='mysql'">
+            select a.id levelId,a.standard_id standardId,b.id detailId,b.name from system_design_level a
+            LEFT JOIN  system_design_level_detail b ON a.id=b.level_id
+            where a.id in (${paramId})
+        </if>
+    </select>
+    <update id="updateSystemDesignLevelDetail" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.ExperimentalDesign.SystemDesignLevelDetail" >
+        <if test="_databaseId =='dm'">
+            update SYSTEM_DESIGN_LEVEL_DETAIL set NAME = #{name},LEVEL_ID = #{levelId}
+            where ID = #{id}
+        </if>
+        <if test="_databaseId =='mysql'">
+            update system_design_level_detail set name = #{name},level_id = #{levelId}
+            where id = #{id}
+        </if>
+    </update>
+    <delete id="delteSystemDesignLevelDetail" parameterType="String">
+        <if test="_databaseId =='dm'">
+            delete from SYSTEM_DESIGN_LEVEL_DETAIL where LEVEL_ID in (${paramId})
+        </if>
+        <if test="_databaseId =='mysql'">
+            delete from system_design_level_detail where level_id in (${paramId})
+        </if>
+    </delete>
+</mapper>

@@ -1,0 +1,1220 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.hsfw.dbmodule.dao.ScenarioDao">
+    <select id="getScenarioData" resultType="java.util.HashMap" >
+        <if test="_databaseId =='dm'">
+            SELECT
+            SCENARIOID "scenarioid",
+            u.USERNAME "username",
+            SCENARIONAME "scenarioname",
+            st.TYPENAME "scenariotype",
+            CREATETIME "createtime",
+            AUTHOR "author",
+            SCENARIOSTATEID "scenariostateid",
+            SUPPORTAI "supportai",
+            ACTORCOUNTRY "actorcountry",
+            sr.TYPENAME "runtime",
+            sc.TYPENAME "scenscale",
+            sy.TYPENAME "scenyear",
+            WARAREA "wararea",
+            si.WARTYPEID "warTypeid",
+            swt.TYPENAME "wartype",
+            ss.TYPENAME "scensource",
+            MODIFYTIME "modifytime" ,
+            um.USERNAME "modifyusername",
+            si.SCENSOURCEID "scensourceid",
+            si.SCENARIOTYPEID "scenariotypeid"
+            FROM
+            SCENARIOINFO si
+            LEFT JOIN "USER" u ON si.USERID = u.ID
+            LEFT JOIN SCENARIOTYPE st ON si.SCENARIOTYPEID = st.TYPECODE
+            LEFT JOIN SCENARIORUNTIME sr on si.RUNTIMEID=sr.TYPECODE
+            LEFT JOIN SCENARIOSCALE sc on si.SCENSCALEID=sc.TYPECODE
+            LEFT JOIN SCENARIOYEAR sy on si.SCENYEARID=sy.TYPECODE
+            LEFT JOIN SCENARIOWARTYPE swt on si.WARTYPEID=swt.TYPECODE
+            left JOIN SCENARIOSOURCE ss on si.SCENSOURCEID = ss.TYPECODE
+            left JOIN "USER" um on si.MODIFYUSERID=um.ID
+            where 1=1
+            <if test="searchParam.scenarioid != null and searchParam.scenarioid != ''">
+                and SCENARIOID = #{searchParam.scenarioid}
+            </if>
+            <if test="searchParam.userid != null and searchParam.userid != ''">
+                and USERID = #{searchParam.userid}
+            </if>
+            <if test="searchParam.scenarioname != null and searchParam.scenarioname != ''">
+                and SCENARIONAME like  concat('%',#{searchParam.scenarioname},'%')
+            </if>
+            <if test="searchParam.scenariotypeid != null and searchParam.scenariotypeid != ''">
+                and SCENARIOTYPEID = #{searchParam.scenariotypeid}
+            </if>
+            <if test="searchParam.createtime != null and searchParam.createtime != ''">
+                and CREATETIME = #{searchParam.createtime}
+            </if>
+            <if test="searchParam.author != null and searchParam.author != ''">
+                and AUTHOR like concat('%',#{searchParam.searchParam.author},'%')
+            </if>
+            <if test="searchParam.scenariostateid != null and searchParam.scenariostateid != ''">
+                and SCENARIOSTATEID = #{searchParam.scenariostateid}
+            </if>
+            <if test="searchParam.supportai != null and searchParam.supportai != ''">
+                and SUPPORTAI = #{searchParam.supportai}
+            </if>
+            <if test="searchParam.actorcountry != null and searchParam.actorcountry != ''">
+                and ACTORCOUNTRY like concat('%',#{searchParam.actorcountry},'%')
+            </if>
+            <if test="searchParam.runtimeid != null and searchParam.runtimeid != ''">
+                and RUNTIMEID = #{searchParam.runtimeid}
+            </if>
+            <if test="searchParam.scenscaleid != null and searchParam.scenscaleid != ''">
+                and SCENSCALEID = #{searchParam.scenscaleid}
+            </if>
+            <if test="searchParam.scenyearid != null and searchParam.scenyearid != ''">
+                and SCENYEARID = #{searchParam.scenyearid}
+            </if>
+            <if test="searchParam.wararea != null and searchParam.wararea != ''">
+                and WARAREA like concat('%',#{searchParam.wararea},'%')
+            </if>
+            <if test="searchParam.wartypeid != null and searchParam.wartypeid != ''">
+                and WARTYPEID like concat('%',#{searchParam.wartypeid},'%')
+            </if>
+            <if test="searchParam.scensourceid != null and searchParam.scensourceid != ''">
+                and SCENSOURCEID = #{searchParam.scensourceid}
+            </if>
+            <if test="searchParam.modifytime != null and searchParam.modifytime != ''">
+                and MODIFYTIME = #{searchParam.modifytime}
+            </if>
+            <if test="searchParam.modifyuserid != null and searchParam.modifyuserid != ''">
+                and MODIFYUSERID = #{searchParam.modifyuserid}
+            </if>
+            <if test="userId !='admin'">
+                and (si.CREATE_USER = 'admin' or si.CREATE_USER =#{userId})
+            </if>
+            ORDER BY  SCENARIOID
+            LIMIT ${startPage}, ${pageNum}
+        </if>
+        <if test="_databaseId =='mysql'">
+            SELECT
+            ScenarioID scenarioid,
+            u.UserName username,
+            ScenarioName scenarioname,
+            st.typeName scenariotype,
+            CreateTime createtime,
+            Author author,
+            ScenarioStateID scenariostateid,
+            SupportAI supportai,
+            ActorCountry actorcountry,
+            sr.typeName runtime,
+            sc.typeName scenscale,
+            sy.typeName scenyear,
+            WarArea wararea,
+            si.WarTypeID warTypeid,
+            ss.typeName scensource,
+            ModifyTime modifytime ,
+            um.UserName modifyusername,
+            si.ScenSourceID scensourceid,
+            si.ScenarioTypeID scenariotypeid,
+            si.create_user createUser,
+            si.flag,
+            si.gridfsid
+            FROM
+            scenarioinfo si
+            LEFT JOIN USER u ON si.UserID = u.ID
+            LEFT JOIN scenariotype st ON si.ScenarioTypeID = st.typeCode
+            LEFT JOIN scenarioruntime sr on si.RunTimeID=sr.typeCode
+            LEFT JOIN scenarioscale sc on si.ScenScaleID=sc.typeCode
+            LEFT JOIN scenarioyear sy on si.ScenYearID=sy.typeCode
+            left JOIN scenariosource ss on si.ScenSourceID=ss.typeCode
+            left JOIN user um on si.ModifyUserID=um.ID
+            where 1=1
+            <if test="searchParam.flag != null ">
+                and si.flag = #{searchParam.flag}
+            </if>
+            <if test="searchParam.scenarioid != null and searchParam.scenarioid != ''">
+                and ScenarioID = #{searchParam.scenarioid}
+            </if>
+            <if test="searchParam.userid != null and searchParam.userid != ''">
+                and UserID = #{searchParam.userid}
+            </if>
+            <if test="searchParam.scenarioname != null and searchParam.scenarioname != ''">
+                and ScenarioName like  concat('%',#{searchParam.scenarioname},'%')
+            </if>
+            <if test="searchParam.scenariotypeid != null and searchParam.scenariotypeid != ''">
+                and ScenarioTypeID = #{searchParam.scenariotypeid}
+            </if>
+            <if test="searchParam.createtime != null and searchParam.createtime != ''">
+                and CreateTime = #{searchParam.createtime}
+            </if>
+            <if test="searchParam.author != null and searchParam.author != ''">
+                and Author like concat('%',#{searchParam.searchParam.author},'%')
+            </if>
+            <if test="searchParam.scenariostateid != null and searchParam.scenariostateid != ''">
+                and ScenarioStateID = #{searchParam.scenariostateid}
+            </if>
+            <if test="searchParam.supportai != null and searchParam.supportai != ''">
+                and SupportAI = #{searchParam.supportai}
+            </if>
+            <if test="searchParam.actorcountry != null and searchParam.actorcountry != ''">
+                and ActorCountry like concat('%',#{searchParam.actorcountry},'%')
+            </if>
+            <if test="searchParam.runtimeid != null and searchParam.runtimeid != ''">
+                and RunTimeID = #{searchParam.runtimeid}
+            </if>
+            <if test="searchParam.scenscaleid != null and searchParam.scenscaleid != ''">
+                and ScenScaleID = #{searchParam.scenscaleid}
+            </if>
+            <if test="searchParam.scenyearid != null and searchParam.scenyearid != ''">
+                and ScenYearID = #{searchParam.scenyearid}
+            </if>
+            <if test="searchParam.wararea != null and searchParam.wararea != ''">
+                and WarArea like concat('%',#{searchParam.wararea},'%')
+            </if>
+            <if test="searchParam.wartypeid != null and searchParam.wartypeid != ''">
+                and WarTypeID like concat('%',#{searchParam.wartypeid},'%')
+            </if>
+            <if test="searchParam.scensourceid != null and searchParam.scensourceid != ''">
+                and ScenSourceID = #{searchParam.scensourceid}
+            </if>
+            <if test="searchParam.modifytime != null and searchParam.modifytime != ''">
+                and ModifyTime = #{searchParam.modifytime}
+            </if>
+            <if test="searchParam.modifyuserid != null and searchParam.modifyuserid != ''">
+                and ModifyUserID = #{searchParam.modifyuserid}
+            </if>
+            <if test="userId !='admin'">
+                and (si.create_user = 'admin' or si.create_user =#{userId})
+            </if>
+            ORDER BY  ScenarioID
+            LIMIT ${startPage}, ${pageNum}
+        </if>
+    </select>
+    <select id="getScenarioDataNum" resultType="java.lang.Integer" >
+        <if test="_databaseId =='dm'">
+            SELECT
+            COUNT(1) "num"
+            FROM
+            SCENARIOINFO si
+            LEFT JOIN "USER" u ON si.USERID = u.ID
+            LEFT JOIN SCENARIOTYPE st ON si.SCENARIOTYPEID = st.TYPECODE
+            LEFT JOIN SCENARIORUNTIME sr on si.RUNTIMEID=sr.TYPECODE
+            LEFT JOIN SCENARIOSCALE sc on si.SCENSCALEID=sc.TYPECODE
+            LEFT JOIN SCENARIOYEAR sy on si.SCENYEARID=sy.TYPECODE
+            LEFT JOIN SCENARIOWARTYPE swt on si.WARTYPEID=swt.TYPECODE
+            left JOIN SCENARIOSOURCE ss on si.SCENSOURCEID=ss.TYPECODE
+            left JOIN "USER" um on si.MODIFYUSERID=um.ID
+            where 1=1
+            <if test="searchParam.scenarioid != null and searchParam.scenarioid != ''">
+                and SCENARIOID = #{searchParam.scenarioid}
+            </if>
+            <if test="searchParam.userid != null and searchParam.userid != ''">
+                and USERID = #{searchParam.userid}
+            </if>
+            <if test="searchParam.scenarioname != null and searchParam.scenarioname != ''">
+                and SCENARIONAME like  concat('%',#{searchParam.scenarioname},'%')
+            </if>
+            <if test="searchParam.scenariotypeid != null and searchParam.scenariotypeid != ''">
+                and SCENARIOTYPEID = #{searchParam.scenariotypeid}
+            </if>
+            <if test="searchParam.createtime != null and searchParam.createtime != ''">
+                and CREATETIME = #{searchParam.createtime}
+            </if>
+            <if test="searchParam.author != null and searchParam.author != ''">
+                and AUTHOR like concat('%',#{searchParam.searchParam.author},'%')
+            </if>
+            <if test="searchParam.scenariostateid != null and searchParam.scenariostateid != ''">
+                and SCENARIOSTATEID = #{searchParam.scenariostateid}
+            </if>
+            <if test="searchParam.supportai != null and searchParam.supportai != ''">
+                and SUPPORTAI = #{searchParam.supportai}
+            </if>
+            <if test="searchParam.actorcountry != null and searchParam.actorcountry != ''">
+                and ACTORCOUNTRY like concat('%',#{searchParam.actorcountry},'%')
+            </if>
+            <if test="searchParam.runtimeid != null and searchParam.runtimeid != ''">
+                and RUNTIMEID = #{searchParam.runtimeid}
+            </if>
+            <if test="searchParam.scenscaleid != null and searchParam.scenscaleid != ''">
+                and SCENSCALEID = #{searchParam.scenscaleid}
+            </if>
+            <if test="searchParam.scenyearid != null and searchParam.scenyearid != ''">
+                and SCENYEARID = #{searchParam.scenyearid}
+            </if>
+            <if test="searchParam.wararea != null and searchParam.wararea != ''">
+                and WARAREA like concat('%',#{searchParam.wararea},'%')
+            </if>
+            <if test="searchParam.wartypeid != null and searchParam.wartypeid != ''">
+                and WARTYPEID like concat('%',#{searchParam.wartypeid},'%')
+            </if>
+            <if test="searchParam.scensourceid != null and searchParam.scensourceid != ''">
+                and SCENSOURCEID = #{searchParam.scensourceid}
+            </if>
+            <if test="searchParam.modifytime != null and searchParam.modifytime != ''">
+                and MODIFYTIME = #{searchParam.modifytime}
+            </if>
+            <if test="searchParam.modifyuserid != null and searchParam.modifyuserid != ''">
+                and MODIFYUSERID = #{searchParam.modifyuserid}
+            </if>
+            <if test="searchParam.createUser !='admin'">
+                and (si.CREATE_USER = 'admin' OR si.CREATE_USER =#{searchParam.createUser})
+            </if>
+        </if>
+        <if test="_databaseId =='mysql'">
+            SELECT
+            COUNT(1) num
+            FROM
+            scenarioinfo si
+            LEFT JOIN USER u ON si.UserID = u.ID
+            LEFT JOIN scenariotype st ON si.ScenarioTypeID = st.typeCode
+            LEFT JOIN scenarioruntime sr on si.RunTimeID=sr.typeCode
+            LEFT JOIN scenarioscale sc on si.ScenScaleID=sc.typeCode
+            LEFT JOIN scenarioyear sy on si.ScenYearID=sy.typeCode
+            LEFT JOIN scenariowartype swt on si.WarTypeID=swt.typeCode
+            left JOIN scenariosource ss on si.ScenSourceID=ss.typeCode
+            left JOIN user um on si.ModifyUserID=um.ID
+            where 1=1 and si.flag=#{searchParam.flag}
+            <if test="searchParam.scenarioid != null and searchParam.scenarioid != ''">
+                and ScenarioID = #{searchParam.scenarioid}
+            </if>
+            <if test="searchParam.userid != null and searchParam.userid != ''">
+                and UserID = #{searchParam.userid}
+            </if>
+            <if test="searchParam.scenarioname != null and searchParam.scenarioname != ''">
+                and ScenarioName like  concat('%',#{searchParam.scenarioname},'%')
+            </if>
+            <if test="searchParam.scenariotypeid != null and searchParam.scenariotypeid != ''">
+                and ScenarioTypeID = #{searchParam.scenariotypeid}
+            </if>
+            <if test="searchParam.createtime != null and searchParam.createtime != ''">
+                and CreateTime = #{searchParam.createtime}
+            </if>
+            <if test="searchParam.author != null and searchParam.author != ''">
+                and Author like concat('%',#{searchParam.searchParam.author},'%')
+            </if>
+            <if test="searchParam.scenariostateid != null and searchParam.scenariostateid != ''">
+                and ScenarioStateID = #{searchParam.scenariostateid}
+            </if>
+            <if test="searchParam.supportai != null and searchParam.supportai != ''">
+                and SupportAI = #{searchParam.supportai}
+            </if>
+            <if test="searchParam.actorcountry != null and searchParam.actorcountry != ''">
+                and ActorCountry like concat('%',#{searchParam.actorcountry},'%')
+            </if>
+            <if test="searchParam.runtimeid != null and searchParam.runtimeid != ''">
+                and RunTimeID = #{searchParam.runtimeid}
+            </if>
+            <if test="searchParam.scenscaleid != null and searchParam.scenscaleid != ''">
+                and ScenScaleID = #{searchParam.scenscaleid}
+            </if>
+            <if test="searchParam.scenyearid != null and searchParam.scenyearid != ''">
+                and ScenYearID = #{searchParam.scenyearid}
+            </if>
+            <if test="searchParam.wararea != null and searchParam.wararea != ''">
+                and WarArea like concat('%',#{searchParam.wararea},'%')
+            </if>
+            <if test="searchParam.wartypeid != null and searchParam.wartypeid != ''">
+                and WarTypeID like concat('%',#{searchParam.wartypeid},'%')
+            </if>
+            <if test="searchParam.scensourceid != null and searchParam.scensourceid != ''">
+                and ScenSourceID = #{searchParam.scensourceid}
+            </if>
+            <if test="searchParam.modifytime != null and searchParam.modifytime != ''">
+                and ModifyTime = #{searchParam.modifytime}
+            </if>
+            <if test="searchParam.modifyuserid != null and searchParam.modifyuserid != ''">
+                and ModifyUserID = #{searchParam.modifyuserid}
+            </if>
+            <if test="searchParam.createUser !='admin'">
+                and (si.create_user = 'admin' or si.create_user =#{searchParam.createUser})
+            </if>
+        </if>
+    </select>
+    <select id="getScenarioTypeData" resultType="java.util.HashMap">
+        <if test="_databaseId =='dm'">
+            select
+            ID "id", TYPECODE "value", TYPENAME "label", ORDERNUM "ordernum"
+            from SCENARIOTYPE where 1=1
+            <if test="userId !='admin'">
+                and (CREATE_USER ='admin' or CREATE_USER =#{userId})
+            </if>
+            order by ORDERNUM
+        </if>
+        <if test="_databaseId =='mysql'">
+            select
+            id id, typeCode value, typeName label, orderNum ordernum
+            from scenariotype where 1=1
+            <if test="userId !='admin'">
+                and (create_user ='admin' or create_user =#{userId})
+            </if>
+            order by orderNum
+        </if>
+    </select>
+    <select id="getRuntimeDataByTypeCode" parameterType="string" resultType="java.util.HashMap">
+        <if test="_databaseId =='dm'">
+            select
+            distinct ID "id", TYPECODE "value", TYPENAME "label", ORDERNUM "ordernum"
+            from SCENARIORUNTIME a
+            <if test="typeCode != null and typeCode != ''">
+                , SCENARIOINFO b
+                where
+                b.RUNTIMEID = a.TYPECODE
+                and b.SCENARIOTYPEID = #{typeCode}
+            </if>
+            order by ORDERNUM
+        </if>
+        <if test="_databaseId =='mysql'">
+            select
+            distinct id id, typeCode value, typeName label, orderNum ordernum
+            from scenarioruntime a
+            <if test="typeCode != null and typeCode != ''">
+                , scenarioinfo b
+                where
+                b.RunTimeID = a.typeCode
+                and b.ScenarioTypeID = #{typeCode}
+            </if>
+            order by orderNum
+        </if>
+    </select>
+    <select id="getScaleDataByTypeCode" parameterType="string" resultType="java.util.HashMap">
+        <if test="_databaseId =='dm'">
+            select
+            distinct ID "id", TYPECODE "value", TYPENAME "label", ORDERNUM "ordernum"
+            from SCENARIOSCALE a
+            <if test="typeCode != null and typeCode != ''">
+                , SCENARIOINFO b
+                where
+                b.SCENSCALEID = a.TYPECODE
+                and b.SCENARIOTYPEID = #{typeCode}
+            </if>
+            order by ORDERNUM
+        </if>
+        <if test="_databaseId =='mysql'">
+            select
+            distinct id id, typeCode value, typeName label, orderNum ordernum
+            from scenarioscale a
+            <if test="typeCode != null and typeCode != ''">
+                , scenarioinfo b
+                where
+                b.ScenScaleID = a.typeCode
+                and b.ScenarioTypeID = #{typeCode}
+            </if>
+            order by orderNum
+        </if>
+    </select>
+    <select id="getYearDataByTypeCode" parameterType="string" resultType="java.util.HashMap">
+        <if test="_databaseId =='dm'">
+            select
+            distinct ID "id", TYPECODE "value", TYPENAME "label", ORDERNUM "ordernum"
+            from SCENARIOYEAR a
+            <if test="typeCode != null and typeCode != ''">
+                , SCENARIOINFO b
+                where
+                b.SCENYEARID = a.TYPECODE
+                and b.SCENARIOTYPEID = #{typeCode}
+            </if>
+            order by ORDERNUM
+        </if>
+        <if test="_databaseId =='mysql'">
+            select
+            distinct id id, typeCode value, typeName label, orderNum ordernum
+            from scenarioyear a
+            <if test="typeCode != null and typeCode != ''">
+                , scenarioinfo b
+                where
+                b.ScenYearID = a.typeCode
+                and b.ScenarioTypeID = #{typeCode}
+            </if>
+            order by orderNum
+        </if>
+    </select>
+    <select id="getWarTypeDataByTypeCode" parameterType="string" resultType="java.util.HashMap">
+        <if test="_databaseId =='dm'">
+            select
+            distinct ID "id", TYPECODE "value", TYPENAME "label", ORDERNUM "ordernum"
+            from SCENARIOWARTYPE a
+            where 1=1
+            <if test="typeCode != null and typeCode != ''">
+                b.WARTYPEID = a.TYPECODE
+                and b.SCENARIOTYPEID = #{typeCode}
+            </if>
+            <if test="userId !='admin'">
+                and (a.CREATE_USER = 'admin' or a.CREATE_USER =#{userId})
+            </if>
+            order by ordernum
+        </if>
+        <if test="_databaseId =='mysql'">
+            select
+            distinct id id, typeCode value, typeName label, orderNum ordernum
+            from scenariowartype a
+            <if test="typeCode != null and typeCode != ''">
+                , scenarioinfo b
+
+            </if>
+            where 1=1
+            <if test="typeCode != null and typeCode != ''">
+                b.WarTypeID = a.typeCode
+                and b.ScenarioTypeID = #{typeCode}
+            </if>
+            <if test="userId !='admin'">
+                and (a.create_user = 'admin' or a.create_user =#{userId})
+            </if>
+            order by orderNum
+        </if>
+    </select>
+
+    <select id="getWarTypeByTypeCode" parameterType="string" resultType="java.util.HashMap">
+        <if test="_databaseId =='dm'">
+            select TYPENAME "typeName"
+            from SCENARIOWARTYPE  where TYPECODE in
+            <foreach
+                    item="item"
+                    index="index"
+                    collection="ids"
+                    open="("
+                    separator=","
+                    close=")">
+                ${item}
+            </foreach>
+            ORDER BY TYPECODE desc
+        </if>
+        <if test="_databaseId =='mysql'">
+            select GROUP_CONCAT(typeName) typeName
+            from scenariowartype  where typeCode in
+            <foreach
+                    item="item"
+                    index="index"
+                    collection="ids"
+                    open="("
+                    separator=","
+                    close=")">
+                ${item}
+            </foreach>
+             ORDER BY typeCode desc
+        </if>
+    </select>
+
+    <select id="getSourceDataByTypeCode" parameterType="string" resultType="java.util.HashMap">
+        <if test="_databaseId =='dm'">
+            select
+            distinct ID "id", TYPECODE "value", TYPENAME "label", ORDERNUM "ordernum"
+            from SCENARIOSOURCE a
+            <if test="typeCode != null and typeCode != ''">
+                , SCENARIOINFO b
+            </if>
+            where 1=1
+            <if test="typeCode != null and typeCode != ''">
+                b.SCENSOURCEID = a.TYPECODE
+                and b.SCENARIOTYPEID = #{typeCode}
+            </if>
+            <if test="userId !='admin'">
+                and (a.CREATE_USER = 'admin' or a.CREATE_USER =#{userId})
+            </if>
+            order by ORDERNUM
+        </if>
+        <if test="_databaseId =='mysql'">
+            select
+            distinct id id, typeCode value, typeName label, orderNum ordernum
+            from scenariosource a
+            <if test="typeCode != null and typeCode != ''">
+                , scenarioinfo b
+            </if>
+            where 1=1
+            <if test="typeCode != null and typeCode != ''">
+                b.ScenSourceID = a.typeCode
+                and b.ScenarioTypeID = #{typeCode}
+            </if>
+            <if test="userId !='admin'">
+                and (a.create_user = 'admin' or a.create_user =#{userId})
+            </if>
+            order by orderNum
+        </if>
+    </select>
+
+    <insert id="insertScenario" parameterType="com.hsfw.dbmodule.entity.ScenarioSearchParam">
+        <selectKey keyProperty="scenarioid" order="AFTER" resultType="int" databaseId="dm">
+            select @@IDENTITY
+        </selectKey>
+        <selectKey keyProperty="scenarioid" order="AFTER" resultType="int" databaseId="mysql">
+            select LAST_INSERT_ID()
+        </selectKey>
+        <if test="_databaseId =='dm'">
+            insert into SCENARIOINFO
+            <trim prefix="(" suffix=")" suffixOverrides=",">
+                <if test="userid != null">
+                    USERID,
+                </if>
+                <if test="scenarioname != null">
+                    SCENARIONAME,
+                </if>
+                <if test="scenariotypeid != null">
+                    SCENARIOTYPEID,
+                </if>
+                <if test="createtime != null">
+                    CREATETIME,
+                </if>
+                <if test="author != null">
+                    AUTHOR,
+                </if>
+                <if test="scenariostateid != null">
+                    SCENARIOSTATEID,
+                </if>
+                <if test="supportai != null">
+                    SUPPORTAI,
+                </if>
+                <if test="actorcountry != null">
+                    ACTORCOUNTRY,
+                </if>
+                <if test="runtimeid != null">
+                    RUNTIMEID,
+                </if>
+                <if test="scenscaleid != null">
+                    SCENSCALEID,
+                </if>
+                <if test="scenyearid != null">
+                    SCENYEARID,
+                </if>
+                <if test="wararea != null">
+                    WARAREA,
+                </if>
+                <if test="wartypeid != null">
+                    WARTYPEID,
+                </if>
+                <if test="scensourceid != null">
+                    SCENSOURCEID,
+                </if>
+                <if test="modifytime != null">
+                    MODIFYTIME,
+                </if>
+                <if test="modifyuserid != null">
+                    MODIFYUSERID,
+                </if>
+                <if test="flag != null">
+                    FLAG,
+                </if>
+                <if test="gridfsid != null and gridfsid !=''">
+                    GRIDFSID,
+                </if>
+                <if test="createUser != null" >
+                    CREATE_USER,
+                </if>
+                    CREATE_DATE
+            </trim>
+            <trim prefix="values (" suffix=")" suffixOverrides=",">
+                <if test="userid != null">
+                    #{userid},
+                </if>
+                <if test="scenarioname != null">
+                    #{scenarioname},
+                </if>
+                <if test="scenariotypeid != null">
+                    #{scenariotypeid},
+                </if>
+                <if test="createtime != null">
+                    #{createtime},
+                </if>
+                <if test="author != null">
+                    #{author},
+                </if>
+                <if test="scenariostateid != null">
+                    #{scenariostateid},
+                </if>
+                <if test="supportai != null">
+                    #{supportai},
+                </if>
+                <if test="actorcountry != null">
+                    #{actorcountry},
+                </if>
+                <if test="runtimeid != null">
+                    #{runtimeid},
+                </if>
+                <if test="scenscaleid != null">
+                    #{scenscaleid},
+                </if>
+                <if test="scenyearid != null">
+                    #{scenyearid},
+                </if>
+                <if test="wararea != null">
+                    #{wararea},
+                </if>
+                <if test="wartypeid != null">
+                    #{wartypeid},
+                </if>
+                <if test="scensourceid != null">
+                    #{scensourceid},
+                </if>
+                <if test="modifytime != null">
+                    #{modifytime},
+                </if>
+                <if test="modifyuserid != null">
+                    #{modifyuserid},
+                </if>
+                <if test="flag != null">
+                    #{flag},
+                </if>
+                <if test="gridfsid != null and gridfsid !=''">
+                    #{gridfsid},
+                </if>
+                <if test="createUser != null" >
+                    #{createUser,jdbcType=VARCHAR},
+                </if>
+                now()
+            </trim>
+        </if>
+        <if test="_databaseId =='mysql'">
+            insert into scenarioinfo
+            <trim prefix="(" suffix=")" suffixOverrides=",">
+                <if test="scenarioid != null">
+                    ScenarioID,
+                </if>
+                <if test="userid != null">
+                    UserID,
+                </if>
+                <if test="scenarioname != null">
+                    ScenarioName,
+                </if>
+                <if test="scenariotypeid != null">
+                    ScenarioTypeID,
+                </if>
+                <if test="createtime != null">
+                    CreateTime,
+                </if>
+                <if test="author != null">
+                    Author,
+                </if>
+                <if test="scenariostateid != null">
+                    ScenarioStateID,
+                </if>
+                <if test="supportai != null">
+                    SupportAI,
+                </if>
+                <if test="actorcountry != null">
+                    ActorCountry,
+                </if>
+                <if test="runtimeid != null">
+                    RunTimeID,
+                </if>
+                <if test="scenscaleid != null">
+                    ScenScaleID,
+                </if>
+                <if test="scenyearid != null">
+                    ScenYearID,
+                </if>
+                <if test="wararea != null">
+                    WarArea,
+                </if>
+                <if test="wartypeid != null">
+                    WarTypeID,
+                </if>
+                <if test="scensourceid != null">
+                    ScenSourceID,
+                </if>
+                <if test="modifytime != null">
+                    ModifyTime,
+                </if>
+                <if test="modifyuserid != null">
+                    ModifyUserID,
+                </if>
+                <if test="flag != null">
+                    flag,
+                </if>
+                <if test="gridfsid != null and gridfsid !=''">
+                    gridfsid,
+                </if>
+                <if test="createUser != null" >
+                    create_user,
+                </if>
+                create_date
+            </trim>
+            <trim prefix="values (" suffix=")" suffixOverrides=",">
+                <if test="scenarioid != null">
+                    #{scenarioid},
+                </if>
+                <if test="userid != null">
+                    #{userid},
+                </if>
+                <if test="scenarioname != null">
+                    #{scenarioname},
+                </if>
+                <if test="scenariotypeid != null">
+                    #{scenariotypeid},
+                </if>
+                <if test="createtime != null">
+                    #{createtime},
+                </if>
+                <if test="author != null">
+                    #{author},
+                </if>
+                <if test="scenariostateid != null">
+                    #{scenariostateid},
+                </if>
+                <if test="supportai != null">
+                    #{supportai},
+                </if>
+                <if test="actorcountry != null">
+                    #{actorcountry},
+                </if>
+                <if test="runtimeid != null">
+                    #{runtimeid},
+                </if>
+                <if test="scenscaleid != null">
+                    #{scenscaleid},
+                </if>
+                <if test="scenyearid != null">
+                    #{scenyearid},
+                </if>
+                <if test="wararea != null">
+                    #{wararea},
+                </if>
+                <if test="wartypeid != null">
+                    #{wartypeid},
+                </if>
+                <if test="scensourceid != null">
+                    #{scensourceid},
+                </if>
+                <if test="modifytime != null">
+                    #{modifytime},
+                </if>
+                <if test="modifyuserid != null">
+                    #{modifyuserid},
+                </if>
+                <if test="flag != null">
+                    #{flag},
+                </if>
+                <if test="gridfsid != null and gridfsid !=''">
+                    #{gridfsid},
+                </if>
+                <if test="createUser != null" >
+                    #{createUser,jdbcType=VARCHAR},
+                </if>
+                now()
+            </trim>
+        </if>
+    </insert>
+
+    <insert id="insertScenarioType">
+        <if test="_databaseId =='dm'">
+            insert into ${tableName} (TYPECODE,TYPENAME,ORDERNUM,CREATE_USER,CREATE_DATE)
+            values ((select max(TYPECODE) +1 from ${tableName} tp),
+            #{typeName},
+            (select max(TYPECODE) +1 from ${tableName} tp),#{userId},now())
+        </if>
+        <if test="_databaseId =='mysql'">
+            insert into ${tableName} (typeCode,typeName,orderNum,create_user,create_date)
+            values ((select if(isnull(max(typeCode+0)), 0, max(typeCode+0))+1 from ${tableName} tp),
+            #{typeName},
+            (select if(isnull(max(orderNum)), 0, max(orderNum))+1 from ${tableName} tp),#{userId},now())
+        </if>
+    </insert>
+
+    <insert id="updateScenarioType">
+        update ${tableName} set TYPENAME = #{typeName},UPDATE_USER =#{userId},UPDATE_DATE = now() where ID = #{typeCode} and CREATE_USER =#{userId}
+    </insert>
+
+    <select id="selectIsExistsType" resultType="int">
+        select count(1) from SCENARIOINFO where ${statusType} = #{typeCode}
+    </select>
+
+    <delete id="deleteScenarioType">
+        delete from ${tableName} where ID in <foreach
+            item="item"
+            index="index"
+            collection="ids"
+            open="("
+            separator=","
+            close=")">
+        #{item}
+    </foreach> and CREATE_USER =#{userId}
+    </delete>
+
+    <update id="updateScenarById">
+        <if test="_databaseId =='dm'">
+            update SCENARIOINFO
+            <trim prefix="set" suffixOverrides=",">
+                <if test="scenarioSearchParam.scenarioname != null and scenarioSearchParam.scenarioname != ''">
+                    SCENARIONAME = #{scenarioSearchParam.scenarioname},
+                </if>
+                <if test="scenarioSearchParam.scenariotypeid != null and scenarioSearchParam.scenariotypeid != ''">
+                    SCENARIOTYPEID = #{scenarioSearchParam.scenariotypeid},
+                </if>
+                <if test="scenarioSearchParam.scenyearid != null and scenarioSearchParam.scenyearid != ''">
+                    SCENYEARID = #{scenarioSearchParam.scenyearid},
+                </if>
+                <if test="scenarioSearchParam.runtimeid != null and scenarioSearchParam.runtimeid != ''">
+                    RUNTIMEID = #{scenarioSearchParam.runtimeid},
+                </if>
+                <if test="scenarioSearchParam.wararea != null and scenarioSearchParam.wararea != ''">
+                    WARAREA = #{scenarioSearchParam.wararea},
+                </if>
+                <if test="scenarioSearchParam.wartypeid != null and scenarioSearchParam.wartypeid != ''">
+                    WARTYPEID = #{scenarioSearchParam.wartypeid},
+                </if>
+                <if test="scenarioSearchParam.scenscaleid != null and scenarioSearchParam.scenscaleid != ''">
+                    SCENSCALEID = #{scenarioSearchParam.scenscaleid},
+                </if>
+                <if test="scenarioSearchParam.author != null and scenarioSearchParam.author != ''">
+                    AUTHOR = #{scenarioSearchParam.author},
+                </if>
+                <if test="scenarioSearchParam.actorcountry != null and scenarioSearchParam.actorcountry != ''">
+                    ACTORCOUNTRY = #{scenarioSearchParam.actorcountry},
+                </if>
+                <if test="scenarioSearchParam.modifyuserid !=null and scenarioSearchParam.modifyuserid != ''">
+                    MODIFYUSERID = #{scenarioSearchParam.modifyuserid},
+                </if>
+                <if test="scenarioSearchParam.scensourceid !=null and scenarioSearchParam.scensourceid != ''">
+                    SCENSOURCEID = #{scenarioSearchParam.scensourceid},
+                </if>
+                    MODIFYTIME = now(),
+                <if test="scenarioSearchParam.modifyuserid !=null and scenarioSearchParam.modifyuserid != ''">
+                    UPDATE_USER = #{scenarioSearchParam.updateUser},
+                </if>
+                    UPDATE_DATE = now()
+            </trim>
+            where SCENARIOID = #{scenarioSearchParam.scenarioid}
+        </if>
+        <if test="_databaseId =='mysql'">
+            update scenarioinfo
+            <trim prefix="set" suffixOverrides=",">
+                <if test="scenarioSearchParam.scenarioname != null and scenarioSearchParam.scenarioname != ''">
+                    scenarioname = #{scenarioSearchParam.scenarioname},
+                </if>
+                <if test="scenarioSearchParam.scenariotypeid != null and scenarioSearchParam.scenariotypeid != ''">
+                    ScenarioTypeID = #{scenarioSearchParam.scenariotypeid},
+                </if>
+                <if test="scenarioSearchParam.scenyearid != null and scenarioSearchParam.scenyearid != ''">
+                    ScenYearID = #{scenarioSearchParam.scenyearid},
+                </if>
+                <if test="scenarioSearchParam.runtimeid != null and scenarioSearchParam.runtimeid != ''">
+                    RunTimeID = #{scenarioSearchParam.runtimeid},
+                </if>
+                <if test="scenarioSearchParam.wararea != null and scenarioSearchParam.wararea != ''">
+                    WarArea = #{scenarioSearchParam.wararea},
+                </if>
+                <if test="scenarioSearchParam.wartypeid != null and scenarioSearchParam.wartypeid != ''">
+                    WarTypeID = #{scenarioSearchParam.wartypeid},
+                </if>
+                <if test="scenarioSearchParam.scenscaleid != null and scenarioSearchParam.scenscaleid != ''">
+                    ScenScaleID = #{scenarioSearchParam.scenscaleid},
+                </if>
+                <if test="scenarioSearchParam.author != null and scenarioSearchParam.author != ''">
+                    author = #{scenarioSearchParam.author},
+                </if>
+                <if test="scenarioSearchParam.actorcountry != null and scenarioSearchParam.actorcountry != ''">
+                    ActorCountry = #{scenarioSearchParam.actorcountry},
+                </if>
+                <if test="scenarioSearchParam.modifyuserid !=null and scenarioSearchParam.modifyuserid != ''">
+                    modifyuserid = #{scenarioSearchParam.modifyuserid},
+                </if>
+                <if test="scenarioSearchParam.scensourceid !=null and scenarioSearchParam.scensourceid != ''">
+                    scensourceid = #{scenarioSearchParam.scensourceid},
+                </if>
+                ModifyTime = now(),
+                <if test="scenarioSearchParam.modifyuserid !=null and scenarioSearchParam.modifyuserid != ''">
+                    update_user = #{scenarioSearchParam.updateUser},
+                </if>
+                update_date = now()
+            </trim>
+            where ScenarioID = #{scenarioSearchParam.scenarioid}
+        </if>
+    </update>
+
+    <delete id="deleteScenarById">
+        delete from SCENARIOINFO where SCENARIOID in
+        <foreach
+                item="item"
+                index="index"
+                collection="ids"
+                open="("
+                separator=","
+                close=")">
+            ${item}
+        </foreach>
+         <if test="userId !='admin'">
+           and CREATE_USER = #{userId}
+         </if>;
+        delete from SCENARIOCONTENT
+        where SCENARIOID in
+        <foreach
+                item="item"
+                index="index"
+                collection="ids"
+                open="("
+                separator=","
+                close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>;
+        delete from SCENARIO_MISSION
+        where SCENARIO_ID in
+        <foreach
+                item="item"
+                index="index"
+                collection="ids"
+                open="("
+                separator=","
+                close=")">
+            #{item}
+        </foreach>
+        <if test="userId !='admin'">
+            and CREATE_USER = #{userId}
+        </if>
+    </delete>
+
+    <select id="getScenarioContentByIds" resultType="com.hsfw.dbmodule.entity.ScenarioContent">
+        <if test="_databaseId =='dm'">
+            select
+            i.SCENARIONAME "scenarioname", c.SCENARIOID "scenarioid", c.SCENARIODESCRIPTION "scenariodescription",
+            c.SCENSTREAM "scenstream", c.CONFRONTATION_PROCESS "confrontationProcess",c.CREATE_USER "create_user",c.CREATE_DATE "create_date",
+            c.UPDATE_USER "update_user",c.UPDATE_DATE "update_date",c.FILE_SUFFIX "fileSuffix"
+            from SCENARIOCONTENT c left join SCENARIOINFO i
+            on c.SCENARIOID = i.SCENARIOID
+            where 1=1
+            <if test="scenarioID.size &gt; 0">
+                and c.SCENARIOID in
+                <foreach
+                        item="item"
+                        index="index"
+                        collection="scenarioID"
+                        open="("
+                        separator=","
+                        close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="userId !='admin'">
+                and (c.CREATE_USER = 'admin' or c.CREATE_USER =#{userId})
+            </if>
+        </if>
+        <if test="_databaseId =='mysql'">
+            select
+            i.ScenarioName scenarioname, c.ScenarioID scenarioid, c.ScenarioDescription scenariodescription,
+            c.ScenStream scenstream, c.confrontation_process confrontationProcess,c.create_user,c.create_date,c.update_user,c.update_date,c.file_suffix fileSuffix
+            from scenariocontent c left join scenarioinfo i
+            on c.ScenarioID = i.ScenarioID
+            where 1=1
+            <if test="scenarioID.size &gt; 0">
+                and c.ScenarioID in
+                <foreach
+                        item="item"
+                        index="index"
+                        collection="scenarioID"
+                        open="("
+                        separator=","
+                        close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="userId !='admin'">
+                and (c.create_user = 'admin' or c.create_user =#{userId})
+            </if>
+        </if>
+    </select>
+
+    <insert id="insertScenarioContent" parameterType="com.hsfw.dbmodule.entity.ScenarioContent">
+        <if test="_databaseId =='dm'">
+            insert into SCENARIOCONTENT
+            <trim prefix="(" suffix=")" suffixOverrides=",">
+                <if test="scenarioDescription != null">
+                    SCENARIODESCRIPTION,
+                </if>
+                <if test="scenStream != null">
+                    SCENSTREAM,
+                </if>
+                <if test="confrontationProcess != null">
+                    CONFRONTATION_PROCESS,
+                </if>
+                <if test="fileSuffix != null">
+                    FILE_SUFFIX,
+                </if>
+                <if test="createUser != null" >
+                    CREATE_USER,
+                </if>
+                    CREATE_DATE
+            </trim>
+            <trim prefix="values (" suffix=")" suffixOverrides=",">
+                <if test="scenarioDescription != null">
+                    #{scenarioDescription},
+                </if>
+                <if test="scenStream != null">
+                    #{scenStream},
+                </if>
+                <if test="confrontationProcess != null">
+                    #{confrontationProcess},
+                </if>
+                <if test="fileSuffix != null">
+                    #{fileSuffix},
+                </if>
+                <if test="createUser != null" >
+                    #{createUser,jdbcType=VARCHAR},
+                </if>
+                now()
+            </trim>
+        </if>
+        <if test="_databaseId =='mysql'">
+            insert into scenariocontent
+            <trim prefix="(" suffix=")" suffixOverrides=",">
+                <if test="scenarioId != null">
+                    ScenarioID,
+                </if>
+                <if test="scenarioDescription != null">
+                    ScenarioDescription,
+                </if>
+                <if test="scenStream != null">
+                    ScenStream,
+                </if>
+                <if test="confrontationProcess != null">
+                    confrontation_process,
+                </if>
+                <if test="fileSuffix != null">
+                    file_suffix,
+                </if>
+                <if test="createUser != null" >
+                    create_user,
+                </if>
+                create_date
+            </trim>
+            <trim prefix="values (" suffix=")" suffixOverrides=",">
+                <if test="scenarioId != null">
+                    #{scenarioId},
+                </if>
+                <if test="scenarioDescription != null">
+                    #{scenarioDescription},
+                </if>
+                <if test="scenStream != null">
+                    #{scenStream},
+                </if>
+                <if test="confrontationProcess != null">
+                    #{confrontationProcess},
+                </if>
+                <if test="fileSuffix != null">
+                    #{fileSuffix},
+                </if>
+                <if test="createUser != null" >
+                    #{createUser,jdbcType=VARCHAR},
+                </if>
+                now()
+            </trim>
+        </if>
+    </insert>
+    <update id="updateScenarioContentById" parameterType="com.hsfw.dbmodule.entity.ScenarioContent">
+        update SCENARIOCONTENT
+        <set>
+            <if test="scenarioDescription != null">
+                SCENARIODESCRIPTION = #{scenarioDescription},
+            </if>
+            <if test="confrontationProcess != null">
+                CONFRONTATION_PROCESS = #{confrontationProcess},
+            </if>
+            <if test="updateUser != null">
+                UPDATE_USER = #{updateUser},
+            </if>
+                UPDATE_DATE = now()
+        </set>
+        where SCENARIOID = #{scenarioId}
+    </update>
+
+    <update id="updateScenStreamById" parameterType="com.hsfw.dbmodule.entity.ScenarioContent">
+        update SCENARIOCONTENT
+        <set>
+            <if test="scenStream != null">
+                SCENSTREAM = #{scenStream},
+            </if>
+            <if test="fileSuffix != null">
+                FILE_SUFFIX = #{fileSuffix},
+            </if>
+            <if test="updateUser != null">
+                UPDATE_USER = #{updateUser},
+            </if>
+                UPDATE_DATE = now()
+        </set>
+        where SCENARIOID = #{scenarioId}
+    </update>
+
+    <select id="getTypecode" resultType="java.lang.String">
+        select TYPECODE "typeCode" from ${tableName} where TYPENAME=#{typeName}
+    </select>
+    <insert id="insertTypeNode" parameterType="map">
+        <if test="_databaseId =='dm'">
+            insert into SCENARIOTYPE (TYPECODE, TYPENAME, ORDERNUM,CREATE_USER,CREATE_DATE)
+            values (
+            (SELECT case when ISNULL( MAX( TYPECODE + 0 ))  then 1 else MAX( TYPECODE + 0 )+ 1 end typeCode FROM SCENARIOTYPE e),
+            #{typeName,jdbcType=VARCHAR},
+            (SELECT case when ISNULL( MAX( ORDERNUM))  then 1 else MAX(ORDERNUM)+ 1 end typeCode FROM SCENARIOTYPE e),#{userId},now()
+            )
+        </if>
+        <if test="_databaseId =='mysql'">
+            insert into scenariotype (typeCode, typeName, orderNum,create_user,create_date)
+            values (
+            (select if(isnull(max(typeCode+0)), 0, max(typeCode+0))+1 from scenariotype s),
+            #{typeName,jdbcType=VARCHAR},
+            (select if(isnull(max(orderNum)), 0, max(orderNum))+1 from scenariotype s),#{userId},now()
+            )
+        </if>
+    </insert>
+    <select id="selectTypeNodeByName" resultType="map">
+        select  ID "id" from SCENARIOTYPE where TYPENAME=#{typeName}
+        <if test="userId !='admin'">
+            and (a.CREATE_USER = 'admin' or a.CREATE_USER =#{userId})
+        </if>
+    </select>
+    <update id="updateTypeNode" >
+        update SCENARIOTYPE
+        set TYPENAME = #{typeName,jdbcType=VARCHAR},UPDATE_USER = #{userId},UPDATE_DATE = now()
+        where TYPECODE = #{id,jdbcType=INTEGER}
+    </update>
+    <delete id="deleteTypeNode" >
+        delete from SCENARIOTYPE
+        where TYPECODE = #{id,jdbcType=INTEGER} and CREATE_USER = #{userId}
+  </delete>
+    <select id="typeNodeIsUsed" resultType="java.util.HashMap">
+        select SCENARIOTYPEID "scenariotypeid" from SCENARIOINFO
+        where SCENARIOTYPEID = #{id,jdbcType=INTEGER}
+    </select>
+    <select id="getSumScenarioType" resultType="java.lang.Integer">
+        select count(*) from SCENARIOTYPE where 1=1
+        <if test="userId !='admin'">
+            and (a.CREATE_USER = 'admin' or a.CREATE_USER =#{userId})
+        </if>
+    </select>
+
+    <insert id="insertMissionData" parameterType="com.hsfw.dbmodule.entity.ScenarioMission">
+        <selectKey keyProperty="scenarioid" order="AFTER" resultType="int" databaseId="dm">
+            select @@IDENTITY
+        </selectKey>
+        <selectKey keyProperty="scenarioid" order="AFTER" resultType="int" databaseId="mysql">
+            select LAST_INSERT_ID()
+        </selectKey>
+        <if test="_databaseId =='dm'">
+            insert into SCENARIO_MISSION(SCENARIO_ID,SIDE, MISSION_BRIEF, COMBAT_MISSION,COMBAT_MISSION_ID,CREATE_USER,CREATE_DATE)
+            values
+            <foreach collection="missions" separator="," index="index" item="item">
+                (#{item.scenarioId}, #{item.side}, #{item.missionBrief}, #{item.combatMission},#{item.combatMissionId},#{item.createUser},now())
+            </foreach>
+        </if>
+        <if test="_databaseId =='mysql'">
+            insert into scenario_mission(scenario_id, side, mission_brief, combat_mission,combat_mission_id,create_user,create_date)
+            values
+            <foreach collection="missions" separator="," index="index" item="item">
+                (#{item.scenarioId}, #{item.side}, #{item.missionBrief}, #{item.combatMission},#{item.combatMissionId},#{item.createUser},now())
+            </foreach>
+        </if>
+    </insert>
+    <select id="selectMissionDataById" resultType="com.hsfw.dbmodule.entity.ScenarioMission">
+        select
+        SCENARIO_ID "scenarioId", SIDE "side", MISSION_BRIEF "missionBrief", COMBAT_MISSION "combatMission"
+        from SCENARIO_MISSION
+        where SCENARIO_ID = #{id}
+    </select>
+    <select id="selectScenarioOfGridfsid" resultType="String">
+        select GRIDFSID "gridfsid" from SCENARIOINFO
+        where SCENARIOID = #{ScenarioId,jdbcType=INTEGER}
+    </select>
+    <select id="selectMissionInfo" resultType="com.hsfw.dbmodule.entity.ScenarioMission" parameterType="com.hsfw.dbmodule.entity.ScenarioMission">
+        select
+        SCENARIO_ID "scenarioId",SIDE "side",COMBAT_MISSION "combatMission",COMBAT_MISSION_ID "combatMissionId"
+        from SCENARIO_MISSION
+        where SCENARIO_ID = #{scenarioId}
+        <if test="side">
+            and SIDE = #{side}
+        </if>
+    </select>
+</mapper>

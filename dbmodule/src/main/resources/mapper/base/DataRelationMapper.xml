@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.hsfw.dbmodule.dao.base.DataRelationDao">
+    <select id="selectByPrimaryKey" resultType="map" parameterType="string">
+        select ID "id",NEW_GUID "newGuid",OLD_GUID "oldGuid" from DATARELATION where OLD_GUID = #{guid,jdbcType=VARCHAR}
+    </select>
+
+    <insert id="insertDataRelationData" parameterType="map">
+        INSERT INTO DATARELATION (
+        NEW_GUID,
+        OLD_GUID,
+        CREATE_USER,
+        CREATE_DATE
+        )values(
+        #{newGuid},
+        #{oldGuid},
+        #{createUser},
+        now()
+        )
+    </insert>
+</mapper>

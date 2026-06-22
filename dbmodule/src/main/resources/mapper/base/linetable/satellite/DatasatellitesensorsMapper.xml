@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hsfw.dbmodule.dao.base.linetable.satellite.DatasatellitesensorsMapper">
+  <resultMap id="BaseResultMap" type="com.hsfw.dbmodule.entity.base.linetable.satellite.Datasatellitesensors" >
+    <result column="ID" property="id" jdbcType="INTEGER" />
+    <result column="GUID" property="guid" jdbcType="VARCHAR" />
+    <result column="ComponentNumber" property="componentnumber" jdbcType="INTEGER" />
+    <result column="ComponentID" property="componentid" jdbcType="INTEGER" />
+    <result column="ComponentGUID" property="componentguid" jdbcType="VARCHAR" />
+    <result column="SB1" property="sb1" jdbcType="INTEGER" />
+    <result column="SB2" property="sb2" jdbcType="INTEGER" />
+    <result column="SMF1" property="smf1" jdbcType="INTEGER" />
+    <result column="SMF2" property="smf2" jdbcType="INTEGER" />
+    <result column="SMA1" property="sma1" jdbcType="INTEGER" />
+    <result column="SMA2" property="sma2" jdbcType="INTEGER" />
+    <result column="SS1" property="ss1" jdbcType="INTEGER" />
+    <result column="SS2" property="ss2" jdbcType="INTEGER" />
+    <result column="PB1" property="pb1" jdbcType="INTEGER" />
+    <result column="PB2" property="pb2" jdbcType="INTEGER" />
+    <result column="PMF1" property="pmf1" jdbcType="INTEGER" />
+    <result column="PMF2" property="pmf2" jdbcType="INTEGER" />
+    <result column="PMA1" property="pma1" jdbcType="INTEGER" />
+    <result column="PMA2" property="pma2" jdbcType="INTEGER" />
+    <result column="PS1" property="ps1" jdbcType="INTEGER" />
+    <result column="PS2" property="ps2" jdbcType="INTEGER" />
+    <result column="SB1Max" property="sb1max" jdbcType="INTEGER" />
+    <result column="SB2Max" property="sb2max" jdbcType="INTEGER" />
+    <result column="SMF1Max" property="smf1max" jdbcType="INTEGER" />
+    <result column="SMF2Max" property="smf2max" jdbcType="INTEGER" />
+    <result column="SMA1Max" property="sma1max" jdbcType="INTEGER" />
+    <result column="SMA2Max" property="sma2max" jdbcType="INTEGER" />
+    <result column="SS1Max" property="ss1max" jdbcType="INTEGER" />
+    <result column="SS2Max" property="ss2max" jdbcType="INTEGER" />
+    <result column="PB1Max" property="pb1max" jdbcType="INTEGER" />
+    <result column="PB2Max" property="pb2max" jdbcType="INTEGER" />
+    <result column="PMF1Max" property="pmf1max" jdbcType="INTEGER" />
+    <result column="PMF2Max" property="pmf2max" jdbcType="INTEGER" />
+    <result column="PMA1Max" property="pma1max" jdbcType="INTEGER" />
+    <result column="PMA2Max" property="pma2max" jdbcType="INTEGER" />
+    <result column="PS1Max" property="ps1max" jdbcType="INTEGER" />
+    <result column="PS2Max" property="ps2max" jdbcType="INTEGER" />
+    <result column="DPA1" jdbcType="INTEGER" property="dpa1" />
+    <result column="DPA2" jdbcType="INTEGER" property="dpa2" />
+    <result column="DPA3" jdbcType="INTEGER" property="dpa3" />
+    <result column="DPA4" jdbcType="INTEGER" property="dpa4" />
+    <result column="DPA5" jdbcType="INTEGER" property="dpa5" />
+    <result column="DPA6" jdbcType="INTEGER" property="dpa6" />
+    <result column="DPA7" jdbcType="INTEGER" property="dpa7" />
+    <result column="DPA8" jdbcType="INTEGER" property="dpa8" />
+    <result column="TPA1" jdbcType="INTEGER" property="tpa1" />
+    <result column="TPA2" jdbcType="INTEGER" property="tpa2" />
+    <result column="TPA3" jdbcType="INTEGER" property="tpa3" />
+    <result column="TPA4" jdbcType="INTEGER" property="tpa4" />
+    <result column="TPA5" jdbcType="INTEGER" property="tpa5" />
+    <result column="TPA6" jdbcType="INTEGER" property="tpa6" />
+    <result column="TPA7" jdbcType="INTEGER" property="tpa7" />
+    <result column="TPA8" jdbcType="INTEGER" property="tpa8" />
+  </resultMap>
+
+  <sql id="Base_Column_List" >
+      ID,GUID,COMPONENTNUMBER "ComponentNumber",COMPONENTID "ComponentID",COMPONENTGUID "ComponentGUID",SB1,SB2,SMF1,SMF2,SMA1,SMA2,SS1,SS2,PB1,PB2,PMF1,PMF2,
+      PMA1,PMA2,PS1,PS2,SB1MAX sb1max,SB2MAX sb2max,SMF1MAX smf1max,SMF2MAX smf2max,SMA1MAX sma1max,SMA2MAX sma2max,
+      SS1MAX ss1max,SS2MAX ss2max,PB1MAX pb1max,PB2MAX pb2max,PMF1MAX pmf1max,PMF2MAX pmf2max,PMA1MAX pma1max,PMA2MAX pma2max,PS1MAX ps1max,PS2MAX ps2max,DPA1, DPA2, DPA3, DPA4, DPA5, DPA6, DPA7, DPA8, TPA1, TPA2,
+      TPA3, TPA4, TPA5, TPA6, TPA7, TPA8
+  </sql>
+
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="string" >
+    select 
+    <include refid="Base_Column_List" />
+    from DATASATELLITESENSORS
+    where GUID = #{guid,jdbcType=VARCHAR}
+  </select>
+  <select id="selectByGuid" resultType="map" parameterType="string">
+        select ID "id",GUID "guid",COMPONENTNUMBER "componentnumber",COMPONENTID "componentid",COMPONENTGUID "componentguid",SB1 "sb1",SB2 "sb2",
+          SMF1 "smf1",SMF2 "smf2",SMA1 "sma1",SMA2 "sma2",SS1 "ss1",SS2 "ss2",PB1 "pb1",PB2 "pb2",PMF1 "pmf1",PMF2 "pmf2",
+          PMA1 "pma1",PMA2 "pma2",PS1 "ps1",PS2 "ps2",SB1MAX "sb1max",SB2MAX "sb2max",SMF1MAX "smf1max",SMF2MAX "smf2max",SMA1MAX "sma1max",SMA2MAX "sma2max",
+          SS1MAX "ss1max",SS2MAX "ss2max",PB1MAX "pb1max",PB2MAX "pb2max",PMF1MAX "pmf1max",PMF2MAX "pmf2max",PMA1MAX "pma1max",PMA2MAX "pma2max",PS1MAX "ps1max",PS2MAX "ps2max",
+          DPA1 "dpa1", DPA2 "dpa2", DPA3 "dpa3", DPA4 "dpa4", DPA5 "dpa5", DPA6 "dpa6", DPA7 "dpa7", DPA8 "dpa8", TPA1 "tpa1", TPA2 "tpa2",
+          TPA3 "tpa3", TPA4 "tpa4", TPA5 "tpa5", TPA6 "tpa6", TPA7 "tpa7", TPA8 "tpa8",CREATE_USER "createUser" from DATASATELLITESENSORS
+        where GUID = #{guid,jdbcType=VARCHAR} and COMPONENTGUID = #{componentguid}
+    </select>
+</mapper>

@@ -1,0 +1,14 @@
+dualdatasource:
+  primary:
+    driverClassName: dm.jdbc.driver.DmDriver
+    jdbc-url: jdbc:dm://127.0.0.1:5236?schema=ADMIN&compatibleMode=mysql&useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&useSSL=false&allowMultiQueries=true&clobAsString=true
+    username: ADMIN
+    password: ENC(+M2S60HsZ1tVBtJ9p3CegkhO4z6L0eUK)
+#jdbc-url: jdbc:dm://127.0.0.1:5236?schema=MAIN&compatibleMode=mysql&useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&useSSL=false&allowMultiQueries=true&clobAsString=true
+#username: MAIN
+#password: ENC(3tRsIRGEq537APshNO1MzDYJY/MOMWVX)
+  slave:
+    driverClassName: org.neo4j.jdbc.http.HttpDriver
+    jdbc-url: jdbc:neo4j:http://127.0.0.1:7474
+    username: neo4j
+    password: neo4j

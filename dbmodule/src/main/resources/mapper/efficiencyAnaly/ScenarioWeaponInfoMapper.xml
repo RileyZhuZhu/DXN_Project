@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.hsfw.dbmodule.dao.efficiencyAnaly.ScenarioWeaponInfoDao">
+    <resultMap id="Result" type="com.hsfw.dbmodule.entity.base.ScenarioWeaponInfo" >
+        <result column="ID" property="id" jdbcType="INTEGER" />
+        <result column="scenario_id" property="scenarioId" jdbcType="INTEGER" />
+        <result column="side" property="side" jdbcType="VARCHAR" />
+        <result column="name" property="name" jdbcType="VARCHAR" />
+        <result column="guid" property="guid" jdbcType="VARCHAR" />
+        <result column="type" property="type" jdbcType="INTEGER" />
+    </resultMap>
+
+    <insert id="insert" parameterType="com.hsfw.dbmodule.entity.base.ScenarioWeaponInfo">
+        <selectKey keyProperty="id" order="AFTER" resultType="int" databaseId="dm">
+            select @@IDENTITY
+        </selectKey>
+        <selectKey keyProperty="id" order="AFTER" resultType="int" databaseId="mysql">
+            select LAST_INSERT_ID()
+        </selectKey>
+        <if test="_databaseId =='dm'">
+            INSERT INTO SCENARIO_WEAPON_INFO
+            <trim prefix="(" suffix=")" suffixOverrides="," >
+                <if test="scenarioId != null" >
+                    SCENARIO_ID,
+                </if>
+                <if test="side != null" >
+                    SIDE,
+                </if>
+                <if test="name != null" >
+                    "NAME",
+                </if>
+                <if test="guid != null" >
+                    GUID,
+                </if>
+                <if test="type != null" >
+                    "TYPE",
+                </if>
+                <if test="unitId != null" >
+                    UNIT_ID,
+                </if>
+                <if test="unitType != null" >
+                    UNIT_TYPE,
+                </if>
+            </trim>
+            <trim prefix="values (" suffix=")" suffixOverrides="," >
+                <if test="scenarioId != null" >
+                    #{scenarioId},
+                </if>
+                <if test="side != null" >
+                    #{side},
+                </if>
+                <if test="name != null" >
+                    #{name},
+                </if>
+                <if test="guid != null" >
+                    #{guid},
+                </if>
+                <if test="type != null" >
+                    #{type},
+                </if>
+                <if test="unitId != null" >
+                    #{unitId},
+                </if>
+                <if test="unitType != null" >
+                    #{unitType},
+                </if>
+            </trim>
+        </if>
+        <if test="_databaseId =='mysql'">
+            INSERT INTO scenario_weapon_info
+            <trim prefix="(" suffix=")" suffixOverrides="," >
+                <if test="scenarioId != null" >
+                    scenario_id,
+                </if>
+                <if test="side != null" >
+                    side,
+                </if>
+                <if test="name != null" >
+                    name,
+                </if>
+                <if test="guid != null" >
+                    guid,
+                </if>
+                <if test="type != null" >
+                    type,
+                </if>
+                <if test="unitId != null" >
+                    unit_id,
+                </if>
+                <if test="unitType != null" >
+                    unit_type,
+                </if>
+            </trim>
+            <trim prefix="values (" suffix=")" suffixOverrides="," >
+                <if test="scenarioId != null" >
+                    #{scenarioId},
+                </if>
+                <if test="side != null" >
+                    #{side},
+                </if>
+                <if test="name != null" >
+                    #{name},
+                </if>
+                <if test="guid != null" >
+                    #{guid},
+                </if>
+                <if test="type != null" >
+                    #{type},
+                </if>
+                <if test="unitId != null" >
+                    #{unitId},
+                </if>
+                <if test="unitType != null" >
+                    #{unitType},
+                </if>
+            </trim>
+        </if>
+    </insert>
+    <select id="selectWeaponsList" parameterType="String" resultType="map">
+        <if test="_databaseId =='dm'">
+            select DISTINCT GUID "guid",NAME "name","TYPE" "type"
+            from SCENARIO_WEAPON_INFO
+            where SCENARIO_ID = #{scenarioId}
+            <if test="side !=null and side !=''">
+                and SIDE = #{side}
+            </if>
+            <if test="unitIds !=null ">
+                and unit_id in <foreach
+                    item="item"
+                    index="index"
+                    collection="unitIds"
+                    open="("
+                    separator=","
+                    close=")">
+                  #{item}
+                </foreach>
+            </if>
+        </if>
+        <if test="_databaseId =='mysql'">
+            select DISTINCT guid,name,type
+            from scenario_weapon_info
+            where scenario_id = #{scenarioId}
+            <if test="side !=null and side !=''">
+                and side = #{side}
+            </if>
+            <if test="unitIds !=null ">
+                and unit_id in <foreach
+                    item="item"
+                    index="index"
+                    collection="unitIds"
+                    open="("
+                    separator=","
+                    close=")">
+                #{item}
+                </foreach>
+            </if>
+        </if>
+    </select>
+    <select id="selectWeaponCount" parameterType="com.hsfw.dbmodule.entity.base.ScenarioActiveUnits" resultType="int">
+        SELECT COUNT(1) FROM SCENARIO_WEAPON_INFO
+        where scenario_id = #{scenarioId}
+        <if test="side !=null and side !=''">
+            and side = #{side}
+        </if>
+        <if test="guid !=null and guid !=''">
+            and guid = #{guid}
+        </if>
+        <if test="unitId !=null and unitId !=''">
+            and unit_id = #{unitId}
+        </if>
+    </select>
+</mapper>

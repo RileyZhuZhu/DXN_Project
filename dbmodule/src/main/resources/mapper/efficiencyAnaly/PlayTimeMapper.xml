@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.hsfw.dbmodule.dao.efficiencyAnaly.PlayTimeDao">
+    <select id="selectMaxTime" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.csvAnaly.PlayTime" resultType="String">
+        <if test="_databaseId =='dm'">
+            select to_char(max(substring( t.TIME, '.', 1 )* 24 * 60
+            + substring(substring( t.TIME,INSTR(t.TIME,'.')+1),0,INSTR(substring( t.TIME,INSTR(t.TIME,'.')+1),':')-1)* 60 +
+            substring(substring( t.TIME,INSTR(t.TIME,':')+1),0,INSTR(substring( t.TIME,INSTR(t.TIME,':')+1),':')-1)+
+            substring(substring( t.TIME,INSTR(t.TIME,':')+1),INSTR(substring( t.TIME,INSTR(t.TIME,':')+1),':')+1)/ 60
+            ) )"time"
+            from PLAYTIME_${experId} t
+            WHERE 1=1
+            <if test="experId != null ">
+                and EXPERID = #{experId}
+            </if>
+        </if>
+        <if test="_databaseId =='mysql'">
+            select max(SUBSTRING_INDEX( t.time, '.', 1 ) * 24 * 60  + SUBSTRING_INDEX(
+            SUBSTRING_INDEX( t.time, ':', 1 ), '.',- 1 ) * 60  + SUBSTRING_INDEX(
+            SUBSTRING_INDEX( t.time, ':', 2 ), ':',- 1 )  + SUBSTRING_INDEX( t.time, ':',- 1 )/60
+            ) time
+            from PlayTime_${experId}  t
+            WHERE 1=1
+            <if test="experId != null ">
+                and ExperId = #{experId}
+            </if>
+        </if>
+    </select>
+    <select id="selectCount" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.csvAnaly.PlayTime" resultType="int">
+        select count(1)
+        from PLAYTIME
+        WHERE 1=1
+        <if test="experId != null ">
+            and EXPERID = #{experId}
+        </if>
+    </select>
+</mapper>

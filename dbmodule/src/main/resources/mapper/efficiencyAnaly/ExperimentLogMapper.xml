@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.hsfw.dbmodule.dao.efficiencyAnaly.EfficiencyAnalyDao">
+
+    <select id="selectExperimentLogInfo" resultType="java.util.HashMap">
+        <if test="_databaseId =='dm'">
+            select to_char(CREATE_DATE,'YYYY-MM-DD HH24:ii:ss') "create_date",CONCAT(IP,' ',RECORD) "record" from SYSTEM_EXPERIMENT_LOG
+        </if>
+        <if test="_databaseId =='mysql'">
+            select DATE_FORMAT(create_date,'%Y-%m-%d %H:%i:%s') create_date,CONCAT(ip,' ',record) record from system_experiment_log
+        </if>
+    </select>
+
+    <insert id="addExperimentLogInfo" parameterType="java.lang.String">
+        insert into SYSTEM_EXPERIMENT_LOG (IP,RECORD,CREATE_USER,CREATE_DATE) values (#{ip},#{record},#{createUser},now())
+    </insert>
+    <delete id="delExperimentLogInfo">
+        delete from SYSTEM_EXPERIMENT_LOG
+    </delete>
+</mapper>

@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.hsfw.dbmodule.dao.efficiencyAnaly.ExperimentalDesign.SystemDesignParamDao">
+    <resultMap id="BaseResultMap" type="com.hsfw.dbmodule.entity.efficiencyAnaly.ExperimentalDesign.SystemDesignParam">
+        <id column="id" jdbcType="INTEGER" property="id"/>
+        <result column="name" jdbcType="VARCHAR" property="name"/>
+        <result column="param_id" jdbcType="VARCHAR" property="paramId"/>
+        <result column="param_type" jdbcType="INTEGER" property="paramType"/>
+        <result column="related_items" jdbcType="INTEGER" property="relatedItems"/>
+        <result column="level_num" jdbcType="INTEGER" property="levelNum"/>
+        <result column="scenario_id" jdbcType="INTEGER" property="scenarioId"/>
+        <result column="related_name" jdbcType="VARCHAR" property="correlationName"/>
+        <result column="create_user" jdbcType="VARCHAR" property="createUser"/>
+        <result column="create_date" jdbcType="TIMESTAMP" property="createDate"/>
+        <result column="update_user" jdbcType="VARCHAR" property="updateUser"/>
+        <result column="update_date" jdbcType="TIMESTAMP" property="updateDate"/>
+    </resultMap>
+    <insert id="insertSystemDesignParam" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.ExperimentalDesign.SystemDesignParam">
+        <selectKey keyProperty="id" order="AFTER" resultType="int" databaseId="dm">
+             select @@IDENTITY
+        </selectKey>
+        <selectKey keyProperty="id" order="AFTER" resultType="int" databaseId="mysql">
+            select LAST_INSERT_ID()
+        </selectKey>
+        <if test="_databaseId =='dm'">
+            insert into SYSTEM_DESIGN_PARAM(NAME,PARAM_ID,PARAM_TYPE,RELATED_ITEMS,LEVEL_NUM,SCENARIO_ID,RELATED_NAME,CREATE_USER,CREATE_DATE,UPDATE_USER,UPDATE_DATE)
+            values
+            (#{name,jdbcType=VARCHAR},#{paramId,jdbcType=VARCHAR},#{paramType,jdbcType=INTEGER},#{relatedItems,jdbcType=INTEGER},
+            #{levelNum,jdbcType=INTEGER},#{scenarioId,jdbcType=INTEGER},#{correlationName},#{createUser,jdbcType=VARCHAR},
+            now(),#{updateUser,jdbcType=VARCHAR},now())
+        </if>
+        <if test="_databaseId =='mysql'">
+            insert into system_design_param(name,param_id,param_type,related_items,level_num,scenario_id,related_name,create_user,create_date,update_user,update_date)
+            values
+            (#{name,jdbcType=VARCHAR},#{paramId,jdbcType=VARCHAR},#{paramType,jdbcType=INTEGER},#{relatedItems,jdbcType=INTEGER},
+            #{levelNum,jdbcType=INTEGER},#{scenarioId,jdbcType=INTEGER},#{correlationName},#{createUser,jdbcType=VARCHAR},
+            now(),#{updateUser,jdbcType=VARCHAR},now())
+        </if>
+    </insert>
+
+    <select id="selectSystemDesignParam" parameterType="string" resultType="map">
+        <if test="_databaseId =='dm'">
+            select ID "id",NAME "name",PARAM_ID "uuid",RELATED_ITEMS "correlationNum",LEVEL_NUM "levelNum",RELATED_NAME "correlationName",PARAM_TYPE "type" from SYSTEM_DESIGN_PARAM where SCENARIO_ID = #{scenarioId}
+            <if test="paramType !=null">
+                and param_type=#{paramType}
+            </if>
+            <if test="ids.size &gt; 0">
+                and param_id in
+                <foreach
+                        item="item"
+                        index="index"
+                        collection="ids"
+                        open="("
+                        separator=","
+                        close=")">
+                    ${item}
+                </foreach>
+            </if>
+        </if>
+        <if test="_databaseId =='mysql'">
+            select id,name,param_id uuid,related_items correlationNum,level_num levelNum,related_name correlationName,param_type type from system_design_param where scenario_id = #{scenarioId}
+            <if test="paramType != null">
+                and param_type = #{paramType}
+            </if>
+            <if test="ids.size &gt; 0 ">
+                and param_id in
+                <foreach
+                        item="item"
+                        index="index"
+                        collection="ids"
+                        open="("
+                        separator=","
+                        close=")">
+                    #{item}
+                </foreach>
+            </if>
+        </if>
+    </select>
+
+    <update id="updateSystemDesignParam" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.ExperimentalDesign.SystemDesignParam" >
+        <if test="_databaseId =='dm'">
+            update SYSTEM_DESIGN_PARAM
+            set
+            NAME = #{name},
+            PARAM_ID = #{paramId},
+            PARAM_TYPE = #{paramType},
+            RELATED_ITEMS = #{relatedItems},
+            LEVEL_NUM = #{levelNum},
+            SCENARIO_ID = #{scenarioId}
+            where ID = #{id}
+        </if>
+        <if test="_databaseId =='mysql'">
+            update system_design_param
+            set
+            NAME = #{name},
+            param_id = #{paramId},
+            param_type = #{paramType},
+            related_items=#{relatedItems},
+            level_num=#{levelNum},
+            scenario_id=#{scenarioId}
+            where id =#{id}
+        </if>
+    </update>
+
+    <select id="selectSystemDesignParamList" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.ExperimentalDesign.SystemDesignParam" resultType="map">
+        <if test="_databaseId =='dm'">
+            SELECT
+            ID "id",
+            NAME "NAME",
+            PARAM_ID "uuid",
+            RELATED_ITEMS "correlationNum",
+            LEVEL_NUM "levelNum",
+            RELATED_NAME "correlationName"
+            FROM
+             SYSTEM_DESIGN_PARAM
+            WHERE
+            SCENARIO_ID = #{scenarioId}
+            and PARAM_TYPE = #{paramType}
+            and NAME = #{name}
+            and PARAM_ID=#{paramId}
+        </if>
+        <if test="_databaseId =='mysql'">
+            SELECT
+            id,
+            NAME,
+            param_id uuid,
+            related_items correlationNum,
+            level_num levelNum,
+            related_name correlationName
+            FROM
+            system_design_param
+            WHERE
+            scenario_id = #{scenarioId}
+            and param_type = #{paramType}
+            and name=#{name}
+            and param_id=#{paramId}
+        </if>
+    </select>
+
+    <select id="selectParamAndLevelList"  resultType="map">
+        <if test="_databaseId =='dm'">
+            SELECT
+            a.id,
+            a.PARAM_ID "paramId",
+            a.NAME "paramName",
+            a.PARAM_TYPE "paramType",
+            WM_CONCAT(b.NAME) "leveName",
+            WM_CONCAT( b.STANDARD_ID) "standardId"
+            FROM
+            SYSTEM_DESIGN_PARAM a
+            LEFT JOIN SYSTEM_DESIGN_LEVEL b ON a.ID = b.PARAM_ID
+            where a.SCENARIO_ID=#{scenarioId}
+            GROUP BY a.PARAM_ID
+        </if>
+        <if test="_databaseId =='mysql'">
+            SELECT
+            a.id,
+            a.param_id paramId,
+            a.NAME paramName,
+            a.param_type paramType,
+            GROUP_CONCAT(b.NAME) leveName,
+            GROUP_CONCAT( b.standard_id) standardId
+            FROM
+            system_design_param a
+            LEFT JOIN system_design_level b ON a.id = b.param_id where a.scenario_id=#{scenarioId} GROUP BY a.param_id
+        </if>
+    </select>
+
+    <delete id="deleteSystemDesignParamByName" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.ExperimentalDesign.SystemDesignParam" >
+        <if test="_databaseId =='dm'">
+            delete
+            FROM
+            SYSTEM_DESIGN_PARAM
+            WHERE
+            SCENARIO_ID = #{scenarioId}
+            <if test="paramType != null">
+                and param_type = #{paramType}
+            </if>
+        </if>
+        <if test="_databaseId =='mysql'">
+            delete from
+            system_design_param
+            WHERE
+            scenario_id = #{scenarioId}
+            <if test="paramType != null">
+                and param_type = #{paramType}
+            </if>
+        </if>
+    </delete>
+    <select id="selectParamId" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.ExperimentalDesign.SystemDesignParam" resultType="String">
+        <if test="_databaseId =='dm'">
+            SELECT
+            cast( WM_CONCAT(ID) as VARCHAR) "id"
+            FROM
+            SYSTEM_DESIGN_PARAM
+            WHERE
+            SCENARIO_ID = #{scenarioId}
+            and PARAM_TYPE = #{paramType}
+        </if>
+        <if test="_databaseId =='mysql'">
+            SELECT
+            GROUP_CONCAT(id) id
+            FROM
+            system_design_param
+            WHERE
+            scenario_id = #{scenarioId}
+            and param_type = #{paramType}
+        </if>
+    </select>
+</mapper>

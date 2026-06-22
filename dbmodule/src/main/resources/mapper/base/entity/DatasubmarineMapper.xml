@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hsfw.dbmodule.dao.base.entity.DatasubmarineMapper">
+  <resultMap id="BaseResultMap" type="com.hsfw.dbmodule.entity.base.entitymodel.Datasubmarine" >
+    <result column="ID" property="id" jdbcType="INTEGER" />
+    <result column="GUID" property="guid" jdbcType="VARCHAR" />
+    <result column="Category" property="category" jdbcType="INTEGER" />
+    <result column="Type" property="type" jdbcType="INTEGER" />
+    <result column="Name" property="name" jdbcType="VARCHAR" />
+    <result column="OperatorCountry" property="operatorcountry" jdbcType="INTEGER" />
+    <result column="OperatorService" property="operatorservice" jdbcType="INTEGER" />
+    <result column="YearCommissioned" property="yearcommissioned" jdbcType="INTEGER" />
+    <result column="YearDecommissioned" property="yeardecommissioned" jdbcType="INTEGER" />
+    <result column="Comments" property="comments" jdbcType="VARCHAR" />
+    <result column="MaxDepth" property="maxdepth" jdbcType="INTEGER" />
+    <result column="DamagePoints" property="damagepoints" jdbcType="INTEGER" />
+    <result column="Length" property="length" jdbcType="DOUBLE" />
+    <result column="Beam" property="beam" jdbcType="DOUBLE" />
+    <result column="Draft" property="draft" jdbcType="DOUBLE" />
+    <result column="Height" property="height" jdbcType="DOUBLE" />
+    <result column="DisplacementEmpty" property="displacementempty" jdbcType="INTEGER" />
+    <result column="DisplacementStandard" property="displacementstandard" jdbcType="INTEGER" />
+    <result column="DisplacementFull" property="displacementfull" jdbcType="INTEGER" />
+    <result column="Crew" property="crew" jdbcType="INTEGER" />
+    <result column="OODADetectionCycle" property="oodadetectioncycle" jdbcType="INTEGER" />
+    <result column="OODATargetingCycle" property="oodatargetingcycle" jdbcType="INTEGER" />
+    <result column="OODAEvasiveCycle" property="oodaevasivecycle" jdbcType="INTEGER" />
+    <result column="ROVRadius" property="rovradius" jdbcType="DOUBLE" />
+    <result column="PhysicalSizeCode" property="physicalsizecode" jdbcType="INTEGER" />
+    <result column="Hypothetical" property="hypothetical" jdbcType="INTEGER" />
+    <result column="Cost" property="cost" jdbcType="DOUBLE" />
+    <result column="Model3D" property="model3d" jdbcType="VARCHAR" />
+    <result column="Description" property="description" jdbcType="VARCHAR" />
+    <result column="IconType" property="icontype" jdbcType="VARCHAR" />
+    <result column="ParentDirId" property="parentdirid" jdbcType="INTEGER" />
+    <result column="CommonIconType" property="commonicontype" jdbcType="VARCHAR" />
+    <result column="Cargo_Volume" property="cargo_volume" jdbcType="INTEGER" />
+    <result column="Deprecated" property="deprecated" jdbcType="VARCHAR" />
+    <result column="tacviewname" property="tacviewname" jdbcType="VARCHAR" />
+    <result column="sensorthermaldefenseprobability" property="sensorthermaldefenseprobability" jdbcType="DOUBLE" />
+    <result column="thermalprotectionthreshold" property="thermalprotectionthreshold" jdbcType="INTEGER" />
+    <result column="thermaleffectoutflowrate" property="thermaleffectoutflowrate" jdbcType="DOUBLE" />
+    <result column="laserintermittentlaunchwaitingtime" property="laserintermittentlaunchwaitingtime" jdbcType="INTEGER" />
+    <result column="laseronceexposureduration" property="laseronceexposureduration" jdbcType="INTEGER" />
+    <result column="quiltirradiationinterruptionmaxtime" property="quiltirradiationinterruptionmaxtime" jdbcType="INTEGER" />
+    <result column="electromagneticaccumulationpercentage" property="electromagneticaccumulationpercentage" jdbcType="DOUBLE" />
+    <result column="retentiontimeofelectromagneticeffect" property="retentiontimeofelectromagneticeffect" jdbcType="INTEGER" />
+    <result column="lossrateofelectromagneticeffect" property="lossrateofelectromagneticeffect" jdbcType="DOUBLE" />
+    <result column="microwaveweaponmaxdurationofrecovery" property="microwaveweaponmaxdurationofrecovery" jdbcType="INTEGER" />
+    <result column="microwaveweapononceexposureduration" property="microwaveweapononceexposureduration" jdbcType="INTEGER" />
+    <result column="microwaveweaponirradiationinterruption" property="microwaveweaponirradiationinterruption" jdbcType="INTEGER" />
+    <result column="pulseemissionrate" property="pulseemissionrate" jdbcType="DOUBLE" />
+  </resultMap>
+
+    <sql id="Base_Column_List" >
+        ID,GUID,CATEGORY "Category",
+        <choose>
+            <when test="_databaseId == 'dm'">
+                "Type" "Type",
+            </when>
+            <otherwise >
+                Type,
+            </otherwise>
+        </choose>
+        NAME "Name",OPERATORCOUNTRY "OperatorCountry",OPERATORSERVICE "OperatorService",YEARCOMMISSIONED "YearCommissioned",YEARDECOMMISSIONED "YearDecommissioned",COMMENTS "Comments",MAXDEPTH "MaxDepth",DAMAGEPOINTS "DamagePoints",
+        LENGTH "Length",BEAM "Beam",DRAFT "Draft",HEIGHT "Height",DISPLACEMENTEMPTY "DisplacementEmpty",DISPLACEMENTSTANDARD "DisplacementStandard",DISPLACEMENTFULL "DisplacementFull",CREW "Crew",OODADETECTIONCYCLE "OODADetectionCycle",
+        OODATARGETINGCYCLE "OODATargetingCycle",OODAEVASIVECYCLE "OODAEvasiveCycle",ROVRADIUS "ROVRadius",PHYSICALSIZECODE "PhysicalSizeCode",HYPOTHETICAL "Hypothetical",COST "Cost",MODEL3D "Model3D",DESCRIPTION "Description",
+        ICONTYPE "IconType",PARENTDIRID "ParentDirId",COMMONICONTYPE "CommonIconType",
+        CARGO_VOLUME "Cargo_Volume",DEPRECATED "Deprecated",TACVIEWNAME "tacviewname",SENSORTHERMALDEFENSEPROBABILITY "sensorthermaldefenseprobability",THERMALPROTECTIONTHRESHOLD "thermalprotectionthreshold",
+        THERMALEFFECTOUTFLOWRATE "thermaleffectoutflowrate",LASERINTERMITTENTLAUNCHWAITINGTIME "laserintermittentlaunchwaitingtime",LASERONCEEXPOSUREDURATION "laseronceexposureduration",QUILTIRRADIATIONINTERRUPTIONMAXTIME "quiltirradiationinterruptionmaxtime",
+        ELECTROMAGNETICACCUMULATIONPERCENTAGE "electromagneticaccumulationpercentage",RETENTIONTIMEOFELECTROMAGNETICEFFECT "retentiontimeofelectromagneticeffect",LOSSRATEOFELECTROMAGNETICEFFECT "lossrateofelectromagneticeffect",
+        MICROWAVEWEAPONMAXDURATIONOFRECOVERY "microwaveweaponmaxdurationofrecovery",MICROWAVEWEAPONONCEEXPOSUREDURATION "microwaveweapononceexposureduration",MICROWAVEWEAPONIRRADIATIONINTERRUPTION "microwaveweaponirradiationinterruption",PULSEEMISSIONRATE "pulseemissionrate"
+    </sql>
+
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="string" >
+    select 
+    <include refid="Base_Column_List" />
+    from DATASUBMARINE
+    where GUID = #{guid,jdbcType=VARCHAR}
+  </select>
+    <select id="selectDatasubmarine" resultType="map" parameterType="string" >
+        <if test="_databaseId =='dm'">
+            select * from (Select DataSubmarine.ID, DataSubmarine.GUID, NAME Name,"Type" "Type",PARENTDIRID ParentDirId,CONCAT(NAME, '--', EOC.DESCRIPTION, '(', EOS.DESCRIPTION, ')',
+            CASE WHEN YEARCOMMISSIONED = '0' AND YEARDECOMMISSIONED = '0' THEN '' ELSE ', ' END, CASE WHEN YEARCOMMISSIONED = '0' THEN '' ELSE YEARCOMMISSIONED END,
+            CASE WHEN YEARDECOMMISSIONED = '0' THEN '' ELSE '-' END,  CASE WHEN YEARDECOMMISSIONED = '' THEN '' ELSE YEARDECOMMISSIONED END,
+            CASE WHEN COMMENTS = '' THEN '-' ELSE ', ' END, IFNULL(COMMENTS,'')) as LongName, OPERATORCOUNTRY OperatorCountry, EOC.DESCRIPTION as CountryString,
+            YEARCOMMISSIONED YearCommissioned, YEARDECOMMISSIONED YearDecommissioned,HYPOTHETICAL Hypothetical, LENGTH Length, PHYSICALSIZECODE PhysicalSizeCode
+            from DATASUBMARINE, ENUMOPERATORCOUNTRY as EOC,
+            ENUMOPERATORSERVICE as EOS
+            where EOC.ID = DATASUBMARINE.OPERATORCOUNTRY
+            and EOS.ID = DATASUBMARINE.OPERATORSERVICE
+            and TYPE >= 1001
+            ORDER BY NAME, EOC.DESCRIPTION, EOS.DESCRIPTION, YEARCOMMISSIONED
+            ) t
+            <where>
+                <if test="name !=null and name !=''">
+                    and t.NAME like concat('%',#{name},'%')
+                </if>
+                <if test="operatorCountry !=null">
+                    and t.OPERATORCOUNTRY = #{operatorCountry}
+                </if>
+                <if test="type !=null">
+                    and t.TYPE = #{type}
+                </if>
+            </where>
+            LIMIT ${startPage}, ${pageSize}
+        </if>
+        <if test="_databaseId =='mysql'">
+            select * from (Select DataSubmarine.ID, DataSubmarine.GUID, Name, Type,ParentDirId,CONCAT(Name, '--', EOC.Description, '(', EOS.Description, ')',
+            CASE WHEN YearCommissioned = '0' AND YearDecommissioned = '0' THEN '' ELSE ', ' END, CASE WHEN YearCommissioned = '0' THEN '' ELSE YearCommissioned END,
+            CASE WHEN YearDecommissioned = '0' THEN '' ELSE '-' END,  CASE WHEN YearDecommissioned = '' THEN '' ELSE YearDecommissioned END,
+            CASE WHEN Comments = '' THEN '-' ELSE ', ' END, IFNULL(Comments,'')) as LongName, OperatorCountry, EOC.Description as CountryString,
+            YearCommissioned, YearDecommissioned, Hypothetical, Length, PhysicalSizeCode from DataSubmarine, EnumOperatorCountry as EOC,
+            EnumOperatorService as EOS
+            where EOC.ID = DataSubmarine.OperatorCountry
+            and EOS.ID = DataSubmarine.OperatorService
+            and Type >= 1001
+            ORDER BY Name, EOC.Description, EOS.Description, YearCommissioned
+            ) t
+            <where>
+                <if test="name !=null and name !=''">
+                    and t.name like concat('%',#{name},'%')
+                </if>
+                <if test="operatorCountry !=null">
+                    and t.OperatorCountry = #{operatorCountry}
+                </if>
+                <if test="type !=null">
+                    and t.Type = #{type}
+                </if>
+            </where>
+            LIMIT ${startPage}, ${pageSize}
+        </if>
+    </select>
+    <select id="selectDatasubmarineCount" resultType="integer" parameterType="string" >
+        <if test="_databaseId =='dm'">
+            select count(1) from (Select DataSubmarine.ID, DataSubmarine.GUID, NAME Name,"Type" "Type",PARENTDIRID ParentDirId,CONCAT(NAME, '--', EOC.DESCRIPTION, '(', EOS.DESCRIPTION, ')',
+            CASE WHEN YEARCOMMISSIONED = '0' AND YEARDECOMMISSIONED = '0' THEN '' ELSE ', ' END, CASE WHEN YEARCOMMISSIONED = '0' THEN '' ELSE YEARCOMMISSIONED END,
+            CASE WHEN YEARDECOMMISSIONED = '0' THEN '' ELSE '-' END,  CASE WHEN YEARDECOMMISSIONED = '' THEN '' ELSE YEARDECOMMISSIONED END,
+            CASE WHEN COMMENTS = '' THEN '-' ELSE ', ' END, IFNULL(COMMENTS,'')) as LongName, OPERATORCOUNTRY OperatorCountry, EOC.DESCRIPTION as CountryString,
+            YEARCOMMISSIONED YearCommissioned, YEARDECOMMISSIONED YearDecommissioned,HYPOTHETICAL Hypothetical, LENGTH Length, PHYSICALSIZECODE PhysicalSizeCode
+            from DATASUBMARINE, ENUMOPERATORCOUNTRY as EOC,
+            ENUMOPERATORSERVICE as EOS
+            where EOC.ID = DATASUBMARINE.OPERATORCOUNTRY
+            and EOS.ID = DATASUBMARINE.OPERATORSERVICE
+            and TYPE >= 1001
+            ORDER BY NAME, EOC.DESCRIPTION, EOS.DESCRIPTION, YEARCOMMISSIONED) t
+            <where>
+                <if test="name !=null and name !=''">
+                    and t.name like concat('%',#{name},'%')
+                </if>
+                <if test="operatorCountry !=null">
+                    and t.OperatorCountry = #{operatorCountry}
+                </if>
+                <if test="type !=null">
+                    and t.Type = #{type}
+                </if>
+            </where>
+        </if>
+        <if test="_databaseId =='mysql'">
+            select count(1) from (Select DataSubmarine.ID, DataSubmarine.GUID, Name, Type,ParentDirId,CONCAT(Name, '--', EOC.Description, '(', EOS.Description, ')',
+            CASE WHEN YearCommissioned = '0' AND YearDecommissioned = '0' THEN '' ELSE ', ' END, CASE WHEN YearCommissioned = '0' THEN '' ELSE YearCommissioned END,
+            CASE WHEN YearDecommissioned = '0' THEN '' ELSE '-' END,  CASE WHEN YearDecommissioned = '' THEN '' ELSE YearDecommissioned END,
+            CASE WHEN Comments = '' THEN '-' ELSE ', ' END, IFNULL(Comments,'')) as LongName, OperatorCountry, EOC.Description as CountryString,
+            YearCommissioned, YearDecommissioned, Hypothetical, Length, PhysicalSizeCode from DataSubmarine, EnumOperatorCountry as EOC,
+            EnumOperatorService as EOS
+            where EOC.ID = DataSubmarine.OperatorCountry
+            and EOS.ID = DataSubmarine.OperatorService
+            and Type >= 1001
+            ORDER BY Name, EOC.Description, EOS.Description, YearCommissioned) t
+            <where>
+                <if test="name !=null and name !=''">
+                    and t.name like concat('%',#{name},'%')
+                </if>
+                <if test="operatorCountry !=null">
+                    and t.OperatorCountry = #{operatorCountry}
+                </if>
+                <if test="type !=null">
+                    and t.Type = #{type}
+                </if>
+            </where>
+        </if>
+    </select>
+
+    <select id="selectDatasubmarineInfo" resultType="map" parameterType="string" >
+        <if test="_databaseId =='dm'">
+            SELECT
+            b.DESCRIPTION "category",
+            c.DESCRIPTION "type"
+            FROM
+            DATASUBMARINE a
+            LEFT JOIN ENUMSUBMARINECATEGORY b ON a.CATEGORY = b.ID
+            LEFT JOIN ENUMSUBMARINETYPE c ON a.TYPE = c.ID
+            where a.GUID = #{guid,jdbcType=VARCHAR}
+        </if>
+        <if test="_databaseId =='mysql'">
+            SELECT
+            b.Description category,
+            c.Description type
+            FROM
+            datasubmarine a
+            LEFT JOIN enumsubmarinecategory b ON a.Category = b.ID
+            LEFT JOIN enumsubmarinetype c ON a.Type = c.ID
+            where a.GUID = #{guid,jdbcType=VARCHAR}
+        </if>
+    </select>
+</mapper>

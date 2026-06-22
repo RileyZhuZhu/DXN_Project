@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.hsfw.dbmodule.dao.efficiencyAnaly.SystemBayesResultDao">
+    <resultMap id="BaseResultMap" type="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemBayesResult">
+        <id column="id" jdbcType="INTEGER" property="id"/>
+        <result column="exper_id" jdbcType="INTEGER" property="experId"/>
+        <result column="indicator_id" jdbcType="INTEGER" property="indicatorId"/>
+        <result column="node" jdbcType="VARCHAR" property="node"/>
+        <result column="node_id" jdbcType="INTEGER" property="nodeId"/>
+        <result column="index_value" jdbcType="VARCHAR" property="indexValue"/>
+        <result column="probability" jdbcType="VARCHAR" property="probability"/>
+        <result column="nodeKey" jdbcType="VARCHAR" property="nodeKey"/>
+        <result column="flag" jdbcType="INTEGER" property="flag"/>
+    </resultMap>
+    <insert id="insert" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemBayesResult">
+        <if test="_databaseId =='dm'">
+            insert into SYSTEM_BAYES_RESULT (
+                EXPER_ID,
+                INDICATOR_ID,
+                NODE,
+                NODE_ID,
+                INDEX_VALUE,
+                PROBABILITY,
+                NODEKEY,
+                FLAG
+            )values(
+                #{experId},
+                #{indicatorId},
+                #{node},
+                #{nodeId},
+                #{indexValue},
+                #{probability},
+                #{nodeKey},
+                #{flag}
+            )
+        </if>
+        <if test="_databaseId =='mysql'">
+            insert into system_bayes_result (
+            exper_id,
+            indicator_id,
+            node,
+            node_id,
+            index_value,
+            probability,
+            nodeKey,
+            flag
+            )values(
+            #{experId},
+            #{indicatorId},
+            #{node},
+            #{nodeId},
+            #{indexValue},
+            #{probability},
+            #{nodeKey},
+            #{flag}
+            )
+        </if>
+    </insert>
+    <select id="selectByPrimaryKey" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemBayesResult" resultMap="BaseResultMap">
+        <if test="_databaseId =='dm'">
+            SELECT ID "id",
+                EXPER_ID "exper_id",
+                INDICATOR_ID "indicator_id",
+                NODE "node",
+                INDEX_VALUE "index_value",
+                PROBABILITY "probability",
+                nodekey "nodeKey",
+                FLAG "flag"
+            FROM SYSTEM_BAYES_RESULT
+            WHERE EXPER_ID = #{experId}
+            AND INDICATOR_ID =  #{indicatorId}
+            AND NODEKEY = #{nodeKey}
+            AND FLAG = 0
+        </if>
+        <if test="_databaseId =='mysql'">
+            select id,
+            exper_id,
+            indicator_id,
+            node,
+            index_value,
+            probability,
+            nodeKey,
+            flag
+            from system_bayes_result
+            where exper_id = #{experId}
+            and indicator_id =  #{indicatorId}
+            and nodeKey = #{nodeKey}
+            and flag=0
+        </if>
+    </select>
+    <select id="selectCount" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemBayesResult" resultMap="BaseResultMap">
+        <if test="_databaseId =='dm'">
+            SELECT ID "id"
+            FROM SYSTEM_BAYES_RESULT
+            WHERE EXPER_ID = #{experId}
+            AND INDICATOR_ID =  #{indicatorId}
+            AND NODEKEY = #{nodeKey}
+            AND INDEX_VALUE = #{indexValue}
+            AND PROBABILITY = #{probability}
+        </if>
+        <if test="_databaseId =='mysql'">
+            select id
+            from system_bayes_result
+            where exper_id = #{experId}
+            and indicator_id =  #{indicatorId}
+            and nodeKey = #{nodeKey}
+            and index_value = #{indexValue}
+            and probability = #{probability}
+        </if>
+    </select>
+    <select id="selectMaxProbabilityInfo" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemBayesResult" resultMap="BaseResultMap">
+        <if test="_databaseId =='dm'">
+            select ID "id",
+            EXPER_ID "exper_id",
+            INDICATOR_ID "indicator_id",
+            NODE "node",
+            INDEX_VALUE "index_value",
+            PROBABILITY "probability",
+            NODEKEY "nodeKey",
+            flag "flag"
+            from SYSTEM_BAYES_RESULT
+            where EXPER_ID = #{experId}
+            and INDICATOR_ID =  #{indicatorId}
+            and NODEKEY = #{nodeKey}
+            and FLAG = 1
+        </if>
+        <if test="_databaseId =='mysql'">
+            select id,
+            exper_id,
+            indicator_id,
+            node,
+            index_value,
+            probability,
+            nodeKey,
+            flag
+            from system_bayes_result
+            where exper_id = #{experId}
+            and indicator_id =  #{indicatorId}
+            and nodeKey = #{nodeKey}
+            and flag=1
+        </if>
+    </select>
+    <update id="updateByPrimaryKey" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.SystemBayesResult">
+        <if test="_databaseId =='dm'">
+            update SYSTEM_BAYES_RESULT
+            <set>
+                <if test="experId != null ">
+                    EXPER_ID = #{experId},
+                </if>
+                <if test="indicatorId != null">
+                    INDICATOR_ID = #{indicatorId},
+                </if>
+                <if test="node != null and node != ''">
+                    NODE = #{node},
+                </if>
+                <if test="nodeId != null">
+                    NODE_ID = #{nodeId},
+                </if>
+                <if test="indexValue != null and indexValue != ''">
+                    INDEX_VALUE = #{indexValue},
+                </if>
+                <if test="probability != null and probability != ''">
+                    PROBABILITY = #{probability},
+                </if>
+                <if test="nodeKey != null and nodeKey != ''">
+                    NODEKEY = #{nodeKey},
+                </if>
+                <if test="flag != null">
+                    FLAG = #{flag},
+                </if>
+            </set>
+            where ID = #{id}
+        </if>
+        <if test="_databaseId =='mysql'">
+            update system_bayes_result
+            <set>
+                <if test="experId != null ">
+                    exper_id = #{experId},
+                </if>
+                <if test="indicatorId != null">
+                    indicator_id = #{indicatorId},
+                </if>
+                <if test="node != null and node != ''">
+                    node = #{node},
+                </if>
+                <if test="nodeId != null">
+                    node_id = #{nodeId},
+                </if>
+                <if test="indexValue != null and indexValue != ''">
+                    index_value = #{indexValue},
+                </if>
+                <if test="probability != null and probability != ''">
+                    probability = #{probability},
+                </if>
+                <if test="nodeKey != null and nodeKey != ''">
+                    nodeKey = #{nodeKey},
+                </if>
+                <if test="flag != null">
+                    flag = #{flag},
+                </if>
+            </set>
+            where id = #{id}
+        </if>
+    </update>
+</mapper>

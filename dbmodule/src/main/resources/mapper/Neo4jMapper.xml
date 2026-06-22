@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org/DTD Mapper 3.0" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hsfw.dbmodule.cypher.Neo4jCypher">
+    <select id="slaveneo4jSearch" resultType="java.util.HashMap">
+        match x=shortestpath((s:${startNode})-[*..5]->(e:dataweapontargets)) where
+        e.name=#{endParm}
+        <foreach collection="whereMap" item="paramCell" >
+            <if test="paramCell.operatorName=='contains'">
+                and s.${paramCell.paramName}    ${paramCell.operatorName}   #{paramCell.paramData}
+            </if>
+            <if test="paramCell.operatorName!='contains'">
+                and toFloat(s.${paramCell.paramName})    ${paramCell.operatorName}   ${paramCell.paramData}
+            </if>
+        </foreach>
+        return s.id,s.name,s.commonicontype
+    </select>
+    <select id="slaveDictionaryMatch" resultType="java.util.HashMap">
+        MATCH (s:graphtargetcategory) RETURN s.categoryname,s.typetablename
+    </select>
+    <select id="slaveSingleEntityMoreNature" resultType="java.util.HashMap">
+        match (s:${startNode}) where  1=1
+
+        <foreach collection="whereMap" item="paramCell" >
+            <if test="paramCell.operatorName=='contains'">
+                and s.${paramCell.paramName}    ${paramCell.operatorName}   #{paramCell.paramData}
+            </if>
+            <if test="paramCell.operatorName!='contains'">
+                and toFloat(s.${paramCell.paramName})    ${paramCell.operatorName}   ${paramCell.paramData}
+            </if>
+
+        </foreach>
+
+        return s.id,s.name,s.commonicontype
+    </select>
+    <select id="slaveGetGraphsPathByNode" resultType="java.util.HashMap">
+        match x=shortestpath((s:${startNodeType})-[*..5]->(e:dataweapontargets)) where  s.id=#{startNodeId} return x
+    </select>
+</mapper>

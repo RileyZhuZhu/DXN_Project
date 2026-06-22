@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.hsfw.dbmodule.dao.efficiencyAnaly.ExperimentalDesign.AreaManageZoneDao">
+    <insert id="insertAreaManageZone" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.ExperimentalDesign.AreaManageZone">
+        <if test="_databaseId =='dm'">
+            insert into AREAMANAGEZONE(
+            GUID,
+            AREANAME,
+            LATITUDE,
+            LONGITUDE,
+            REFERENCEPOINTLATITUDE,
+            REFERENCEPOINTLONGITUDE,
+            ROTATIONANGLE,
+            AREATYPE,
+            `LENGTH`,
+            `WIDTH`,
+            ISSHOW,
+            SCENARIOID,
+            SIDE)
+            values
+            (#{guid},
+            #{areaName},
+            #{latitude},
+            #{longitude},
+            #{referencePointLatitude},
+            #{referencePointLongitude},
+            #{rotationAngle},
+            #{areaType},
+            #{length},
+            #{width},
+            #{isShow},
+            #{scenarioId},
+            #{side}
+            )
+        </if>
+        <if test="_databaseId =='mysql'">
+            insert into areamanagezone(
+            guid,
+            areaName,
+            latitude,
+            longitude,
+            referencePointLatitude,
+            referencePointLongitude,
+            rotationAngle,
+            areaType,
+            `length`,
+            `width`,
+            isShow,
+            scenarioId,
+            side)
+            values
+            (#{guid},
+            #{areaName},
+            #{latitude},
+            #{longitude},
+            #{referencePointLatitude},
+            #{referencePointLongitude},
+            #{rotationAngle},
+            #{areaType},
+            #{length},
+            #{width},
+            #{isShow},
+            #{scenarioId},
+            #{side}
+            )
+        </if>
+    </insert>
+    <select id="queryAreaManageZones" parameterType="com.hsfw.dbmodule.entity.efficiencyAnaly.ExperimentalDesign.AreaManageZone" resultType="map">
+        <if test="_databaseId =='dm'">
+            select guid,areaName,latitude,longitude,referencePointLatitude,referencePointLongitude,rotationAngle,areaType,`length`,`width`,isShow,scenarioId,side
+            from areamanagezone
+            where 1=1
+            <if test="areaName!=null and areaName!=''">
+                and areaName=#{areaName}
+            </if>
+            <if test="guid != null and guid != ''">
+                and guid = #{guid,jdbcType=VARCHAR}
+            </if>
+            <if test="scenarioId != null and scenarioId != ''">
+                and scenarioId = #{scenarioId}
+            </if>
+        </if>
+        <if test="_databaseId =='mysql'">
+            select guid,areaName,latitude,longitude,referencePointLatitude,referencePointLongitude,rotationAngle,areaType,`length`,`width`,isShow,scenarioId,side
+            from areamanagezone
+            <where>
+                <if test="areaName!=null and areaName!=''">
+                    and areaName=#{areaName}
+                </if>
+                <if test="guid != null and guid != ''">
+                    and guid = #{guid,jdbcType=VARCHAR}
+                </if>
+                <if test="scenarioId != null and scenarioId != ''">
+                    and scenarioId = #{scenarioId}
+                </if>
+                <if test="areaType != null ">
+                    and areaType = #{areaType}
+                </if>
+                <if test="side != null and side != ''">
+                    and side = #{side}
+                </if>
+            </where>
+        </if>
+    </select>
+</mapper>

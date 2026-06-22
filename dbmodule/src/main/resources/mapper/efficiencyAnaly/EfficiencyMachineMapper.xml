@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.hsfw.dbmodule.dao.efficiencyAnaly.EfficiencyAnalyDao">
+
+    <select id="selectMachineStatus"  parameterType="java.lang.String" resultType="java.util.HashMap">
+        <if test="_databaseId =='dm'">
+            select ID "id",MACHINE_NAME "machine_name",IP "ip",STATUS_CODE "status_code",CPU_USE_RATE "cpu_use_rate",MEMORY_SURPLIS "memory_surplis",
+            SIMULATION_SCHEDULE "simulation_schedule",MAX_RUNS "max_runs",NOW_RUNS "now_runs",
+            CREATE_DATE "create_date",CREATE_USER "create_user",UPDATE_DATE "update_date",UPDATE_USER "update_user" from SYSTEM_MACHINE where MACHINE_NAME=#{machineName}
+        </if>
+        <if test="_databaseId =='mysql'">
+            select * from system_machine where machine_name=#{machineName}
+        </if>
+    </select>
+
+    <insert id="addExperimentMachine">
+        insert into SYSTEM_MACHINE (MACHINE_NAME,IP,STATUS_CODE,CPU_USE_RATE,MEMORY_SURPLIS,SIMULATION_SCHEDULE,MAX_RUNS,NOW_RUNS,CREATE_DATE,CREATE_USER,UPDATE_DATE,UPDATE_USER,RUNNING_NUM,PREPARING_NUM) values
+         (#{machineName},#{ip},#{statusCode},#{cpuUseRate},#{memorySurplis},#{simulationSchedule},#{maxRuns},#{nowRuns},now(),#{createUser},now(),#{updateUser},#{runningNum},#{preparingNum})
+    </insert>
+
+    <update id="updateExperimentMachine" >
+        update SYSTEM_MACHINE
+        set IP=#{ip},
+        STATUS_CODE=#{statusCode},
+        CPU_USE_RATE=#{cpuUseRate},
+        MEMORY_SURPLIS=#{memorySurplis},
+        SIMULATION_SCHEDULE=#{simulationSchedule},
+        MAX_RUNS=#{maxRuns},
+        NOW_RUNS=#{nowRuns},
+        UPDATE_DATE=now(),
+        UPDATE_USER=#{updateUser},
+        RUNNING_NUM=#{runningNum},
+        PREPARING_NUM=#{preparingNum}
+        where MACHINE_NAME= #{machineName}
+    </update>
+
+
+    <select id="selectExperimentMachineList" resultType="java.util.HashMap" parameterType="java.lang.Integer">
+        select ID "id",MACHINE_NAME "machineName",IP "ip",STATUS_CODE "statusCode",CPU_USE_RATE "cpuUseRate",MEMORY_SURPLIS "memorySurplis",
+        concat(PREPARING_NUM ,'/',RUNNING_NUM,'/',REPLACE(SUBSTRING(SIMULATION_SCHEDULE,4),'次',''))  "simulationSchedule",MAX_RUNS "maxRuns",NOW_RUNS "nowRuns"  from  SYSTEM_MACHINE
+         LIMIT #{startPage}, #{pageSize}
+    </select>
+    <select id="getExperimentMachineNum" resultType="java.lang.Integer" >
+     SELECT COUNT(1) num FROM  SYSTEM_MACHINE
+    </select>
+    <select id="selectExperimentById" resultType="java.util.HashMap" parameterType="java.lang.String">
+        select ID "id",MACHINE_NAME "machineName",IP "ip",STATUS_CODE "statusCode",CPU_USE_RATE "cpuUseRate",
+        MEMORY_SURPLIS "memorySurplis",SIMULATION_SCHEDULE "simulationSchedule",
+        MAX_RUNS "maxRuns",NOW_RUNS "nowRuns" from  SYSTEM_MACHINE
+        where ID=#{id}
+    </select>
+    <delete id="deleteExperimentMachine">
+        delete from SYSTEM_MACHINE where ID
+        in
+        <foreach
+                item="item"
+                index="index"
+                collection="ids"
+                open="("
+                separator=","
+                close=")">
+            ${item}
+        </foreach>;
+    </delete>
+
+    <update id="updateDiskAlert" parameterType="java.lang.String">
+        update SYSTEM_MACHINE
+        set
+        UPDATE_DATE=now(),
+        UPDATE_USER=#{updateUser}
+    </update>
+    <select id="updateMachineStatus" statementType="CALLABLE" >
+        <if test="_databaseId =='dm'">
+            CALL update_machine_status()
+        </if>
+        <if test="_databaseId =='mysql'">
+            { CALL update_machine_status }
+        </if>
+    </select>
+</mapper>

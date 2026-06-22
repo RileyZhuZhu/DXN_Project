@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.hsfw.dbmodule.dao.DataPrivateApplicationDao">
+    <insert id="saveApplyData" parameterType="map">
+        INSERT INTO dataprivateApplication (
+            user_name,
+            account,
+            db_id,
+            guid,
+            name,
+            type,
+            remark,
+            status,
+            table_name,
+            create_user,
+            create_date
+        )
+        VALUES (
+            #{userName},
+            #{account},
+            #{dbId},
+            #{guid},
+            #{name},
+            #{type},
+            #{remark},
+            #{status},
+            #{tableName},
+            #{userName},
+            now()
+        )
+    </insert>
+    <update id="updateApplyData" parameterType="map">
+        update dataprivateApplication set status = #{status},
+        <if test="newGuid !=null and newGuid !=''">
+            new_guid = #{newGuid},
+        </if>
+        update_user=#{userName},
+        update_date = now()
+        where guid = #{guid} and id = #{id}
+    </update>
+
+    <select id="getDataprivateApplicationOfId" parameterType="map" resultType="integer">
+        select max(id) "id" from dataprivateApplication where guid = #{guid}
+    </select>
+    <select id="selectDataprivateApplicationList" parameterType="map" resultType="map">
+        SELECT
+            ID "id",
+            USER_NAME "userName",
+            ACCOUNT "account",
+            DB_ID "dbId",
+            GUID "guid",
+            NEW_GUID "newGuid",
+            NAME "name",
+            TYPE "type",
+            REMARK "remark",
+            STATUS "status",
+            TABLE_NAME "tableName",
+            DATE_FORMAT(create_date,'%Y-%m-%d %H:%i:%s') "createDate"
+        FROM DATAPRIVATEAPPLICATION
+        where 1=1
+        <if test="name != null and name != '' ">
+            and (db_id LIKE concat('%',#{name},'%') or user_name LIKE concat('%',#{name},'%') or name LIKE concat('%',#{name},'%'))
+        </if>
+        ORDER BY id
+        LIMIT ${startPage}, ${pageSize}
+    </select>
+    <select id="selectDataprivateApplicationListCount" parameterType="map" resultType="int">
+        SELECT
+        count(1)
+        FROM DATAPRIVATEAPPLICATION
+        where 1=1
+        <if test="name != null and name != '' ">
+            and (db_id LIKE concat('%',#{name},'%') or user_name LIKE concat('%',#{name},'%') or name LIKE concat('%',#{name},'%'))
+        </if>
+    </select>
+</mapper>

@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hsfw.dbmodule.dao.base.component.DatamountMapper">
+  <resultMap id="BaseResultMap" type="com.hsfw.dbmodule.entity.base.component.Datamount" >
+    <result column="ID" property="id" jdbcType="INTEGER" />
+    <result column="GUID" property="guid" jdbcType="VARCHAR" />
+    <result column="Name" property="name" jdbcType="VARCHAR" />
+    <result column="Comments" property="comments" jdbcType="VARCHAR" />
+    <result column="ArmorGeneral" property="armorgeneral" jdbcType="INTEGER" />
+    <result column="ROF" property="rof" jdbcType="INTEGER" />
+    <result column="Capacity" property="capacity" jdbcType="INTEGER" />
+    <result column="MagazineROF" property="magazinerof" jdbcType="INTEGER" />
+    <result column="MagazineCapacity" property="magazinecapacity" jdbcType="INTEGER" />
+    <result column="DamagePoints" property="damagepoints" jdbcType="DOUBLE" />
+    <result column="Logistic" property="logistic" jdbcType="INTEGER" />
+    <result column="ReserveTarget" property="reservetarget" jdbcType="INTEGER" />
+    <result column="CanHotReload" property="canhotreload" jdbcType="INTEGER" />
+    <result column="Availability" property="availability" jdbcType="INTEGER" />
+    <result column="Trainable" property="trainable" jdbcType="INTEGER" />
+    <result column="Autonomous" property="autonomous" jdbcType="INTEGER" />
+    <result column="LocalControl" property="localcontrol" jdbcType="INTEGER" />
+    <result column="Hypothetical" property="hypothetical" jdbcType="INTEGER" />
+    <result column="Cargo_Type" property="cargo_type" jdbcType="INTEGER" />
+    <result column="Cargo_Mass" property="cargo_mass" jdbcType="DOUBLE" />
+    <result column="Cargo_Area" property="cargo_area" jdbcType="DOUBLE" />
+    <result column="Cargo_Crew" property="cargo_crew" jdbcType="DOUBLE" />
+    <result column="Cargo_ParadropCapable" property="cargo_paradropcapable" jdbcType="INTEGER" />
+    <result column="MobileUnitCategory" property="mobileunitcategory" jdbcType="INTEGER" />
+    <result column="ParentDirId" property="parentdirid" jdbcType="INTEGER" />
+  </resultMap>
+  <resultMap id="BaseShowResultMap" type="com.hsfw.dbmodule.entity.base.showmodel.ShowDataMount" >
+    <result column="GUID" property="guid" jdbcType="VARCHAR" />
+    <result column="Name" property="name" jdbcType="VARCHAR" />
+    <result column="Comments" property="comments" jdbcType="VARCHAR" />
+    <result column="ArmorGeneral" property="armorgeneral" jdbcType="VARCHAR" />
+    <result column="ROF" property="rof" jdbcType="INTEGER" />
+    <result column="Capacity" property="capacity" jdbcType="INTEGER" />
+    <result column="MagazineROF" property="magazinerof" jdbcType="INTEGER" />
+    <result column="MagazineCapacity" property="magazinecapacity" jdbcType="INTEGER" />
+    <result column="DamagePoints" property="damagepoints" jdbcType="DOUBLE" />
+    <result column="Logistic" property="logistic" jdbcType="INTEGER" />
+    <result column="ReserveTarget" property="reservetarget" jdbcType="INTEGER" />
+    <result column="CanHotReload" property="canhotreload" jdbcType="INTEGER" />
+    <result column="Availability" property="availability" jdbcType="INTEGER" />
+    <result column="Trainable" property="trainable" jdbcType="INTEGER" />
+    <result column="Autonomous" property="autonomous" jdbcType="INTEGER" />
+    <result column="LocalControl" property="localcontrol" jdbcType="INTEGER" />
+    <result column="Hypothetical" property="hypothetical" jdbcType="INTEGER" />
+    <result column="Cargo_Type" property="cargo_type" jdbcType="VARCHAR" />
+    <result column="Cargo_Mass" property="cargo_mass" jdbcType="DOUBLE" />
+    <result column="Cargo_Area" property="cargo_area" jdbcType="DOUBLE" />
+    <result column="Cargo_Crew" property="cargo_crew" jdbcType="DOUBLE" />
+    <result column="Cargo_ParadropCapable" property="cargo_paradropcapable" jdbcType="INTEGER" />
+    <result column="MobileUnitCategory" property="mobileunitcategory" jdbcType="VARCHAR" />
+    <result column="ParentDirId" property="parentdirid" jdbcType="VARCHAR" />
+  </resultMap>
+
+<sql id="Base_Column_List" >
+	ID,GUID,Name,Comments,ArmorGeneral,ROF,Capacity,MagazineROF,MagazineCapacity,DamagePoints,Logistic,ReserveTarget,CanHotReload,Availability,Trainable,Autonomous,LocalControl,Hypothetical,Cargo_Type,Cargo_Mass,Cargo_Area,Cargo_Crew,Cargo_ParadropCapable,MobileUnitCategory,ParentDirId
+</sql>
+
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="string" >
+    select 
+          ID "id",
+          GUID "guid",
+          NAME "name",
+          COMMENTS "comments",
+          ARMORGENERAL "armorgeneral",
+          ROF "rof",
+          CAPACITY "capacity",
+          MAGAZINEROF "magazinerof",
+          MAGAZINECAPACITY "magazinecapacity",
+          DAMAGEPOINTS "damagepoints",
+          LOGISTIC "logistic",
+          RESERVETARGET "reservetarget",
+          CANHOTRELOAD "canhotreload",
+          AVAILABILITY "availability",
+          TRAINABLE "trainable",
+          AUTONOMOUS "autonomous",
+          LOCALCONTROL "localcontrol",
+          HYPOTHETICAL "hypothetical",
+          CARGO_TYPE "cargo_type",
+          CARGO_MASS "cargo_mass",
+          CARGO_AREA "cargo_area",
+          CARGO_CREW "cargo_crew",
+          CARGO_PARADROPCAPABLE "cargo_paradropcapable",
+          MOBILEUNITCATEGORY "mobileunitcategory",
+          PARENTDIRID "parentdirid",
+          CREATE_USER "createUser"
+    from DATAMOUNT
+    where GUID = #{guid,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByListId" parameterType="java.lang.String" >
+    delete from  DATAMOUNT where GUID IN
+    <foreach collection="ids" item="idString" open="(" close=")" separator="," >
+      #{idString}
+    </foreach>
+    ;
+    delete from DATAMOUNTCOMMS where GUID IN
+    <foreach collection="ids" item="idString" open="(" close=")" separator="," >
+      #{idString}
+    </foreach>
+    ;
+    delete from DATAMOUNTWEAPONS where GUID IN
+    <foreach collection="ids" item="idString" open="(" close=")" separator="," >
+      #{idString}
+    </foreach>
+    ;
+    delete from DATAMOUNTDIRECTORS where GUID IN
+    <foreach collection="ids" item="idString" open="(" close=")" separator="," >
+      #{idString}
+    </foreach>
+    ;
+    delete from DATAMOUNTMAGAZINEWEAPONS where GUID IN
+    <foreach collection="ids" item="idString" open="(" close=")" separator="," >
+      #{idString}
+    </foreach>
+    ;
+    delete from DATAMOUNTSENSORS where GUID IN
+    <foreach collection="ids" item="idString" open="(" close=")" separator="," >
+      #{idString}
+    </foreach>
+    ;
+  </delete>
+  <select id="selectByGuid" resultType="map" parameterType="string">
+        SELECT 	ID "id",
+          GUID "guid",
+          NAME "name",
+          COMMENTS "comments",
+          ARMORGENERAL "armorgeneral",
+          ROF "rof",
+          CAPACITY "capacity",
+          MAGAZINEROF "magazinerof",
+          MAGAZINECAPACITY "magazinecapacity",
+          DAMAGEPOINTS "damagepoints",
+          LOGISTIC "logistic",
+          RESERVETARGET "reservetarget",
+          CANHOTRELOAD "canhotreload",
+          AVAILABILITY "availability",
+          TRAINABLE "trainable",
+          AUTONOMOUS "autonomous",
+          LOCALCONTROL "localcontrol",
+          HYPOTHETICAL "hypothetical",
+          CARGO_TYPE "cargo_type",
+          CARGO_MASS "cargo_mass",
+          CARGO_AREA "cargo_area",
+          CARGO_CREW "cargo_crew",
+          CARGO_PARADROPCAPABLE "cargo_paradropcapable",
+          MOBILEUNITCATEGORY "mobileunitcategory",
+          PARENTDIRID "parentdirid",
+          CREATE_USER "createUser"
+        FROM DATAMOUNT  where GUID = #{guid,jdbcType=VARCHAR}
+    </select>
+
+  <select id="selectCargoInfo" resultType="map" parameterType="string">
+    SELECT
+      a.GUID "GUID",
+      CONCAT( a.NAME, ' (', IFNULL( "COMMENTS", '-' ), ')' ) AS "NAME",
+      a.CARGO_TYPE AS "cargoType",
+      a.CARGO_MASS AS "cargoMass",
+      a.CARGO_AREA AS "cargoArea",
+      a.CARGO_CREW AS "cargoCrew",
+      a.CARGO_PARADROPCAPABLE AS "cargoParadropCapable",
+      b.DESCRIPTION AS "cargoName"
+    FROM
+      DATAMOUNT a,
+      ENUMCARGOTYPE b
+    WHERE
+        a.CARGO_TYPE != 0
+    <if test = "cargoType != null and cargoType !=''" >
+      AND a.CARGO_TYPE <![CDATA[ <=]]> #{cargoType}
+    </if >
+    ORDER BY NAME
+    </select>
+</mapper>

@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hsfw.dbmodule.dao.wqzf.EnergyTechnologicalSourceDao">
+    
+    <!-- 基础结果映射 -->
+    <resultMap type="com.hsfw.dbmodule.entity.wqzf.EnergyTechnologicalSource" id="BaseResultMap">
+        <id column="id" property="id"/>
+        <result column="user_id" property="userId"/>
+        <result column="scenario_id" property="scenarioId"/>
+        <result column="analysis_id" property="analysisId"/>
+        <result column="technological_id" property="technologicalId"/>
+        <result column="metric_id" property="metricId"/>
+        <result column="score" property="score"/>
+        <result column="weight" property="weight"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_user" property="updateUser"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+    
+    <!-- 基础列名列表 -->
+    <sql id="Base_Column_List">
+        <if test="_databaseId == 'dm'">
+            ID, USER_ID, SCENARIO_ID, ANALYSIS_ID,TECHNOLOGICAL_ID, METRIC_ID, SCORE, WEIGHT, CREATE_TIME, UPDATE_USER, UPDATE_TIME
+        </if>
+        <if test="_databaseId == 'mysql' or _databaseId == null">
+            id, user_id, scenario_id, analysis_id,technological_id, metric_id, score, weight, create_time, update_user, update_time
+        </if>
+    </sql>
+    
+    <!-- 添加技术点指标打分记录 -->
+    <insert id="add" parameterType="com.hsfw.dbmodule.entity.wqzf.EnergyTechnologicalSource" useGeneratedKeys="true" keyProperty="id">
+        <if test="_databaseId == 'dm'">
+            INSERT INTO ENERGY_TECHNOLOGICAL_SOURCE (USER_ID, SCENARIO_ID, ANALYSIS_ID,TECHNOLOGICAL_ID, METRIC_ID, SCORE, WEIGHT, CREATE_TIME, UPDATE_USER, UPDATE_TIME) VALUES (
+                #{userId,jdbcType=VARCHAR}, #{scenarioId,jdbcType=INTEGER}, #{analysisId,jdbcType=INTEGER},   #{technologicalId,jdbcType=INTEGER}, 
+                #{metricId,jdbcType=INTEGER}, #{score,jdbcType=DOUBLE}, #{weight,jdbcType=DOUBLE}, 
+                #{createTime,jdbcType=TIMESTAMP}, #{updateUser,jdbcType=VARCHAR}, #{updateTime,jdbcType=TIMESTAMP}
+            )
+        </if>
+        <if test="_databaseId == 'mysql' or _databaseId == null">
+            INSERT INTO energy_technological_source (user_id, scenario_id, analysis_id,technological_id, metric_id, score, weight, create_time, update_user, update_time) VALUES (
+                #{userId,jdbcType=VARCHAR}, #{scenarioId,jdbcType=INTEGER},#{analysisId,jdbcType=INTEGER},  #{technologicalId,jdbcType=INTEGER}, 
+                #{metricId,jdbcType=INTEGER}, #{score,jdbcType=DOUBLE}, #{weight,jdbcType=DOUBLE}, 
+                #{createTime,jdbcType=TIMESTAMP}, #{updateUser,jdbcType=VARCHAR}, #{updateTime,jdbcType=TIMESTAMP}
+            )
+        </if>
+    </insert>
+    
+    <!-- 批量添加技术点指标打分记录 -->
+    <insert id="addBatch" parameterType="java.util.List">
+        <if test="_databaseId == 'dm'">
+            INSERT INTO ENERGY_TECHNOLOGICAL_SOURCE (USER_ID, SCENARIO_ID, ANALYSIS_ID,TECHNOLOGICAL_ID, METRIC_ID, SCORE, WEIGHT, CREATE_TIME) VALUES
+            <foreach collection="list" item="item" separator=",">
+                (#{item.userId,jdbcType=VARCHAR}, #{item.scenarioId,jdbcType=INTEGER}, #{item.analysisId,jdbcType=INTEGER},  #{item.technologicalId,jdbcType=INTEGER}, 
+                #{item.metricId,jdbcType=INTEGER}, #{item.score,jdbcType=DOUBLE}, #{item.weight,jdbcType=DOUBLE}, 
+                #{item.createTime,jdbcType=TIMESTAMP})
+            </foreach>
+        </if>
+        <if test="_databaseId == 'mysql' or _databaseId == null">
+            INSERT INTO energy_technological_source (user_id, scenario_id,analysis_id, technological_id, metric_id, score, weight, create_time) VALUES
+            <foreach collection="list" item="item" separator=",">
+                (#{item.userId,jdbcType=VARCHAR}, #{item.scenarioId,jdbcType=INTEGER},#{item.analysisId,jdbcType=INTEGER}, #{item.technologicalId,jdbcType=INTEGER}, 
+                #{item.metricId,jdbcType=INTEGER}, #{item.score,jdbcType=DOUBLE}, #{item.weight,jdbcType=DOUBLE}, 
+                #{item.createTime,jdbcType=TIMESTAMP})
+            </foreach>
+        </if>
+    </insert>
+    
+    <!-- 根据ID查询技术点指标打分记录 -->
+    <select id="selectById" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        <if test="_databaseId == 'dm'">
+            SELECT <include refid="Base_Column_List"/> FROM ENERGY_TECHNOLOGICAL_SOURCE WHERE ID = #{id,jdbcType=BIGINT}
+        </if>
+        <if test="_databaseId == 'mysql' or _databaseId == null">
+            SELECT <include refid="Base_Column_List"/> FROM energy_technological_source WHERE id = #{id,jdbcType=BIGINT}
+        </if>
+    </select>
+    
+    <!-- 根据技术点ID查询指标打分记录 -->
+    <select id="queryByTechnologicalId" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+        <if test="_databaseId == 'dm'">
+            SELECT <include refid="Base_Column_List"/> FROM ENERGY_TECHNOLOGICAL_SOURCE WHERE TECHNOLOGICAL_ID = #{technologicalId,jdbcType=INTEGER}
+        </if>
+        <if test="_databaseId == 'mysql' or _databaseId == null">
+            SELECT <include refid="Base_Column_List"/> FROM energy_technological_source WHERE technological_id = #{technologicalId,jdbcType=INTEGER}
+        </if>
+    </select>
+    
+    <!-- 根据场景ID查询技术点指标打分记录 -->
+    <select id="queryByScenarioId" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+        <if test="_databaseId == 'dm'">
+            SELECT <include refid="Base_Column_List"/> FROM ENERGY_TECHNOLOGICAL_SOURCE WHERE SCENARIO_ID = #{scenarioId,jdbcType=INTEGER}
+        </if>
+        <if test="_databaseId == 'mysql' or _databaseId == null">
+            SELECT <include refid="Base_Column_List"/> FROM energy_technological_source WHERE scenario_id = #{scenarioId,jdbcType=INTEGER}
+        </if>
+    </select>
+    
+    <!-- 更新技术点指标打分记录 -->
+    <update id="update" parameterType="com.hsfw.dbmodule.entity.wqzf.EnergyTechnologicalSource">
+        <if test="_databaseId == 'dm'">
+            UPDATE ENERGY_TECHNOLOGICAL_SOURCE SET
+                USER_ID = #{userId,jdbcType=VARCHAR},
+                SCENARIO_ID = #{scenarioId,jdbcType=INTEGER},
+                ANALYSIS_ID = #{analysisId,jdbcType=INTEGER},
+                TECHNOLOGICAL_ID = #{technologicalId,jdbcType=INTEGER},
+                METRIC_ID = #{metricId,jdbcType=INTEGER},
+                SCORE = #{score,jdbcType=DOUBLE},
+                WEIGHT = #{weight,jdbcType=DOUBLE},
+                UPDATE_USER = #{updateUser,jdbcType=VARCHAR},
+                UPDATE_TIME = #{updateTime,jdbcType=TIMESTAMP}
+            WHERE ID = #{id,jdbcType=BIGINT}
+        </if>
+        <if test="_databaseId == 'mysql' or _databaseId == null">
+            UPDATE energy_technological_source SET
+                user_id = #{userId,jdbcType=VARCHAR},
+                scenario_id = #{scenarioId,jdbcType=INTEGER},
+                analysis_id = #{analysisId,jdbcType=INTEGER},
+                technological_id = #{technologicalId,jdbcType=INTEGER},
+                metric_id = #{metricId,jdbcType=INTEGER},
+                score = #{score,jdbcType=DOUBLE},
+                weight = #{weight,jdbcType=DOUBLE},
+                update_user = #{updateUser,jdbcType=VARCHAR},
+                update_time = #{updateTime,jdbcType=TIMESTAMP}
+            WHERE id = #{id,jdbcType=BIGINT}
+        </if>
+    </update>
+    
+    <!-- 根据ID删除技术点指标打分记录 -->
+    <delete id="deleteById" parameterType="java.lang.Long">
+        <if test="_databaseId == 'dm'">
+            DELETE FROM ENERGY_TECHNOLOGICAL_SOURCE WHERE ID = #{id,jdbcType=BIGINT}
+        </if>
+        <if test="_databaseId == 'mysql' or _databaseId == null">
+            DELETE FROM energy_technological_source WHERE id = #{id,jdbcType=BIGINT}
+        </if>
+    </delete>
+    
+    <!-- 根据技术点ID删除指标打分记录 -->
+    <delete id="deleteByTechnologicalId" parameterType="java.lang.Integer">
+        <if test="_databaseId == 'dm'">
+            DELETE FROM ENERGY_TECHNOLOGICAL_SOURCE WHERE TECHNOLOGICAL_ID = #{technologicalId,jdbcType=INTEGER}
+        </if>
+        <if test="_databaseId == 'mysql' or _databaseId == null">
+            DELETE FROM energy_technological_source WHERE technological_id = #{technologicalId,jdbcType=INTEGER}
+        </if>
+    </delete>
+    
+    <!-- 动态查询技术点指标打分记录 -->
+    <select id="query" parameterType="com.hsfw.dbmodule.dto.wqzf.MultiAnalysisDto" resultMap="BaseResultMap">
+        <if test="_databaseId == 'dm'">
+            SELECT <include refid="Base_Column_List"/> FROM ENERGY_TECHNOLOGICAL_SOURCE
+            <where>
+                <if test="id != null">
+                    AND ID = #{id,jdbcType=BIGINT}
+                </if>
+                <if test="userId != null and userId != ''">
+                    AND USER_ID = #{userId,jdbcType=VARCHAR}
+                </if>
+                <if test="scenarioId != null">
+                    AND SCENARIO_ID = #{scenarioId,jdbcType=INTEGER}
+                </if>
+                <if test ="analysisIds != null">
+                    AND ANALYSIS_ID IN 
+                     <foreach item="item" index="index" collection="analysisIds" open="(" separator="," close=")">
+                         #{item}
+                    </foreach> 
+                </if>
+                <if test ="metricIds != null">
+                    AND METRIC_ID IN 
+                     <foreach item="item" index="index" collection="metricIds" open="(" separator="," close=")">
+                         #{item}
+                    </foreach> 
+                </if>
+                <if test="score != null">
+                    AND SCORE = #{score,jdbcType=DOUBLE}
+                </if>
+                <if test="weight != null">
+                    AND WEIGHT = #{weight,jdbcType=DOUBLE}
+                </if>
+            </where>
+        </if>
+        <if test="_databaseId == 'mysql' or _databaseId == null">
+            SELECT <include refid="Base_Column_List"/> FROM energy_technological_source
+            <where>
+                <if test="id != null">
+                    AND id = #{id,jdbcType=BIGINT}
+                </if>
+                <if test="userId != null and userId != ''">
+                    AND user_id = #{userId,jdbcType=VARCHAR}
+                </if>
+                <if test="scenarioId != null">
+                    AND scenario_id = #{scenarioId,jdbcType=INTEGER}
+                </if>
+                <if test ="analysisIds != null">
+                    AND analysis_id in 
+                     <foreach item="item" index="index" collection="analysisIds" open="(" separator="," close=")">
+                         #{item}
+                    </foreach> 
+                </if>
+                <if test ="metricIds != null">
+                    AND metric_id in 
+                     <foreach item="item" index="index" collection="metricIds" open="(" separator="," close=")">
+                         #{item}
+                    </foreach> 
+                </if>
+                <if test="score != null">
+                    AND score = #{score,jdbcType=DOUBLE}
+                </if>
+                <if test="weight != null">
+                    AND weight = #{weight,jdbcType=DOUBLE}
+                </if>
+            </where>
+        </if>
+    </select>
+    
+    <!-- 根据条件动态删除技术点指标打分记录 -->
+    <delete id="deleteByQuery" parameterType="com.hsfw.dbmodule.entity.wqzf.EnergyTechnologicalSource">
+        <if test="_databaseId == 'dm'">
+            DELETE FROM ENERGY_TECHNOLOGICAL_SOURCE
+            <where>
+                <if test="id != null">
+                    AND ID = #{id,jdbcType=BIGINT}
+                </if>
+                <if test="userId != null and userId != ''">
+                    AND USER_ID = #{userId,jdbcType=VARCHAR}
+                </if>
+                <if test="scenarioId != null">
+                    AND SCENARIO_ID = #{scenarioId,jdbcType=INTEGER}
+                </if>
+                
+                 <if test="analysisId != null">
+                    AND analysis_id = #{analysisId,jdbcType=INTEGER}
+                </if>
+                <if test="analysisIds != null">
+                    AND ANALYSIS_ID IN 
+                    <foreach item="item" index="index" collection="analysisIds" open="(" separator="," close=")">
+                            #{item}
+                    </foreach>
+                </if>
+                <if test="weight != null">
+                    AND WEIGHT = #{weight,jdbcType=DOUBLE}
+                </if>
+            </where>
+        </if>
+        <if test="_databaseId == 'mysql' or _databaseId == null">
+            DELETE FROM energy_technological_source
+            <where>
+                <if test="id != null">
+                    AND id = #{id,jdbcType=BIGINT}
+                </if>
+                <if test="userId != null and userId != ''">
+                    AND user_id = #{userId,jdbcType=VARCHAR}
+                </if>
+                <if test="scenarioId != null">
+                    AND scenario_id = #{scenarioId,jdbcType=INTEGER}
+                </if>
+                <if test="analysisId != null">
+                    AND analysis_id = #{analysisId,jdbcType=INTEGER}
+                </if>
+               
+                <if test="analysisIds != null">
+                    AND analysis_id in 
+                    <foreach item="item" index="index" collection="analysisIds" open="(" separator="," close=")">
+                            #{item}
+                    </foreach>
+                </if>
+                <if test="score != null">
+                    AND score = #{score,jdbcType=DOUBLE}
+                </if>
+                <if test="weight != null">
+                    AND weight = #{weight,jdbcType=DOUBLE}
+                </if>
+            </where>
+        </if>
+    </delete>
+
+    <select id="queryByAnalysisId" parameterType="java.lang.Integer" resultType="java.util.Map">
+        <if test="_databaseId == 'dm'">
+            SELECT ET.NAME, EDS.SCENARIO_NAME, ESS.STEP_NAME, SIS.ADAPTABILITY_SCORE FROM ENERGY_ADAPTABILITY_ANALYSIS SIS
+            LEFT JOIN ENERGY_SCENARIO_STEP ESS ON SIS.STEP_ID = ESS.ID
+            LEFT JOIN ENERGY_DIRECTED_SCENARIO EDS ON ESS.SCENARIO_ID = EDS.ID
+            LEFT JOIN ENERGY_TECHNOLOGICAL ET ON ET.ID = SIS.TECHNOLOGICAL_ID
+            WHERE SIS.ID = #{analysisId,JDBCTYPE=INTEGER};
+        </if>
+        <if test="_databaseId == 'mysql' or _databaseId == null">
+            SELECT et.name, eds.scenario_name, ess.step_name, sis.adaptability_score from energy_adaptability_analysis sis
+            LEFT JOIN energy_scenario_step ess ON sis.step_id = ess.id
+            LEFT JOIN energy_directed_scenario eds ON ess.scenario_id = eds.id
+            LEFT JOIN energy_technological et ON et.id = sis.technological_id
+            where sis.id = #{analysisId,jdbcType=INTEGER};
+        </if>
+    </select>
+</mapper>

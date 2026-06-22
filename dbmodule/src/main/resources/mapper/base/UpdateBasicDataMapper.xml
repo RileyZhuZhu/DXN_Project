@@ -1,0 +1,4050 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.hsfw.dbmodule.dao.base.UpdateBasicDataDao">
+    <update id="updateAircraftOverallData" parameterType="com.hsfw.dbmodule.entity.base.DataaircraftDO">
+        update DATAAIRCRAFT
+        <set>
+            <if test="record.id != null and _databaseId =='mysql'">
+                ID = #{record.id,jdbcType=INTEGER},
+            </if>
+            <if test="record.category != null">
+                CATEGORY = #{record.category,jdbcType=INTEGER},
+            </if>
+            <if test="record.type != null">
+                TYPE = #{record.type,jdbcType=INTEGER},
+            </if>
+            <if test="record.icontype != null">
+                ICONTYPE = #{record.icontype,jdbcType=VARCHAR},
+            </if>
+            <if test="record.operatorcountry != null">
+                OPERATORCOUNTRY = #{record.operatorcountry,jdbcType=INTEGER},
+            </if>
+            <if test="record.operatorservice != null">
+                OPERATORSERVICE = #{record.operatorservice,jdbcType=INTEGER},
+            </if>
+            <if test="record.yearcommissioned != null">
+                YEARCOMMISSIONED = #{record.yearcommissioned,jdbcType=INTEGER},
+            </if>
+            <if test="record.yeardecommissioned != null">
+                YEARDECOMMISSIONED = #{record.yeardecommissioned,jdbcType=INTEGER},
+            </if>
+            <if test="record.length != null">
+                LENGTH = #{record.length,jdbcType=DOUBLE},
+            </if>
+            <if test="record.span != null">
+                SPAN = #{record.span,jdbcType=DOUBLE},
+            </if>
+            <if test="record.height != null">
+                HEIGHT = #{record.height,jdbcType=DOUBLE},
+            </if>
+            <if test="record.weightempty != null">
+                WEIGHTEMPTY = #{record.weightempty,jdbcType=INTEGER},
+            </if>
+            <if test="record.weightmax != null">
+                WEIGHTMAX = #{record.weightmax,jdbcType=INTEGER},
+            </if>
+            <if test="record.weightpayload != null">
+                WEIGHTPAYLOAD = #{record.weightpayload,jdbcType=INTEGER},
+            </if>
+            <if test="record.crew != null">
+                CREW = #{record.crew,jdbcType=INTEGER},
+            </if>
+            <if test="record.agility != null">
+                AGILITY = #{record.agility,jdbcType=DOUBLE},
+            </if>
+            <if test="record.climbrate != null">
+                CLIMBRATE = #{record.climbrate,jdbcType=DOUBLE},
+            </if>
+            <if test="record.oodadetectioncycle != null">
+                OODADETECTIONCYCLE = #{record.oodadetectioncycle,jdbcType=INTEGER},
+            </if>
+            <if test="record.oodatargetingcycle != null">
+                OODATARGETINGCYCLE = #{record.oodatargetingcycle,jdbcType=INTEGER},
+            </if>
+            <if test="record.oodaevasivecycle != null">
+                OODAEVASIVECYCLE = #{record.oodaevasivecycle,jdbcType=INTEGER},
+            </if>
+            <if test="record.totalendurance != null">
+                TOTALENDURANCE = #{record.totalendurance,jdbcType=INTEGER},
+            </if>
+            <if test="record.physicalsizecode != null">
+                PHYSICALSIZECODE = #{record.physicalsizecode,jdbcType=INTEGER},
+            </if>
+            <if test="record.runwaylengthcode != null">
+                RUNWAYLENGTHCODE = #{record.runwaylengthcode,jdbcType=INTEGER},
+            </if>
+            <if test="record.hypothetical != null">
+                HYPOTHETICAL = #{record.hypothetical,jdbcType=BIT},
+            </if>
+            <if test="record.cost != null">
+                COST = #{record.cost,jdbcType=DOUBLE},
+            </if>
+            <if test="record.damagepoints != null">
+                DAMAGEPOINTS = #{record.damagepoints,jdbcType=DOUBLE},
+            </if>
+            <if test="record.aircraftenginearmor != null">
+                AIRCRAFTENGINEARMOR = #{record.aircraftenginearmor,jdbcType=INTEGER},
+            </if>
+            <if test="record.aircraftfuselagearmor != null">
+                AIRCRAFTFUSELAGEARMOR = #{record.aircraftfuselagearmor,jdbcType=INTEGER},
+            </if>
+            <if test="record.aircraftcockpitarmor != null">
+                AIRCRAFTCOCKPITARMOR = #{record.aircraftcockpitarmor,jdbcType=INTEGER},
+            </if>
+            <if test="record.fueloffloadrate != null">
+                FUELOFFLOADRATE = #{record.fueloffloadrate,jdbcType=INTEGER},
+            </if>
+            <if test="record.parentdirid != null">
+                PARENTDIRID = #{record.parentdirid,jdbcType=INTEGER},
+            </if>
+            <if test="record.commonicontype != null">
+                COMMONICONTYPE = #{record.commonicontype,jdbcType=VARCHAR},
+            </if>
+            <if test="record.name != null">
+                NAME = #{record.name,jdbcType=LONGVARCHAR},
+            </if>
+            <if test="record.comments != null">
+                COMMENTS = #{record.comments,jdbcType=LONGVARCHAR},
+            </if>
+            <if test="record.visibility != null">
+                VISIBILITY = #{record.visibility,jdbcType=LONGVARCHAR},
+            </if>
+            <if test="record.model3d != null">
+                MODEL3D = #{record.model3d,jdbcType=LONGVARCHAR},
+            </if>
+            <if test="record.description != null">
+                DESCRIPTION = #{record.description,jdbcType=LONGVARCHAR},
+            </if>
+            <if test="record.tacviewname != null">
+                TACVIEWNAME = #{record.tacviewname,jdbcType=VARCHAR},
+            </if>
+            <if test="record.refuelingincapability != null">
+                REFUELINGINCAPABILITY = #{record.refuelingincapability,jdbcType=DOUBLE},
+            </if>
+            <if test="record.sensorthermaldefenseprobability != null" >
+                SENSORTHERMALDEFENSEPROBABILITY = #{record.sensorthermaldefenseprobability},
+            </if>
+            <if test="record.thermalprotectionthreshold != null" >
+                THERMALPROTECTIONTHRESHOLD = #{record.thermalprotectionthreshold},
+            </if>
+            <if test="record.thermaleffectheldtime != null" >
+                THERMALEFFECTHELDTIME = #{record.thermaleffectheldtime},
+            </if>
+            <if test="record.thermaleffectoutflowrate != null" >
+                THERMALEFFECTOUTFLOWRATE = #{record.thermaleffectoutflowrate},
+            </if>
+            <if test="record.laserintermittentlaunchwaitingtime != null" >
+                LASERINTERMITTENTLAUNCHWAITINGTIME = #{record.laserintermittentlaunchwaitingtime},
+            </if>
+            <if test="record.laseronceexposureduration != null" >
+                LASERONCEEXPOSUREDURATION = #{record.laseronceexposureduration},
+            </if>
+            <if test="record.quiltirradiationinterruptionmaxtime != null" >
+                QUILTIRRADIATIONINTERRUPTIONMAXTIME = #{record.quiltirradiationinterruptionmaxtime},
+            </if>
+            <if test="record.electromagneticaccumulationpercentage != null" >
+                ELECTROMAGNETICACCUMULATIONPERCENTAGE = #{record.electromagneticaccumulationpercentage},
+            </if>
+            <if test="record.retentiontimeofelectromagneticeffect != null" >
+                RETENTIONTIMEOFELECTROMAGNETICEFFECT = #{record.retentiontimeofelectromagneticeffect},
+            </if>
+            <if test="record.lossrateofelectromagneticeffect != null" >
+                LOSSRATEOFELECTROMAGNETICEFFECT = #{record.lossrateofelectromagneticeffect},
+            </if>
+            <if test="record.microwaveweaponmaxdurationofrecovery != null" >
+                MICROWAVEWEAPONMAXDURATIONOFRECOVERY = #{record.microwaveweaponmaxdurationofrecovery},
+            </if>
+            <if test="record.microwaveweapononceexposureduration != null" >
+                MICROWAVEWEAPONONCEEXPOSUREDURATION = #{record.microwaveweapononceexposureduration},
+            </if>
+            <if test="record.microwaveweaponirradiationinterruption != null" >
+                MICROWAVEWEAPONIRRADIATIONINTERRUPTION = #{record.microwaveweaponirradiationinterruption},
+            </if>
+            <if test="record.pulseemissionrate != null" >
+                PULSEEMISSIONRATE = #{record.pulseemissionrate},
+            </if>
+            <if test="record.decodingsuccessprobability != null" >
+                DECODINGSUCCESSPROBABILITY = #{record.decodingsuccessprobability},
+            </if>
+            <if test="record.jammedactiontimedelay != null" >
+                JAMMEDACTIONTIMEDELAY = #{record.jammedactiontimedelay},
+            </if>
+            <if test="record.dbinertialnaverrordistance != null" >
+                DBINERTIALNAVERRORDISTANCE = #{record.dbinertialnaverrordistance},
+            </if>
+            <if test="record.dbinertialnaverrorangle != null" >
+                DBINERTIALNAVERRORANGLE = #{record.dbinertialnaverrorangle},
+            </if>
+            <if test="record.errorinertialnavangle != null" >
+                ERRORINERTIALNAVANGLE = #{record.errorinertialnavangle},
+            </if>
+            <if test="record.updateUser != null" >
+                UPDATE_USER = #{record.updateUser},
+            </if>
+            UPDATE_DATE = now()
+        </set>
+        where GUID = #{record.guid,jdbcType=VARCHAR}
+    </update>
+    <update id="updateShipOverallData">
+        update DATASHIP
+        <set>
+            <if test="record.id != null and _databaseId =='mysql'">
+                ID = #{record.id,jdbcType=INTEGER},
+            </if>
+            <if test="record.category != null">
+                CATEGORY = #{record.category,jdbcType=INTEGER},
+            </if>
+            <if test="record.type != null">
+                TYPE = #{record.type,jdbcType=INTEGER},
+            </if>
+            <if test="record.operatorcountry != null">
+                OPERATORCOUNTRY = #{record.operatorcountry,jdbcType=INTEGER},
+            </if>
+            <if test="record.operatorservice != null">
+                OPERATORSERVICE = #{record.operatorservice,jdbcType=INTEGER},
+            </if>
+            <if test="record.yearcommissioned != null">
+                YEARCOMMISSIONED = #{record.yearcommissioned,jdbcType=INTEGER},
+            </if>
+            <if test="record.yeardecommissioned != null">
+                YEARDECOMMISSIONED = #{record.yeardecommissioned,jdbcType=INTEGER},
+            </if>
+            <if test="record.length != null">
+                LENGTH = #{record.length,jdbcType=DOUBLE},
+            </if>
+            <if test="record.beam != null">
+                BEAM = #{record.beam,jdbcType=DOUBLE},
+            </if>
+            <if test="record.draft != null">
+                DRAFT = #{record.draft,jdbcType=DOUBLE},
+            </if>
+            <if test="record.height != null">
+                HEIGHT = #{record.height,jdbcType=DOUBLE},
+            </if>
+            <if test="record.displacementempty != null">
+                DISPLACEMENTEMPTY = #{record.displacementempty,jdbcType=INTEGER},
+            </if>
+            <if test="record.displacementstandard != null">
+                DISPLACEMENTSTANDARD = #{record.displacementstandard,jdbcType=INTEGER},
+            </if>
+            <if test="record.displacementfull != null">
+                DISPLACEMENTFULL = #{record.displacementfull,jdbcType=INTEGER},
+            </if>
+            <if test="record.crew != null">
+                CREW = #{record.crew,jdbcType=INTEGER},
+            </if>
+            <if test="record.armorbelt != null">
+                ARMORBELT = #{record.armorbelt,jdbcType=INTEGER},
+            </if>
+            <if test="record.armorbulkheads != null">
+                ARMORBULKHEADS = #{record.armorbulkheads,jdbcType=INTEGER},
+            </if>
+            <if test="record.armordeck != null">
+                ARMORDECK = #{record.armordeck,jdbcType=INTEGER},
+            </if>
+            <if test="record.armorbridge != null">
+                ARMORBRIDGE = #{record.armorbridge,jdbcType=INTEGER},
+            </if>
+            <if test="record.armorcic != null">
+                ARMORCIC = #{record.armorcic,jdbcType=INTEGER},
+            </if>
+            <if test="record.armorengineering != null">
+                ARMORENGINEERING = #{record.armorengineering,jdbcType=INTEGER},
+            </if>
+            <if test="record.armorrudder != null">
+                ARMORRUDDER = #{record.armorrudder,jdbcType=INTEGER},
+            </if>
+            <if test="record.damagepoints != null">
+                DAMAGEPOINTS = #{record.damagepoints,jdbcType=INTEGER},
+            </if>
+            <if test="record.maxseastate != null">
+                MAXSEASTATE = #{record.maxseastate,jdbcType=INTEGER},
+            </if>
+            <if test="record.repaircapacity != null">
+                REPAIRCAPACITY = #{record.repaircapacity,jdbcType=INTEGER},
+            </if>
+            <if test="record.troopcapacity != null">
+                TROOPCAPACITY = #{record.troopcapacity,jdbcType=INTEGER},
+            </if>
+            <if test="record.cargocapacity != null">
+                CARGOCAPACITY = #{record.cargocapacity,jdbcType=INTEGER},
+            </if>
+            <if test="record.missiledefense != null">
+                MISSILEDEFENSE = #{record.missiledefense,jdbcType=INTEGER},
+            </if>
+            <if test="record.oodadetectioncycle != null">
+                OODADETECTIONCYCLE = #{record.oodadetectioncycle,jdbcType=INTEGER},
+            </if>
+            <if test="record.oodatargetingcycle != null">
+                OODATARGETINGCYCLE = #{record.oodatargetingcycle,jdbcType=INTEGER},
+            </if>
+            <if test="record.oodaevasivecycle != null">
+                OODAEVASIVECYCLE = #{record.oodaevasivecycle,jdbcType=INTEGER},
+            </if>
+            <if test="record.physicalsizecode != null">
+                PHYSICALSIZECODE = #{record.physicalsizecode,jdbcType=INTEGER},
+            </if>
+            <if test="record.hypothetical != null">
+                HYPOTHETICAL = #{record.hypothetical,jdbcType=BIT},
+            </if>
+            <if test="record.cargo_type != null">
+                CARGO_TYPE = #{record.cargo_type,jdbcType=INTEGER},
+            </if>
+            <if test="record.cargo_mass != null">
+                CARGO_MASS = #{record.cargo_mass,jdbcType=DOUBLE},
+            </if>
+            <if test="record.cargo_area != null">
+                CARGO_AREA = #{record.cargo_area,jdbcType=DOUBLE},
+            </if>
+            <if test="record.cargo_crew != null">
+                CARGO_CREW = #{record.cargo_crew,jdbcType=DOUBLE},
+            </if>
+            <if test="record.cargo_volume != null">
+                CARGO_VOLUME = #{record.cargo_volume,jdbcType=INTEGER},
+            </if>
+            <if test="record.cost != null">
+                COST = #{record.cost,jdbcType=DOUBLE},
+            </if>
+            <if test="record.icontype != null">
+                ICONTYPE = #{record.icontype,jdbcType=VARCHAR},
+            </if>
+            <if test="record.parentdirid != null">
+                PARENTDIRID = #{record.parentdirid,jdbcType=INTEGER},
+            </if>
+            <if test="record.commonicontype != null">
+                COMMONICONTYPE = #{record.commonicontype,jdbcType=VARCHAR},
+            </if>
+            <if test="record.name != null">
+                NAME = #{record.name,jdbcType=LONGVARCHAR},
+            </if>
+            <if test="record.comments != null">
+                COMMENTS = #{record.comments,jdbcType=LONGVARCHAR},
+            </if>
+            <if test="record.model3d != null">
+                MODEL3D = #{record.model3d,jdbcType=LONGVARCHAR},
+            </if>
+            <if test="record.description != null">
+                DESCRIPTION = #{record.description,jdbcType=LONGVARCHAR},
+            </if>
+            <if test="record.tacviewname != null">
+                TACVIEWNAME = #{record.tacviewname,jdbcType=VARCHAR},
+            </if>
+            <if test="record.fueloffloadrate != null">
+                FUELOFFLOADRATE = #{record.fueloffloadrate,jdbcType=DOUBLE},
+            </if>
+            <if test="record.sensorthermaldefenseprobability != null" >
+                SENSORTHERMALDEFENSEPROBABILITY = #{record.sensorthermaldefenseprobability},
+            </if>
+            <if test="record.thermalprotectionthreshold != null" >
+                THERMALPROTECTIONTHRESHOLD = #{record.thermalprotectionthreshold},
+            </if>
+            <if test="record.thermaleffectheldtime != null" >
+                THERMALEFFECTHELDTIME = #{record.thermaleffectheldtime},
+            </if>
+            <if test="record.thermaleffectoutflowrate != null" >
+                THERMALEFFECTOUTFLOWRATE = #{record.thermaleffectoutflowrate},
+            </if>
+            <if test="record.laserintermittentlaunchwaitingtime != null" >
+                LASERINTERMITTENTLAUNCHWAITINGTIME = #{record.laserintermittentlaunchwaitingtime},
+            </if>
+            <if test="record.laseronceexposureduration != null" >
+                LASERONCEEXPOSUREDURATION = #{record.laseronceexposureduration},
+            </if>
+            <if test="record.quiltirradiationinterruptionmaxtime != null" >
+                QUILTIRRADIATIONINTERRUPTIONMAXTIME = #{record.quiltirradiationinterruptionmaxtime},
+            </if>
+            <if test="record.electromagneticaccumulationpercentage != null" >
+                ELECTROMAGNETICACCUMULATIONPERCENTAGE = #{record.electromagneticaccumulationpercentage},
+            </if>
+            <if test="record.retentiontimeofelectromagneticeffect != null" >
+                RETENTIONTIMEOFELECTROMAGNETICEFFECT = #{record.retentiontimeofelectromagneticeffect},
+            </if>
+            <if test="record.lossrateofelectromagneticeffect != null" >
+                LOSSRATEOFELECTROMAGNETICEFFECT = #{record.lossrateofelectromagneticeffect},
+            </if>
+            <if test="record.microwaveweaponmaxdurationofrecovery != null" >
+                MICROWAVEWEAPONMAXDURATIONOFRECOVERY = #{record.microwaveweaponmaxdurationofrecovery},
+            </if>
+            <if test="record.microwaveweapononceexposureduration != null" >
+                MICROWAVEWEAPONONCEEXPOSUREDURATION = #{record.microwaveweapononceexposureduration},
+            </if>
+            <if test="record.microwaveweaponirradiationinterruption != null" >
+                MICROWAVEWEAPONIRRADIATIONINTERRUPTION = #{record.microwaveweaponirradiationinterruption},
+            </if>
+            <if test="record.pulseemissionrate != null" >
+                PULSEEMISSIONRATE = #{record.pulseemissionrate},
+            </if>
+            <if test="record.decodingsuccessprobability != null" >
+                DECODINGSUCCESSPROBABILITY = #{record.decodingsuccessprobability},
+            </if>
+            <if test="record.updateUser != null" >
+                UPDATE_USER = #{record.updateUser},
+            </if>
+            UPDATE_DATE = now()
+        </set>
+        where GUID = #{record.guid,jdbcType=VARCHAR}
+    </update>
+    <update id="updateSubmarineOverallData" parameterType="com.hsfw.dbmodule.entity.base.DatasubmarineDO">
+        update DATASUBMARINE
+        <set>
+            <if test="record.id != null and _databaseId =='mysql'">
+                ID = #{record.id,jdbcType=INTEGER},
+            </if>
+            <if test="record.category != null">
+                CATEGORY = #{record.category,jdbcType=INTEGER},
+            </if>
+            <if test="record.type != null">
+                TYPE = #{record.type,jdbcType=INTEGER},
+            </if>
+            <if test="record.operatorcountry != null">
+                OPERATORCOUNTRY = #{record.operatorcountry,jdbcType=INTEGER},
+            </if>
+            <if test="record.operatorservice != null">
+                OPERATORSERVICE = #{record.operatorservice,jdbcType=INTEGER},
+            </if>
+            <if test="record.yearcommissioned != null">
+                YEARCOMMISSIONED = #{record.yearcommissioned,jdbcType=INTEGER},
+            </if>
+            <if test="record.yeardecommissioned != null">
+                YEARDECOMMISSIONED = #{record.yeardecommissioned,jdbcType=INTEGER},
+            </if>
+            <if test="record.maxdepth != null">
+                MAXDEPTH = #{record.maxdepth,jdbcType=INTEGER},
+            </if>
+            <if test="record.damagepoints != null">
+                DAMAGEPOINTS = #{record.damagepoints,jdbcType=INTEGER},
+            </if>
+            <if test="record.length != null">
+                LENGTH = #{record.length,jdbcType=DOUBLE},
+            </if>
+            <if test="record.beam != null">
+                BEAM = #{record.beam,jdbcType=DOUBLE},
+            </if>
+            <if test="record.draft != null">
+                DRAFT = #{record.draft,jdbcType=DOUBLE},
+            </if>
+            <if test="record.height != null">
+                HEIGHT = #{record.height,jdbcType=DOUBLE},
+            </if>
+            <if test="record.displacementempty != null">
+                DISPLACEMENTEMPTY = #{record.displacementempty,jdbcType=INTEGER},
+            </if>
+            <if test="record.displacementstandard != null">
+                DISPLACEMENTSTANDARD = #{record.displacementstandard,jdbcType=INTEGER},
+            </if>
+            <if test="record.displacementfull != null">
+                DISPLACEMENTFULL = #{record.displacementfull,jdbcType=INTEGER},
+            </if>
+            <if test="record.crew != null">
+                CREW = #{record.crew,jdbcType=INTEGER},
+            </if>
+            <if test="record.oodadetectioncycle != null">
+                OODADETECTIONCYCLE = #{record.oodadetectioncycle,jdbcType=INTEGER},
+            </if>
+            <if test="record.oodatargetingcycle != null">
+                OODATARGETINGCYCLE = #{record.oodatargetingcycle,jdbcType=INTEGER},
+            </if>
+            <if test="record.oodaevasivecycle != null">
+                OODAEVASIVECYCLE = #{record.oodaevasivecycle,jdbcType=INTEGER},
+            </if>
+            <if test="record.rovradius != null">
+                ROVRADIUS = #{record.rovradius,jdbcType=DOUBLE},
+            </if>
+            <if test="record.physicalsizecode != null">
+                PHYSICALSIZECODE = #{record.physicalsizecode,jdbcType=INTEGER},
+            </if>
+            <if test="record.hypothetical != null">
+                HYPOTHETICAL = #{record.hypothetical,jdbcType=BIT},
+            </if>
+            <if test="record.cost != null">
+                COST = #{record.cost,jdbcType=DOUBLE},
+            </if>
+            <if test="record.cargo_volume != null">
+                CARGO_VOLUME = #{record.cargo_volume,jdbcType=INTEGER},
+            </if>
+            <if test="record.icontype != null">
+                ICONTYPE = #{record.icontype,jdbcType=VARCHAR},
+            </if>
+            <if test="record.parentdirid != null">
+                PARENTDIRID = #{record.parentdirid,jdbcType=INTEGER},
+            </if>
+            <if test="record.commonicontype != null">
+                COMMONICONTYPE = #{record.commonicontype,jdbcType=VARCHAR},
+            </if>
+            <if test="record.name != null">
+                NAME = #{record.name,jdbcType=LONGVARCHAR},
+            </if>
+            <if test="record.comments != null">
+                COMMENTS = #{record.comments,jdbcType=LONGVARCHAR},
+            </if>
+            <if test="record.model3d != null">
+                MODEL3D = #{record.model3d,jdbcType=LONGVARCHAR},
+            </if>
+            <if test="record.description != null">
+                DESCRIPTION = #{record.description,jdbcType=LONGVARCHAR},
+            </if>
+            <if test="record.tacviewname != null">
+                TACVIEWNAME = #{record.tacviewname,jdbcType=VARCHAR},
+            </if>
+            <if test="record.sensorthermaldefenseprobability != null" >
+                SENSORTHERMALDEFENSEPROBABILITY = #{record.sensorthermaldefenseprobability},
+            </if>
+            <if test="record.thermalprotectionthreshold != null" >
+                THERMALPROTECTIONTHRESHOLD = #{record.thermalprotectionthreshold},
+            </if>
+            <if test="record.thermaleffectheldtime != null" >
+                THERMALEFFECTHELDTIME = #{record.thermaleffectheldtime},
+            </if>
+            <if test="record.thermaleffectoutflowrate != null" >
+                THERMALEFFECTOUTFLOWRATE = #{record.thermaleffectoutflowrate},
+            </if>
+            <if test="record.laserintermittentlaunchwaitingtime != null" >
+                LASERINTERMITTENTLAUNCHWAITINGTIME = #{record.laserintermittentlaunchwaitingtime},
+            </if>
+            <if test="record.laseronceexposureduration != null" >
+                LASERONCEEXPOSUREDURATION = #{record.laseronceexposureduration},
+            </if>
+            <if test="record.quiltirradiationinterruptionmaxtime != null" >
+                QUILTIRRADIATIONINTERRUPTIONMAXTIME = #{record.quiltirradiationinterruptionmaxtime},
+            </if>
+            <if test="record.electromagneticaccumulationpercentage != null" >
+                ELECTROMAGNETICACCUMULATIONPERCENTAGE = #{record.electromagneticaccumulationpercentage},
+            </if>
+            <if test="record.retentiontimeofelectromagneticeffect != null" >
+                RETENTIONTIMEOFELECTROMAGNETICEFFECT = #{record.retentiontimeofelectromagneticeffect},
+            </if>
+            <if test="record.lossrateofelectromagneticeffect != null" >
+                LOSSRATEOFELECTROMAGNETICEFFECT = #{record.lossrateofelectromagneticeffect},
+            </if>
+            <if test="record.microwaveweaponmaxdurationofrecovery != null" >
+                MICROWAVEWEAPONMAXDURATIONOFRECOVERY = #{record.microwaveweaponmaxdurationofrecovery},
+            </if>
+            <if test="record.microwaveweapononceexposureduration != null" >
+                MICROWAVEWEAPONONCEEXPOSUREDURATION = #{record.microwaveweapononceexposureduration},
+            </if>
+            <if test="record.microwaveweaponirradiationinterruption != null" >
+                MICROWAVEWEAPONIRRADIATIONINTERRUPTION = #{record.microwaveweaponirradiationinterruption},
+            </if>
+            <if test="record.pulseemissionrate != null" >
+                PULSEEMISSIONRATE = #{record.pulseemissionrate},
+            </if>
+            <if test="record.updateUser != null" >
+                UPDATE_USER = #{record.updateUser},
+            </if>
+            UPDATE_DATE = now()
+        </set>
+        where GUID = #{record.guid,jdbcType=VARCHAR}
+    </update>
+    <update id="updateFacilityOverallData" parameterType="com.hsfw.dbmodule.entity.base.DatafacilityDO">
+        update DATAFACILITY
+        <set>
+            <if test="record.id != null and _databaseId =='mysql'">
+                ID = #{record.id,jdbcType=INTEGER},
+            </if>
+            <if test="record.category != null">
+                CATEGORY = #{record.category,jdbcType=INTEGER},
+            </if>
+            <if test="record.mobilecategory != null">
+                MOBILECATEGORY = #{record.mobilecategory,jdbcType=VARCHAR},
+            </if>
+            <if test="record.operatorcountry != null">
+                OPERATORCOUNTRY = #{record.operatorcountry,jdbcType=INTEGER},
+            </if>
+            <if test="record.operatorservice != null">
+                OPERATORSERVICE = #{record.operatorservice,jdbcType=INTEGER},
+            </if>
+            <if test="record.yearcommissioned != null">
+                YEARCOMMISSIONED = #{record.yearcommissioned,jdbcType=INTEGER},
+            </if>
+            <if test="record.yeardecommissioned != null">
+                YEARDECOMMISSIONED = #{record.yeardecommissioned,jdbcType=INTEGER},
+            </if>
+            <if test="record.area != null">
+                AREA = #{record.area,jdbcType=INTEGER},
+            </if>
+            <if test="record.length != null">
+                LENGTH = #{record.length,jdbcType=INTEGER},
+            </if>
+            <if test="record.width != null">
+                WIDTH = #{record.width,jdbcType=INTEGER},
+            </if>
+            <if test="record.crew != null">
+                CREW = #{record.crew,jdbcType=INTEGER},
+            </if>
+            <if test="record.armorgeneral != null">
+                ARMORGENERAL = #{record.armorgeneral,jdbcType=INTEGER},
+            </if>
+            <if test="record.damagepoints != null">
+                DAMAGEPOINTS = #{record.damagepoints,jdbcType=INTEGER},
+            </if>
+            <if test="record.mastheight != null">
+                MASTHEIGHT = #{record.mastheight,jdbcType=INTEGER},
+            </if>
+            <if test="record.missiledefense != null">
+                MISSILEDEFENSE = #{record.missiledefense,jdbcType=INTEGER},
+            </if>
+            <if test="record.oodadetectioncycle != null">
+                OODADETECTIONCYCLE = #{record.oodadetectioncycle,jdbcType=INTEGER},
+            </if>
+            <if test="record.oodatargetingcycle != null">
+                OODATARGETINGCYCLE = #{record.oodatargetingcycle,jdbcType=INTEGER},
+            </if>
+            <if test="record.oodaevasivecycle != null">
+                OODAEVASIVECYCLE = #{record.oodaevasivecycle,jdbcType=INTEGER},
+            </if>
+            <if test="record.mountsareaimpoints != null">
+                MOUNTSAREAIMPOINTS = #{record.mountsareaimpoints,jdbcType=BIT},
+            </if>
+            <if test="record.radius != null">
+                RADIUS = #{record.radius,jdbcType=INTEGER},
+            </if>
+            <if test="record.hypothetical != null">
+                HYPOTHETICAL = #{record.hypothetical,jdbcType=BIT},
+            </if>
+            <if test="record.cost != null">
+                COST = #{record.cost,jdbcType=DOUBLE},
+            </if>
+            <if test="record.icontype != null">
+                ICONTYPE = #{record.icontype,jdbcType=VARCHAR},
+            </if>
+            <if test="record.type != null">
+                TYPE = #{record.type,jdbcType=INTEGER},
+            </if>
+            <if test="record.parentdirid != null">
+                PARENTDIRID = #{record.parentdirid,jdbcType=INTEGER},
+            </if>
+            <if test="record.commonicontype != null">
+                COMMONICONTYPE = #{record.commonicontype,jdbcType=VARCHAR},
+            </if>
+            <if test="record.name != null">
+                NAME = #{record.name,jdbcType=LONGVARCHAR},
+            </if>
+            <if test="record.comments != null">
+                COMMENTS = #{record.comments,jdbcType=LONGVARCHAR},
+            </if>
+            <if test="record.model3d != null">
+                MODEL3D = #{record.model3d,jdbcType=LONGVARCHAR},
+            </if>
+            <if test="record.description != null">
+                DESCRIPTION = #{record.description,jdbcType=LONGVARCHAR},
+            </if>
+            <if test="record.tacviewname != null">
+                TACVIEWNAME = #{record.tacviewname,jdbcType=VARCHAR},
+            </if>
+            <if test="record.fueloffloadrate != null">
+                FUELOFFLOADRATE = #{record.fueloffloadrate,jdbcType=DOUBLE},
+            </if>
+            <if test="record.sensorthermaldefenseprobability != null" >
+                SENSORTHERMALDEFENSEPROBABILITY = #{record.sensorthermaldefenseprobability},
+            </if>
+            <if test="record.thermalprotectionthreshold != null" >
+                THERMALPROTECTIONTHRESHOLD = #{record.thermalprotectionthreshold},
+            </if>
+            <if test="record.thermaleffectheldtime != null" >
+                THERMALEFFECTHELDTIME = #{record.thermaleffectheldtime},
+            </if>
+            <if test="record.thermaleffectoutflowrate != null" >
+                THERMALEFFECTOUTFLOWRATE = #{record.thermaleffectoutflowrate},
+            </if>
+            <if test="record.laserintermittentlaunchwaitingtime != null" >
+                LASERINTERMITTENTLAUNCHWAITINGTIME = #{record.laserintermittentlaunchwaitingtime},
+            </if>
+            <if test="record.laseronceexposureduration != null" >
+                LASERONCEEXPOSUREDURATION = #{record.laseronceexposureduration},
+            </if>
+            <if test="record.quiltirradiationinterruptionmaxtime != null" >
+                QUILTIRRADIATIONINTERRUPTIONMAXTIME = #{record.quiltirradiationinterruptionmaxtime},
+            </if>
+            <if test="record.electromagneticaccumulationpercentage != null" >
+                ELECTROMAGNETICACCUMULATIONPERCENTAGE = #{record.electromagneticaccumulationpercentage},
+            </if>
+            <if test="record.retentiontimeofelectromagneticeffect != null" >
+                RETENTIONTIMEOFELECTROMAGNETICEFFECT = #{record.retentiontimeofelectromagneticeffect},
+            </if>
+            <if test="record.lossrateofelectromagneticeffect != null" >
+                LOSSRATEOFELECTROMAGNETICEFFECT = #{record.lossrateofelectromagneticeffect},
+            </if>
+            <if test="record.microwaveweaponmaxdurationofrecovery != null" >
+                MICROWAVEWEAPONMAXDURATIONOFRECOVERY = #{record.microwaveweaponmaxdurationofrecovery},
+            </if>
+            <if test="record.microwaveweapononceexposureduration != null" >
+                MICROWAVEWEAPONONCEEXPOSUREDURATION = #{record.microwaveweapononceexposureduration},
+            </if>
+            <if test="record.microwaveweaponirradiationinterruption != null" >
+                MICROWAVEWEAPONIRRADIATIONINTERRUPTION = #{record.microwaveweaponirradiationinterruption},
+            </if>
+            <if test="record.pulseemissionrate != null" >
+                PULSEEMISSIONRATE = #{record.pulseemissionrate},
+            </if>
+            <if test="record.decodingsuccessprobability != null" >
+                DECODINGSUCCESSPROBABILITY = #{record.decodingsuccessprobability},
+            </if>
+            <if test="record.updateUser != null" >
+                UPDATE_USER = #{record.updateUser},
+            </if>
+            UPDATE_DATE = now()
+        </set>
+        where GUID = #{record.guid,jdbcType=VARCHAR}
+    </update>
+    <update id="updateSatelliteOverallData" parameterType="com.hsfw.dbmodule.entity.base.DatasatelliteDO">
+        UPDATE DATASATELLITE
+        <set>
+            <if test="record.id != null and _databaseId =='mysql'">
+                ID = #{record.id,jdbcType=INTEGER},
+            </if>
+            <if test="record.category != null">
+                CATEGORY = #{record.category,jdbcType=INTEGER},
+            </if>
+            <if test="record.type != null">
+                TYPE = #{record.type,jdbcType=INTEGER},
+            </if>
+            <if test="record.operatorcountry != null">
+                OPERATORCOUNTRY = #{record.operatorcountry,jdbcType=INTEGER},
+            </if>
+            <if test="record.operatorservice != null">
+                OPERATORSERVICE = #{record.operatorservice,jdbcType=INTEGER},
+            </if>
+            <if test="record.yearcommissioned != null">
+                YEARCOMMISSIONED = #{record.yearcommissioned,jdbcType=INTEGER},
+            </if>
+            <if test="record.yeardecommissioned != null">
+                YEARDECOMMISSIONED = #{record.yeardecommissioned,jdbcType=INTEGER},
+            </if>
+            <if test="record.length != null">
+                LENGTH = #{record.length,jdbcType=DOUBLE},
+            </if>
+            <if test="record.span != null">
+                SPAN = #{record.span,jdbcType=DOUBLE},
+            </if>
+            <if test="record.height != null">
+                HEIGHT = #{record.height,jdbcType=DOUBLE},
+            </if>
+            <if test="record.weightempty != null">
+                WEIGHTEMPTY = #{record.weightempty,jdbcType=INTEGER},
+            </if>
+            <if test="record.weightmax != null">
+                WEIGHTMAX = #{record.weightmax,jdbcType=INTEGER},
+            </if>
+            <if test="record.weightpayload != null">
+                WEIGHTPAYLOAD = #{record.weightpayload,jdbcType=INTEGER},
+            </if>
+            <if test="record.armor != null">
+                ARMOR = #{record.armor,jdbcType=INTEGER},
+            </if>
+            <if test="record.damagepoints != null">
+                DAMAGEPOINTS = #{record.damagepoints,jdbcType=INTEGER},
+            </if>
+            <if test="record.oodadetectioncycle != null">
+                OODADETECTIONCYCLE = #{record.oodadetectioncycle,jdbcType=INTEGER},
+            </if>
+            <if test="record.oodatargetingcycle != null">
+                OODATARGETINGCYCLE = #{record.oodatargetingcycle,jdbcType=INTEGER},
+            </if>
+            <if test="record.oodaevasivecycle != null">
+                OODAEVASIVECYCLE = #{record.oodaevasivecycle,jdbcType=INTEGER},
+            </if>
+            <if test="record.hypothetical != null">
+                HYPOTHETICAL = #{record.hypothetical,jdbcType=BIT},
+            </if>
+            <if test="record.cost != null">
+                COST = #{record.cost,jdbcType=DOUBLE},
+            </if>
+            <if test="record.icontype != null">
+                ICONTYPE = #{record.icontype,jdbcType=VARCHAR},
+            </if>
+            <if test="record.parentdirid != null">
+                PARENTDIRID = #{record.parentdirid,jdbcType=INTEGER},
+            </if>
+            <if test="record.commonicontype != null">
+                COMMONICONTYPE = #{record.commonicontype,jdbcType=VARCHAR},
+            </if>
+            <if test="record.name != null">
+                NAME = #{record.name,jdbcType=LONGVARCHAR},
+            </if>
+            <if test="record.comments != null">
+                COMMENTS = #{record.comments,jdbcType=LONGVARCHAR},
+            </if>
+            <if test="record.model3d != null">
+                MODEL3D = #{record.model3d,jdbcType=LONGVARCHAR},
+            </if>
+            <if test="record.description != null">
+                DESCRIPTION = #{record.description,jdbcType=LONGVARCHAR},
+            </if>
+            <if test="record.tacviewname != null">
+                TACVIEWNAME = #{record.tacviewname,jdbcType=VARCHAR},
+            </if>
+            <if test="record.updateUser != null" >
+                UPDATE_USER = #{record.updateUser},
+            </if>
+            UPDATE_DATE = now()
+        </set>
+        where GUID = #{record.guid,jdbcType=VARCHAR}
+    </update>
+    <update id="updateWeaponOverallData" parameterType="com.hsfw.dbmodule.entity.base.DataweaponDO">
+        update DATAWEAPON
+        <set>
+            <if test="record.id != null and _databaseId =='mysql' ">
+                ID = #{record.id,jdbcType=INTEGER},
+            </if>
+            <if test="record.type != null">
+                TYPE = #{record.type,jdbcType=INTEGER},
+            </if>
+            <if test="record.generation != null">
+                GENERATION = #{record.generation,jdbcType=INTEGER},
+            </if>
+            <if test="record.length != null">
+                LENGTH = #{record.length,jdbcType=DOUBLE},
+            </if>
+            <if test="record.span != null">
+                SPAN = #{record.span,jdbcType=DOUBLE},
+            </if>
+            <if test="record.diameter != null">
+                DIAMETER = #{record.diameter,jdbcType=DOUBLE},
+            </if>
+            <if test="record.weight != null">
+                WEIGHT = #{record.weight,jdbcType=INTEGER},
+            </if>
+            <if test="record.burnoutweight != null">
+                BURNOUTWEIGHT = #{record.burnoutweight,jdbcType=INTEGER},
+            </if>
+            <if test="record.cruisealtitude != null">
+                CRUISEALTITUDE = #{record.cruisealtitude,jdbcType=DOUBLE},
+            </if>
+            <if test="record.cruisealtitude_asl != null">
+                CRUISEALTITUDE_ASL = #{record.cruisealtitude_asl,jdbcType=DOUBLE},
+            </if>
+            <if test="record.waypointnumber != null">
+                WAYPOINTNUMBER = #{record.waypointnumber,jdbcType=INTEGER},
+            </if>
+            <if test="record.illuminationtime != null">
+                ILLUMINATIONTIME = #{record.illuminationtime,jdbcType=INTEGER},
+            </if>
+            <if test="record.cep != null">
+                CEP = #{record.cep,jdbcType=INTEGER},
+            </if>
+            <if test="record.cepsurface != null">
+                CEPSURFACE = #{record.cepsurface,jdbcType=INTEGER},
+            </if>
+            <if test="record.airpok != null">
+                AIRPOK = #{record.airpok,jdbcType=DOUBLE},
+            </if>
+            <if test="record.surfacepok != null">
+                SURFACEPOK = #{record.surfacepok,jdbcType=DOUBLE},
+            </if>
+            <if test="record.landpok != null">
+                LANDPOK = #{record.landpok,jdbcType=DOUBLE},
+            </if>
+            <if test="record.subsurfacepok != null">
+                SUBSURFACEPOK = #{record.subsurfacepok,jdbcType=DOUBLE},
+            </if>
+            <if test="record.climbrate != null">
+                CLIMBRATE = #{record.climbrate,jdbcType=DOUBLE},
+            </if>
+            <if test="record.airrangemax != null">
+                AIRRANGEMAX = #{record.airrangemax,jdbcType=DOUBLE} / 1.852,
+            </if>
+            <if test="record.airrangemin != null">
+                AIRRANGEMIN = #{record.airrangemin,jdbcType=DOUBLE} / 1.852,
+            </if>
+            <if test="record.surfacerangemax != null">
+                SURFACERANGEMAX = #{record.surfacerangemax,jdbcType=DOUBLE} / 1.852,
+            </if>
+            <if test="record.surfacerangemin != null">
+                SURFACERANGEMIN = #{record.surfacerangemin,jdbcType=DOUBLE} / 1.852,
+            </if>
+            <if test="record.landrangemax != null">
+                LANDRANGEMAX = #{record.landrangemax,jdbcType=DOUBLE} / 1.852,
+            </if>
+            <if test="record.landrangemin != null">
+                LANDRANGEMIN = #{record.landrangemin,jdbcType=DOUBLE} / 1.852,
+            </if>
+            <if test="record.subsurfacerangemax != null">
+                SUBSURFACERANGEMAX = #{record.subsurfacerangemax,jdbcType=DOUBLE} / 1.852,
+            </if>
+            <if test="record.subsurfacerangemin != null">
+                SUBSURFACERANGEMIN = #{record.subsurfacerangemin,jdbcType=DOUBLE} / 1.852,
+            </if>
+            <if test="record.launchspeedmax != null">
+                LAUNCHSPEEDMAX = #{record.launchspeedmax,jdbcType=INTEGER},
+            </if>
+            <if test="record.launchspeedmin != null">
+                LAUNCHSPEEDMIN = #{record.launchspeedmin,jdbcType=INTEGER},
+            </if>
+            <if test="record.launchaltitudemax != null">
+                LAUNCHALTITUDEMAX = #{record.launchaltitudemax,jdbcType=DOUBLE},
+            </if>
+            <if test="record.launchaltitudemin != null">
+                LAUNCHALTITUDEMIN = #{record.launchaltitudemin,jdbcType=DOUBLE},
+            </if>
+            <if test="record.launchaltitudemax_asl != null">
+                LAUNCHALTITUDEMAX_ASL = #{record.launchaltitudemax_asl,jdbcType=DOUBLE},
+            </if>
+            <if test="record.launchaltitudemin_asl != null">
+                LAUNCHALTITUDEMIN_ASL = #{record.launchaltitudemin_asl,jdbcType=DOUBLE},
+            </if>
+            <if test="record.targetspeedmax != null">
+                TARGETSPEEDMAX = #{record.targetspeedmax,jdbcType=INTEGER},
+            </if>
+            <if test="record.targetspeedmin != null">
+                TARGETSPEEDMIN = #{record.targetspeedmin,jdbcType=INTEGER},
+            </if>
+            <if test="record.targetaltitudemax != null">
+                TARGETALTITUDEMAX = #{record.targetaltitudemax,jdbcType=DOUBLE},
+            </if>
+            <if test="record.targetaltitudemin != null">
+                TARGETALTITUDEMIN = #{record.targetaltitudemin,jdbcType=DOUBLE},
+            </if>
+            <if test="record.targetaltitudemax_asl != null">
+                TARGETALTITUDEMAX_ASL = #{record.targetaltitudemax_asl,jdbcType=DOUBLE},
+            </if>
+            <if test="record.targetaltitudemin_asl != null">
+                TARGETALTITUDEMIN_ASL = #{record.targetaltitudemin_asl,jdbcType=DOUBLE},
+            </if>
+            <if test="record.snapupdownaltitude != null">
+                SNAPUPDOWNALTITUDE = #{record.snapupdownaltitude,jdbcType=DOUBLE},
+            </if>
+            <if test="record.canactassensor != null">
+                CANACTASSENSOR = #{record.canactassensor,jdbcType=BIT},
+            </if>
+            <if test="record.maxflighttime != null">
+                MAXFLIGHTTIME = #{record.maxflighttime,jdbcType=INTEGER},
+            </if>
+            <if test="record.detonationdelay != null">
+                DETONATIONDELAY = #{record.detonationdelay,jdbcType=INTEGER},
+            </if>
+            <if test="record.torpedospeedcruise != null">
+                TORPEDOSPEEDCRUISE = #{record.torpedospeedcruise,jdbcType=INTEGER},
+            </if>
+            <if test="record.torpedorangecruise != null">
+                TORPEDORANGECRUISE = #{record.torpedorangecruise,jdbcType=DOUBLE} / 1.852,
+            </if>
+            <if test="record.torpedospeedfull != null">
+                TORPEDOSPEEDFULL = #{record.torpedospeedfull,jdbcType=INTEGER},
+            </if>
+            <if test="record.torpedorangefull != null">
+                TORPEDORANGEFULL = #{record.torpedorangefull,jdbcType=DOUBLE} / 1.852,
+            </if>
+            <if test="record.hypothetical != null">
+                HYPOTHETICAL = #{record.hypothetical,jdbcType=BIT},
+            </if>
+            <if test="record.buddyilluminationforcec != null">
+                BUDDYILLUMINATIONFORCEC = #{record.buddyilluminationforcec,jdbcType=BIT},
+            </if>
+            <if test="record.cargo_type != null">
+                CARGO_TYPE = #{record.cargo_type,jdbcType=INTEGER},
+            </if>
+            <if test="record.cargo_mass != null">
+                CARGO_MASS = #{record.cargo_mass,jdbcType=DOUBLE},
+            </if>
+            <if test="record.cargo_volume != null">
+                CARGO_VOLUME = #{record.cargo_volume,jdbcType=INTEGER},
+            </if>
+            <if test="record.cargo_area != null">
+                CARGO_AREA = #{record.cargo_area,jdbcType=DOUBLE},
+            </if>
+            <if test="record.cargo_crew != null">
+                CARGO_CREW = #{record.cargo_crew,jdbcType=DOUBLE},
+            </if>
+            <if test="record.cargo_paradropcapable != null">
+                CARGO_PARADROPCAPABLE = #{record.cargo_paradropcapable,jdbcType=BIT},
+            </if>
+            <if test="record.cost != null">
+                COST = #{record.cost,jdbcType=DOUBLE},
+            </if>
+            <if test="record.icontype != null">
+                ICONTYPE = #{record.icontype,jdbcType=VARCHAR},
+            </if>
+            <if test="record.parentdirid != null">
+                PARENTDIRID = #{record.parentdirid,jdbcType=INTEGER},
+            </if>
+            <if test="record.commonicontype != null">
+                COMMONICONTYPE = #{record.commonicontype,jdbcType=VARCHAR},
+            </if>
+            <if test="record.name != null">
+                NAME = #{record.name,jdbcType=LONGVARCHAR},
+            </if>
+            <if test="record.comments != null">
+                COMMENTS = #{record.comments,jdbcType=LONGVARCHAR},
+            </if>
+            <if test="record.model3d != null">
+                MODEL3D = #{record.model3d,jdbcType=LONGVARCHAR},
+            </if>
+            <if test="record.description != null">
+                DESCRIPTION = #{record.description,jdbcType=LONGVARCHAR},
+            </if>
+            <if test="record.operatorcountry != null">
+                OPERATORCOUNTRY = #{record.operatorcountry,jdbcType=LONGVARCHAR},
+            </if>
+            <if test="record.tacviewname != null">
+                TACVIEWNAME = #{record.tacviewname,jdbcType=VARCHAR},
+            </if>
+            <if test="record.sensorthermaldefenseprobability != null">
+                SENSORTHERMALDEFENSEPROBABILITY = #{record.sensorthermaldefenseprobability},
+            </if>
+            <if test="record.thermaleffectheldtime != null">
+                THERMALEFFECTHELDTIME = #{record.thermaleffectheldtime},
+            </if>
+            <if test="record.thermaleffectoutflowrate != null">
+                THERMALEFFECTOUTFLOWRATE = #{record.thermaleffectoutflowrate},
+            </if>
+            <if test="record.laserintermittentlaunchwaitingtime != null">
+                LASERINTERMITTENTLAUNCHWAITINGTIME = #{record.laserintermittentlaunchwaitingtime},
+            </if>
+            <if test="record.laseronceexposureduration != null">
+                LASERONCEEXPOSUREDURATION = #{record.laseronceexposureduration},
+            </if>
+            <if test="record.quiltirradiationinterruptionmaxtime != null">
+                QUILTIRRADIATIONINTERRUPTIONMAXTIME = #{record.quiltirradiationinterruptionmaxtime},
+            </if>
+            <if test="record.microwavetrackingacceleration != null">
+                MICROWAVETRACKINGACCELERATION = #{record.microwavetrackingacceleration},
+            </if>
+            <if test="record.angleofillumination != null">
+                ANGLEOFILLUMINATION = #{record.angleofillumination},
+            </if>
+            <if test="record.commdevicedamagedistance != null">
+                COMMDEVICEDAMAGEDISTANCE = #{record.commdevicedamagedistance},
+            </if>
+            <if test="record.commdevicedamageprobality != null">
+                COMMDEVICEDAMAGEPROBALITY = #{record.commdevicedamageprobality},
+            </if>
+            <if test="record.microwavedistanceattenuationindex != null">
+                MICROWAVEDISTANCEATTENUATIONINDEX = #{record.microwavedistanceattenuationindex},
+            </if>
+            <if test="record.lowerfrequencylimmit != null">
+                LOWERFREQUENCYLIMMIT = #{record.lowerfrequencylimmit},
+            </if>
+            <if test="record.upperfrequencylimmit != null">
+                UPPERFREQUENCYLIMMIT = #{record.upperfrequencylimmit},
+            </if>
+            <if test="record.microwavepathattenuationdistancecoefficient != null">
+                MICROWAVEPATHATTENUATIONDISTANCECOEFFICIENT = #{record.microwavepathattenuationdistancecoefficient},
+            </if>
+            <if test="record.sensoedamagedistance != null">
+                SENSOEDAMAGEDISTANCE = #{record.sensoedamagedistance},
+            </if>
+            <if test="record.sersondamageprobality != null">
+                SERSONDAMAGEPROBALITY = #{record.sersondamageprobality},
+            </if>
+            <if test="record.microwaveunitdamagedistance != null">
+                MICROWAVEUNITDAMAGEDISTANCE = #{record.microwaveunitdamagedistance},
+            </if>
+            <if test="record.beamtype != null">
+                BEAMTYPE = #{record.beamtype},
+            </if>
+            <if test="record.microwaveweaponpower != null">
+                MICROWAVEWEAPONPOWER = #{record.microwaveweaponpower},
+            </if>
+            <if test="record.ratioofmicrowaveweaponpowertodamage != null">
+                RATIOOFMICROWAVEWEAPONPOWERTODAMAGE = #{record.ratioofmicrowaveweaponpowertodamage},
+            </if>
+            <if test="record.electromagneticaccumulationpercentage != null">
+                ELECTROMAGNETICACCUMULATIONPERCENTAGE = #{record.electromagneticaccumulationpercentage},
+            </if>
+            <if test="record.retentiontimeofelectromagneticeffect != null">
+                RETENTIONTIMEOFELECTROMAGNETICEFFECT = #{record.retentiontimeofelectromagneticeffect},
+            </if>
+            <if test="record.lossrateofelectromagneticeffect != null">
+                LOSSRATEOFELECTROMAGNETICEFFECT = #{record.lossrateofelectromagneticeffect},
+            </if>
+            <if test="record.microwaveweaponmaxdurationofrecovery != null">
+                MICROWAVEWEAPONMAXDURATIONOFRECOVERY = #{record.microwaveweaponmaxdurationofrecovery},
+            </if>
+            <if test="record.microwaveweapononceexposureduration != null">
+                MICROWAVEWEAPONONCEEXPOSUREDURATION = #{record.microwaveweapononceexposureduration},
+            </if>
+            <if test="record.pulseemissionrate != null">
+                PULSEEMISSIONRATE = #{record.pulseemissionrate},
+            </if>
+            <if test="record.dbinertialnaverrordistance != null">
+                DBINERTIALNAVERRORDISTANCE = #{record.dbinertialnaverrordistance},
+            </if>
+            <if test="record.dbinertialnaverrorangle != null">
+                DBINERTIALNAVERRORANGLE = #{record.dbinertialnaverrorangle},
+            </if>
+            <if test="record.errorinertialnavangle != null">
+                ERRORINERTIALNAVANGLE = #{record.errorinertialnavangle},
+            </if>
+            <if test="record.updateUser != null" >
+                UPDATE_USER = #{record.updateUser},
+            </if>
+            UPDATE_DATE = now()
+        </set>
+        where GUID = #{record.guid,jdbcType=VARCHAR}
+    </update>
+    <update id="updateSensorOverallData" parameterType="com.hsfw.dbmodule.entity.base.DatasensorDO">
+        UPDATE DATASENSOR
+        <set>
+            <if test="record.id != null and _databaseId =='mysql' ">
+                ID = #{record.id,jdbcType=INTEGER},
+            </if>
+            <if test="record.type != null">
+                TYPE = #{record.type,jdbcType=INTEGER},
+            </if>
+            <if test="record.role != null">
+                ROLE = #{record.role,jdbcType=INTEGER},
+            </if>
+            <if test="record.generation != null">
+                GENERATION = #{record.generation,jdbcType=INTEGER},
+            </if>
+            <if test="record.masqueradeas != null">
+                MASQUERADEAS = #{record.masqueradeas,jdbcType=INTEGER},
+            </if>
+            <if test="record.masqueradeasguid != null">
+                MASQUERADEASGUID = #{record.masqueradeasguid,jdbcType=VARCHAR},
+            </if>
+            <if test="record.rangemin != null">
+                RANGEMIN = #{record.rangemin,jdbcType=DOUBLE} / 1.852,
+            </if>
+            <if test="record.rangemax != null">
+                RANGEMAX = #{record.rangemax,jdbcType=DOUBLE} / 1.852,
+            </if>
+            <if test="record.altitudemin != null">
+                ALTITUDEMIN = #{record.altitudemin,jdbcType=INTEGER},
+            </if>
+            <if test="record.altitudemax != null">
+                ALTITUDEMAX = #{record.altitudemax,jdbcType=INTEGER},
+            </if>
+            <if test="record.altitudemin_asl != null">
+                ALTITUDEMIN_ASL = #{record.altitudemin_asl,jdbcType=INTEGER},
+            </if>
+            <if test="record.altitudemax_asl != null">
+                ALTITUDEMAX_ASL = #{record.altitudemax_asl,jdbcType=INTEGER},
+            </if>
+            <if test="record.scaninterval != null">
+                SCANINTERVAL = #{record.scaninterval,jdbcType=INTEGER},
+            </if>
+            <if test="record.resolutionrange != null">
+                RESOLUTIONRANGE = #{record.resolutionrange,jdbcType=DOUBLE} / 1.852,
+            </if>
+            <if test="record.resolutionheight != null">
+                RESOLUTIONHEIGHT = #{record.resolutionheight,jdbcType=INTEGER},
+            </if>
+            <if test="record.resolutionangle != null">
+                RESOLUTIONANGLE = #{record.resolutionangle,jdbcType=DOUBLE},
+            </if>
+            <if test="record.directionfindingaccuracy != null">
+                DIRECTIONFINDINGACCURACY = #{record.directionfindingaccuracy,jdbcType=DOUBLE},
+            </if>
+            <if test="record.maxcontactsair != null">
+                MAXCONTACTSAIR = #{record.maxcontactsair,jdbcType=INTEGER},
+            </if>
+            <if test="record.maxcontactssurface != null">
+                MAXCONTACTSSURFACE = #{record.maxcontactssurface,jdbcType=INTEGER},
+            </if>
+            <if test="record.maxcontactssubmarine != null">
+                MAXCONTACTSSUBMARINE = #{record.maxcontactssubmarine,jdbcType=INTEGER},
+            </if>
+            <if test="record.maxcontactsilluminate != null">
+                MAXCONTACTSILLUMINATE = #{record.maxcontactsilluminate,jdbcType=INTEGER},
+            </if>
+            <if test="record.availability != null">
+                AVAILABILITY = #{record.availability,jdbcType=INTEGER},
+            </if>
+            <if test="record.frequencyupper != null">
+                FREQUENCYUPPER = #{record.frequencyupper,jdbcType=DOUBLE},
+            </if>
+            <if test="record.frequencylower != null">
+                FREQUENCYLOWER = #{record.frequencylower,jdbcType=DOUBLE},
+            </if>
+            <if test="record.frequencylowerilluminate != null">
+                FREQUENCYLOWERILLUMINATE = #{record.frequencylowerilluminate,jdbcType=DOUBLE},
+            </if>
+            <if test="record.frequencyupperilluminate != null">
+                FREQUENCYUPPERILLUMINATE = #{record.frequencyupperilluminate,jdbcType=DOUBLE},
+            </if>
+            <if test="record.radarhorizontalbeamwidth != null">
+                RADARHORIZONTALBEAMWIDTH = #{record.radarhorizontalbeamwidth,jdbcType=DOUBLE},
+            </if>
+            <if test="record.radarverticalbeamwidth != null">
+                RADARVERTICALBEAMWIDTH = #{record.radarverticalbeamwidth,jdbcType=DOUBLE},
+            </if>
+            <if test="record.radarsystemnoiselevel != null">
+                RADARSYSTEMNOISELEVEL = #{record.radarsystemnoiselevel,jdbcType=DOUBLE},
+            </if>
+            <if test="record.radarprocessinggainloss != null">
+                RADARPROCESSINGGAINLOSS = #{record.radarprocessinggainloss,jdbcType=DOUBLE},
+            </if>
+            <if test="record.radarpeakpower != null">
+                RADARPEAKPOWER = #{record.radarpeakpower,jdbcType=DOUBLE},
+            </if>
+            <if test="record.radarpulsewidth != null">
+                RADARPULSEWIDTH = #{record.radarpulsewidth,jdbcType=DOUBLE},
+            </if>
+            <if test="record.radarblindtime != null">
+                RADARBLINDTIME = #{record.radarblindtime,jdbcType=DOUBLE},
+            </if>
+            <if test="record.radarprf != null">
+                RADARPRF = #{record.radarprf,jdbcType=INTEGER},
+            </if>
+            <if test="record.radarhorizontalbeamwidthilluminate != null">
+                RADARHORIZONTALBEAMWIDTHILLUMINATE = #{record.radarhorizontalbeamwidthilluminate,jdbcType=DOUBLE},
+            </if>
+            <if test="record.radarverticalbeamwidthilluminate != null">
+                RADARVERTICALBEAMWIDTHILLUMINATE = #{record.radarverticalbeamwidthilluminate,jdbcType=DOUBLE},
+            </if>
+            <if test="record.radarsystemnoiselevelilluminate != null">
+                RADARSYSTEMNOISELEVELILLUMINATE = #{record.radarsystemnoiselevelilluminate,jdbcType=DOUBLE},
+            </if>
+            <if test="record.radarprocessinggainlossilluminate != null">
+                RADARPROCESSINGGAINLOSSILLUMINATE = #{record.radarprocessinggainlossilluminate,jdbcType=DOUBLE},
+            </if>
+            <if test="record.radarpeakpowerilluminate != null">
+                RADARPEAKPOWERILLUMINATE = #{record.radarpeakpowerilluminate,jdbcType=DOUBLE},
+            </if>
+            <if test="record.radarpulsewidthilluminate != null">
+                RADARPULSEWIDTHILLUMINATE = #{record.radarpulsewidthilluminate,jdbcType=DOUBLE},
+            </if>
+            <if test="record.radarblindtimeilluminate != null">
+                RADARBLINDTIMEILLUMINATE = #{record.radarblindtimeilluminate,jdbcType=DOUBLE},
+            </if>
+            <if test="record.radarprfilluminate != null">
+                RADARPRFILLUMINATE = #{record.radarprfilluminate,jdbcType=INTEGER},
+            </if>
+            <if test="record.esmsensitivity != null">
+                ESMSENSITIVITY = #{record.esmsensitivity,jdbcType=DOUBLE},
+            </if>
+            <if test="record.esmsystemloss != null">
+                ESMSYSTEMLOSS = #{record.esmsystemloss,jdbcType=DOUBLE},
+            </if>
+            <if test="record.esmnumberofchannels != null">
+                ESMNUMBEROFCHANNELS = #{record.esmnumberofchannels,jdbcType=DOUBLE},
+            </if>
+            <if test="record.esmpreciseemitterid != null">
+                ESMPRECISEEMITTERID = #{record.esmpreciseemitterid,jdbcType=BIT},
+            </if>
+            <if test="record.ecmgain != null">
+                ECMGAIN = #{record.ecmgain,jdbcType=DOUBLE},
+            </if>
+            <if test="record.ecmpeakpower != null">
+                ECMPEAKPOWER = #{record.ecmpeakpower,jdbcType=DOUBLE},
+            </if>
+            <if test="record.ecmbandwidth != null">
+                ECMBANDWIDTH = #{record.ecmbandwidth,jdbcType=DOUBLE},
+            </if>
+            <if test="record.ecmnumberoftargets != null">
+                ECMNUMBEROFTARGETS = #{record.ecmnumberoftargets,jdbcType=INTEGER},
+            </if>
+            <if test="record.ecmpokreduction != null">
+                ECMPOKREDUCTION = #{record.ecmpokreduction,jdbcType=DOUBLE},
+            </if>
+            <if test="record.sonarsourcelevel != null">
+                SONARSOURCELEVEL = #{record.sonarsourcelevel,jdbcType=DOUBLE},
+            </if>
+            <if test="record.sonarpulselength != null">
+                SONARPULSELENGTH = #{record.sonarpulselength,jdbcType=DOUBLE},
+            </if>
+            <if test="record.sonardirectivityindex != null">
+                SONARDIRECTIVITYINDEX = #{record.sonardirectivityindex,jdbcType=DOUBLE},
+            </if>
+            <if test="record.sonarrecognitiondifferentialactive != null">
+                SONARRECOGNITIONDIFFERENTIALACTIVE = #{record.sonarrecognitiondifferentialactive,jdbcType=DOUBLE},
+            </if>
+            <if test="record.sonarrecognitiondifferentialpassive != null">
+                SONARRECOGNITIONDIFFERENTIALPASSIVE = #{record.sonarrecognitiondifferentialpassive,jdbcType=DOUBLE},
+            </if>
+            <if test="record.sonarsensortomachinerydistance != null">
+                SONARSENSORTOMACHINERYDISTANCE = #{record.sonarsensortomachinerydistance,jdbcType=DOUBLE},
+            </if>
+            <if test="record.sonartowlength != null">
+                SONARTOWLENGTH = #{record.sonartowlength,jdbcType=DOUBLE},
+            </if>
+            <if test="record.sonarminimumdeploymentdepth != null">
+                SONARMINIMUMDEPLOYMENTDEPTH = #{record.sonarminimumdeploymentdepth,jdbcType=DOUBLE},
+            </if>
+            <if test="record.sonarmaximumdeploymentdepth != null">
+                SONARMAXIMUMDEPLOYMENTDEPTH = #{record.sonarmaximumdeploymentdepth,jdbcType=DOUBLE},
+            </if>
+            <if test="record.sonarcznumber != null">
+                SONARCZNUMBER = #{record.sonarcznumber,jdbcType=INTEGER},
+            </if>
+            <if test="record.visualdetectionzoomlevel != null">
+                VISUALDETECTIONZOOMLEVEL = #{record.visualdetectionzoomlevel,jdbcType=DOUBLE} / 1.852,
+            </if>
+            <if test="record.visualclassificationzoomlevel != null">
+                VISUALCLASSIFICATIONZOOMLEVEL = #{record.visualclassificationzoomlevel,jdbcType=DOUBLE} / 1.852,
+            </if>
+            <if test="record.irdetectionzoomlevel != null">
+                IRDETECTIONZOOMLEVEL = #{record.irdetectionzoomlevel,jdbcType=DOUBLE} / 1.852,
+            </if>
+            <if test="record.irclassificationzoomlevel != null">
+                IRCLASSIFICATIONZOOMLEVEL = #{record.irclassificationzoomlevel,jdbcType=DOUBLE} / 1.852,
+            </if>
+            <if test="record.minesweepwidth != null">
+                MINESWEEPWIDTH = #{record.minesweepwidth,jdbcType=INTEGER},
+            </if>
+            <if test="record.minesweepminimumdepth != null">
+                MINESWEEPMINIMUMDEPTH = #{record.minesweepminimumdepth,jdbcType=INTEGER},
+            </if>
+            <if test="record.minesweepmaximumdepth != null">
+                MINESWEEPMAXIMUMDEPTH = #{record.minesweepmaximumdepth,jdbcType=INTEGER},
+            </if>
+            <if test="record.minesweepmaximumspeed != null">
+                MINESWEEPMAXIMUMSPEED = #{record.minesweepmaximumspeed,jdbcType=INTEGER},
+            </if>
+            <if test="record.hypothetical != null">
+                HYPOTHETICAL = #{record.hypothetical,jdbcType=BIT},
+            </if>
+            <if test="record.minimumsignature_radar != null">
+                MINIMUMSIGNATURE_RADAR = #{record.minimumsignature_radar,jdbcType=DOUBLE},
+            </if>
+            <if test="record.minimumsignature_visual != null">
+                MINIMUMSIGNATURE_VISUAL = #{record.minimumsignature_visual,jdbcType=DOUBLE},
+            </if>
+            <if test="record.minimumsignature_ir != null">
+                MINIMUMSIGNATURE_IR = #{record.minimumsignature_ir,jdbcType=DOUBLE},
+            </if>
+            <if test="record.minimumsignature_esm != null">
+                MINIMUMSIGNATURE_ESM = #{record.minimumsignature_esm,jdbcType=DOUBLE},
+            </if>
+            <if test="record.minimumsignature_activesonar != null">
+                MINIMUMSIGNATURE_ACTIVESONAR = #{record.minimumsignature_activesonar,jdbcType=DOUBLE},
+            </if>
+            <if test="record.minimumsignature_passivesonar != null">
+                MINIMUMSIGNATURE_PASSIVESONAR = #{record.minimumsignature_passivesonar,jdbcType=DOUBLE},
+            </if>
+            <if test="record.parentdirid != null">
+                PARENTDIRID = #{record.parentdirid,jdbcType=INTEGER},
+            </if>
+            <if test="record.continuetime != null">
+                CONTINUETIME = #{record.continuetime,jdbcType=INTEGER},
+            </if>
+            <if test="record.reusingcount != null">
+                REUSINGCOUNT = #{record.reusingcount,jdbcType=INTEGER},
+            </if>
+            <if test="record.mindeploydistance != null">
+                MINDEPLOYDISTANCE = #{record.mindeploydistance,jdbcType=DOUBLE} / 1.852,
+            </if>
+            <if test="record.name != null">
+                NAME = #{record.name,jdbcType=LONGVARCHAR},
+            </if>
+            <if test="record.comments != null">
+                COMMENTS = #{record.comments,jdbcType=LONGVARCHAR},
+            </if>
+            <if test="record.blockingzoncoefficient != null">
+                BLOCKINGZONCOEFFICIENT = #{record.blockingzoncoefficient},
+            </if>
+            <if test="record.strongblockingareacoefficient != null">
+                STRONGBLOCKINGAREACOEFFICIENT = #{record.strongblockingareacoefficient},
+            </if>
+            <if test="record.weakblockingareacoefficient != null">
+                WEAKBLOCKINGAREACOEFFICIENT = #{record.weakblockingareacoefficient},
+            </if>
+            <if test="record.updateUser != null" >
+                UPDATE_USER = #{record.updateUser},
+            </if>
+            UPDATE_DATE = now()
+        </set>
+        WHERE GUID = #{record.guid,jdbcType=VARCHAR}
+    </update>
+    <update id="updateCommOverallData" parameterType="com.hsfw.dbmodule.entity.base.DatacommDO">
+        <if test="_databaseId =='dm'">
+            UPDATE DATACOMM
+            <set>
+                <if test="record.id != null and _databaseId =='mysql' ">
+                    ID = #{record.id,jdbcType=INTEGER},
+                </if>
+                <if test="record.type != null">
+                    TYPE = #{record.type,jdbcType=INTEGER},
+                </if>
+                <if test="record.range != null">
+                    RANGE = #{record.range,jdbcType=DOUBLE} / 1.852,
+                </if>
+                <if test="record.channels != null">
+                    CHANNELS = #{record.channels,jdbcType=INTEGER},
+                </if>
+                <if test="record.isoptional != null">
+                    ISOPTIONAL = #{record.isoptional,jdbcType=BIT},
+                </if>
+                <if test="record.weaponlinkrequiressensor != null">
+                    WEAPONLINKREQUIRESSENSOR = #{record.weaponlinkrequiressensor,jdbcType=BIT},
+                </if>
+                <if test="record.hypothetical != null">
+                    HYPOTHETICAL = #{record.hypothetical,jdbcType=BIT},
+                </if>
+                <if test="record.parentdirid != null">
+                    PARENTDIRID = #{record.parentdirid,jdbcType=INTEGER},
+                </if>
+                <if test="record.name != null">
+                    NAME = #{record.name,jdbcType=LONGVARCHAR},
+                </if>
+                <if test="record.comments != null">
+                    COMMENTS = #{record.comments,jdbcType=LONGVARCHAR},
+                </if>
+                <if test="record.halfrangeber != null">
+                    HALFRANGEBER = #{record.halfrangeber},
+                </if>
+                <if test="record.quarterrangeber != null">
+                    "3QUARTERRANGEBER" = #{record.quarterrangeber},
+                </if>
+                <if test="record.halfrangeplr != null">
+                    HALFRANGEPLR = #{record.halfrangeplr},
+                </if>
+                <if test="record.quarterrangeplr != null">
+                    "3QUARTERRANGEPLR" = #{record.quarterrangeplr},
+                </if>
+                <if test="record.bandwidth != null">
+                    BANDWIDTH = #{record.bandwidth},
+                </if>
+                <if test="record.updateUser != null" >
+                    UPDATE_USER = #{record.updateUser},
+                </if>
+                UPDATE_DATE = now()
+            </set>
+            where GUID = #{record.guid,jdbcType=VARCHAR}
+        </if>
+        <if test="_databaseId =='mysql'">
+            update datacomm
+            <set>
+                <if test="record.id != null and _databaseId =='mysql' ">
+                    ID = #{record.id,jdbcType=INTEGER},
+                </if>
+                <if test="record.type != null">
+                    Type = #{record.type,jdbcType=INTEGER},
+                </if>
+                <if test="record.range != null">
+                    `Range` = #{record.range,jdbcType=DOUBLE} / 1.852,
+                </if>
+                <if test="record.channels != null">
+                    Channels = #{record.channels,jdbcType=INTEGER},
+                </if>
+                <if test="record.isoptional != null">
+                    IsOptional = #{record.isoptional,jdbcType=BIT},
+                </if>
+                <if test="record.weaponlinkrequiressensor != null">
+                    WeaponLinkRequiresSensor = #{record.weaponlinkrequiressensor,jdbcType=BIT},
+                </if>
+                <if test="record.hypothetical != null">
+                    Hypothetical = #{record.hypothetical,jdbcType=BIT},
+                </if>
+                <if test="record.parentdirid != null">
+                    ParentDirId = #{record.parentdirid,jdbcType=INTEGER},
+                </if>
+                <if test="record.name != null">
+                    Name = #{record.name,jdbcType=LONGVARCHAR},
+                </if>
+                <if test="record.comments != null">
+                    Comments = #{record.comments,jdbcType=LONGVARCHAR},
+                </if>
+                <if test="record.halfrangeber != null">
+                    halfrangeber = #{record.halfrangeber},
+                </if>
+                <if test="record.quarterrangeber != null">
+                    3Quarterrangeber = #{record.quarterrangeber},
+                </if>
+                <if test="record.halfrangeplr != null">
+                    halfrangeplr = #{record.halfrangeplr},
+                </if>
+                <if test="record.quarterrangeplr != null">
+                    3Quarterrangeplr = #{record.quarterrangeplr},
+                </if>
+                <if test="record.bandwidth != null">
+                    bandwidth = #{record.bandwidth},
+                </if>
+            </set>
+            where GUID = #{record.guid,jdbcType=VARCHAR}
+        </if>
+    </update>
+    <update id="updatePropulsionOverallData" parameterType="com.hsfw.dbmodule.entity.base.DatapropulsionDO">
+        update DATAPROPULSION
+        <set>
+            <if test="record.id != null and _databaseId =='mysql' ">
+                ID = #{record.id,jdbcType=INTEGER},
+            </if>
+            <if test="record.type != null">
+                TYPE = #{record.type,jdbcType=INTEGER},
+            </if>
+            <if test="record.hypothetical != null">
+                HYPOTHETICAL = #{record.hypothetical,jdbcType=BIT},
+            </if>
+            <if test="record.numberofengines != null">
+                NUMBEROFENGINES = #{record.numberofengines,jdbcType=DOUBLE},
+            </if>
+            <if test="record.thrustperenginemilitary != null">
+                THRUSTPERENGINEMILITARY = #{record.thrustperenginemilitary,jdbcType=DOUBLE},
+            </if>
+            <if test="record.thrustperengineafterburner != null">
+                THRUSTPERENGINEAFTERBURNER = #{record.thrustperengineafterburner,jdbcType=DOUBLE},
+            </if>
+            <if test="record.sfcmilitary != null">
+                SFCMILITARY = #{record.sfcmilitary,jdbcType=DOUBLE},
+            </if>
+            <if test="record.sfcafterburner != null">
+                SFCAFTERBURNER = #{record.sfcafterburner,jdbcType=DOUBLE},
+            </if>
+            <if test="record.parentdirid != null">
+                PARENTDIRID = #{record.parentdirid,jdbcType=INTEGER},
+            </if>
+            <if test="record.name != null">
+                NAME = #{record.name,jdbcType=LONGVARCHAR},
+            </if>
+            <if test="record.comments != null">
+                COMMENTS = #{record.comments,jdbcType=LONGVARCHAR},
+            </if>
+            <if test="record.updateUser != null" >
+                UPDATE_USER = #{record.updateUser},
+            </if>
+            UPDATE_DATE = now()
+        </set>
+        where GUID = #{record.guid,jdbcType=VARCHAR}
+    </update>
+    <update id="updateWarheadOverallData" parameterType="com.hsfw.dbmodule.entity.base.DatawarheadDO">
+        update DATAWARHEAD
+        <set>
+            <if test="record.id != null and _databaseId =='mysql' ">
+                ID = #{record.id,jdbcType=INTEGER},
+            </if>
+            <if test="record.type != null">
+                TYPE = #{record.type,jdbcType=INTEGER},
+            </if>
+            <if test="record.damagepoints != null">
+                DAMAGEPOINTS = #{record.damagepoints,jdbcType=DOUBLE},
+            </if>
+            <if test="record.damagepointsguid != null">
+                DAMAGEPOINTSGUID = #{record.damagepointsguid,jdbcType=VARCHAR},
+            </if>
+            <if test="record.projectilecaliber != null">
+                PROJECTILECALIBER = #{record.projectilecaliber,jdbcType=INTEGER},
+            </if>
+            <if test="record.explosivestype != null">
+                EXPLOSIVESTYPE = #{record.explosivestype,jdbcType=INTEGER},
+            </if>
+            <if test="record.explosivesweight != null">
+                EXPLOSIVESWEIGHT = #{record.explosivesweight,jdbcType=DOUBLE},
+            </if>
+            <if test="record.numberofwarheads != null">
+                NUMBEROFWARHEADS = #{record.numberofwarheads,jdbcType=INTEGER},
+            </if>
+            <if test="record.clusterbombdispersionarealength != null">
+                CLUSTERBOMBDISPERSIONAREALENGTH = #{record.clusterbombdispersionarealength,jdbcType=INTEGER},
+            </if>
+            <if test="record.clusterbombdispersionareawidth != null">
+                CLUSTERBOMBDISPERSIONAREAWIDTH = #{record.clusterbombdispersionareawidth,jdbcType=INTEGER},
+            </if>
+            <if test="record.hypothetical != null">
+                HYPOTHETICAL = #{record.hypothetical,jdbcType=BIT},
+            </if>
+            <if test="record.parentdirid != null">
+                PARENTDIRID = #{record.parentdirid,jdbcType=INTEGER},
+            </if>
+            <if test="record.name != null">
+                NAME = #{record.name,jdbcType=LONGVARCHAR},
+            </if>
+            <if test="record.comments != null">
+                COMMENTS = #{record.comments,jdbcType=LONGVARCHAR},
+            </if>
+            <if test="record.updateUser != null" >
+                UPDATE_USER = #{record.updateUser},
+            </if>
+            UPDATE_DATE = now()
+        </set>
+        where GUID = #{record.guid,jdbcType=VARCHAR}
+    </update>
+    <update id="updateMagazineOverallData" parameterType="com.hsfw.dbmodule.entity.base.DatamagazineDO">
+        update DATAMAGAZINE
+        <set>
+            <if test="record.id != null and _databaseId =='mysql' ">
+                ID = #{record.id,jdbcType=INTEGER},
+            </if>
+            <if test="record.armorgeneral != null">
+                ARMORGENERAL = #{record.armorgeneral,jdbcType=INTEGER},
+            </if>
+            <if test="record.rof != null">
+                ROF = #{record.rof,jdbcType=INTEGER},
+            </if>
+            <if test="record.capacity != null">
+                CAPACITY = #{record.capacity,jdbcType=INTEGER},
+            </if>
+            <if test="record.aviationmagazine != null">
+                AVIATIONMAGAZINE = #{record.aviationmagazine,jdbcType=BIT},
+            </if>
+            <if test="record.hypothetical != null">
+                HYPOTHETICAL = #{record.hypothetical,jdbcType=BIT},
+            </if>
+            <if test="record.parentdirid != null">
+                PARENTDIRID = #{record.parentdirid,jdbcType=INTEGER},
+            </if>
+            <if test="record.name != null">
+                NAME = #{record.name,jdbcType=LONGVARCHAR},
+            </if>
+            <if test="record.comments != null">
+                COMMENTS = #{record.comments,jdbcType=LONGVARCHAR},
+            </if>
+            <if test="record.updateUser != null" >
+                UPDATE_USER = #{record.updateUser},
+            </if>
+            UPDATE_DATE = now()
+        </set>
+        where GUID = #{record.guid,jdbcType=VARCHAR}
+    </update>
+    <update id="updateLoadoutOverallData" parameterType="com.hsfw.dbmodule.entity.base.DataloadoutDO">
+        update DATALOADOUT
+        <set>
+            <if test="record.id != null and _databaseId =='mysql' ">
+                ID = #{record.id,jdbcType=INTEGER},
+            </if>
+            <if test="record.rof != null">
+                ROF = #{record.rof,jdbcType=INTEGER},
+            </if>
+            <if test="record.capacity != null">
+                CAPACITY = #{record.capacity,jdbcType=INTEGER},
+            </if>
+            <if test="record.readytime != null">
+                READYTIME = #{record.readytime,jdbcType=INTEGER},
+            </if>
+            <if test="record.readytime_sustained != null">
+                READYTIME_SUSTAINED = #{record.readytime_sustained,jdbcType=INTEGER},
+            </if>
+            <if test="record.loadoutrole != null">
+                LOADOUTROLE = #{record.loadoutrole,jdbcType=INTEGER},
+            </if>
+            <if test="record.timeofday != null">
+                TIMEOFDAY = #{record.timeofday,jdbcType=INTEGER},
+            </if>
+            <if test="record.weather != null">
+                WEATHER = #{record.weather,jdbcType=INTEGER},
+            </if>
+            <if test="record.payloadweightdragmodifier != null">
+                PAYLOADWEIGHTDRAGMODIFIER = #{record.payloadweightdragmodifier,jdbcType=DOUBLE},
+            </if>
+            <if test="record.defaultcombatradius != null">
+                DEFAULTCOMBATRADIUS = #{record.defaultcombatradius,jdbcType=DOUBLE} / 1.852,
+            </if>
+            <if test="record.defaulttimeonstation != null">
+                DEFAULTTIMEONSTATION = #{record.defaulttimeonstation,jdbcType=INTEGER},
+            </if>
+            <if test="record.defaultmissionprofile != null">
+                DEFAULTMISSIONPROFILE = #{record.defaultmissionprofile,jdbcType=INTEGER},
+            </if>
+            <if test="record.defaultmissionprofileguid != null">
+                DEFAULTMISSIONPROFILEGUID = #{record.defaultmissionprofileguid},
+            </if>
+            <if test="record.requiresbuddyillumination != null">
+                REQUIRESBUDDYILLUMINATION = #{record.requiresbuddyillumination,jdbcType=BIT},
+            </if>
+            <if test="record.hypothetical != null">
+                HYPOTHETICAL = #{record.hypothetical,jdbcType=BIT},
+            </if>
+            <if test="record.quickturnaround != null">
+                QUICKTURNAROUND = #{record.quickturnaround,jdbcType=BIT},
+            </if>
+            <if test="record.quickturnaround_readytime != null">
+                QUICKTURNAROUND_READYTIME = #{record.quickturnaround_readytime,jdbcType=INTEGER},
+            </if>
+            <if test="record.quickturnaround_maxsorties != null">
+                QUICKTURNAROUND_MAXSORTIES = #{record.quickturnaround_maxsorties,jdbcType=INTEGER},
+            </if>
+            <if test="record.quickturnaround_additionaltimepenalty != null">
+                QUICKTURNAROUND_ADDITIONALTIMEPENALTY = #{record.quickturnaround_additionaltimepenalty,jdbcType=INTEGER},
+            </if>
+            <if test="record.quickturnaround_airbornetime != null">
+                QUICKTURNAROUND_AIRBORNETIME = #{record.quickturnaround_airbornetime,jdbcType=INTEGER},
+            </if>
+            <if test="record.quickturnaround_timeofday != null">
+                QUICKTURNAROUND_TIMEOFDAY = #{record.quickturnaround_timeofday,jdbcType=INTEGER},
+            </if>
+            <if test="record.winchestershotgun != null">
+                WINCHESTERSHOTGUN = #{record.winchestershotgun,jdbcType=INTEGER},
+            </if>
+            <if test="record.cargo_type != null">
+                CARGO_TYPE = #{record.cargo_type,jdbcType=INTEGER},
+            </if>
+            <if test="record.cargo_mass != null">
+                CARGO_MASS = #{record.cargo_mass,jdbcType=DOUBLE},
+            </if>
+            <if test="record.cargo_area != null">
+                CARGO_AREA = #{record.cargo_area,jdbcType=DOUBLE},
+            </if>
+            <if test="record.cargo_crew != null">
+                CARGO_CREW = #{record.cargo_crew,jdbcType=DOUBLE},
+            </if>
+            <if test="record.cargo_paradropcapable != null">
+                CARGO_PARADROPCAPABLE = #{record.cargo_paradropcapable,jdbcType=BIT},
+            </if>
+            <if test="record.cargo_volume != null">
+                CARGO_VOLUME = #{record.cargo_volume,jdbcType=INTEGER},
+            </if>
+            <if test="record.parentdirid != null">
+                PARENTDIRID = #{record.parentdirid,jdbcType=INTEGER},
+            </if>
+            <if test="record.name != null">
+                NAME = #{record.name,jdbcType=LONGVARCHAR},
+            </if>
+            <if test="record.comments != null">
+                COMMENTS = #{record.comments,jdbcType=LONGVARCHAR},
+            </if>
+            <if test="record.updateUser != null" >
+                UPDATE_USER = #{record.updateUser},
+            </if>
+            UPDATE_DATE = now()
+        </set>
+        where GUID = #{record.guid,jdbcType=VARCHAR}
+    </update>
+    <update id="updateMountOverallData" parameterType="com.hsfw.dbmodule.entity.base.DatamountDO">
+        UPDATE DATAMOUNT
+        <set>
+            <if test="record.id != null and _databaseId =='mysql' ">
+                ID = #{record.id,jdbcType=INTEGER},
+            </if>
+            <if test="record.armorgeneral != null">
+                ARMORGENERAL = #{record.armorgeneral,jdbcType=INTEGER},
+            </if>
+            <if test="record.rof != null">
+                ROF = #{record.rof,jdbcType=INTEGER},
+            </if>
+            <if test="record.capacity != null">
+                CAPACITY = #{record.capacity,jdbcType=INTEGER},
+            </if>
+            <if test="record.magazinerof != null">
+                MAGAZINEROF = #{record.magazinerof,jdbcType=INTEGER},
+            </if>
+            <if test="record.magazinecapacity != null">
+                MAGAZINECAPACITY = #{record.magazinecapacity,jdbcType=INTEGER},
+            </if>
+            <if test="record.damagepoints != null">
+                DAMAGEPOINTS = #{record.damagepoints,jdbcType=DOUBLE},
+            </if>
+            <if test="record.logistic != null">
+                LOGISTIC = #{record.logistic,jdbcType=BIT},
+            </if>
+            <if test="record.reservetarget != null">
+                RESERVETARGET = #{record.reservetarget,jdbcType=BIT},
+            </if>
+            <if test="record.canhotreload != null">
+                CANHOTRELOAD = #{record.canhotreload,jdbcType=BIT},
+            </if>
+            <if test="record.availability != null">
+                AVAILABILITY = #{record.availability,jdbcType=INTEGER},
+            </if>
+            <if test="record.trainable != null">
+                TRAINABLE = #{record.trainable,jdbcType=BIT},
+            </if>
+            <if test="record.autonomous != null">
+                AUTONOMOUS = #{record.autonomous,jdbcType=BIT},
+            </if>
+            <if test="record.localcontrol != null">
+                LOCALCONTROL = #{record.localcontrol,jdbcType=BIT},
+            </if>
+            <if test="record.hypothetical != null">
+                HYPOTHETICAL = #{record.hypothetical,jdbcType=BIT},
+            </if>
+            <if test="record.cargo_type != null">
+                CARGO_TYPE = #{record.cargo_type,jdbcType=INTEGER},
+            </if>
+            <if test="record.cargo_mass != null">
+                CARGO_MASS = #{record.cargo_mass,jdbcType=DOUBLE},
+            </if>
+            <if test="record.cargo_area != null">
+                CARGO_AREA = #{record.cargo_area,jdbcType=DOUBLE},
+            </if>
+            <if test="record.cargo_crew != null">
+                CARGO_CREW = #{record.cargo_crew,jdbcType=DOUBLE},
+            </if>
+            <if test="record.cargo_paradropcapable != null">
+                CARGO_PARADROPCAPABLE = #{record.cargo_paradropcapable,jdbcType=BIT},
+            </if>
+            <if test="record.mobileunitcategory != null">
+                MOBILEUNITCATEGORY = #{record.mobileunitcategory,jdbcType=INTEGER},
+            </if>
+            <if test="record.parentdirid != null">
+                PARENTDIRID = #{record.parentdirid,jdbcType=INTEGER},
+            </if>
+            <if test="record.name != null">
+                NAME = #{record.name,jdbcType=LONGVARCHAR},
+            </if>
+            <if test="record.comments != null">
+                COMMENTS = #{record.comments,jdbcType=LONGVARCHAR},
+            </if>
+            <if test="record.updateUser != null" >
+                UPDATE_USER = #{record.updateUser},
+            </if>
+            UPDATE_DATE = now()
+        </set>
+        where GUID = #{record.guid,jdbcType=VARCHAR}
+    </update>
+    <update id="updateSatelliteorbitOverallData" parameterType="com.hsfw.dbmodule.entity.base.DatasatelliteorbitsDO">
+        update DATASATELLITEORBITS
+        <set>
+            <if test="record.id != null and _databaseId =='mysql' ">
+                ID = #{record.id,jdbcType=INTEGER},
+            </if>
+            <if test="record.orbitnumber != null">
+                ORBITNUMBER = #{record.orbitnumber,jdbcType=INTEGER},
+            </if>
+            <if test="record.launchdate != null">
+                LAUNCHDATE = #{record.launchdate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="record.commissioningdate != null">
+                COMMISSIONINGDATE = #{record.commissioningdate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="record.decommissioningdate != null">
+                DECOMMISSIONINGDATE = #{record.decommissioningdate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="record.deorbitingdate != null">
+                DEORBITINGDATE = #{record.deorbitingdate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="record.satellitenumber != null">
+                SATELLITENUMBER = #{record.satellitenumber,jdbcType=DOUBLE},
+            </if>
+            <if test="record.epochyear != null">
+                EPOCHYEAR = #{record.epochyear,jdbcType=DOUBLE},
+            </if>
+            <if test="record.epochday != null">
+                EPOCHDAY = #{record.epochday,jdbcType=DOUBLE},
+            </if>
+            <if test="record.bstar != null">
+                BSTAR = #{record.bstar,jdbcType=DOUBLE},
+            </if>
+            <if test="record.elementnumber != null">
+                ELEMENTNUMBER = #{record.elementnumber,jdbcType=DOUBLE},
+            </if>
+            <if test="record.inclination != null">
+                INCLINATION = #{record.inclination,jdbcType=DOUBLE},
+            </if>
+            <if test="record.rightascensionoftheascendingnode != null">
+                RIGHTASCENSIONOFTHEASCENDINGNODE = #{record.rightascensionoftheascendingnode,jdbcType=DOUBLE},
+            </if>
+            <if test="record.eccentricity != null">
+                ECCENTRICITY = #{record.eccentricity,jdbcType=DOUBLE},
+            </if>
+            <if test="record.argumentofperigee != null">
+                ARGUMENTOFPERIGEE = #{record.argumentofperigee,jdbcType=DOUBLE},
+            </if>
+            <if test="record.meananomaly != null">
+                MEANANOMALY = #{record.meananomaly,jdbcType=DOUBLE},
+            </if>
+            <if test="record.meanmotion != null">
+                MEANMOTION = #{record.meanmotion,jdbcType=DOUBLE},
+            </if>
+            <if test="record.revolutionnumberatepoch != null">
+                REVOLUTIONNUMBERATEPOCH = #{record.revolutionnumberatepoch,jdbcType=DOUBLE},
+            </if>
+            <if test="record.perigee != null">
+                PERIGEE = #{record.perigee,jdbcType=DOUBLE} / 1.852,
+            </if>
+            <if test="record.apogee != null">
+                APOGEE = #{record.apogee,jdbcType=DOUBLE} / 1.852,
+            </if>
+            <if test="record.orbitalperiod != null">
+                ORBITALPERIOD = #{record.orbitalperiod,jdbcType=DOUBLE},
+            </if>
+            <if test="record.plane != null">
+                PLANE = #{record.plane,jdbcType=INTEGER},
+            </if>
+            <if test="record.operational != null">
+                OPERATIONAL = #{record.operational,jdbcType=BIT},
+            </if>
+            <if test="record.missonid != null">
+                MISSONID = #{record.missonid,jdbcType=LONGVARCHAR},
+            </if>
+            <if test="record.missonname != null">
+                MISSONNAME = #{record.missonname,jdbcType=LONGVARCHAR},
+            </if>
+            <if test="record.internationaldesignator1 != null">
+                INTERNATIONALDESIGNATOR1 = #{record.internationaldesignator1,jdbcType=LONGVARCHAR},
+            </if>
+            <if test="record.internationaldesignator2 != null">
+                INTERNATIONALDESIGNATOR2 = #{record.internationaldesignator2,jdbcType=LONGVARCHAR},
+            </if>
+            <if test="record.internationaldesignator3 != null">
+                INTERNATIONALDESIGNATOR3 = #{record.internationaldesignator3,jdbcType=LONGVARCHAR},
+            </if>
+            <if test="record.firsttimederivativeofthemeanmotiondividedbytwo != null">
+                FIRSTTIMEDERIVATIVEOFTHEMEANMOTIONDIVIDEDBYTWO = #{record.firsttimederivativeofthemeanmotiondividedbytwo,jdbcType=LONGVARCHAR},
+            </if>
+            <if test="record.secondtimederivativeofthemeanmotiondividedbysix != null">
+                SECONDTIMEDERIVATIVEOFTHEMEANMOTIONDIVIDEDBYSIX = #{record.secondtimederivativeofthemeanmotiondividedbysix,jdbcType=LONGVARCHAR},
+            </if>
+            <if test="record.comments != null">
+                COMMENTS = #{record.comments,jdbcType=LONGVARCHAR},
+            </if>
+            <if test="record.tle != null">
+                TLE = #{record.tle,jdbcType=LONGVARCHAR},
+            </if>
+            <if test="record.internationalnumber != null">
+                INTERNATIONALNUMBER = #{record.internationalnumber,jdbcType=VARCHAR},
+            </if>
+            <if test="record.satellitecode != null">
+                SATELLITECODE = #{record.satellitecode,jdbcType=VARCHAR},
+            </if>
+            <if test="record.updateUser != null" >
+                UPDATE_USER = #{record.updateUser},
+            </if>
+            UPDATE_DATE = now()
+        </set>
+        where GUID = #{record.guid,jdbcType=VARCHAR}
+        and COMPONENTNUMBER = #{record.componentnumber,jdbcType=INTEGER}
+    </update>
+    <update id="updateMissionProfileOverallData" parameterType="com.hsfw.dbmodule.entity.base.EnumloadoutmissionprofileDO">
+        <if test="_databaseId =='dm'">
+            update ENUMLOADOUTMISSIONPROFILE
+            <set>
+                <if test="formuptime != null">
+                    FORMUPTIME = #{formuptime,jdbcType=DOUBLE},
+                </if>
+                <if test="formupaltitude != null">
+                    FORMUPALTITUDE = #{formupaltitude,jdbcType=DOUBLE} / 0.3048,
+                </if>
+                <if test="cruisealtitudeingress != null">
+                    CRUISEALTITUDEINGRESS = #{cruisealtitudeingress,jdbcType=DOUBLE} / 0.3048,
+                </if>
+                <if test="cruisealtitudeingressterrainfollowing != null">
+                    CRUISEALTITUDEINGRESSTERRAINFOLLOWING = #{cruisealtitudeingressterrainfollowing,jdbcType=BIT},
+                </if>
+                <if test="cruisealtitudeegress != null">
+                    CRUISEALTITUDEEGRESS = #{cruisealtitudeegress,jdbcType=DOUBLE} / 0.3048,
+                </if>
+                <if test="cruisealtitudeegressterrainfollowing != null">
+                    CRUISEALTITUDEEGRESSTERRAINFOLLOWING = #{cruisealtitudeegressterrainfollowing,jdbcType=BIT},
+                </if>
+                <if test="cruisethrottlesettingingress != null">
+                    CRUISETHROTTLESETTINGINGRESS = #{cruisethrottlesettingingress,jdbcType=DOUBLE},
+                </if>
+                <if test="cruisethrottlesettingegress != null">
+                    CRUISETHROTTLESETTINGEGRESS = #{cruisethrottlesettingegress,jdbcType=DOUBLE},
+                </if>
+                <if test="cruiseonewayonly != null">
+                    CRUISEONEWAYONLY = #{cruiseonewayonly,jdbcType=BIT},
+                </if>
+                <if test="cruiseatoptimumaltitude != null">
+                    CRUISEATOPTIMUMALTITUDE = #{cruiseatoptimumaltitude,jdbcType=BIT},
+                </if>
+                <if test="attackaltitudeegress != null">
+                    ATTACKALTITUDEEGRESS = #{attackaltitudeegress,jdbcType=DOUBLE} / 0.3048,
+                </if>
+                <if test="attackaltitudeegressterrainfollowing != null">
+                    ATTACKALTITUDEEGRESSTERRAINFOLLOWING = #{attackaltitudeegressterrainfollowing,jdbcType=BIT},
+                </if>
+                <if test="attackaltitudeingress != null">
+                    ATTACKALTITUDEINGRESS = #{attackaltitudeingress,jdbcType=DOUBLE} / 0.3048,
+                </if>
+                <if test="attackaltitudeingressterrainfollowing != null">
+                    ATTACKALTITUDEINGRESSTERRAINFOLLOWING = #{attackaltitudeingressterrainfollowing,jdbcType=BIT},
+                </if>
+                <if test="attackthrottlesetting != null">
+                    ATTACKTHROTTLESETTING = #{attackthrottlesetting,jdbcType=DOUBLE},
+                </if>
+                <if test="attackdistanceingress != null">
+                    ATTACKDISTANCEINGRESS = #{attackdistanceingress,jdbcType=DOUBLE} / 1.852,
+                </if>
+                <if test="attackdistanceegress != null">
+                    ATTACKDISTANCEEGRESS = #{attackdistanceegress,jdbcType=DOUBLE} / 1.852,
+                </if>
+                <if test="dropbombsatmaxrange != null">
+                    DROPBOMBSATMAXRANGE = #{dropbombsatmaxrange,jdbcType=BIT},
+                </if>
+                <if test="stationaltitude != null">
+                    STATIONALTITUDE = #{stationaltitude,jdbcType=DOUBLE} / 0.3048,
+                </if>
+                <if test="stationaltitudeterrainfollowing != null">
+                    STATIONALTITUDETERRAINFOLLOWING = #{stationaltitudeterrainfollowing,jdbcType=BIT},
+                </if>
+                <if test="stationthrottlesetting != null">
+                    STATIONTHROTTLESETTING = #{stationthrottlesetting,jdbcType=DOUBLE},
+                </if>
+                <if test="combataltitude != null">
+                    COMBATALTITUDE = #{combataltitude,jdbcType=DOUBLE} / 0.3048,
+                </if>
+                <if test="combatthrottlesetting != null">
+                    COMBATTHROTTLESETTING = #{combatthrottlesetting,jdbcType=DOUBLE},
+                </if>
+                <if test="combatduration != null">
+                    COMBATDURATION = #{combatduration,jdbcType=DOUBLE},
+                </if>
+                <if test="reservepercentage != null">
+                    RESERVEPERCENTAGE = #{reservepercentage,jdbcType=DOUBLE},
+                </if>
+                <if test="reserveloitertime != null">
+                    RESERVELOITERTIME = #{reserveloitertime,jdbcType=DOUBLE},
+                </if>
+                <if test="reserveloiteraltitude != null">
+                    RESERVELOITERALTITUDE = #{reserveloiteraltitude,jdbcType=DOUBLE} / 0.3048,
+                </if>
+                <if test="description != null">
+                    DESCRIPTION = #{description,jdbcType=LONGVARCHAR},
+                </if>
+                <if test="comment != null">
+                    "COMMENT" = #{comment,jdbcType=LONGVARCHAR},
+                </if>
+                <if test="updateUser != null" >
+                    UPDATE_USER = #{updateUser},
+                </if>
+                UPDATE_DATE = now()
+            </set>
+            where GUID = #{guid}
+        </if>
+        <if test="_databaseId =='mysql'">
+            update enumloadoutmissionprofile
+            <set>
+                <if test="formuptime != null">
+                    FormUpTime = #{formuptime,jdbcType=DOUBLE},
+                </if>
+                <if test="formupaltitude != null">
+                    FormUpAltitude = #{formupaltitude,jdbcType=DOUBLE} / 0.3048,
+                </if>
+                <if test="cruisealtitudeingress != null">
+                    CruiseAltitudeIngress = #{cruisealtitudeingress,jdbcType=DOUBLE} / 0.3048,
+                </if>
+                <if test="cruisealtitudeingressterrainfollowing != null">
+                    CruiseAltitudeIngressTerrainFollowing = #{cruisealtitudeingressterrainfollowing,jdbcType=BIT},
+                </if>
+                <if test="cruisealtitudeegress != null">
+                    CruiseAltitudeEgress = #{cruisealtitudeegress,jdbcType=DOUBLE} / 0.3048,
+                </if>
+                <if test="cruisealtitudeegressterrainfollowing != null">
+                    CruiseAltitudeEgressTerrainFollowing = #{cruisealtitudeegressterrainfollowing,jdbcType=BIT},
+                </if>
+                <if test="cruisethrottlesettingingress != null">
+                    CruiseThrottleSettingIngress = #{cruisethrottlesettingingress,jdbcType=DOUBLE},
+                </if>
+                <if test="cruisethrottlesettingegress != null">
+                    CruiseThrottleSettingEgress = #{cruisethrottlesettingegress,jdbcType=DOUBLE},
+                </if>
+                <if test="cruiseonewayonly != null">
+                    CruiseOneWayOnly = #{cruiseonewayonly,jdbcType=BIT},
+                </if>
+                <if test="cruiseatoptimumaltitude != null">
+                    CruiseAtOptimumAltitude = #{cruiseatoptimumaltitude,jdbcType=BIT},
+                </if>
+                <if test="attackaltitudeegress != null">
+                    AttackAltitudeEgress = #{attackaltitudeegress,jdbcType=DOUBLE} / 0.3048,
+                </if>
+                <if test="attackaltitudeegressterrainfollowing != null">
+                    AttackAltitudeEgressTerrainFollowing = #{attackaltitudeegressterrainfollowing,jdbcType=BIT},
+                </if>
+                <if test="attackaltitudeingress != null">
+                    AttackAltitudeIngress = #{attackaltitudeingress,jdbcType=DOUBLE} / 0.3048,
+                </if>
+                <if test="attackaltitudeingressterrainfollowing != null">
+                    AttackAltitudeIngressTerrainFollowing = #{attackaltitudeingressterrainfollowing,jdbcType=BIT},
+                </if>
+                <if test="attackthrottlesetting != null">
+                    AttackThrottleSetting = #{attackthrottlesetting,jdbcType=DOUBLE},
+                </if>
+                <if test="attackdistanceingress != null">
+                    AttackDistanceIngress = #{attackdistanceingress,jdbcType=DOUBLE} / 1.852,
+                </if>
+                <if test="attackdistanceegress != null">
+                    AttackDistanceEgress = #{attackdistanceegress,jdbcType=DOUBLE} / 1.852,
+                </if>
+                <if test="dropbombsatmaxrange != null">
+                    DropBombsAtMaxRange = #{dropbombsatmaxrange,jdbcType=BIT},
+                </if>
+                <if test="stationaltitude != null">
+                    StationAltitude = #{stationaltitude,jdbcType=DOUBLE} / 0.3048,
+                </if>
+                <if test="stationaltitudeterrainfollowing != null">
+                    StationAltitudeTerrainFollowing = #{stationaltitudeterrainfollowing,jdbcType=BIT},
+                </if>
+                <if test="stationthrottlesetting != null">
+                    StationThrottleSetting = #{stationthrottlesetting,jdbcType=DOUBLE},
+                </if>
+                <if test="combataltitude != null">
+                    CombatAltitude = #{combataltitude,jdbcType=DOUBLE} / 0.3048,
+                </if>
+                <if test="combatthrottlesetting != null">
+                    CombatThrottleSetting = #{combatthrottlesetting,jdbcType=DOUBLE},
+                </if>
+                <if test="combatduration != null">
+                    CombatDuration = #{combatduration,jdbcType=DOUBLE},
+                </if>
+                <if test="reservepercentage != null">
+                    ReservePercentage = #{reservepercentage,jdbcType=DOUBLE},
+                </if>
+                <if test="reserveloitertime != null">
+                    ReserveLoiterTime = #{reserveloitertime,jdbcType=DOUBLE},
+                </if>
+                <if test="reserveloiteraltitude != null">
+                    ReserveLoiterAltitude = #{reserveloiteraltitude,jdbcType=DOUBLE} / 0.3048,
+                </if>
+                <if test="description != null">
+                    Description = #{description,jdbcType=LONGVARCHAR},
+                </if>
+                <if test="comment != null">
+                    `Comment` = #{comment,jdbcType=LONGVARCHAR},
+                </if>
+                <if test="updateUser != null" >
+                    update_user = #{updateUser},
+                </if>
+                update_date = now()
+            </set>
+            where GUID = #{guid}
+        </if>
+    </update>
+
+    <update id="updateImageByGuid">
+        <if test="_databaseId =='dm' and image !=null and image !='' ">
+            update ${tableName}
+            set IMAGE = #{image},UPDATE_USER =#{userId},UPDATE_DATE = now()
+            where GUID = #{guid}
+        </if>
+        <if test="_databaseId =='mysql'">
+            update ${tableName}
+            set Image = #{image},update_user =#{userId},update_date = now()
+            where GUID = #{guid}
+        </if>
+    </update>
+    <update id="updateImageById">
+        <if test="_databaseId =='dm' and image !=null and image !='' ">
+            update ${tableName}
+            set IMAGE = #{image},UPDATE_USER =#{userId},UPDATE_DATE = now()
+            where ID = #{id}
+        </if>
+        <if test="_databaseId =='mysql'">
+            update ${tableName}
+                set Image = #{image},update_user =#{userId},update_date = now()
+            where id = #{id}
+        </if>
+    </update>
+
+    <update id="updateSensorComponentData" parameterType="com.hsfw.dbmodule.entity.base.SensorComponentDO">
+        update ${tableName}
+        <set>
+            <if test="record.id != null and _databaseId =='mysql' ">
+                ID = #{record.id,jdbcType=INTEGER},
+            </if>
+            <if test="record.componentid != null">
+                COMPONENTID = #{record.componentid,jdbcType=INTEGER},
+            </if>
+            <if test="record.componentguid != null">
+                COMPONENTGUID = #{record.componentguid,jdbcType=VARCHAR},
+            </if>
+            <if test="record.sb1 != null">
+                SB1 = #{record.sb1,jdbcType=BIT},
+            </if>
+            <if test="record.sb2 != null">
+                SB2 = #{record.sb2,jdbcType=BIT},
+            </if>
+            <if test="record.smf1 != null">
+                SMF1 = #{record.smf1,jdbcType=BIT},
+            </if>
+            <if test="record.smf2 != null">
+                SMF2 = #{record.smf2,jdbcType=BIT},
+            </if>
+            <if test="record.sma1 != null">
+                SMA1 = #{record.sma1,jdbcType=BIT},
+            </if>
+            <if test="record.sma2 != null">
+                SMA2 = #{record.sma2,jdbcType=BIT},
+            </if>
+            <if test="record.ss1 != null">
+                SS1 = #{record.ss1,jdbcType=BIT},
+            </if>
+            <if test="record.ss2 != null">
+                SS2 = #{record.ss2,jdbcType=BIT},
+            </if>
+            <if test="record.pb1 != null">
+                PB1 = #{record.pb1,jdbcType=BIT},
+            </if>
+            <if test="record.pb2 != null">
+                PB2 = #{record.pb2,jdbcType=BIT},
+            </if>
+            <if test="record.pmf1 != null">
+                PMF1 = #{record.pmf1,jdbcType=BIT},
+            </if>
+            <if test="record.pmf2 != null">
+                PMF2 = #{record.pmf2,jdbcType=BIT},
+            </if>
+            <if test="record.pma1 != null">
+                PMA1 = #{record.pma1,jdbcType=BIT},
+            </if>
+            <if test="record.pma2 != null">
+                PMA2 = #{record.pma2,jdbcType=BIT},
+            </if>
+            <if test="record.ps1 != null">
+                PS1 = #{record.ps1,jdbcType=BIT},
+            </if>
+            <if test="record.ps2 != null">
+                PS2 = #{record.ps2,jdbcType=BIT},
+            </if>
+            <if test="record.sb1max != null">
+                SB1Max = #{record.sb1max,jdbcType=BIT},
+            </if>
+            <if test="record.sb2max != null">
+                SB2Max = #{record.sb2max,jdbcType=BIT},
+            </if>
+            <if test="record.smf1max != null">
+                SMF1Max = #{record.smf1max,jdbcType=BIT},
+            </if>
+            <if test="record.smf2max != null">
+                SMF2Max = #{record.smf2max,jdbcType=BIT},
+            </if>
+            <if test="record.sma1max != null">
+                SMA1Max = #{record.sma1max,jdbcType=BIT},
+            </if>
+            <if test="record.sma2max != null">
+                SMA2Max = #{record.sma2max,jdbcType=BIT},
+            </if>
+            <if test="record.ss1max != null">
+                SS1Max = #{record.ss1max,jdbcType=BIT},
+            </if>
+            <if test="record.ss2max != null">
+                SS2Max = #{record.ss2max,jdbcType=BIT},
+            </if>
+            <if test="record.pb1max != null">
+                PB1Max = #{record.pb1max,jdbcType=BIT},
+            </if>
+            <if test="record.pb2max != null">
+                PB2Max = #{record.pb2max,jdbcType=BIT},
+            </if>
+            <if test="record.pmf1max != null">
+                PMF1Max = #{record.pmf1max,jdbcType=BIT},
+            </if>
+            <if test="record.pmf2max != null">
+                PMF2Max = #{record.pmf2max,jdbcType=BIT},
+            </if>
+            <if test="record.pma1max != null">
+                PMA1Max = #{record.pma1max,jdbcType=BIT},
+            </if>
+            <if test="record.pma2max != null">
+                PMA2Max = #{record.pma2max,jdbcType=BIT},
+            </if>
+            <if test="record.ps1max != null">
+                PS1Max = #{record.ps1max,jdbcType=BIT},
+            </if>
+            <if test="record.ps2max != null">
+                PS2Max = #{record.ps2max,jdbcType=BIT},
+            </if>
+            <if test="record.dpa1 != null">
+                DPA1 = #{record.dpa1,jdbcType=BIT},
+            </if>
+            <if test="record.dpa2 != null">
+                DPA2 = #{record.dpa2,jdbcType=BIT},
+            </if>
+            <if test="record.dpa3 != null">
+                DPA3 = #{record.dpa3,jdbcType=BIT},
+            </if>
+            <if test="record.dpa4 != null">
+                DPA4 = #{record.dpa4,jdbcType=BIT},
+            </if>
+            <if test="record.dpa5 != null">
+                DPA5 = #{record.dpa5,jdbcType=BIT},
+            </if>
+            <if test="record.dpa6 != null">
+                DPA6 = #{record.dpa6,jdbcType=BIT},
+            </if>
+            <if test="record.dpa7 != null">
+                DPA7 = #{record.dpa7,jdbcType=BIT},
+            </if>
+            <if test="record.dpa8 != null">
+                DPA8 = #{record.dpa8,jdbcType=BIT},
+            </if>
+            <if test="record.tpa1 != null">
+                TPA1 = #{record.tpa1,jdbcType=BIT},
+            </if>
+            <if test="record.tpa2 != null">
+                TPA2 = #{record.tpa2,jdbcType=BIT},
+            </if>
+            <if test="record.tpa3 != null">
+                TPA3 = #{record.tpa3,jdbcType=BIT},
+            </if>
+            <if test="record.tpa4 != null">
+                TPA4 = #{record.tpa4,jdbcType=BIT},
+            </if>
+            <if test="record.tpa5 != null">
+                TPA5 = #{record.tpa5,jdbcType=BIT},
+            </if>
+            <if test="record.tpa6 != null">
+                TPA6 = #{record.tpa6,jdbcType=BIT},
+            </if>
+            <if test="record.tpa7 != null">
+                TPA7 = #{record.tpa7,jdbcType=BIT},
+            </if>
+            <if test="record.tpa8 != null">
+                TPA8 = #{record.tpa8,jdbcType=BIT},
+            </if>
+            <if test="record.updateUser != null">
+                UPDATE_USER = #{record.updateUser},
+            </if>
+            UPDATE_DATE = now()
+        </set>
+        where GUID = #{record.guid,jdbcType=VARCHAR}
+        and COMPONENTNUMBER = #{record.componentnumber,jdbcType=INTEGER}
+    </update>
+    <update id="updateCommComponentData" parameterType="com.hsfw.dbmodule.entity.base.CommComponentDO">
+        update ${tableName}
+        <set>
+            <if test="record.id != null and _databaseId =='mysql' ">
+                ID = #{record.id,jdbcType=INTEGER},
+            </if>
+            <if test="record.componentid != null">
+                COMPONENTID = #{record.componentid,jdbcType=INTEGER},
+            </if>
+            <if test="record.componentguid != null">
+                COMPONENTGUID = #{record.componentguid,jdbcType=VARCHAR},
+            </if>
+            <if test="record.parentspecific != null">
+                PARENTSPECIFIC = #{record.parentspecific,jdbcType=BIT},
+            </if>
+        </set>
+        where GUID = #{record.guid,jdbcType=VARCHAR}
+        and COMPONENTNUMBER = #{record.componentnumber,jdbcType=INTEGER}
+    </update>
+    <update id="updateMountComponentData" parameterType="com.hsfw.dbmodule.entity.base.MountComponentDO">
+        update ${tableName}
+        <set>
+            <if test="record.id != null and _databaseId =='mysql' ">
+                ID = #{record.id,jdbcType=INTEGER},
+            </if>
+            <if test="record.componentid != null">
+                COMPONENTID = #{record.componentid,jdbcType=INTEGER},
+            </if>
+            <if test="record.componentguid != null">
+                COMPONENTGUID = #{record.componentguid,jdbcType=VARCHAR},
+            </if>
+            <if test="record.sb1 != null">
+                SB1 = #{record.sb1,jdbcType=BIT},
+            </if>
+            <if test="record.sb2 != null">
+                SB2 = #{record.sb2,jdbcType=BIT},
+            </if>
+            <if test="record.smf1 != null">
+                SMF1 = #{record.smf1,jdbcType=BIT},
+            </if>
+            <if test="record.smf2 != null">
+                SMF2 = #{record.smf2,jdbcType=BIT},
+            </if>
+            <if test="record.sma1 != null">
+                SMA1 = #{record.sma1,jdbcType=BIT},
+            </if>
+            <if test="record.sma2 != null">
+                SMA2 = #{record.sma2,jdbcType=BIT},
+            </if>
+            <if test="record.ss1 != null">
+                SS1 = #{record.ss1,jdbcType=BIT},
+            </if>
+            <if test="record.ss2 != null">
+                SS2 = #{record.ss2,jdbcType=BIT},
+            </if>
+            <if test="record.pb1 != null">
+                PB1 = #{record.pb1,jdbcType=BIT},
+            </if>
+            <if test="record.pb2 != null">
+                PB2 = #{record.pb2,jdbcType=BIT},
+            </if>
+            <if test="record.pmf1 != null">
+                PMF1 = #{record.pmf1,jdbcType=BIT},
+            </if>
+            <if test="record.pmf2 != null">
+                PMF2 = #{record.pmf2,jdbcType=BIT},
+            </if>
+            <if test="record.pma1 != null">
+                PMA1 = #{record.pma1,jdbcType=BIT},
+            </if>
+            <if test="record.pma2 != null">
+                PMA2 = #{record.pma2,jdbcType=BIT},
+            </if>
+            <if test="record.ps1 != null">
+                PS1 = #{record.ps1,jdbcType=BIT},
+            </if>
+            <if test="record.ps2 != null">
+                PS2 = #{record.ps2,jdbcType=BIT},
+            </if>
+        </set>
+        where GUID = #{record.guid,jdbcType=VARCHAR}
+        and COMPONENTNUMBER = #{record.componentnumber,jdbcType=INTEGER}
+    </update>
+    <update id="updateLoadoutComponentData" parameterType="com.hsfw.dbmodule.entity.base.LoadoutComponentDO">
+        update ${tableName}
+        <set>
+            <if test="record.id != null and _databaseId =='mysql' ">
+                ID = #{record.id,jdbcType=INTEGER},
+            </if>
+            <if test="record.componentid != null">
+                COMPONENTID = #{record.componentid,jdbcType=INTEGER},
+            </if>
+        </set>
+        where GUID = #{record.guid,jdbcType=VARCHAR}
+        and COMPONENTGUID = #{record.componentguid,jdbcType=VARCHAR}
+    </update>
+    <update id="updateSignatureComponentData" parameterType="com.hsfw.dbmodule.entity.base.SignatureComponentDO">
+        <if test="_databaseId =='dm'">
+            update ${tableName}
+            <set>
+                <if test="record.id != null and _databaseId =='mysql' ">
+                    ID = #{record.id,jdbcType=INTEGER},
+                </if>
+                <if test="record.front != null">
+                    FRONT = #{record.front,jdbcType=DOUBLE},
+                </if>
+                <if test="record.side != null">
+                    SIDE = #{record.side,jdbcType=DOUBLE},
+                </if>
+                <if test="record.rear != null">
+                    REAR = #{record.rear,jdbcType=DOUBLE},
+                </if>
+                <if test="record.top != null">
+                    "TOP" = #{record.top,jdbcType=DOUBLE},
+                </if>
+                <if test="record.updateUser != null">
+                    UPDATE_USER = #{record.updateUser},
+                </if>
+                UPDATE_DATE = now()
+            </set>
+            where GUID = #{record.guid,jdbcType=VARCHAR}
+            and "TYPE" = #{record.type,jdbcType=INTEGER}
+        </if>
+        <if test="_databaseId =='mysql'">
+            update ${tableName}
+            <set>
+                <if test="record.id != null and _databaseId =='mysql' ">
+                    ID = #{record.id,jdbcType=INTEGER},
+                </if>
+                <if test="record.front != null">
+                    Front = #{record.front,jdbcType=DOUBLE},
+                </if>
+                <if test="record.side != null">
+                    Side = #{record.side,jdbcType=DOUBLE},
+                </if>
+                <if test="record.rear != null">
+                    Rear = #{record.rear,jdbcType=DOUBLE},
+                </if>
+                <if test="record.top != null">
+                    Top = #{record.top,jdbcType=DOUBLE},
+                </if>
+                <if test="record.updateUser != null">
+                    update_user = #{record.updateUser},
+                </if>
+                update_date = now()
+            </set>
+            where GUID = #{record.guid,jdbcType=VARCHAR}
+            and Type = #{record.type,jdbcType=INTEGER}
+        </if>
+    </update>
+    <update id="updateCodeComponentData" parameterType="com.hsfw.dbmodule.entity.base.CodeComponentDO">
+        update ${tableName}
+        <set>
+            <if test="record.id != null and _databaseId =='mysql' ">
+                ID = #{record.id,jdbcType=INTEGER},
+            </if>
+            <if test="record.updateUser != null and record.updateUser !='' ">
+                UPDATE_USER = #{record.updateUser},
+            </if>
+            UPDATE_DATE = now()
+        </set>
+        where GUID = #{record.guid,jdbcType=VARCHAR}
+        and CODEID = #{record.codeid,jdbcType=INTEGER}
+    </update>
+    <update id="updatePerformanceComponentData" parameterType="com.hsfw.dbmodule.entity.base.PerformanceComponentDO">
+        update ${tableName}
+        <set>
+            <if test="record.id != null and _databaseId =='mysql' ">
+                ID = #{record.id,jdbcType=INTEGER},
+            </if>
+            <if test="record.speed != null">
+                SPEED = #{record.speed,jdbcType=INTEGER},
+            </if>
+            <if test="record.altitudemin != null">
+                ALTITUDEMIN = #{record.altitudemin,jdbcType=DOUBLE},
+            </if>
+            <if test="record.altitudemax != null">
+                ALTITUDEMAX = #{record.altitudemax,jdbcType=DOUBLE},
+            </if>
+            <if test="record.consumption != null">
+                CONSUMPTION = #{record.consumption,jdbcType=DOUBLE},
+            </if>
+        </set>
+        where GUID = #{record.guid,jdbcType=VARCHAR}
+        and ALTITUDEBAND = #{record.altitudeband,jdbcType=INTEGER}
+        and THROTTLE = #{record.throttle,jdbcType=INTEGER}
+    </update>
+    <update id="updatePropulsionComponentData" parameterType="com.hsfw.dbmodule.entity.base.PropulsionComponentDO">
+        update ${tableName}
+        <set>
+            <if test="record.id != null and _databaseId =='mysql' ">
+                ID = #{record.id,jdbcType=INTEGER},
+            </if>
+            <if test="record.componentid != null">
+                COMPONENTID = #{record.componentid,jdbcType=INTEGER},
+            </if>
+            <if test="record.componentguid != null">
+                COMPONENTGUID = #{record.componentguid,jdbcType=VARCHAR},
+            </if>
+        </set>
+        where GUID = #{record.guid,jdbcType=VARCHAR}
+        and COMPONENTNUMBER = #{record.componentnumber,jdbcType=INTEGER}
+    </update>
+    <update id="updateFuelComponentData" parameterType="com.hsfw.dbmodule.entity.base.FuelComponentDO">
+        update ${tableName}
+        <set>
+            <if test="record.id != null and _databaseId =='mysql' ">
+                ID = #{record.id,jdbcType=INTEGER},
+            </if>
+            <if test="record.componentid != null">
+                COMPONENTID = #{record.componentid,jdbcType=INTEGER},
+            </if>
+            <if test="record.componentguid != null">
+                COMPONENTGUID = #{record.componentguid,jdbcType=VARCHAR},
+            </if>
+        </set>
+        where GUID = #{record.guid,jdbcType=VARCHAR}
+        and COMPONENTNUMBER = #{record.componentnumber,jdbcType=INTEGER}
+    </update>
+    <update id="updateAircraftFacilityComponentData" parameterType="com.hsfw.dbmodule.entity.base.AircraftfacilityComponentDO">
+        update ${tableName}
+        <set>
+            <if test="record.id != null and _databaseId =='mysql' ">
+                ID = #{record.id,jdbcType=INTEGER},
+            </if>
+            <if test="record.componentid != null">
+                COMPONENTID = #{record.componentid,jdbcType=INTEGER},
+            </if>
+            <if test="record.componentguid != null">
+                COMPONENTGUID = #{record.componentguid,jdbcType=VARCHAR},
+            </if>
+        </set>
+        where GUID = #{record.guid,jdbcType=VARCHAR}
+        and COMPONENTNUMBER = #{record.componentnumber,jdbcType=INTEGER}
+    </update>
+    <update id="updateMagazineComponentData" parameterType="com.hsfw.dbmodule.entity.base.MagazineComponentDO">
+        update ${tableName}
+        <set>
+            <if test="record.id != null and _databaseId =='mysql' ">
+                ID = #{record.id,jdbcType=INTEGER},
+            </if>
+            <if test="record.componentid != null">
+                COMPONENTID = #{record.componentid,jdbcType=INTEGER},
+            </if>
+            <if test="record.componentguid != null">
+                COMPONENTGUID = #{record.componentguid,jdbcType=VARCHAR},
+            </if>
+        </set>
+        where GUID = #{record.guid,jdbcType=VARCHAR}
+        and COMPONENTNUMBER = #{record.componentnumber,jdbcType=INTEGER}
+    </update>
+    <update id="updateWarheadComponentData" parameterType="com.hsfw.dbmodule.entity.base.WarheadComponentDO">
+        update ${tableName}
+        <set>
+            <if test="record.id != null and _databaseId =='mysql' ">
+                ID = #{record.id,jdbcType=INTEGER},
+            </if>
+            <if test="record.componentid != null">
+                COMPONENTID = #{record.componentid,jdbcType=INTEGER},
+            </if>
+            <if test="record.componentguid != null">
+                COMPONENTGUID = #{record.componentguid,jdbcType=VARCHAR},
+            </if>
+        </set>
+        where GUID = #{record.guid,jdbcType=VARCHAR}
+        and COMPONENTNUMBER = #{record.componentnumber,jdbcType=INTEGER}
+    </update>
+    <update id="updateTargetComponentData" parameterType="com.hsfw.dbmodule.entity.base.TargetComponentDO">
+        update ${tableName}
+        <set>
+            <if test="record.id != null ">
+                ID = #{record.id,jdbcType=INTEGER},
+            </if>
+        </set>
+        where GUID = #{record.guid,jdbcType=VARCHAR}
+        and CODEID = #{record.codeid,jdbcType=INTEGER}
+    </update>
+    <update id="updateDockingFacilityComponentData" parameterType="com.hsfw.dbmodule.entity.base.DockingfacilityComponentDO">
+        update ${tableName}
+        <set>
+            <if test="record.id != null and _databaseId =='mysql' ">
+                ID = #{record.id,jdbcType=INTEGER},
+            </if>
+            <if test="record.componentid != null">
+                COMPONENTID = #{record.componentid,jdbcType=INTEGER},
+            </if>
+            <if test="record.componentguid != null">
+                COMPONENTGUID = #{record.componentguid,jdbcType=VARCHAR},
+            </if>
+        </set>
+        where GUID = #{record.guid,jdbcType=VARCHAR}
+        and COMPONENTNUMBER = #{record.componentnumber,jdbcType=INTEGER}
+    </update>
+    <update id="updateWraComponentData" parameterType="com.hsfw.dbmodule.entity.base.WraComponentDO">
+        update ${tableName}
+        <set>
+            <if test="record.id != null and _databaseId =='mysql' ">
+                ID = #{record.id,jdbcType=INTEGER},
+            </if>
+            <if test="record.weaponqty != null">
+                WEAPONQTY = #{record.weaponqty,jdbcType=INTEGER},
+            </if>
+            <if test="record.shooterqty != null">
+                SHOOTERQTY = #{record.shooterqty,jdbcType=INTEGER},
+            </if>
+            <if test="record.selfdefencerange != null">
+                SELFDEFENCERANGE = #{record.selfdefencerange,jdbcType=INTEGER},
+            </if>
+        </set>
+        where GUID = #{record.guid,jdbcType=VARCHAR}
+        and CODEID = #{record.codeid,jdbcType=INTEGER}
+    </update>
+    <update id="updateWeapondamageabilityComponentData" parameterType="com.hsfw.dbmodule.entity.base.DamageabilityComponentDO">
+        update ${tableName}
+        <set>
+            <if test="record.id != null and _databaseId =='mysql' ">
+                ID = #{record.id,jdbcType=INTEGER},
+            </if>
+            <if test="record.maxrange != null">
+                MAXRANGE = #{record.maxrange,jdbcType=DOUBLE} / 1.852,
+            </if>
+            <if test="record.minrange != null">
+                MINRANGE = #{record.minrange,jdbcType=DOUBLE} / 1.852,
+            </if>
+            <if test="record.maxheight != null">
+                MAXHEIGHT = #{record.maxheight,jdbcType=DOUBLE},
+            </if>
+            <if test="record.minheight != null">
+                MINHEIGHT = #{record.minheight,jdbcType=DOUBLE},
+            </if>
+            <if test="record.maxapproachpoint != null">
+                MAXAPPROACHPOINT = #{record.maxapproachpoint,jdbcType=DOUBLE} / 1.852,
+            </if>
+            <if test="record.maxfilghtpathangle != null">
+                MAXFILGHTPATHANGLE = #{record.maxfilghtpathangle,jdbcType=DOUBLE},
+            </if>
+            <if test="record.maxhighlowangle != null">
+                MAXHIGHLOWANGLE = #{record.maxhighlowangle,jdbcType=DOUBLE},
+            </if>
+            <if test="record.averagespeed != null">
+                AVERAGESPEED = #{record.averagespeed,jdbcType=DOUBLE},
+            </if>
+            <if test="record.ammunitionnum != null">
+                AMMUNITIONNUM = #{record.ammunitionnum,jdbcType=INTEGER},
+            </if>
+        </set>
+        where GUID = #{record.guid,jdbcType=VARCHAR}
+        and RCS = #{record.rcs,jdbcType=INTEGER}
+        and SPEED = #{record.speed,jdbcType=INTEGER}
+        and HEIGHT = #{record.height,jdbcType=INTEGER}
+    </update>
+    <update id="updateCapabilityComponentData" parameterType="com.hsfw.dbmodule.entity.base.CapabilityComponentDO">
+        update ${tableName}
+        <set>
+            <if test="record.id != null and _databaseId =='mysql' ">
+                ID = #{record.id,jdbcType=INTEGER},
+            </if>
+            <if test="record.updateUser != null and record.updateUser != '' ">
+                UPDATE_USER = #{record.updateUser},
+            </if>
+            UPDATE_DATE = now()
+        </set>
+        where GUID = #{record.guid,jdbcType=VARCHAR}
+        and CODEID = #{record.codeid,jdbcType=INTEGER}
+    </update>
+    <update id="updateFrequencyComponentData" parameterType="com.hsfw.dbmodule.entity.base.FrequencyComponentDO">
+        update ${tableName}
+        <set>
+            <if test="record.id != null and _databaseId =='mysql' ">
+                ID = #{record.id,jdbcType=INTEGER},
+            </if>
+            <if test="record.updateUser != null and record.updateUser != '' ">
+                UPDATE_USER = #{record.updateUser},
+            </if>
+            UPDATE_DATE = now()
+        </set>
+        where GUID = #{record.guid,jdbcType=VARCHAR}
+        and FREQUENCY = #{record.frequency,jdbcType=INTEGER}
+    </update>
+    <update id="updateSensorGroupComponentData" parameterType="com.hsfw.dbmodule.entity.base.SensorgroupComponentDO">
+        update ${tableName}
+        <set>
+            <if test="record.id != null and _databaseId =='mysql' ">
+                ID = #{record.id,jdbcType=INTEGER},
+            </if>
+            <if test="record.componentid != null">
+                COMPONENTID = #{record.componentid,jdbcType=INTEGER},
+            </if>
+            <if test="record.componentguid != null">
+                COMPONENTGUID = #{record.componentguid,jdbcType=VARCHAR},
+            </if>
+        </set>
+        where GUID = #{record.guid,jdbcType=VARCHAR}
+        and COMPONENTNUMBER = #{record.componentnumber,jdbcType=INTEGER}
+    </update>
+    <update id="updateElectronicReconnaissancerAbilityComponentData" parameterType="com.hsfw.dbmodule.entity.base.EleabilityComponentDO">
+        update ${tableName}
+        <set>
+            <if test="record.id != null and _databaseId =='mysql' ">
+                ID = #{record.id,jdbcType=INTEGER},
+            </if>
+            <if test="record.directionaccuracy != null">
+                DIRECTIONACCURACY = #{record.directionaccuracy,jdbcType=DOUBLE},
+            </if>
+            <if test="record.positionaccuracy != null">
+                POSITIONACCURACY = #{record.positionaccuracy,jdbcType=DOUBLE},
+            </if>
+        </set>
+        where GUID = #{record.guid,jdbcType=VARCHAR}
+    </update>
+    <update id="updateDetectAbilityComponentData" parameterType="com.hsfw.dbmodule.entity.base.DetectAbilityComponentDO">
+        update ${tableName}
+        <set>
+            <if test="record.id != null and _databaseId =='mysql' ">
+                ID = #{record.id,jdbcType=INTEGER},
+            </if>
+            <if test="record.maxrange != null">
+                MAXRANGE = #{record.maxrange,jdbcType=DOUBLE},
+            </if>
+            <if test="record.minrange != null">
+                MINRANGE = #{record.minrange,jdbcType=DOUBLE} / 1.852,
+            </if>
+            <if test="record.maxheight != null">
+                MAXHEIGHT = #{record.maxheight,jdbcType=DOUBLE} / 1.852,
+            </if>
+            <if test="record.minheight != null">
+                MINHEIGHT = #{record.minheight,jdbcType=DOUBLE},
+            </if>
+            <if test="record.maxheightangle != null">
+                MAXHEIGHTANGLE = #{record.maxheightangle,jdbcType=DOUBLE},
+            </if>
+            <if test="record.minheightangle != null">
+                MINHEIGHTANGLE = #{record.minheightangle,jdbcType=DOUBLE},
+            </if>
+            <if test="record.maxheadingangle != null">
+                MAXHEADINGANGLE = #{record.maxheadingangle,jdbcType=DOUBLE},
+            </if>
+            <if test="record.minheadingangle != null">
+                MINHEADINGANGLE = #{record.minheadingangle,jdbcType=DOUBLE},
+            </if>
+            <if test="record.frameheight != null">
+                FRAMEHEIGHT = #{record.frameheight,jdbcType=DOUBLE},
+            </if>
+            <if test="record.accuracy != null">
+                ACCURACY = #{record.accuracy,jdbcType=DOUBLE},
+            </if>
+        </set>
+        where GUID = #{record.guid,jdbcType=VARCHAR}
+        and RCS = #{record.rcs,jdbcType=INTEGER}
+        and SPEED = #{record.speed,jdbcType=INTEGER}
+        and HEIGHT = #{record.height,jdbcType=INTEGER}
+    </update>
+    <update id="updateRadarradiatefeatureComponentData" parameterType="com.hsfw.dbmodule.entity.base.RadarradiatefeatureComponentDO">
+        update ${tableName}
+        <set>
+            <if test="record.id != null and _databaseId =='mysql' ">
+                ID = #{record.id,jdbcType=INTEGER},
+            </if>
+            <if test="record.status != null">
+                STATUS = #{record.status,jdbcType=INTEGER},
+            </if>
+            <if test="record.frequency != null">
+                FREQUENCY = #{record.frequency,jdbcType=DOUBLE},
+            </if>
+            <if test="record.pluse_repetition_period != null">
+                PLUSE_REPETITION_PERIOD = #{record.pluse_repetition_period,jdbcType=DOUBLE},
+            </if>
+            <if test="record.pulse_width != null">
+                PULSE_WIDTH = #{record.pulse_width,jdbcType=DOUBLE},
+            </if>
+            <if test="record.pluse_series_repetition_period != null">
+                PLUSE_SERIES_REPETITION_PERIOD = #{record.pluse_series_repetition_period,jdbcType=DOUBLE},
+            </if>
+            <if test="record.pluse_series_width != null">
+                PLUSE_SERIES_WIDTH = #{record.pluse_series_width,jdbcType=DOUBLE},
+            </if>
+            <if test="record.signal_spectral_width != null">
+                SIGNAL_SPECTRAL_WIDTH = #{record.signal_spectral_width,jdbcType=DOUBLE},
+            </if>
+            <if test="record.is_used_by != null">
+                IS_USED_BY = #{record.is_used_by,jdbcType=BIT},
+            </if>
+        </set>
+        where GUID = #{record.guid,jdbcType=VARCHAR}
+        and Mode = #{record.mode,jdbcType=INTEGER}
+    </update>
+    <update id="updateCommradiatefeatureComponentData" parameterType="com.hsfw.dbmodule.entity.base.CommradiatefeatureComponentDO">
+        update ${tableName}
+        <set>
+            <if test="record.id != null and _databaseId =='mysql' ">
+                ID = #{record.id,jdbcType=INTEGER},
+            </if>
+            <if test="record.status != null">
+                STATUS = #{record.status,jdbcType=INTEGER},
+            </if>
+            <if test="record.type_mode != null">
+                TYPE_MODE = #{record.type_mode,jdbcType=INTEGER},
+            </if>
+            <if test="record.type_sent != null">
+                TYPE_SENT = #{record.type_sent,jdbcType=INTEGER},
+            </if>
+            <if test="record.frequency != null">
+                FREQUENCY = #{record.frequency,jdbcType=DOUBLE},
+            </if>
+            <if test="record.pulse_width != null">
+                PULSE_WIDTH = #{record.pulse_width,jdbcType=DOUBLE},
+            </if>
+            <if test="record.is_used_by != null">
+                IS_USED_BY = #{record.is_used_by,jdbcType=BIT},
+            </if>
+        </set>
+        where GUID = #{record.guid,jdbcType=VARCHAR}
+        and MODE = #{record.mode,jdbcType=INTEGER}
+    </update>
+    <update id="updateLoadoutweapondComponentData" parameterType="com.hsfw.dbmodule.entity.base.LoadoutweaponComponentDO">
+        update ${tableName}
+        <set>
+            <if test="record.id != null and _databaseId =='mysql' ">
+                ID = #{record.id,jdbcType=INTEGER},
+            </if>
+            <if test="record.componentid != null">
+                COMPONENTID = #{record.componentid,jdbcType=INTEGER},
+            </if>
+            <if test="record.componentguid != null">
+                COMPONENTGUID = #{record.componentguid,jdbcType=VARCHAR},
+            </if>
+            <if test="record.optional != null">
+                OPTIONAL = #{record.optional,jdbcType=BIT},
+            </if>
+            <if test="record.internal != null">
+                INTERNAL = #{record.internal,jdbcType=BIT},
+            </if>
+        </set>
+        where GUID = #{record.guid,jdbcType=VARCHAR}
+        and COMPONENTNUMBER = #{record.componentnumber,jdbcType=INTEGER}
+    </update>
+    <update id="updateWeapondComponentData" parameterType="com.hsfw.dbmodule.entity.base.WeaponComponentDO">
+        update ${tableName}
+        <set>
+            <if test="record.id != null and _databaseId =='mysql' ">
+                ID = #{record.id,jdbcType=INTEGER},
+            </if>
+            <if test="record.componentid != null">
+                COMPONENTID = #{record.componentid,jdbcType=INTEGER},
+            </if>
+            <if test="record.componentguid != null">
+                COMPONENTGUID = #{record.componentguid,jdbcType=VARCHAR},
+            </if>
+        </set>
+        where GUID = #{record.guid,jdbcType=VARCHAR}
+        and COMPONENTNUMBER = #{record.componentnumber,jdbcType=INTEGER}
+    </update>
+
+    <update id="updateTreeNode" parameterType="com.hsfw.dbmodule.entity.base.BaseentitydirDo">
+        update BASEENTITYDIR
+        <set>
+            <if test="dirname != null">
+                DIRNAME = #{dirname},
+            </if>
+            <if test="defaultType !=null and defaultType !=''">
+                DEFAULTTYPE= #{defaultType},
+            </if>
+            <if test="defaultCategory !=null and defaultCategory !=''">
+                DEFAULTCATEGORY= #{defaultCategory},
+            </if>
+            <if test="comments != null">
+                COMMENTS = #{comments},
+            </if>
+            <if test="ordernum != null">
+                ORDERNUM = #{ordernum},
+            </if>
+        </set>
+        where ID = #{id}
+    </update>
+    <update id="updateTreeNodeOrder">
+        update BASEENTITYDIR set ORDERNUM = ${newOrderNum} where ID = #{id};
+        update BASEENTITYDIR set ORDERNUM = ${oldOrderNum} where ID = #{changeId};
+    </update>
+    <update id="updateIconDataByIcontype">
+        update ICONSETINFO
+        <set>
+            <if test="type != null and type!= '' and !type.equals('null')">
+                TYPE = #{type},
+            </if>
+            <if test="iconexplain != null and iconexplain!= '' and !iconexplain.equals('null')">
+                ICONEXPLAIN = #{iconexplain},
+            </if>
+            <if test="isrotative != null">
+                ISROTATIVE = #{isrotative},
+            </if>
+            <if test="iconimage != null">
+                ICONIMAGE = #{iconimage},
+            </if>
+        </set>
+        where ICONTYPE = #{iconType}
+    </update>
+    <update id="updateIdAutoColumnValue" parameterType="string" >
+        <if test="_databaseId == 'dm'">
+            <if test="isAoutIncrement ==1 and isAoutIncrement !=''">
+                SET IDENTITY_INSERT ${tableName} ON;
+            </if>
+            <if test="isAoutIncrement ==''">
+                SELECT 1 FROM DUAL;
+            </if>
+        </if>
+        <if test="_databaseId == 'mysql'">
+            ALTER TABLE ${tableName} AUTO_INCREMENT=#{value}
+        </if>
+    </update>
+    <update id="updateDirParentId">
+        <if test="_databaseId == 'dm'">
+            update ${tableName}
+            set PARENTDIRID = #{parentId}
+            where PARENTDIRID in (${ids})
+        </if>
+        <if test="_databaseId == 'mysql'">
+            update ${tableName}
+            set ParentDirId = #{parentId}
+            where ParentDirId in (${ids})
+        </if>
+    </update>
+    <update id="updateRcsData">
+         update ENUMRCS set RCS = #{value} where ID = #{id}
+    </update>
+    <update id="updateSpeedData">
+        update ENUMSPEED set SPEED = #{value} where ID = #{id}
+    </update>
+    <update id="updateHeightData">
+        update ENUMHEIGHT set HEIGHT = #{value} where ID = #{id}
+    </update>
+    <update id="updateDatasensorfaketarget" parameterType="com.hsfw.dbmodule.entity.base.DatasensorfaketargetDO">
+        <if test="_databaseId == 'dm'">
+            UPDATE DATASENSORFAKETARGET
+            SET
+            SCALE =  #{scale,jdbcType=DOUBLE},
+            CENTERDISTANCE= #{centerDistance,jdbcType=DOUBLE},
+            SPREADDISTANCE=#{spreadDistance,jdbcType=DOUBLE},
+            SPREADHEIGHT=#{spreadHeight,jdbcType=DOUBLE},
+            MINNUMBER=#{minNumber,jdbcType=INTEGER},
+            MAXNUMBER= #{maxNumber,jdbcType=INTEGER},
+            EFFECTIVEDISTANCERADIO = #{effectiveDistanceRadio},
+            BURNTHROUGHDISTANCE = #{burnThroughDistance},
+            DECEPTIONCAPABILITY = #{deceptionCapability},
+            UPDATE_USER =#{updateUser},
+            UPDATE_DATE = now()
+            WHERE GUID = #{guid}
+        </if>
+        <if test="_databaseId == 'mysql'">
+            update datasensorfaketarget
+            set
+            `Scale` =  #{scale,jdbcType=DOUBLE},
+            CenterDistance= #{centerDistance,jdbcType=DOUBLE},
+            SpreadDistance=#{spreadDistance,jdbcType=DOUBLE},
+            SpreadHeight=#{spreadHeight,jdbcType=DOUBLE},
+            MinNumber=#{minNumber,jdbcType=INTEGER},
+            MaxNumber= #{maxNumber,jdbcType=INTEGER},
+            EffectiveDistanceRadio = #{effectiveDistanceRadio},
+            BurnThroughDistance = #{burnThroughDistance},
+            DeceptionCapability = #{deceptionCapability},
+            update_user =#{updateUser},
+            update_date = now()
+            where Guid = #{guid}
+        </if>
+    </update>
+    <update id="updateWeaponRecordComponentData" parameterType="com.hsfw.dbmodule.entity.base.WeaponRecordComponentDO" >
+        update DATAWEAPONRECORD
+        <set >
+            <if test="id != null  and _databaseId =='mysql' " >
+                ID = #{id,jdbcType=INTEGER},
+            </if>
+            <if test="guid != null" >
+                GUID = #{guid,jdbcType=INTEGER},
+            </if>
+            <if test="componentid != null" >
+                COMPONENTID = #{componentid,jdbcType=INTEGER},
+            </if>
+            <if test="componentguid != null" >
+                COMPONENTGUID = #{componentguid,jdbcType=VARCHAR},
+            </if>
+            <if test="defaultload != null" >
+                DEFAULTLOAD = #{defaultload,jdbcType=INTEGER},
+            </if>
+            <if test="maxload != null" >
+                MAXLOAD = #{maxload,jdbcType=INTEGER},
+            </if>
+            <if test="rof != null" >
+                ROF = #{rof,jdbcType=INTEGER},
+            </if>
+            <if test="multiple != null" >
+                MULTIPLE = #{multiple,jdbcType=INTEGER},
+            </if>
+            <if test="deprecated != null" >
+                DEPRECATED = #{deprecated,jdbcType=INTEGER},
+            </if>
+            <if test="createUser != null and createUser!=''" >
+                CREATE_USER = #{createUser,jdbcType=INTEGER},
+            </if>
+            CREATE_DATE = now(),
+            <if test="updateUser != null and updateUser!=''" >
+                UPDATE_USER = #{updateUser,jdbcType=INTEGER},
+            </if>
+            UPDATE_DATE = now()
+        </set>
+        where GUID = #{guid,jdbcType=VARCHAR}
+    </update>
+    <update id="updateSeekerInfo" parameterType="map">
+        update DATAWEAPONSENSORS
+        <set>
+            <if test="sb1 != null">
+                SB1 = #{sb1,jdbcType=BIT},
+            </if>
+            <if test="sb2 != null">
+                SB2 = #{sb2,jdbcType=BIT},
+            </if>
+            <if test="smf1 != null">
+                SMF1 = #{smf1,jdbcType=BIT},
+            </if>
+            <if test="smf2 != null">
+                SMF2 = #{smf2,jdbcType=BIT},
+            </if>
+            <if test="sma1 != null">
+                SMA1 = #{sma1,jdbcType=BIT},
+            </if>
+            <if test="sma2 != null">
+                SMA2 = #{sma2,jdbcType=BIT},
+            </if>
+            <if test="ss1 != null">
+                SS1 = #{ss1,jdbcType=BIT},
+            </if>
+            <if test="ss2 != null">
+                SS2 = #{ss2,jdbcType=BIT},
+            </if>
+            <if test="pb1 != null">
+                PB1 = #{pb1,jdbcType=BIT},
+            </if>
+            <if test="pb2 != null">
+                PB2 = #{pb2,jdbcType=BIT},
+            </if>
+            <if test="pmf1 != null">
+                PMF1 = #{pmf1,jdbcType=BIT},
+            </if>
+            <if test="pmf2 != null">
+                PMF2 = #{pmf2,jdbcType=BIT},
+            </if>
+            <if test="pma1 != null">
+                PMA1 = #{pma1,jdbcType=BIT},
+            </if>
+            <if test="pma2 != null">
+                PMA2 = #{pma2,jdbcType=BIT},
+            </if>
+            <if test="ps1 != null">
+                PS1 = #{ps1,jdbcType=BIT},
+            </if>
+            <if test="ps2 != null">
+                PS2 = #{ps2,jdbcType=BIT},
+            </if>
+            <if test="sb1max != null">
+                SB1Max = #{sb1max,jdbcType=BIT},
+            </if>
+            <if test="sb2max != null">
+                SB2Max = #{sb2max,jdbcType=BIT},
+            </if>
+            <if test="smf1max != null">
+                SMF1Max = #{smf1max,jdbcType=BIT},
+            </if>
+            <if test="smf2max != null">
+                SMF2Max = #{smf2max,jdbcType=BIT},
+            </if>
+            <if test="sma1max != null">
+                SMA1Max = #{sma1max,jdbcType=BIT},
+            </if>
+            <if test="sma2max != null">
+                SMA2Max = #{sma2max,jdbcType=BIT},
+            </if>
+            <if test="ss1max != null">
+                SS1Max = #{ss1max,jdbcType=BIT},
+            </if>
+            <if test="ss2max != null">
+                SS2Max = #{ss2max,jdbcType=BIT},
+            </if>
+            <if test="pb1max != null">
+                PB1Max = #{pb1max,jdbcType=BIT},
+            </if>
+            <if test="pb2max != null">
+                PB2Max = #{pb2max,jdbcType=BIT},
+            </if>
+            <if test="pmf1max != null">
+                PMF1Max = #{pmf1max,jdbcType=BIT},
+            </if>
+            <if test="pmf2max != null">
+                PMF2Max = #{pmf2max,jdbcType=BIT},
+            </if>
+            <if test="pma1max != null">
+                PMA1Max = #{pma1max,jdbcType=BIT},
+            </if>
+            <if test="pma2max != null">
+                PMA2Max = #{pma2max,jdbcType=BIT},
+            </if>
+            <if test="ps1max != null">
+                PS1Max = #{ps1max,jdbcType=BIT},
+            </if>
+            <if test="ps2max != null">
+                PS2Max = #{ps2max,jdbcType=BIT},
+            </if>
+            <if test="dpa1 != null">
+                DPA1 = #{dpa1,jdbcType=BIT},
+            </if>
+            <if test="dpa2 != null">
+                DPA2 = #{dpa2,jdbcType=BIT},
+            </if>
+            <if test="dpa3 != null">
+                DPA3 = #{dpa3,jdbcType=BIT},
+            </if>
+            <if test="dpa4 != null">
+                DPA4 = #{dpa4,jdbcType=BIT},
+            </if>
+            <if test="dpa5 != null">
+                DPA5 = #{dpa5,jdbcType=BIT},
+            </if>
+            <if test="dpa6 != null">
+                DPA6 = #{dpa6,jdbcType=BIT},
+            </if>
+            <if test="dpa7 != null">
+                DPA7 = #{dpa7,jdbcType=BIT},
+            </if>
+            <if test="dpa8 != null">
+                DPA8 = #{dpa8,jdbcType=BIT},
+            </if>
+            <if test="tpa1 != null">
+                TPA1 = #{tpa1,jdbcType=BIT},
+            </if>
+            <if test="tpa2 != null">
+                TPA2 = #{tpa2,jdbcType=BIT},
+            </if>
+            <if test="tpa3 != null">
+                TPA3 = #{tpa3,jdbcType=BIT},
+            </if>
+            <if test="tpa4 != null">
+                TPA4 = #{tpa4,jdbcType=BIT},
+            </if>
+            <if test="tpa5 != null">
+                TPA5 = #{tpa5,jdbcType=BIT},
+            </if>
+            <if test="tpa6 != null">
+                TPA6 = #{tpa6,jdbcType=BIT},
+            </if>
+            <if test="tpa7 != null">
+                TPA7 = #{tpa7,jdbcType=BIT},
+            </if>
+            <if test="tpa8 != null">
+                TPA8 = #{tpa8,jdbcType=BIT},
+            </if>
+            <if test="stealthTarget != null">
+                STEALTHTARGET = #{stealthTarget}/ 1.852,
+            </if>
+            <if test="smallReflectingTarget != null">
+                SMALLREFLECTINGTARGET = #{smallReflectingTarget}/ 1.852,
+            </if>
+            <if test="mediumReflectingTarget != null">
+                MEDIUMREFLECTINGTARGET = #{mediumReflectingTarget}/ 1.852,
+            </if>
+            <if test="largeReflectingTarget != null">
+                LARGEREFLECTINGTARGET = #{largeReflectingTarget}/ 1.852,
+            </if>
+        </set>
+        where GUID = #{guid} and COMPONENTGUID = #{componentguid} and COMPONENTNUMBER = #{componentnumber}
+    </update>
+    <update id="updateDataAircraftSeekerInfo" parameterType="map">
+        update DATAAIRCRAFTSENSORS
+        <set>
+            <if test="sb1 != null">
+                SB1 = #{sb1,jdbcType=BIT},
+            </if>
+            <if test="sb2 != null">
+                SB2 = #{sb2,jdbcType=BIT},
+            </if>
+            <if test="smf1 != null">
+                SMF1 = #{smf1,jdbcType=BIT},
+            </if>
+            <if test="smf2 != null">
+                SMF2 = #{smf2,jdbcType=BIT},
+            </if>
+            <if test="sma1 != null">
+                SMA1 = #{sma1,jdbcType=BIT},
+            </if>
+            <if test="sma2 != null">
+                SMA2 = #{sma2,jdbcType=BIT},
+            </if>
+            <if test="ss1 != null">
+                SS1 = #{ss1,jdbcType=BIT},
+            </if>
+            <if test="ss2 != null">
+                SS2 = #{ss2,jdbcType=BIT},
+            </if>
+            <if test="pb1 != null">
+                PB1 = #{pb1,jdbcType=BIT},
+            </if>
+            <if test="pb2 != null">
+                PB2 = #{pb2,jdbcType=BIT},
+            </if>
+            <if test="pmf1 != null">
+                PMF1 = #{pmf1,jdbcType=BIT},
+            </if>
+            <if test="pmf2 != null">
+                PMF2 = #{pmf2,jdbcType=BIT},
+            </if>
+            <if test="pma1 != null">
+                PMA1 = #{pma1,jdbcType=BIT},
+            </if>
+            <if test="pma2 != null">
+                PMA2 = #{pma2,jdbcType=BIT},
+            </if>
+            <if test="ps1 != null">
+                PS1 = #{ps1,jdbcType=BIT},
+            </if>
+            <if test="ps2 != null">
+                PS2 = #{ps2,jdbcType=BIT},
+            </if>
+            <if test="sb1max != null">
+                SB1Max = #{sb1max,jdbcType=BIT},
+            </if>
+            <if test="sb2max != null">
+                SB2Max = #{sb2max,jdbcType=BIT},
+            </if>
+            <if test="smf1max != null">
+                SMF1Max = #{smf1max,jdbcType=BIT},
+            </if>
+            <if test="smf2max != null">
+                SMF2Max = #{smf2max,jdbcType=BIT},
+            </if>
+            <if test="sma1max != null">
+                SMA1Max = #{sma1max,jdbcType=BIT},
+            </if>
+            <if test="sma2max != null">
+                SMA2Max = #{sma2max,jdbcType=BIT},
+            </if>
+            <if test="ss1max != null">
+                SS1Max = #{ss1max,jdbcType=BIT},
+            </if>
+            <if test="ss2max != null">
+                SS2Max = #{ss2max,jdbcType=BIT},
+            </if>
+            <if test="pb1max != null">
+                PB1Max = #{pb1max,jdbcType=BIT},
+            </if>
+            <if test="pb2max != null">
+                PB2Max = #{pb2max,jdbcType=BIT},
+            </if>
+            <if test="pmf1max != null">
+                PMF1Max = #{pmf1max,jdbcType=BIT},
+            </if>
+            <if test="pmf2max != null">
+                PMF2Max = #{pmf2max,jdbcType=BIT},
+            </if>
+            <if test="pma1max != null">
+                PMA1Max = #{pma1max,jdbcType=BIT},
+            </if>
+            <if test="pma2max != null">
+                PMA2Max = #{pma2max,jdbcType=BIT},
+            </if>
+            <if test="ps1max != null">
+                PS1Max = #{ps1max,jdbcType=BIT},
+            </if>
+            <if test="ps2max != null">
+                PS2Max = #{ps2max,jdbcType=BIT},
+            </if>
+            <if test="dpa1 != null">
+                DPA1 = #{dpa1,jdbcType=BIT},
+            </if>
+            <if test="dpa2 != null">
+                DPA2 = #{dpa2,jdbcType=BIT},
+            </if>
+            <if test="dpa3 != null">
+                DPA3 = #{dpa3,jdbcType=BIT},
+            </if>
+            <if test="dpa4 != null">
+                DPA4 = #{dpa4,jdbcType=BIT},
+            </if>
+            <if test="dpa5 != null">
+                DPA5 = #{dpa5,jdbcType=BIT},
+            </if>
+            <if test="dpa6 != null">
+                DPA6 = #{dpa6,jdbcType=BIT},
+            </if>
+            <if test="dpa7 != null">
+                DPA7 = #{dpa7,jdbcType=BIT},
+            </if>
+            <if test="dpa8 != null">
+                DPA8 = #{dpa8,jdbcType=BIT},
+            </if>
+            <if test="tpa1 != null">
+                TPA1 = #{tpa1,jdbcType=BIT},
+            </if>
+            <if test="tpa2 != null">
+                TPA2 = #{tpa2,jdbcType=BIT},
+            </if>
+            <if test="tpa3 != null">
+                TPA3 = #{tpa3,jdbcType=BIT},
+            </if>
+            <if test="tpa4 != null">
+                TPA4 = #{tpa4,jdbcType=BIT},
+            </if>
+            <if test="tpa5 != null">
+                TPA5 = #{tpa5,jdbcType=BIT},
+            </if>
+            <if test="tpa6 != null">
+                TPA6 = #{tpa6,jdbcType=BIT},
+            </if>
+            <if test="tpa7 != null">
+                TPA7 = #{tpa7,jdbcType=BIT},
+            </if>
+            <if test="tpa8 != null">
+                TPA8 = #{tpa8,jdbcType=BIT},
+            </if>
+        </set>
+        where GUID = #{guid} and COMPONENTGUID = #{componentguid} and COMPONENTNUMBER = #{componentnumber}
+    </update>
+    <update id="updateDataShipSeekerInfo" parameterType="map">
+        update DATASHIPSENSORS
+        <set>
+            <if test="sb1 != null">
+                SB1 = #{sb1,jdbcType=BIT},
+            </if>
+            <if test="sb2 != null">
+                SB2 = #{sb2,jdbcType=BIT},
+            </if>
+            <if test="smf1 != null">
+                SMF1 = #{smf1,jdbcType=BIT},
+            </if>
+            <if test="smf2 != null">
+                SMF2 = #{smf2,jdbcType=BIT},
+            </if>
+            <if test="sma1 != null">
+                SMA1 = #{sma1,jdbcType=BIT},
+            </if>
+            <if test="sma2 != null">
+                SMA2 = #{sma2,jdbcType=BIT},
+            </if>
+            <if test="ss1 != null">
+                SS1 = #{ss1,jdbcType=BIT},
+            </if>
+            <if test="ss2 != null">
+                SS2 = #{ss2,jdbcType=BIT},
+            </if>
+            <if test="pb1 != null">
+                PB1 = #{pb1,jdbcType=BIT},
+            </if>
+            <if test="pb2 != null">
+                PB2 = #{pb2,jdbcType=BIT},
+            </if>
+            <if test="pmf1 != null">
+                PMF1 = #{pmf1,jdbcType=BIT},
+            </if>
+            <if test="pmf2 != null">
+                PMF2 = #{pmf2,jdbcType=BIT},
+            </if>
+            <if test="pma1 != null">
+                PMA1 = #{pma1,jdbcType=BIT},
+            </if>
+            <if test="pma2 != null">
+                PMA2 = #{pma2,jdbcType=BIT},
+            </if>
+            <if test="ps1 != null">
+                PS1 = #{ps1,jdbcType=BIT},
+            </if>
+            <if test="ps2 != null">
+                PS2 = #{ps2,jdbcType=BIT},
+            </if>
+            <if test="sb1max != null">
+                SB1Max = #{sb1max,jdbcType=BIT},
+            </if>
+            <if test="sb2max != null">
+                SB2Max = #{sb2max,jdbcType=BIT},
+            </if>
+            <if test="smf1max != null">
+                SMF1Max = #{smf1max,jdbcType=BIT},
+            </if>
+            <if test="smf2max != null">
+                SMF2Max = #{smf2max,jdbcType=BIT},
+            </if>
+            <if test="sma1max != null">
+                SMA1Max = #{sma1max,jdbcType=BIT},
+            </if>
+            <if test="sma2max != null">
+                SMA2Max = #{sma2max,jdbcType=BIT},
+            </if>
+            <if test="ss1max != null">
+                SS1Max = #{ss1max,jdbcType=BIT},
+            </if>
+            <if test="ss2max != null">
+                SS2Max = #{ss2max,jdbcType=BIT},
+            </if>
+            <if test="pb1max != null">
+                PB1Max = #{pb1max,jdbcType=BIT},
+            </if>
+            <if test="pb2max != null">
+                PB2Max = #{pb2max,jdbcType=BIT},
+            </if>
+            <if test="pmf1max != null">
+                PMF1Max = #{pmf1max,jdbcType=BIT},
+            </if>
+            <if test="pmf2max != null">
+                PMF2Max = #{pmf2max,jdbcType=BIT},
+            </if>
+            <if test="pma1max != null">
+                PMA1Max = #{pma1max,jdbcType=BIT},
+            </if>
+            <if test="pma2max != null">
+                PMA2Max = #{pma2max,jdbcType=BIT},
+            </if>
+            <if test="ps1max != null">
+                PS1Max = #{ps1max,jdbcType=BIT},
+            </if>
+            <if test="ps2max != null">
+                PS2Max = #{ps2max,jdbcType=BIT},
+            </if>
+            <if test="dpa1 != null">
+                DPA1 = #{dpa1,jdbcType=BIT},
+            </if>
+            <if test="dpa2 != null">
+                DPA2 = #{dpa2,jdbcType=BIT},
+            </if>
+            <if test="dpa3 != null">
+                DPA3 = #{dpa3,jdbcType=BIT},
+            </if>
+            <if test="dpa4 != null">
+                DPA4 = #{dpa4,jdbcType=BIT},
+            </if>
+            <if test="dpa5 != null">
+                DPA5 = #{dpa5,jdbcType=BIT},
+            </if>
+            <if test="dpa6 != null">
+                DPA6 = #{dpa6,jdbcType=BIT},
+            </if>
+            <if test="dpa7 != null">
+                DPA7 = #{dpa7,jdbcType=BIT},
+            </if>
+            <if test="dpa8 != null">
+                DPA8 = #{dpa8,jdbcType=BIT},
+            </if>
+            <if test="tpa1 != null">
+                TPA1 = #{tpa1,jdbcType=BIT},
+            </if>
+            <if test="tpa2 != null">
+                TPA2 = #{tpa2,jdbcType=BIT},
+            </if>
+            <if test="tpa3 != null">
+                TPA3 = #{tpa3,jdbcType=BIT},
+            </if>
+            <if test="tpa4 != null">
+                TPA4 = #{tpa4,jdbcType=BIT},
+            </if>
+            <if test="tpa5 != null">
+                TPA5 = #{tpa5,jdbcType=BIT},
+            </if>
+            <if test="tpa6 != null">
+                TPA6 = #{tpa6,jdbcType=BIT},
+            </if>
+            <if test="tpa7 != null">
+                TPA7 = #{tpa7,jdbcType=BIT},
+            </if>
+            <if test="tpa8 != null">
+                TPA8 = #{tpa8,jdbcType=BIT},
+            </if>
+        </set>
+        where GUID = #{guid} and COMPONENTGUID = #{componentguid} and COMPONENTNUMBER = #{componentnumber}
+    </update>
+    <update id="updateDataSubmarineSeekerInfo" parameterType="map">
+        update DATASUBMARINESENSORS
+        <set>
+            <if test="sb1 != null">
+                SB1 = #{sb1,jdbcType=BIT},
+            </if>
+            <if test="sb2 != null">
+                SB2 = #{sb2,jdbcType=BIT},
+            </if>
+            <if test="smf1 != null">
+                SMF1 = #{smf1,jdbcType=BIT},
+            </if>
+            <if test="smf2 != null">
+                SMF2 = #{smf2,jdbcType=BIT},
+            </if>
+            <if test="sma1 != null">
+                SMA1 = #{sma1,jdbcType=BIT},
+            </if>
+            <if test="sma2 != null">
+                SMA2 = #{sma2,jdbcType=BIT},
+            </if>
+            <if test="ss1 != null">
+                SS1 = #{ss1,jdbcType=BIT},
+            </if>
+            <if test="ss2 != null">
+                SS2 = #{ss2,jdbcType=BIT},
+            </if>
+            <if test="pb1 != null">
+                PB1 = #{pb1,jdbcType=BIT},
+            </if>
+            <if test="pb2 != null">
+                PB2 = #{pb2,jdbcType=BIT},
+            </if>
+            <if test="pmf1 != null">
+                PMF1 = #{pmf1,jdbcType=BIT},
+            </if>
+            <if test="pmf2 != null">
+                PMF2 = #{pmf2,jdbcType=BIT},
+            </if>
+            <if test="pma1 != null">
+                PMA1 = #{pma1,jdbcType=BIT},
+            </if>
+            <if test="pma2 != null">
+                PMA2 = #{pma2,jdbcType=BIT},
+            </if>
+            <if test="ps1 != null">
+                PS1 = #{ps1,jdbcType=BIT},
+            </if>
+            <if test="ps2 != null">
+                PS2 = #{ps2,jdbcType=BIT},
+            </if>
+            <if test="sb1max != null">
+                SB1Max = #{sb1max,jdbcType=BIT},
+            </if>
+            <if test="sb2max != null">
+                SB2Max = #{sb2max,jdbcType=BIT},
+            </if>
+            <if test="smf1max != null">
+                SMF1Max = #{smf1max,jdbcType=BIT},
+            </if>
+            <if test="smf2max != null">
+                SMF2Max = #{smf2max,jdbcType=BIT},
+            </if>
+            <if test="sma1max != null">
+                SMA1Max = #{sma1max,jdbcType=BIT},
+            </if>
+            <if test="sma2max != null">
+                SMA2Max = #{sma2max,jdbcType=BIT},
+            </if>
+            <if test="ss1max != null">
+                SS1Max = #{ss1max,jdbcType=BIT},
+            </if>
+            <if test="ss2max != null">
+                SS2Max = #{ss2max,jdbcType=BIT},
+            </if>
+            <if test="pb1max != null">
+                PB1Max = #{pb1max,jdbcType=BIT},
+            </if>
+            <if test="pb2max != null">
+                PB2Max = #{pb2max,jdbcType=BIT},
+            </if>
+            <if test="pmf1max != null">
+                PMF1Max = #{pmf1max,jdbcType=BIT},
+            </if>
+            <if test="pmf2max != null">
+                PMF2Max = #{pmf2max,jdbcType=BIT},
+            </if>
+            <if test="pma1max != null">
+                PMA1Max = #{pma1max,jdbcType=BIT},
+            </if>
+            <if test="pma2max != null">
+                PMA2Max = #{pma2max,jdbcType=BIT},
+            </if>
+            <if test="ps1max != null">
+                PS1Max = #{ps1max,jdbcType=BIT},
+            </if>
+            <if test="ps2max != null">
+                PS2Max = #{ps2max,jdbcType=BIT},
+            </if>
+            <if test="dpa1 != null">
+                DPA1 = #{dpa1,jdbcType=BIT},
+            </if>
+            <if test="dpa2 != null">
+                DPA2 = #{dpa2,jdbcType=BIT},
+            </if>
+            <if test="dpa3 != null">
+                DPA3 = #{dpa3,jdbcType=BIT},
+            </if>
+            <if test="dpa4 != null">
+                DPA4 = #{dpa4,jdbcType=BIT},
+            </if>
+            <if test="dpa5 != null">
+                DPA5 = #{dpa5,jdbcType=BIT},
+            </if>
+            <if test="dpa6 != null">
+                DPA6 = #{dpa6,jdbcType=BIT},
+            </if>
+            <if test="dpa7 != null">
+                DPA7 = #{dpa7,jdbcType=BIT},
+            </if>
+            <if test="dpa8 != null">
+                DPA8 = #{dpa8,jdbcType=BIT},
+            </if>
+            <if test="tpa1 != null">
+                TPA1 = #{tpa1,jdbcType=BIT},
+            </if>
+            <if test="tpa2 != null">
+                TPA2 = #{tpa2,jdbcType=BIT},
+            </if>
+            <if test="tpa3 != null">
+                TPA3 = #{tpa3,jdbcType=BIT},
+            </if>
+            <if test="tpa4 != null">
+                TPA4 = #{tpa4,jdbcType=BIT},
+            </if>
+            <if test="tpa5 != null">
+                TPA5 = #{tpa5,jdbcType=BIT},
+            </if>
+            <if test="tpa6 != null">
+                TPA6 = #{tpa6,jdbcType=BIT},
+            </if>
+            <if test="tpa7 != null">
+                TPA7 = #{tpa7,jdbcType=BIT},
+            </if>
+            <if test="tpa8 != null">
+                TPA8 = #{tpa8,jdbcType=BIT},
+            </if>
+        </set>
+        where GUID = #{guid} and COMPONENTGUID = #{componentguid} and COMPONENTNUMBER = #{componentnumber}
+    </update>
+    <update id="updateDataFacilitySeekerInfo" parameterType="map">
+        update DATAFACILITYSENSORS
+        <set>
+            <if test="sb1 != null">
+                SB1 = #{sb1,jdbcType=BIT},
+            </if>
+            <if test="sb2 != null">
+                SB2 = #{sb2,jdbcType=BIT},
+            </if>
+            <if test="smf1 != null">
+                SMF1 = #{smf1,jdbcType=BIT},
+            </if>
+            <if test="smf2 != null">
+                SMF2 = #{smf2,jdbcType=BIT},
+            </if>
+            <if test="sma1 != null">
+                SMA1 = #{sma1,jdbcType=BIT},
+            </if>
+            <if test="sma2 != null">
+                SMA2 = #{sma2,jdbcType=BIT},
+            </if>
+            <if test="ss1 != null">
+                SS1 = #{ss1,jdbcType=BIT},
+            </if>
+            <if test="ss2 != null">
+                SS2 = #{ss2,jdbcType=BIT},
+            </if>
+            <if test="pb1 != null">
+                PB1 = #{pb1,jdbcType=BIT},
+            </if>
+            <if test="pb2 != null">
+                PB2 = #{pb2,jdbcType=BIT},
+            </if>
+            <if test="pmf1 != null">
+                PMF1 = #{pmf1,jdbcType=BIT},
+            </if>
+            <if test="pmf2 != null">
+                PMF2 = #{pmf2,jdbcType=BIT},
+            </if>
+            <if test="pma1 != null">
+                PMA1 = #{pma1,jdbcType=BIT},
+            </if>
+            <if test="pma2 != null">
+                PMA2 = #{pma2,jdbcType=BIT},
+            </if>
+            <if test="ps1 != null">
+                PS1 = #{ps1,jdbcType=BIT},
+            </if>
+            <if test="ps2 != null">
+                PS2 = #{ps2,jdbcType=BIT},
+            </if>
+            <if test="sb1max != null">
+                SB1Max = #{sb1max,jdbcType=BIT},
+            </if>
+            <if test="sb2max != null">
+                SB2Max = #{sb2max,jdbcType=BIT},
+            </if>
+            <if test="smf1max != null">
+                SMF1Max = #{smf1max,jdbcType=BIT},
+            </if>
+            <if test="smf2max != null">
+                SMF2Max = #{smf2max,jdbcType=BIT},
+            </if>
+            <if test="sma1max != null">
+                SMA1Max = #{sma1max,jdbcType=BIT},
+            </if>
+            <if test="sma2max != null">
+                SMA2Max = #{sma2max,jdbcType=BIT},
+            </if>
+            <if test="ss1max != null">
+                SS1Max = #{ss1max,jdbcType=BIT},
+            </if>
+            <if test="ss2max != null">
+                SS2Max = #{ss2max,jdbcType=BIT},
+            </if>
+            <if test="pb1max != null">
+                PB1Max = #{pb1max,jdbcType=BIT},
+            </if>
+            <if test="pb2max != null">
+                PB2Max = #{pb2max,jdbcType=BIT},
+            </if>
+            <if test="pmf1max != null">
+                PMF1Max = #{pmf1max,jdbcType=BIT},
+            </if>
+            <if test="pmf2max != null">
+                PMF2Max = #{pmf2max,jdbcType=BIT},
+            </if>
+            <if test="pma1max != null">
+                PMA1Max = #{pma1max,jdbcType=BIT},
+            </if>
+            <if test="pma2max != null">
+                PMA2Max = #{pma2max,jdbcType=BIT},
+            </if>
+            <if test="ps1max != null">
+                PS1Max = #{ps1max,jdbcType=BIT},
+            </if>
+            <if test="ps2max != null">
+                PS2Max = #{ps2max,jdbcType=BIT},
+            </if>
+            <if test="dpa1 != null">
+                DPA1 = #{dpa1,jdbcType=BIT},
+            </if>
+            <if test="dpa2 != null">
+                DPA2 = #{dpa2,jdbcType=BIT},
+            </if>
+            <if test="dpa3 != null">
+                DPA3 = #{dpa3,jdbcType=BIT},
+            </if>
+            <if test="dpa4 != null">
+                DPA4 = #{dpa4,jdbcType=BIT},
+            </if>
+            <if test="dpa5 != null">
+                DPA5 = #{dpa5,jdbcType=BIT},
+            </if>
+            <if test="dpa6 != null">
+                DPA6 = #{dpa6,jdbcType=BIT},
+            </if>
+            <if test="dpa7 != null">
+                DPA7 = #{dpa7,jdbcType=BIT},
+            </if>
+            <if test="dpa8 != null">
+                DPA8 = #{dpa8,jdbcType=BIT},
+            </if>
+            <if test="tpa1 != null">
+                TPA1 = #{tpa1,jdbcType=BIT},
+            </if>
+            <if test="tpa2 != null">
+                TPA2 = #{tpa2,jdbcType=BIT},
+            </if>
+            <if test="tpa3 != null">
+                TPA3 = #{tpa3,jdbcType=BIT},
+            </if>
+            <if test="tpa4 != null">
+                TPA4 = #{tpa4,jdbcType=BIT},
+            </if>
+            <if test="tpa5 != null">
+                TPA5 = #{tpa5,jdbcType=BIT},
+            </if>
+            <if test="tpa6 != null">
+                TPA6 = #{tpa6,jdbcType=BIT},
+            </if>
+            <if test="tpa7 != null">
+                TPA7 = #{tpa7,jdbcType=BIT},
+            </if>
+            <if test="tpa8 != null">
+                TPA8 = #{tpa8,jdbcType=BIT},
+            </if>
+        </set>
+        where GUID = #{guid} and COMPONENTGUID = #{componentguid} and COMPONENTNUMBER = #{componentnumber}
+    </update>
+    <update id="updateDataSatellitesensorsSeekerInfo" parameterType="map">
+        update DATASATELLITESENSORS
+        <set>
+            <if test="sb1 != null">
+                SB1 = #{sb1,jdbcType=BIT},
+            </if>
+            <if test="sb2 != null">
+                SB2 = #{sb2,jdbcType=BIT},
+            </if>
+            <if test="smf1 != null">
+                SMF1 = #{smf1,jdbcType=BIT},
+            </if>
+            <if test="smf2 != null">
+                SMF2 = #{smf2,jdbcType=BIT},
+            </if>
+            <if test="sma1 != null">
+                SMA1 = #{sma1,jdbcType=BIT},
+            </if>
+            <if test="sma2 != null">
+                SMA2 = #{sma2,jdbcType=BIT},
+            </if>
+            <if test="ss1 != null">
+                SS1 = #{ss1,jdbcType=BIT},
+            </if>
+            <if test="ss2 != null">
+                SS2 = #{ss2,jdbcType=BIT},
+            </if>
+            <if test="pb1 != null">
+                PB1 = #{pb1,jdbcType=BIT},
+            </if>
+            <if test="pb2 != null">
+                PB2 = #{pb2,jdbcType=BIT},
+            </if>
+            <if test="pmf1 != null">
+                PMF1 = #{pmf1,jdbcType=BIT},
+            </if>
+            <if test="pmf2 != null">
+                PMF2 = #{pmf2,jdbcType=BIT},
+            </if>
+            <if test="pma1 != null">
+                PMA1 = #{pma1,jdbcType=BIT},
+            </if>
+            <if test="pma2 != null">
+                PMA2 = #{pma2,jdbcType=BIT},
+            </if>
+            <if test="ps1 != null">
+                PS1 = #{ps1,jdbcType=BIT},
+            </if>
+            <if test="ps2 != null">
+                PS2 = #{ps2,jdbcType=BIT},
+            </if>
+            <if test="sb1max != null">
+                SB1Max = #{sb1max,jdbcType=BIT},
+            </if>
+            <if test="sb2max != null">
+                SB2Max = #{sb2max,jdbcType=BIT},
+            </if>
+            <if test="smf1max != null">
+                SMF1Max = #{smf1max,jdbcType=BIT},
+            </if>
+            <if test="smf2max != null">
+                SMF2Max = #{smf2max,jdbcType=BIT},
+            </if>
+            <if test="sma1max != null">
+                SMA1Max = #{sma1max,jdbcType=BIT},
+            </if>
+            <if test="sma2max != null">
+                SMA2Max = #{sma2max,jdbcType=BIT},
+            </if>
+            <if test="ss1max != null">
+                SS1Max = #{ss1max,jdbcType=BIT},
+            </if>
+            <if test="ss2max != null">
+                SS2Max = #{ss2max,jdbcType=BIT},
+            </if>
+            <if test="pb1max != null">
+                PB1Max = #{pb1max,jdbcType=BIT},
+            </if>
+            <if test="pb2max != null">
+                PB2Max = #{pb2max,jdbcType=BIT},
+            </if>
+            <if test="pmf1max != null">
+                PMF1Max = #{pmf1max,jdbcType=BIT},
+            </if>
+            <if test="pmf2max != null">
+                PMF2Max = #{pmf2max,jdbcType=BIT},
+            </if>
+            <if test="pma1max != null">
+                PMA1Max = #{pma1max,jdbcType=BIT},
+            </if>
+            <if test="pma2max != null">
+                PMA2Max = #{pma2max,jdbcType=BIT},
+            </if>
+            <if test="ps1max != null">
+                PS1Max = #{ps1max,jdbcType=BIT},
+            </if>
+            <if test="ps2max != null">
+                PS2Max = #{ps2max,jdbcType=BIT},
+            </if>
+            <if test="dpa1 != null">
+                DPA1 = #{dpa1,jdbcType=BIT},
+            </if>
+            <if test="dpa2 != null">
+                DPA2 = #{dpa2,jdbcType=BIT},
+            </if>
+            <if test="dpa3 != null">
+                DPA3 = #{dpa3,jdbcType=BIT},
+            </if>
+            <if test="dpa4 != null">
+                DPA4 = #{dpa4,jdbcType=BIT},
+            </if>
+            <if test="dpa5 != null">
+                DPA5 = #{dpa5,jdbcType=BIT},
+            </if>
+            <if test="dpa6 != null">
+                DPA6 = #{dpa6,jdbcType=BIT},
+            </if>
+            <if test="dpa7 != null">
+                DPA7 = #{dpa7,jdbcType=BIT},
+            </if>
+            <if test="dpa8 != null">
+                DPA8 = #{dpa8,jdbcType=BIT},
+            </if>
+            <if test="tpa1 != null">
+                TPA1 = #{tpa1,jdbcType=BIT},
+            </if>
+            <if test="tpa2 != null">
+                TPA2 = #{tpa2,jdbcType=BIT},
+            </if>
+            <if test="tpa3 != null">
+                TPA3 = #{tpa3,jdbcType=BIT},
+            </if>
+            <if test="tpa4 != null">
+                TPA4 = #{tpa4,jdbcType=BIT},
+            </if>
+            <if test="tpa5 != null">
+                TPA5 = #{tpa5,jdbcType=BIT},
+            </if>
+            <if test="tpa6 != null">
+                TPA6 = #{tpa6,jdbcType=BIT},
+            </if>
+            <if test="tpa7 != null">
+                TPA7 = #{tpa7,jdbcType=BIT},
+            </if>
+            <if test="tpa8 != null">
+                TPA8 = #{tpa8,jdbcType=BIT},
+            </if>
+        </set>
+        where GUID = #{guid} and COMPONENTGUID = #{componentguid} and COMPONENTNUMBER = #{componentnumber}
+    </update>
+    <update id="updateDatamountsensorsSeekerInfo" parameterType="map">
+        update DATAMOUNTSENSORS
+        <set>
+            <if test="sb1 != null">
+                SB1 = #{sb1,jdbcType=BIT},
+            </if>
+            <if test="sb2 != null">
+                SB2 = #{sb2,jdbcType=BIT},
+            </if>
+            <if test="smf1 != null">
+                SMF1 = #{smf1,jdbcType=BIT},
+            </if>
+            <if test="smf2 != null">
+                SMF2 = #{smf2,jdbcType=BIT},
+            </if>
+            <if test="sma1 != null">
+                SMA1 = #{sma1,jdbcType=BIT},
+            </if>
+            <if test="sma2 != null">
+                SMA2 = #{sma2,jdbcType=BIT},
+            </if>
+            <if test="ss1 != null">
+                SS1 = #{ss1,jdbcType=BIT},
+            </if>
+            <if test="ss2 != null">
+                SS2 = #{ss2,jdbcType=BIT},
+            </if>
+            <if test="pb1 != null">
+                PB1 = #{pb1,jdbcType=BIT},
+            </if>
+            <if test="pb2 != null">
+                PB2 = #{pb2,jdbcType=BIT},
+            </if>
+            <if test="pmf1 != null">
+                PMF1 = #{pmf1,jdbcType=BIT},
+            </if>
+            <if test="pmf2 != null">
+                PMF2 = #{pmf2,jdbcType=BIT},
+            </if>
+            <if test="pma1 != null">
+                PMA1 = #{pma1,jdbcType=BIT},
+            </if>
+            <if test="pma2 != null">
+                PMA2 = #{pma2,jdbcType=BIT},
+            </if>
+            <if test="ps1 != null">
+                PS1 = #{ps1,jdbcType=BIT},
+            </if>
+            <if test="ps2 != null">
+                PS2 = #{ps2,jdbcType=BIT},
+            </if>
+            <if test="sb1max != null">
+                SB1Max = #{sb1max,jdbcType=BIT},
+            </if>
+            <if test="sb2max != null">
+                SB2Max = #{sb2max,jdbcType=BIT},
+            </if>
+            <if test="smf1max != null">
+                SMF1Max = #{smf1max,jdbcType=BIT},
+            </if>
+            <if test="smf2max != null">
+                SMF2Max = #{smf2max,jdbcType=BIT},
+            </if>
+            <if test="sma1max != null">
+                SMA1Max = #{sma1max,jdbcType=BIT},
+            </if>
+            <if test="sma2max != null">
+                SMA2Max = #{sma2max,jdbcType=BIT},
+            </if>
+            <if test="ss1max != null">
+                SS1Max = #{ss1max,jdbcType=BIT},
+            </if>
+            <if test="ss2max != null">
+                SS2Max = #{ss2max,jdbcType=BIT},
+            </if>
+            <if test="pb1max != null">
+                PB1Max = #{pb1max,jdbcType=BIT},
+            </if>
+            <if test="pb2max != null">
+                PB2Max = #{pb2max,jdbcType=BIT},
+            </if>
+            <if test="pmf1max != null">
+                PMF1Max = #{pmf1max,jdbcType=BIT},
+            </if>
+            <if test="pmf2max != null">
+                PMF2Max = #{pmf2max,jdbcType=BIT},
+            </if>
+            <if test="pma1max != null">
+                PMA1Max = #{pma1max,jdbcType=BIT},
+            </if>
+            <if test="pma2max != null">
+                PMA2Max = #{pma2max,jdbcType=BIT},
+            </if>
+            <if test="ps1max != null">
+                PS1Max = #{ps1max,jdbcType=BIT},
+            </if>
+            <if test="ps2max != null">
+                PS2Max = #{ps2max,jdbcType=BIT},
+            </if>
+            <if test="dpa1 != null">
+                DPA1 = #{dpa1,jdbcType=BIT},
+            </if>
+            <if test="dpa2 != null">
+                DPA2 = #{dpa2,jdbcType=BIT},
+            </if>
+            <if test="dpa3 != null">
+                DPA3 = #{dpa3,jdbcType=BIT},
+            </if>
+            <if test="dpa4 != null">
+                DPA4 = #{dpa4,jdbcType=BIT},
+            </if>
+            <if test="dpa5 != null">
+                DPA5 = #{dpa5,jdbcType=BIT},
+            </if>
+            <if test="dpa6 != null">
+                DPA6 = #{dpa6,jdbcType=BIT},
+            </if>
+            <if test="dpa7 != null">
+                DPA7 = #{dpa7,jdbcType=BIT},
+            </if>
+            <if test="dpa8 != null">
+                DPA8 = #{dpa8,jdbcType=BIT},
+            </if>
+            <if test="tpa1 != null">
+                TPA1 = #{tpa1,jdbcType=BIT},
+            </if>
+            <if test="tpa2 != null">
+                TPA2 = #{tpa2,jdbcType=BIT},
+            </if>
+            <if test="tpa3 != null">
+                TPA3 = #{tpa3,jdbcType=BIT},
+            </if>
+            <if test="tpa4 != null">
+                TPA4 = #{tpa4,jdbcType=BIT},
+            </if>
+            <if test="tpa5 != null">
+                TPA5 = #{tpa5,jdbcType=BIT},
+            </if>
+            <if test="tpa6 != null">
+                TPA6 = #{tpa6,jdbcType=BIT},
+            </if>
+            <if test="tpa7 != null">
+                TPA7 = #{tpa7,jdbcType=BIT},
+            </if>
+            <if test="tpa8 != null">
+                TPA8 = #{tpa8,jdbcType=BIT},
+            </if>
+        </set>
+        where GUID = #{guid} and COMPONENTGUID = #{componentguid} and COMPONENTNUMBER = #{componentnumber}
+    </update>
+    <select id="selectIsAoutIncrement" resultType="string">
+        <if test="_databaseId == 'dm'">
+            select
+            sco.NAME as "name"
+            from
+            SYSCOLUMNS sco
+            join SYSOBJECTS st
+            on
+            sco.ID    = st.ID
+            and st.SUBTYPE$='UTAB'
+            where
+            bitand(sco.INFO2, 0x0001) = 1
+            AND sf_get_schema_name_by_id(st.SCHID) = 'ADMIN'
+            AND st.NAME = #{tableName}
+        </if>
+        <if test="_databaseId == 'mysql'">
+            select 1 from dual
+        </if>
+    </select>
+</mapper>
