@@ -35,3 +35,4 @@ node_modules/.cache
 
 # Cesium bundled library (contains secrets)
 public/deployData/js/femap/lib/Cesium/Cesium.js
+public/js/femap/lib/Cesium/Cesium.js
